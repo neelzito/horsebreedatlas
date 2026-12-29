@@ -553,6 +553,7 @@
       about: "A tiny horse with the proportions of a riding horse, bred to stay under 97 cm.",
       sources: [
         ["Wikipedia: American Miniature Horse (height, colours, history)", "https://en.wikipedia.org/wiki/American_Miniature_Horse"],
+        ["Wikipedia (German): American Miniature Horse (uses)", "https://de.wikipedia.org/wiki/American_Miniature_Horse"],
         ["Zoo New England: American Miniature Horse (weight)", "https://www.zoonewengland.org/franklin-park-zoo/animals/mammals/farm/american-miniature-horse/"],
       ],
     },
@@ -1054,6 +1055,7 @@
       about: "A compact dark chestnut with a silver mane, bred for work in the forest.",
       sources: [
         ["Wikipedia: Black Forest Horse (height, colours, history)", "https://en.wikipedia.org/wiki/Black_Forest_Horse"],
+        ["Wikipedia (German): Schwarzwälder Kaltblut (history, numbers, character)", "https://de.wikipedia.org/wiki/Schwarzw%C3%A4lder_Kaltblut"],
       ],
     },
     {

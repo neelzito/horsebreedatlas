@@ -1,13 +1,21 @@
-Das American Miniature Horse wird über seine Größe definiert. 1972 eröffnete der American Shetland Pony Club ein eigenes Stutbuch für Miniaturpferde, die American Miniature Horse Registry. 1978 kam mit der American Miniature Horse Association ein zweiter Verband hinzu.
+Das American Miniature Horse ist durch seine Größe bestimmt und durch eine Idee: Es soll aussehen wie ein Großpferd aus weiter Ferne. Manche haben die Umrisse eines kleinen [Arabers](/breeds/arabian/), andere die eines kleinen Kaltbluts. Genetisch unterscheidet sich die Rasse aber nicht von Ponys wie dem [Shetlandpony](/breeds/shetland-pony/).
 
 ### Zwei Verbände, zwei Grenzen
 
-Der strengere Verband erlaubt höchstens **86 cm**, der ältere führt eine zweite Sektion bis **97 cm**. Beide messen am letzten Mähnenhaar statt am Widerrist, die Werte sind also nicht direkt mit anderen Rassen vergleichbar. Ausgewachsene Tiere wiegen etwa **68–113 kg**: deutlich mehr als ein [Falabella](/breeds/falabella/), aber weniger als ein [Shetlandpony](/breeds/shetland-pony/).
+Die American Miniature Horse Association (AMHA) nimmt Pferde bis **86 cm** auf. Das American Miniature Horse Registry (AMHR), das zum American Shetland Pony Club gehört, hat zwei Abteilungen. Für Sektion A gilt dieselbe Grenze, Sektion B reicht bis **97 cm**. Ausgewachsene Tiere wiegen etwa **68–113 kg**, oft mehr als ein [Falabella](/breeds/falabella/), aber deutlich weniger als die meisten Shetlandponys.
 
-### Jede Farbe ist erlaubt
+### An ungewöhnlicher Stelle gemessen
 
-Alle Fell- und Augenfarben und alle Abzeichen sind gleichberechtigt, vom schlichten [Braunen](/colours/bay/) über [Schecken](/colours/pinto/) bis zum [Tigerschecken](/colours/leopard-spotted/). Das Silver-Gen mit dunklem Körper und heller Mähne ist bei großen amerikanischen Pferden selten, hier aber häufig zu sehen.
+Pferde misst man normalerweise am Widerrist, dem höchsten Punkt der Schulter. Bei Miniaturpferden zählt der Ansatz des letzten Mähnenhaars. Die Größe in den Papieren lässt sich deshalb nicht genau mit dem Stockmaß anderer Rassen vergleichen.
 
-### Klein, aber ein Pferd
+### Jede Farbe zählt
 
-Zuchtziel ist ein verkleinertes Pferd und kein kurzbeiniges Pony: feine Beine, edler Kopf, ausgewogene Proportionen. Die Tiere werden an der Hand vorgestellt, vor leichte Wagen gespannt und als Gesellschafter gehalten. Zum Reiten sind sie, von sehr kleinen Kindern abgesehen, zu klein.
+Alle Fell- und Augenfarben und alle Abzeichen sind gleichwertig, vom schlichten [Braunen](/colours/bay/) über den [Schecken](/colours/pinto/) bis zum [Tigerschecken](/colours/leopard-spotted/). Braune mit Silver-Gen, also mit heller Mähne und schwarzen Beinen, sind bei großen amerikanischen Pferden selten, hier aber zu sehen.
+
+### Vom Bergwerk in den Schauring
+
+Die Rasse entstand im 20. Jahrhundert in den USA, zumindest teilweise aus britischen Tieren. Einige Vorfahren waren wahrscheinlich Grubenponys. Britische und niederländische Ponys wurden ab dem späten 19. Jahrhundert eingeführt und zogen bis Mitte des 20. Jahrhunderts Kohle in amerikanischen Bergwerken. Andere gehen womöglich auf kleine Pferde zurück, die Lady Estella Hope und ihre Schwester Dorothea in England züchteten. Das Stutbuch des AMHR wurde 1972 eröffnet, die AMHA folgte 1978.
+
+### Wozu dienen sie?
+
+Miniaturpferde werden an der Hand vorgestellt, vor leichte Wagen gespannt und als Begleiter gehalten. Manche arbeiten als Therapiepferde. Zum Reiten sind sie zu klein, außer für sehr kleine Kinder. Sie bleiben trotzdem Pferde: Ihre Hufe brauchen Pflege, und sie brauchen Artgenossen, Weide und Bewegung. Ein Ersatz für einen Hund sind sie nicht.
