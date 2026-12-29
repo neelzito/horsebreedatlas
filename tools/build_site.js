@@ -1,0 +1,110 @@
+// Writes index.html, breeds/<id>/index.html and sitemap.xml. Run: node tools/build_site.js
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const { BREEDS, fmt } = require("../js/breeds.js");
+const SITE = "https://horsebreedatlas.com";
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const write = (file, html) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), html); };
+
+const page = ({ url, title, description, body, scripts = "" }) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${url}">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="/">Horse Breed Atlas</a><a class="family" href="https://www.explainmyworld.com/en/">An Explain my World project</a></header>
+<main class="wrap">
+${body}
+</main>
+<footer class="wrap">Heights are measured at the withers. Individual horses can fall outside the ranges. Illustrations are AI-generated. <a href="/legal-notice/">Legal notice and privacy</a></footer>
+${scripts}
+</body>
+</html>
+`;
+
+const cards = (skip) => `<ul class="cards">${BREEDS.filter((b) => b.id !== skip).map((b) =>
+  `<li><a href="/breeds/${b.id}/"><img src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy"><b>${b.name}</b><span>${fmt.height(b)}</span></a></li>`).join("")}</ul>`;
+
+const scripts = `<script src="/js/breeds.js"></script><script src="/js/horse-images.js"></script><script src="/js/app.js"></script>`;
+
+const tool = (start) => `<section id="tool" data-start="${start}">
+<div class="panel">
+  <div class="group" role="group" aria-label="Breeds" id="breed-buttons"></div>
+  <div class="group" role="group" aria-label="Person for scale" id="person">
+    <button data-h="175">Adult</button><button data-h="130">Child</button><button data-h="0">No person</button>
+    <label>Height <input type="range" id="person-h" min="90" max="200"> <output id="person-out"></output></label>
+  </div>
+</div>
+<div class="stage" id="stage"><noscript>The size comparison needs JavaScript. The breed pages below list every figure.</noscript></div>
+</section>`;
+
+const table = (list) => `<div class="scroll"><table><thead><tr><th>Breed</th><th>Height</th><th>Weight</th><th>Origin</th></tr></thead><tbody>${list.map((b) =>
+  `<tr><th><a href="/breeds/${b.id}/">${b.name}</a></th><td>${fmt.height(b)}</td><td>${fmt.weight(b)}</td><td>${b.origin}</td></tr>`).join("")}</tbody></table></div>`;
+
+write("index.html", page({
+  url: "/", title: "Horse Breed Size Comparison | Horse Breed Atlas",
+  description: "Compare horse breeds side by side, drawn to scale next to an adult or a child. Heights in hands and cm, weight, colours and origin.",
+  body: `<h1>Horse breed size comparison</h1>
+<p>Pick breeds and see them side by side, drawn to scale next to an adult or a child.</p>
+${tool(BREEDS.map((b) => b.id).join(","))}
+<h2>Heights and weights</h2>
+${table(BREEDS)}
+<h2>Breeds</h2>
+${cards()}`,
+  scripts,
+}));
+
+for (const b of BREEDS) {
+  write(`breeds/${b.id}/index.html`, page({
+    url: `/breeds/${b.id}/`, title: `${b.name} Size: Height, Weight and Colours | Horse Breed Atlas`,
+    description: `How big is a ${b.name}? ${fmt.height(b)} at the withers. See it to scale next to a person, with colours, origin and sources.`,
+    body: `<h1>${b.name}</h1>
+<p>${b.about}</p>
+${tool(b.id)}
+<dl>
+<dt>Height</dt><dd>${fmt.height(b)}<br><small>${b.heightNote}</small></dd>
+<dt>Weight</dt><dd>${fmt.weight(b)}</dd>
+<dt>Colours</dt><dd>${b.colours.join(", ")}</dd>
+<dt>Origin</dt><dd>${b.origin}</dd>
+</dl>
+<h2>Sources</h2>
+<ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+<h2>Other breeds</h2>
+${cards(b.id)}`,
+    scripts,
+  }));
+}
+
+write("legal-notice/index.html", page({
+  url: "/legal-notice/", title: "Legal Notice and Privacy | Horse Breed Atlas",
+  description: "Legal notice, publisher and privacy information for Horse Breed Atlas (MILIVON, Singapore).",
+  body: `<h1>Legal notice</h1>
+<p>Horse Breed Atlas is published by MILIVON.</p>
+<h2>Publisher</h2>
+<p><strong>MILIVON</strong><br>Sole proprietorship registered in Singapore</p>
+<p>60 Paya Lebar Road, #06-28<br>Paya Lebar Square<br>Singapore 409051</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:support@milivon.com">support@milivon.com</a></p>
+<p>Found an inaccuracy or missing a breed? Please let us know by email.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Horse Breed Atlas runs without ads, accounts, cookies or visitor analytics, and stores nothing on your device. Your comparison choices are kept in the page address.</p>
+<p>Our hosting provider, GitHub Pages, receives ordinary web requests, including your IP address. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. Other sites have their own privacy policies.</p>
+<h2>Copyright and disclaimer</h2>
+<p>Text, data compilation and illustrations are copyright © 2026 MILIVON. The illustrations are AI-generated. Breed figures come from the sources listed on each breed page; individual horses differ, so check with a vet or breeder before relying on them.</p>
+<h2>Sister sites</h2>
+<p>MILIVON also runs <a href="https://dogsizecomparison.com/">Dog Size Comparison</a>, <a href="https://animalsize.com/">Animal Size</a> and <a href="https://www.explainmyworld.com/en/">Explain my World</a>.</p>`,
+}));
+
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["/", ...BREEDS.map((b) => `/breeds/${b.id}/`), "/legal-notice/"].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Built ${BREEDS.length + 2} pages`);
