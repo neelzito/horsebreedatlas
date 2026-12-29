@@ -1,0 +1,13 @@
+The Gypsy Vanner—known across Britain and Ireland as the **Gypsy Cob**, **Traditional Gypsy Cob** or **Irish Cob**, and in continental Europe often as the **Tinker**—was developed over roughly a century and a half by Romani and Irish Traveller families in Great Britain and Ireland. Beginning in the mid-19th century, when families began living in brightly painted, horse-drawn living wagons (*vardos*), breeders sought a striking, docile, compact horse strong enough to pull a home all day and thrifty enough to graze roadside verges overnight—blending [Shire](/breeds/shire/) and [Clydesdale](/breeds/clydesdale/) feather and bone with Dales Pony, Fell Pony and Welsh Cob agility and colourful pinto stock. Formal studbooks opened only in 1996, including the Gypsy Vanner Horse Society (GVHS) in the US and the Irish Cob Society and Traditional Gypsy Cob Association (TGCA) in Ireland and the UK.
+
+### "A small draught horse" in three height brackets
+
+Heights span **132–163 cm (13.0–16.0 hands)**, with most classic cobs clustering around **137–152 cm (13.2–15.0 hands)** and weighing **500–770 kg (1,100–1,700 lb)**. Registries often group shows by height—such as *Mini* (under 14 hands), *Classic/Standard* (14.0–15.2 hands) and *Grand* (over 15.2 hands)—while stressing one unifying silhouette: a short back, deep barrel chest, heavy flat bone and a broad, rounded "apple" croup. Because of that draught-in-miniature build, a 14.1-hand Gypsy Vanner weighs far more than a 15-hand [Arabian](/breeds/arabian/) and comfortably carries adult riders.
+
+### Piebald, skewbald and floor-sweeping hair
+
+Though famous for bold [pinto](/colours/pinto/) coats—in British terms **piebald** (black and white) and **skewbald** (brown, bay or chestnut and white), plus **blagdon** (solid with white splashed up from underneath)—registries accept **any solid or diluted coat colour**, since pedigree and cob conformation define the breed rather than colour alone. Abundant, silky feathering begins at the knees and hocks and flares right over the hooves, paired with a double-thick mane and tail that frequently reach the ground.
+
+### Family temperament and feather care
+
+Selected for generations to live safely right beside families and children around campfires and busy roads, the Gypsy Vanner is celebrated for an affectionate, unflappable disposition suited to pleasure riding, carriage driving, trail work and amateur dressage. Owners should budget time to keep the heavy leg feathering clean and dry against mites and pastern dermatitis ("grease heel") and manage rich pasture carefully, as these cobs gain weight effortlessly.

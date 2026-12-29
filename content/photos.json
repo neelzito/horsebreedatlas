@@ -1,0 +1,242 @@
+{
+  "akhal-teke": {
+    "file": "File:Dagat-Geli.jpg",
+    "artist": "Artur Baboev",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dagat-Geli.jpg",
+    "width": 500,
+    "height": 380,
+    "article": "Akhal-Teke"
+  },
+  "american-paint": {
+    "file": "File:Paint Horse REFON.jpg",
+    "artist": "Unknown author",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Paint_Horse_REFON.jpg",
+    "width": 800,
+    "height": 587,
+    "article": "American Paint Horse"
+  },
+  "andalusian": {
+    "file": "File:Andalusian.jpg",
+    "artist": "Just chaos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Andalusian.jpg",
+    "width": 500,
+    "height": 375,
+    "article": "Andalusian horse"
+  },
+  "appaloosa": {
+    "file": "File:THIEL 619.jpg",
+    "artist": "Darrell Dodds",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:THIEL_619.jpg",
+    "width": 500,
+    "height": 667,
+    "article": "Appaloosa"
+  },
+  "arabian": {
+    "file": "File:Halterstandingshotarabianone.jpg",
+    "artist": "Ealdgyth",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Halterstandingshotarabianone.jpg",
+    "width": 800,
+    "height": 640,
+    "article": "Arabian horse"
+  },
+  "belgian-draught": {
+    "file": "File:Galmaarden - Vollezele - Congobergstraat 3 (cropped).jpg",
+    "artist": "Johan Allard",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galmaarden_-_Vollezele_-_Congobergstraat_3_(cropped).jpg",
+    "width": 800,
+    "height": 656,
+    "article": "Belgian Draught"
+  },
+  "clydesdale": {
+    "file": "File:Clydesdale horse by Bonnie Gruenberg.JPG",
+    "artist": "Bonnie U. Gruenberg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clydesdale_horse_by_Bonnie_Gruenberg.JPG",
+    "width": 800,
+    "height": 599,
+    "article": "Clydesdale horse"
+  },
+  "connemara": {
+    "file": "File:Connemara mare.jpg",
+    "artist": "Satu Pitkänen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Connemara_mare.jpg",
+    "width": 500,
+    "height": 375,
+    "article": "Connemara pony"
+  },
+  "falabella": {
+    "file": "File:Falabella on pasture.jpg",
+    "artist": "Karri Huhtanen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Falabella_on_pasture.jpg",
+    "width": 800,
+    "height": 533,
+    "article": null
+  },
+  "fjord": {
+    "file": "File:Cheval fjord 00003.jpg",
+    "artist": "Plasma at French Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheval_fjord_00003.jpg",
+    "width": 500,
+    "height": 428,
+    "article": "Fjord horse"
+  },
+  "friesian": {
+    "file": "File:Friesian Horse Side View 3.jpg",
+    "artist": "Larissa Allen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Friesian_Horse_Side_View_3.jpg",
+    "width": 800,
+    "height": 589,
+    "article": "Friesian horse"
+  },
+  "gypsy-vanner": {
+    "file": "File:GypsyMareLeft.jpg",
+    "artist": "Mary E. Graybeal",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:GypsyMareLeft.jpg",
+    "width": 800,
+    "height": 621,
+    "article": "Gypsy horse"
+  },
+  "haflinger": {
+    "file": "File:Haflinger Westfalensonne und Almfee.JPG",
+    "artist": "Matthias Walther",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haflinger_Westfalensonne_und_Almfee.JPG",
+    "width": 800,
+    "height": 748,
+    "article": "Haflinger"
+  },
+  "hanoverian": {
+    "file": "File:Lantinus and Lynch.jpg",
+    "artist": "Craig Maccubbin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lantinus_and_Lynch.jpg",
+    "width": 800,
+    "height": 598,
+    "article": "Hanoverian horse"
+  },
+  "holsteiner": {
+    "file": "File:Holsteiner Apfelschimmel-2005.jpg",
+    "artist": "Unknown author",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Holsteiner_Apfelschimmel-2005.jpg",
+    "width": 800,
+    "height": 542,
+    "article": "Holsteiner"
+  },
+  "icelandic": {
+    "file": "File:043 Sævar frá Stangarholti.jpg",
+    "artist": "Dagur Brynjólfsson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:043_S%C3%A6var_fr%C3%A1_Stangarholti.jpg",
+    "width": 800,
+    "height": 533,
+    "article": "Icelandic horse"
+  },
+  "morgan": {
+    "file": "File:ChestnutSilver.jpg",
+    "artist": "Anthony Domire JR",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ChestnutSilver.jpg",
+    "width": 500,
+    "height": 403,
+    "article": "Morgan horse"
+  },
+  "percheron": {
+    "file": "File:Cheval-percheron-gris SDA2014 (cropped).jpg",
+    "artist": "Eponimm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheval-percheron-gris_SDA2014_(cropped).jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Percheron"
+  },
+  "quarter-horse": {
+    "file": "File:Roan.jpg",
+    "artist": "Rumo",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roan.jpg",
+    "width": 500,
+    "height": 352,
+    "article": "American Quarter Horse"
+  },
+  "shetland-pony": {
+    "file": "File:289-o-Galant-SWE-71-SH-03.jpg",
+    "artist": "Pitke",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:289-o-Galant-SWE-71-SH-03.jpg",
+    "width": 800,
+    "height": 576,
+    "article": "Shetland pony"
+  },
+  "shire": {
+    "file": "File:Aa shirehorse.jpg",
+    "artist": "Anthony Appleyard at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Aa_shirehorse.jpg",
+    "width": 500,
+    "height": 333,
+    "article": "Shire horse"
+  },
+  "thoroughbred": {
+    "file": "File:Applebite-Gentlemen.jpg",
+    "artist": "Managing farm",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Applebite-Gentlemen.jpg",
+    "width": 320,
+    "height": 240,
+    "article": "Thoroughbred"
+  },
+  "trakehner": {
+    "file": "File:Traken.jpg",
+    "artist": "Лена",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Traken.jpg",
+    "width": 800,
+    "height": 705,
+    "article": "Trakehner"
+  },
+  "welsh-pony": {
+    "file": "File:325-t-Moondelight-Marilyn-0.jpg",
+    "artist": "Pitke",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:325-t-Moondelight-Marilyn-0.jpg",
+    "width": 800,
+    "height": 515,
+    "article": null
+  }
+}

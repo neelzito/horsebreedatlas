@@ -1,38 +1,193 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Horse Breed Size Comparison | Horse Breed Atlas</title>
-<meta name="description" content="Compare horse breeds side by side, drawn to scale next to an adult or a child. Heights in hands and cm, weight, colours and origin.">
-<link rel="canonical" href="https://horsebreedatlas.com/">
-<link rel="stylesheet" href="/css/styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Horse Breed Size Comparison: 24 Breeds Side by Side, to Scale | Horse Breed Atlas</title>
+  <meta name="description" content="Compare 24 horse and pony breeds side by side, drawn to scale next to an adult or child. Heights in hands and cm, weights, coat colours and sources." />
+  <meta name="copyright" content="© 2026 MILIVON" />
+  <link rel="canonical" href="https://horsebreedatlas.com/" />
+  <meta name="theme-color" content="#0b1c32" />
+  <link rel="icon" href="/img/star.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Horse Breed Atlas" />
+  <meta property="og:url" content="https://horsebreedatlas.com/" />
+  <meta property="og:title" content="Horse Breed Size Comparison: 24 Breeds Side by Side, to Scale | Horse Breed Atlas" />
+  <meta property="og:description" content="Compare 24 horse and pony breeds side by side, drawn to scale next to an adult or child. Heights in hands and cm, weights, coat colours and sources." />
+  <meta property="og:image" content="https://horsebreedatlas.com/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Illustrated horse breeds from Falabella to Shire standing side by side to scale" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://horsebreedatlas.com/#website","name":"Horse Breed Atlas","url":"https://horsebreedatlas.com/","publisher":{"@id":"https://horsebreedatlas.com/#org"}},{"@type":"Organization","@id":"https://horsebreedatlas.com/#org","name":"MILIVON","url":"https://horsebreedatlas.com/","logo":"https://horsebreedatlas.com/img/apple-touch-icon.png"},{"@type":"WebApplication","name":"Horse Breed Atlas","url":"https://horsebreedatlas.com/","image":"https://horsebreedatlas.com/img/og-image.png","applicationCategory":"ReferenceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript for interactive comparison","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare 24 horse and pony breeds side by side, drawn to scale next to a human, with heights in hands and cm, weights and coat colours."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a horse’s height measured?","acceptedAnswer":{"@type":"Answer","text":"Horse height is measured vertically from level ground to the highest point of the withers—the ridge between the shoulder blades at the base of the neck—because the withers stay at a fixed height while the head and neck move up and down. Every horse on this site is scaled by its withers height."}},{"@type":"Question","name":"What is a hand (hh) in horse height?","acceptedAnswer":{"@type":"Answer","text":"One hand equals 4 inches (10.16 cm). Digits after the decimal point count whole inches from 0 to 3, not tenths: 15.2 hands (written 15.2 hh, for 'hands high') means 15 hands plus 2 inches, or 62 inches (157 cm). Adding two more inches brings the measurement to 16.0 hands (163 cm)."}},{"@type":"Question","name":"What is the difference between a horse and a pony?","acceptedAnswer":{"@type":"Answer","text":"In international equestrian competition rules (such as the FEI), an equine measuring 148 cm (14.2 hands) or under at the withers without shoes is a pony, while taller animals are horses. However, breed tradition also matters: the Icelandic horse, Fjord horse and Haflinger often measure under 14.2 hands yet are always classified as horses, and the tiny Falabella (63–86 cm) is a miniature horse rather than a pony."}},{"@type":"Question","name":"What are the tallest and smallest horse breeds here?","acceptedAnswer":{"@type":"Answer","text":"Among the 24 breeds on this site, the Clydesdale (167–183 cm / 16.2–18.0 hands), Shire (163–178+ cm / 16.0–17.2+ hands) and Percheron (up to 185 cm in France) are the tallest, weighing up to 1,000–1,200 kg. The smallest is the Argentine Falabella at 63–86 cm (6.1–8.2 hands) and 70–80 kg, followed by the Shetland pony (up to 107 cm / 10.2 hands)."}},{"@type":"Question","name":"Where do the height and weight figures come from?","acceptedAnswer":{"@type":"Answer","text":"Figures come from official breed-society standards (such as the Shire Horse Society, Shetland Pony Stud-Book Society, Welsh Pony and Cob Society, KFPS Royal Friesian), university equine extension publications, Equi-Analytical laboratory breed tables and peer-cited breed references. Every breed profile lists the exact sources used."}}]}]}</script>
+  <link rel="stylesheet" href="/css/styles.css?v=7b7d793d" />
+  <script>try{var t=localStorage.getItem("hba_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="/">Horse Breed Atlas</a><nav><a href="/colours/">Horse colours</a></nav><a class="family" href="https://www.explainmyworld.com/en/">An Explain my World project</a></header>
-<main class="wrap">
-<h1>Horse breed size comparison</h1>
-<p>Pick breeds and see them side by side, drawn to scale next to an adult or a child.</p>
-<section id="tool" data-start="shetland-pony,arabian,friesian,shire">
-<div class="panel">
-  <div class="group"><input type="search" id="breed-search" list="breed-list" placeholder="Add a breed…" aria-label="Add a breed" autocomplete="off"><datalist id="breed-list"><option value="Akhal-Teke"><option value="American Paint Horse"><option value="Andalusian"><option value="Appaloosa"><option value="Arabian"><option value="Belgian Draught"><option value="Clydesdale"><option value="Connemara pony"><option value="Falabella"><option value="Fjord horse"><option value="Friesian"><option value="Gypsy Vanner"><option value="Haflinger"><option value="Hanoverian"><option value="Holsteiner"><option value="Icelandic horse"><option value="Morgan"><option value="Percheron"><option value="Quarter Horse"><option value="Shetland pony"><option value="Shire"><option value="Thoroughbred"><option value="Trakehner"><option value="Welsh Mountain Pony"></datalist><span id="breed-note" role="status"></span></div>
-  <div class="group" id="chosen" aria-label="Breeds shown"></div>
-  <div class="group" role="group" aria-label="Person for scale" id="person">
-    <button data-h="175">Adult</button><button data-h="130">Child</button><button data-h="0">No person</button>
-    <label>Height <input type="range" id="person-h" min="90" max="200"> <output id="person-out"></output></label>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="wrap topbar-in">
+    <div class="identity">
+      <a class="brand" href="/"><img src="/img/star.svg" width="30" height="30" alt="" />Horse Breed Atlas</a>
+      <details class="family">
+        <summary>An Explain my World project</summary>
+        <nav aria-label="Explore our world"><strong>Explore our world</strong><a href="https://www.explainmyworld.com/en/">Explain my World</a>
+    <a href="https://www.explainmyworld.com/en/explore/">Explore topics</a>
+    <a href="https://www.explainmyworld.com/en/tools/">Interactive tools</a>
+    <a href="https://dogsizecomparison.com/">Dog Size Comparison</a>
+    <a href="https://animalsize.com/">Animal Size</a></nav>
+      </details>
+    </div>
+    <button class="menu-btn" type="button" aria-controls="sections" aria-expanded="false">Menu</button>
+    <nav class="topnav" id="sections" aria-label="Main">
+      <a href="/" aria-current="page">Compare tool</a>
+      <a href="/breeds/">Breeds</a><a href="/colours/">Coat colours</a>
+    </nav>
+    <div class="nav-search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+      <input id="nav-search" type="search" role="combobox" placeholder="Find breed or colour…" aria-label="Jump to breed or coat colour" autocomplete="off" aria-autocomplete="list" aria-controls="nav-results" aria-expanded="false" />
+      <ul id="nav-results" class="quick-results" role="listbox" hidden></ul>
+    </div>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </div></header>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="horse-lineup" aria-hidden="true">
+        <img src="/img/horses/web/shetland-pony.webp" alt="" />
+        <img src="/img/horses/web/arabian.webp" alt="" />
+        <img src="/img/horses/web/shire.webp" alt="" />
+      </div>
+      <h1>Horse Breed Size Comparison</h1>
+      <p class="lede">Put up to 8 horse and pony breeds side by side, drawn to scale next to an adult or child. Compare heights in hands and centimetres, weights and coat colours.</p>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+<section class="panel" aria-label="Selected breeds and settings">
+  <div class="add-row">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+      <input id="quick-search" type="search" role="combobox" placeholder="Add a horse breed… (e.g. Clydesdale, Quarter Horse, Icelandic)" aria-label="Add a horse breed" autocomplete="off" aria-autocomplete="list" aria-controls="quick-results" aria-expanded="false" />
+      <ul id="quick-results" class="quick-results" role="listbox" hidden></ul>
+    </div>
+    <div class="presets" id="presets" aria-label="Preset comparisons"></div>
   </div>
-</div>
-<div class="stage" id="stage"><noscript>The size comparison needs JavaScript. The breed pages below list every figure.</noscript></div>
+  <ul id="chips" class="chips" aria-label="Breeds being compared"></ul>
+  <div class="controls">
+    <div class="control">
+      <span class="control-label">Units</span>
+      <div class="seg" id="units" role="group" aria-label="Units">
+        <button type="button" data-v="metric" aria-pressed="true">cm · hh · kg</button>
+        <button type="button" data-v="imperial" aria-pressed="false">hh · in · lb</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="control-label">Draw at</span>
+      <div class="seg" id="size-mode" role="group" aria-label="Which height in range to draw">
+        <button type="button" data-v="min" aria-pressed="false">Min</button>
+        <button type="button" data-v="avg" aria-pressed="true">Typical</button>
+        <button type="button" data-v="max" aria-pressed="false">Max</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="control-label">Human reference</span>
+      <div class="human-ctl">
+        <label class="switch"><input type="checkbox" id="human-on" checked aria-label="Show a person for scale" /><span></span></label>
+        <input type="range" id="human-h" min="90" max="210" step="1" value="175" aria-label="Human height" />
+        <output id="human-h-out">175 cm (5 ft 9 in)</output>
+      </div>
+      <div class="human-presets" id="human-presets" aria-label="Reference height presets">
+        <button type="button" data-h="175" aria-pressed="true">Adult (175 cm)</button>
+        <button type="button" data-h="130" aria-pressed="false">Child (130 cm)</button>
+        <button type="button" data-h="190" aria-pressed="false">Tall adult (190 cm)</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="control-label">Withers &amp; range</span>
+      <label class="switch"><input type="checkbox" id="ranges-on" aria-label="Show withers line and height range markers" /><span></span></label>
+    </div>
+  </div>
 </section>
-<h2>Heights and weights</h2>
-<div class="scroll"><table><thead><tr><th>Breed</th><th>Height</th><th>Weight</th><th>Origin</th></tr></thead><tbody><tr><th><a href="/breeds/falabella/">Falabella</a></th><td>63–86 cm (6.1–8.2 hands)</td><td>70–80 kg</td><td>Argentina</td></tr><tr><th><a href="/breeds/shetland-pony/">Shetland pony</a></th><td>86–107 cm (8.2–10.2 hands)</td><td>no sourced figure yet</td><td>Shetland Islands, Scotland</td></tr><tr><th><a href="/breeds/welsh-pony/">Welsh Mountain Pony</a></th><td>up to 122 cm (12.0 hands)</td><td>no sourced figure yet</td><td>Wales</td></tr><tr><th><a href="/breeds/icelandic/">Icelandic horse</a></th><td>132–142 cm (13.0–14.0 hands)</td><td>330–380 kg</td><td>Iceland</td></tr><tr><th><a href="/breeds/connemara/">Connemara pony</a></th><td>128–148 cm (12.2–14.2 hands)</td><td>no sourced figure yet</td><td>Ireland</td></tr><tr><th><a href="/breeds/fjord/">Fjord horse</a></th><td>135–150 cm (13.1–14.3 hands)</td><td>400–500 kg</td><td>Norway</td></tr><tr><th><a href="/breeds/gypsy-vanner/">Gypsy Vanner</a></th><td>132–163 cm (13.0–16.0 hands)</td><td>no sourced figure yet</td><td>Great Britain and Ireland</td></tr><tr><th><a href="/breeds/haflinger/">Haflinger</a></th><td>137–152 cm (13.2–15.0 hands)</td><td>no sourced figure yet</td><td>Austria and northern Italy</td></tr><tr><th><a href="/breeds/arabian/">Arabian</a></th><td>145–155 cm (14.1–15.1 hands)</td><td>360–450 kg</td><td>Middle East, including the Arabian Peninsula</td></tr><tr><th><a href="/breeds/quarter-horse/">Quarter Horse</a></th><td>142–163 cm (14.0–16.0 hands)</td><td>no sourced figure yet</td><td>United States</td></tr><tr><th><a href="/breeds/morgan/">Morgan</a></th><td>145–157 cm (14.1–15.2 hands)</td><td>no sourced figure yet</td><td>United States</td></tr><tr><th><a href="/breeds/appaloosa/">Appaloosa</a></th><td>142–163 cm (14.0–16.0 hands)</td><td>431–567 kg</td><td>United States</td></tr><tr><th><a href="/breeds/american-paint/">American Paint Horse</a></th><td>147–157 cm (14.2–15.2 hands)</td><td>no sourced figure yet</td><td>United States</td></tr><tr><th><a href="/breeds/andalusian/">Andalusian</a></th><td>about 155 cm (15.1 hands)</td><td>412–512 kg</td><td>Spain</td></tr><tr><th><a href="/breeds/akhal-teke/">Akhal-Teke</a></th><td>144–160 cm (14.1–15.3 hands)</td><td>430–500 kg</td><td>Turkmenistan</td></tr><tr><th><a href="/breeds/friesian/">Friesian</a></th><td>152–163 cm (15.0–16.0 hands)</td><td>567–658 kg</td><td>Friesland, Netherlands</td></tr><tr><th><a href="/breeds/thoroughbred/">Thoroughbred</a></th><td>157–173 cm (15.2–17.0 hands)</td><td>no sourced figure yet</td><td>England</td></tr><tr><th><a href="/breeds/trakehner/">Trakehner</a></th><td>157–173 cm (15.2–17.0 hands)</td><td>no sourced figure yet</td><td>East Prussia</td></tr><tr><th><a href="/breeds/hanoverian/">Hanoverian</a></th><td>160–175 cm (15.3–17.1 hands)</td><td>no sourced figure yet</td><td>Germany</td></tr><tr><th><a href="/breeds/holsteiner/">Holsteiner</a></th><td>163–173 cm (16.0–17.0 hands)</td><td>no sourced figure yet</td><td>Schleswig-Holstein, Germany</td></tr><tr><th><a href="/breeds/belgian-draught/">Belgian Draught</a></th><td>163–173 cm (16.0–17.0 hands)</td><td>700–900 kg</td><td>Belgium</td></tr><tr><th><a href="/breeds/percheron/">Percheron</a></th><td>155–185 cm (15.1–18.1 hands)</td><td>500–1200 kg</td><td>France</td></tr><tr><th><a href="/breeds/shire/">Shire</a></th><td>163–178 cm (16.0–17.2 hands)</td><td>850–1100 kg</td><td>England</td></tr><tr><th><a href="/breeds/clydesdale/">Clydesdale</a></th><td>167–183 cm (16.2–18.0 hands)</td><td>700–1000 kg</td><td>Scotland</td></tr></tbody></table></div>
-<h2>Horse colours</h2>
-<p>Bay, chestnut, palomino, dun and more: <a href="/colours/">see each colour and the breeds that come in it</a>.</p>
-<h2>Breeds</h2>
-<ul class="cards"><li><a href="/breeds/akhal-teke/"><img src="/img/horses/thumb/akhal-teke.webp" alt="" loading="lazy"><b>Akhal-Teke</b><span>144–160 cm (14.1–15.3 hands)</span></a></li><li><a href="/breeds/american-paint/"><img src="/img/horses/thumb/american-paint.webp" alt="" loading="lazy"><b>American Paint Horse</b><span>147–157 cm (14.2–15.2 hands)</span></a></li><li><a href="/breeds/andalusian/"><img src="/img/horses/thumb/andalusian.webp" alt="" loading="lazy"><b>Andalusian</b><span>about 155 cm (15.1 hands)</span></a></li><li><a href="/breeds/appaloosa/"><img src="/img/horses/thumb/appaloosa.webp" alt="" loading="lazy"><b>Appaloosa</b><span>142–163 cm (14.0–16.0 hands)</span></a></li><li><a href="/breeds/arabian/"><img src="/img/horses/thumb/arabian.webp" alt="" loading="lazy"><b>Arabian</b><span>145–155 cm (14.1–15.1 hands)</span></a></li><li><a href="/breeds/belgian-draught/"><img src="/img/horses/thumb/belgian-draught.webp" alt="" loading="lazy"><b>Belgian Draught</b><span>163–173 cm (16.0–17.0 hands)</span></a></li><li><a href="/breeds/clydesdale/"><img src="/img/horses/thumb/clydesdale.webp" alt="" loading="lazy"><b>Clydesdale</b><span>167–183 cm (16.2–18.0 hands)</span></a></li><li><a href="/breeds/connemara/"><img src="/img/horses/thumb/connemara.webp" alt="" loading="lazy"><b>Connemara pony</b><span>128–148 cm (12.2–14.2 hands)</span></a></li><li><a href="/breeds/falabella/"><img src="/img/horses/thumb/falabella.webp" alt="" loading="lazy"><b>Falabella</b><span>63–86 cm (6.1–8.2 hands)</span></a></li><li><a href="/breeds/fjord/"><img src="/img/horses/thumb/fjord.webp" alt="" loading="lazy"><b>Fjord horse</b><span>135–150 cm (13.1–14.3 hands)</span></a></li><li><a href="/breeds/friesian/"><img src="/img/horses/thumb/friesian.webp" alt="" loading="lazy"><b>Friesian</b><span>152–163 cm (15.0–16.0 hands)</span></a></li><li><a href="/breeds/gypsy-vanner/"><img src="/img/horses/thumb/gypsy-vanner.webp" alt="" loading="lazy"><b>Gypsy Vanner</b><span>132–163 cm (13.0–16.0 hands)</span></a></li><li><a href="/breeds/haflinger/"><img src="/img/horses/thumb/haflinger.webp" alt="" loading="lazy"><b>Haflinger</b><span>137–152 cm (13.2–15.0 hands)</span></a></li><li><a href="/breeds/hanoverian/"><img src="/img/horses/thumb/hanoverian.webp" alt="" loading="lazy"><b>Hanoverian</b><span>160–175 cm (15.3–17.1 hands)</span></a></li><li><a href="/breeds/holsteiner/"><img src="/img/horses/thumb/holsteiner.webp" alt="" loading="lazy"><b>Holsteiner</b><span>163–173 cm (16.0–17.0 hands)</span></a></li><li><a href="/breeds/icelandic/"><img src="/img/horses/thumb/icelandic.webp" alt="" loading="lazy"><b>Icelandic horse</b><span>132–142 cm (13.0–14.0 hands)</span></a></li><li><a href="/breeds/morgan/"><img src="/img/horses/thumb/morgan.webp" alt="" loading="lazy"><b>Morgan</b><span>145–157 cm (14.1–15.2 hands)</span></a></li><li><a href="/breeds/percheron/"><img src="/img/horses/thumb/percheron.webp" alt="" loading="lazy"><b>Percheron</b><span>155–185 cm (15.1–18.1 hands)</span></a></li><li><a href="/breeds/quarter-horse/"><img src="/img/horses/thumb/quarter-horse.webp" alt="" loading="lazy"><b>Quarter Horse</b><span>142–163 cm (14.0–16.0 hands)</span></a></li><li><a href="/breeds/shetland-pony/"><img src="/img/horses/thumb/shetland-pony.webp" alt="" loading="lazy"><b>Shetland pony</b><span>86–107 cm (8.2–10.2 hands)</span></a></li><li><a href="/breeds/shire/"><img src="/img/horses/thumb/shire.webp" alt="" loading="lazy"><b>Shire</b><span>163–178 cm (16.0–17.2 hands)</span></a></li><li><a href="/breeds/thoroughbred/"><img src="/img/horses/thumb/thoroughbred.webp" alt="" loading="lazy"><b>Thoroughbred</b><span>157–173 cm (15.2–17.0 hands)</span></a></li><li><a href="/breeds/trakehner/"><img src="/img/horses/thumb/trakehner.webp" alt="" loading="lazy"><b>Trakehner</b><span>157–173 cm (15.2–17.0 hands)</span></a></li><li><a href="/breeds/welsh-pony/"><img src="/img/horses/thumb/welsh-pony.webp" alt="" loading="lazy"><b>Welsh Mountain Pony</b><span>up to 122 cm (12.0 hands)</span></a></li></ul>
-</main>
-<footer class="wrap">Heights are measured at the withers. Individual horses can fall outside the ranges. Illustrations are AI-generated. <a href="/legal-notice/">Legal notice and privacy</a></footer>
-<script src="/js/breeds.js"></script><script src="/js/horse-images.js"></script><script src="/js/app.js"></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2dd2d9c17b34959bc233665b6be4c6f"}'></script><!-- End Cloudflare Web Analytics -->
+
+<section class="stage-card" aria-label="Size visualisation">
+  <div class="stage-actions">
+    <span class="stage-kicker">Click any breed label to open its full profile</span>
+    <button type="button" id="dl-png" class="btn-ghost">⤓ Download image (PNG)</button>
+  </div>
+  <div id="stage" class="stage"><svg class="sc-svg" viewBox="0 0 920 298" role="img" aria-label="Shetland pony, Arabian, Friesian and Shire drawn to scale next to a 175 cm person"><text class="sc-axis" x="36" y="226" text-anchor="end">0</text><line class="sc-grid" x1="40" x2="876" y1="181.47" y2="181.47"/><text class="sc-axis" x="36" y="185.47" text-anchor="end">50</text><line class="sc-grid" x1="40" x2="876" y1="140.95" y2="140.95"/><text class="sc-axis" x="36" y="144.95" text-anchor="end">100</text><line class="sc-grid" x1="40" x2="876" y1="100.42" y2="100.42"/><text class="sc-axis" x="36" y="104.42" text-anchor="end">150</text><line class="sc-grid" x1="40" x2="876" y1="59.89" y2="59.89"/><text class="sc-axis" x="36" y="63.89" text-anchor="end">200</text><line class="sc-grid" x1="40" x2="876" y1="19.37" y2="19.37"/><text class="sc-axis" x="36" y="23.37" text-anchor="end">250</text><text class="sc-axis" x="880" y="193.06">4 hh</text><text class="sc-axis" x="880" y="160.12">8 hh</text><text class="sc-axis" x="880" y="127.18">12 hh</text><text class="sc-axis" x="880" y="94.24">16 hh</text><text class="sc-axis" x="880" y="61.3">20 hh</text><text class="sc-axis" x="880" y="28.36">24 hh</text><text class="sc-axis" x="36" y="16" text-anchor="end">cm</text><text class="sc-axis" x="880" y="16">hands</text><line class="sc-ground" x1="40" x2="876" y1="222" y2="222"/><g class="sc-human" transform="translate(68.11 222) scale(141.842 -141.842)"><g fill="currentColor" stroke="currentColor" stroke-width="0.004" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0.925" r="0.068"/><path d="M0 0.86L0 0.82" fill="none" stroke-width="0.05"/><path d="M-0.105 0.79Q0 0.83 0.105 0.79L0.085 0.5L-0.085 0.5Z" stroke-width="0.04"/><path d="M-0.045 0.5L-0.052 0.03" fill="none" stroke-width="0.075"/><path d="M0.045 0.5L0.052 0.03" fill="none" stroke-width="0.075"/><path d="M-0.12 0.78L-0.15 0.6L-0.145 0.43" fill="none" stroke-width="0.048"/><path d="M0.12 0.78L0.15 0.6L0.145 0.43" fill="none" stroke-width="0.048"/></g></g><image href="/img/horses/web/shetland-pony.webp" x="104.3" y="119.63" width="133.29" height="102.37" preserveAspectRatio="none"><title>Shetland pony</title></image><line class="sc-key" x1="120.3" x2="221.6" y1="225" y2="225" stroke="#a7421d"/><image href="/img/horses/web/arabian.webp" x="249.67" y="53.37" width="183.13" height="168.63" preserveAspectRatio="none"><title>Arabian</title></image><line class="sc-key" x1="271.6" x2="410.8" y1="225" y2="225" stroke="#2f6db5"/><image href="/img/horses/web/friesian.webp" x="444.87" y="36.21" width="194.15" height="185.79" preserveAspectRatio="none"><title>Friesian</title></image><line class="sc-key" x1="468.2" x2="615.7" y1="225" y2="225" stroke="#3d8b5a"/><image href="/img/horses/web/shire.webp" x="651.1" y="38.22" width="220.9" height="183.78" preserveAspectRatio="none"><title>Shire</title></image><line class="sc-key" x1="677.6" x2="845.5" y1="225" y2="225" stroke="#8a4fbf"/><text class="sc-sub" x="68.1" y="241" text-anchor="middle">Person · 175 cm</text><text class="sc-name" x="170.9" y="271" text-anchor="middle">1. Shetland pony</text><text class="sc-sub" x="170.9" y="284" text-anchor="middle">97 cm · 9.2 hh</text><text class="sc-name" x="341.2" y="241" text-anchor="middle">2. Arabian</text><text class="sc-sub" x="341.2" y="254" text-anchor="middle">150 cm · 14.3 hh</text><text class="sc-name" x="541.9" y="241" text-anchor="middle">3. Friesian</text><text class="sc-sub" x="541.9" y="254" text-anchor="middle">160 cm · 15.3 hh</text><text class="sc-name" x="761.6" y="241" text-anchor="middle">4. Shire</text><text class="sc-sub" x="761.6" y="254" text-anchor="middle">173 cm · 17.0 hh</text></svg></div>
+  <p class="stage-note">Each horse is scaled by its height at the withers (top of the shoulder). Heads and necks rise above that line, just as on a real horse. Illustrations show a representative build and coat for the breed.</p>
+</section>
+
+<section id="insight" class="insight" aria-live="polite"></section>
+
+<section class="data-grid" aria-label="Range charts">
+  <div class="card"><h2>Height at the withers</h2><div id="height-bars" class="bars"></div></div>
+  <div class="card"><h2>Adult weight</h2><div id="weight-bars" class="bars"></div></div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Selected breeds side by side</h2><a class="btn-ghost" href="/breeds/">Browse all 24 breed profiles →</a></div>
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Breed</th><th>Category</th><th>Height</th><th>Weight</th><th>Origin</th></tr></thead><tbody id="selected-tbody"></tbody></table></div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Breed library (24 breeds)</h2><span class="muted small">Click a card to add/remove from the stage, or <em>i</em> for its full breed guide</span></div>
+  <div class="lib-filters">
+    <input type="search" id="lib-search" placeholder="Filter by breed name, alias or country…" aria-label="Filter breed library" autocomplete="off" />
+    <select id="lib-group" aria-label="Filter by category">
+      <option value="">All categories (24)</option>
+      <option value="Ponies &amp; miniature">Ponies &amp; miniature (4)</option><option value="Cob &amp; mountain">Cob &amp; mountain (4)</option><option value="Light &amp; riding">Light &amp; riding (9)</option><option value="Warmblood">Warmblood (3)</option><option value="Draught">Draught (4)</option>
+    </select>
+  </div>
+  <div id="lib-list" class="lib-list"></div>
+</section>
+
+<section class="card">
+  <h2>All 24 horse breeds: heights and weights</h2>
+  <p class="muted small" style="margin:0 0 10px;">Sorted from smallest typical withers height to tallest. Open any breed for its full history, human comparison and sources.</p>
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Breed</th><th>Category</th><th>Height (cm &amp; hands)</th><th>Weight</th><th>Origin</th></tr></thead><tbody><tr><td class="breed"><a href="/breeds/falabella/">Falabella</a></td><td>Ponies &amp; miniature</td><td>63–86 cm (6.1–8.2 hands)</td><td>70–80 kg (154–176 lb)</td><td>Argentina</td></tr><tr><td class="breed"><a href="/breeds/shetland-pony/">Shetland pony</a></td><td>Ponies &amp; miniature</td><td>86–107 cm (8.2–10.2 hands)</td><td>135–270 kg (298–595 lb)</td><td>Shetland Islands, Scotland</td></tr><tr><td class="breed"><a href="/breeds/welsh-pony/">Welsh Mountain Pony</a></td><td>Ponies &amp; miniature</td><td>up to 122 cm (12.0 hands)</td><td>180–320 kg (397–705 lb)</td><td>Wales</td></tr><tr><td class="breed"><a href="/breeds/icelandic/">Icelandic horse</a></td><td>Cob &amp; mountain</td><td>132–142 cm (13.0–14.0 hands)</td><td>330–380 kg (728–838 lb)</td><td>Iceland</td></tr><tr><td class="breed"><a href="/breeds/connemara/">Connemara pony</a></td><td>Ponies &amp; miniature</td><td>128–148 cm (12.2–14.2 hands)</td><td>365–455 kg (805–1,003 lb)</td><td>Ireland</td></tr><tr><td class="breed"><a href="/breeds/fjord/">Fjord horse</a></td><td>Cob &amp; mountain</td><td>135–150 cm (13.1–14.3 hands)</td><td>400–500 kg (882–1,102 lb)</td><td>Norway</td></tr><tr><td class="breed"><a href="/breeds/gypsy-vanner/">Gypsy Vanner</a></td><td>Cob &amp; mountain</td><td>132–163 cm (13.0–16.0 hands)</td><td>500–770 kg (1,102–1,698 lb)</td><td>Great Britain and Ireland</td></tr><tr><td class="breed"><a href="/breeds/haflinger/">Haflinger</a></td><td>Cob &amp; mountain</td><td>137–152 cm (13.2–15.0 hands)</td><td>363–590 kg (800–1,301 lb)</td><td>Austria and northern Italy</td></tr><tr><td class="breed"><a href="/breeds/arabian/">Arabian</a></td><td>Light &amp; riding</td><td>145–155 cm (14.1–15.1 hands)</td><td>360–450 kg (794–992 lb)</td><td>Middle East, including the Arabian Peninsula</td></tr><tr><td class="breed"><a href="/breeds/quarter-horse/">Quarter Horse</a></td><td>Light &amp; riding</td><td>142–163 cm (14.0–16.0 hands)</td><td>455–590 kg (1,003–1,301 lb)</td><td>United States</td></tr><tr><td class="breed"><a href="/breeds/morgan/">Morgan</a></td><td>Light &amp; riding</td><td>145–157 cm (14.1–15.2 hands)</td><td>405–495 kg (893–1,091 lb)</td><td>United States</td></tr><tr><td class="breed"><a href="/breeds/appaloosa/">Appaloosa</a></td><td>Light &amp; riding</td><td>142–163 cm (14.0–16.0 hands)</td><td>431–567 kg (950–1,250 lb)</td><td>United States</td></tr><tr><td class="breed"><a href="/breeds/american-paint/">American Paint Horse</a></td><td>Light &amp; riding</td><td>147–157 cm (14.2–15.2 hands)</td><td>431–544 kg (950–1,199 lb)</td><td>United States</td></tr><tr><td class="breed"><a href="/breeds/andalusian/">Andalusian</a></td><td>Light &amp; riding</td><td>about 155 cm (15.1 hands)</td><td>412–512 kg (908–1,129 lb)</td><td>Spain</td></tr><tr><td class="breed"><a href="/breeds/akhal-teke/">Akhal-Teke</a></td><td>Light &amp; riding</td><td>144–160 cm (14.1–15.3 hands)</td><td>430–500 kg (948–1,102 lb)</td><td>Turkmenistan</td></tr><tr><td class="breed"><a href="/breeds/friesian/">Friesian</a></td><td>Light &amp; riding</td><td>152–163 cm (15.0–16.0 hands)</td><td>567–658 kg (1,250–1,451 lb)</td><td>Friesland, Netherlands</td></tr><tr><td class="breed"><a href="/breeds/thoroughbred/">Thoroughbred</a></td><td>Light &amp; riding</td><td>157–173 cm (15.2–17.0 hands)</td><td>455–590 kg (1,003–1,301 lb)</td><td>England</td></tr><tr><td class="breed"><a href="/breeds/trakehner/">Trakehner</a></td><td>Warmblood</td><td>157–173 cm (15.2–17.0 hands)</td><td>545–680 kg (1,202–1,499 lb)</td><td>East Prussia</td></tr><tr><td class="breed"><a href="/breeds/hanoverian/">Hanoverian</a></td><td>Warmblood</td><td>160–175 cm (15.3–17.1 hands)</td><td>545–635 kg (1,202–1,400 lb)</td><td>Germany</td></tr><tr><td class="breed"><a href="/breeds/holsteiner/">Holsteiner</a></td><td>Warmblood</td><td>163–173 cm (16.0–17.0 hands)</td><td>454–771 kg (1,001–1,700 lb)</td><td>Schleswig-Holstein, Germany</td></tr><tr><td class="breed"><a href="/breeds/belgian-draught/">Belgian Draught</a></td><td>Draught</td><td>163–173 cm (16.0–17.0 hands)</td><td>700–900 kg (1,543–1,984 lb)</td><td>Belgium</td></tr><tr><td class="breed"><a href="/breeds/percheron/">Percheron</a></td><td>Draught</td><td>155–185 cm (15.1–18.1 hands)</td><td>500–1200 kg (1,102–2,646 lb)</td><td>France</td></tr><tr><td class="breed"><a href="/breeds/shire/">Shire</a></td><td>Draught</td><td>163–178 cm (16.0–17.2 hands)</td><td>850–1100 kg (1,874–2,425 lb)</td><td>England</td></tr><tr><td class="breed"><a href="/breeds/clydesdale/">Clydesdale</a></td><td>Draught</td><td>167–183 cm (16.2–18.0 hands)</td><td>700–1000 kg (1,543–2,205 lb)</td><td>Scotland</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2 class="sec-h">Horse coat colours</h2>
+  <p class="lede" style="margin-bottom:14px;">The same reference horse illustrated across 11 coats so colour is the only variable. Pick a coat to learn how to recognise it and which breeds come in it.</p>
+  <div class="colour-grid"><a class="colour-card" href="/colours/bay/"><img class="coat-thumb" src="/img/colours/web/bay.webp" alt="Bay coat colour illustration" loading="lazy" decoding="async"><strong>Bay</strong><span>A reddish-brown or brown body with black points: the mane, tail, ear edges and lower legs.</span></a><a class="colour-card" href="/colours/chestnut/"><img class="coat-thumb" src="/img/colours/web/chestnut.webp" alt="Chestnut coat colour illustration" loading="lazy" decoding="async"><strong>Chestnut</strong><span>A reddish to brown coat, with a mane and tail of the same colour or lighter.</span></a><a class="colour-card" href="/colours/black/"><img class="coat-thumb" src="/img/colours/web/black.webp" alt="Black coat colour illustration" loading="lazy" decoding="async"><strong>Black</strong><span>The whole coat is black, with dark eyes and black skin.</span></a><a class="colour-card" href="/colours/grey/"><img class="coat-thumb" src="/img/colours/web/grey.webp" alt="Grey coat colour illustration" loading="lazy" decoding="async"><strong>Grey</strong><span>White hairs gradually replace the coloured ones as the horse ages, usually over dark skin.</span></a><a class="colour-card" href="/colours/palomino/"><img class="coat-thumb" src="/img/colours/web/palomino.webp" alt="Palomino coat colour illustration" loading="lazy" decoding="async"><strong>Palomino</strong><span>A gold coat with a white mane and tail.</span></a><a class="colour-card" href="/colours/buckskin/"><img class="coat-thumb" src="/img/colours/web/buckskin.webp" alt="Buckskin coat colour illustration" loading="lazy" decoding="async"><strong>Buckskin</strong><span>A tan or golden body with a black mane, tail and lower legs.</span></a><a class="colour-card" href="/colours/dun/"><img class="coat-thumb" src="/img/colours/web/dun.webp" alt="Dun coat colour illustration" loading="lazy" decoding="async"><strong>Dun</strong><span>A lightened body colour with darker points and a dark stripe down the middle of the back.</span></a><a class="colour-card" href="/colours/roan/"><img class="coat-thumb" src="/img/colours/web/roan.webp" alt="Roan coat colour illustration" loading="lazy" decoding="async"><strong>Roan</strong><span>An even mixture of coloured and white hairs on the body, while head and legs usually stay darker.</span></a><a class="colour-card" href="/colours/cremello/"><img class="coat-thumb" src="/img/colours/web/cremello.webp" alt="Cremello coat colour illustration" loading="lazy" decoding="async"><strong>Cremello</strong><span>A very pale cream coat with pink skin and blue eyes.</span></a><a class="colour-card" href="/colours/pinto/"><img class="coat-thumb" src="/img/colours/web/pinto.webp" alt="Pinto coat colour illustration" loading="lazy" decoding="async"><strong>Pinto</strong><span>Large patches of white combined with any other colour.</span></a><a class="colour-card" href="/colours/leopard-spotted/"><img class="coat-thumb" src="/img/colours/web/leopard-spotted.webp" alt="Leopard spotted coat colour illustration" loading="lazy" decoding="async"><strong>Leopard spotted</strong><span>Dark spots on a white coat, one of a family of patterns that also includes scattered white hairs.</span></a></div>
+</section>
+
+<section class="faq-block"><h2>Horse breed sizes: common questions</h2><details><summary>How is a horse’s height measured?</summary><p>Horse height is measured vertically from level ground to the highest point of the withers—the ridge between the shoulder blades at the base of the neck—because the withers stay at a fixed height while the head and neck move up and down. Every horse on this site is scaled by its withers height.</p></details><details><summary>What is a hand (hh) in horse height?</summary><p>One hand equals 4 inches (10.16 cm). Digits after the decimal point count whole inches from 0 to 3, not tenths: 15.2 hands (written 15.2 hh, for &#39;hands high&#39;) means 15 hands plus 2 inches, or 62 inches (157 cm). Adding two more inches brings the measurement to 16.0 hands (163 cm).</p></details><details><summary>What is the difference between a horse and a pony?</summary><p>In international equestrian competition rules (such as the FEI), an equine measuring 148 cm (14.2 hands) or under at the withers without shoes is a pony, while taller animals are horses. However, breed tradition also matters: the Icelandic horse, Fjord horse and Haflinger often measure under 14.2 hands yet are always classified as horses, and the tiny Falabella (63–86 cm) is a miniature horse rather than a pony.</p></details><details><summary>What are the tallest and smallest horse breeds here?</summary><p>Among the 24 breeds on this site, the Clydesdale (167–183 cm / 16.2–18.0 hands), Shire (163–178+ cm / 16.0–17.2+ hands) and Percheron (up to 185 cm in France) are the tallest, weighing up to 1,000–1,200 kg. The smallest is the Argentine Falabella at 63–86 cm (6.1–8.2 hands) and 70–80 kg, followed by the Shetland pony (up to 107 cm / 10.2 hands).</p></details><details><summary>Where do the height and weight figures come from?</summary><p>Figures come from official breed-society standards (such as the Shire Horse Society, Shetland Pony Stud-Book Society, Welsh Pony and Cob Society, KFPS Royal Friesian), university equine extension publications, Equi-Analytical laboratory breed tables and peer-cited breed references. Every breed profile lists the exact sources used.</p></details></section>
+  </main>
+  <footer class="site-foot"><div class="wrap family-strip">
+    <div><a class="brand" href="https://www.explainmyworld.com/en/"><img src="/img/star.svg" width="28" height="28" alt="" />Explain my World</a>
+      <p>Complex things, simply shown.</p>
+      <div class="app-promo">
+        <img src="/img/app-space-160.webp" width="56" height="56" alt="" loading="lazy" />
+        <div>
+          <strong>Explain my World: Space</strong>
+          <p>Fly through the solar system and peek inside a planet. For ages 5–10, offline, no ads. For iPad, iPhone and Mac.</p>
+          <a class="store-btn" href="https://apps.apple.com/app/apple-store/id6845380141?pt=127791179&amp;ct=horsebreedatlas-web&amp;mt=8">View on the App Store <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <nav aria-label="Explore our world"><a href="https://www.explainmyworld.com/en/">Explain my World</a>
+    <a href="https://www.explainmyworld.com/en/explore/">Explore topics</a>
+    <a href="https://www.explainmyworld.com/en/tools/">Interactive tools</a>
+    <a href="https://dogsizecomparison.com/">Dog Size Comparison</a>
+    <a href="https://animalsize.com/">Animal Size</a></nav>
+  </div><div class="wrap foot-grid">
+    <div><h3>By category</h3><ul><li><a href="/breeds/#group-ponies-miniature">Ponies &amp; miniature</a></li><li><a href="/breeds/#group-cob-mountain">Cob &amp; mountain</a></li><li><a href="/breeds/#group-light-riding">Light &amp; riding</a></li><li><a href="/breeds/#group-warmblood">Warmblood</a></li><li><a href="/breeds/#group-draught">Draught</a></li></ul></div>
+    <div><h3>Popular breeds</h3><ul><li><a href="/breeds/arabian/">Arabian</a></li><li><a href="/breeds/quarter-horse/">Quarter Horse</a></li><li><a href="/breeds/thoroughbred/">Thoroughbred</a></li><li><a href="/breeds/friesian/">Friesian</a></li><li><a href="/breeds/shire/">Shire</a></li><li><a href="/breeds/shetland-pony/">Shetland pony</a></li><li><a href="/breeds/icelandic/">Icelandic horse</a></li><li><a href="/breeds/gypsy-vanner/">Gypsy Vanner</a></li></ul></div>
+    <div><h3>Coat colours</h3><ul><li><a href="/colours/bay/">Bay horses</a></li><li><a href="/colours/chestnut/">Chestnut horses</a></li><li><a href="/colours/black/">Black horses</a></li><li><a href="/colours/grey/">Grey horses</a></li><li><a href="/colours/palomino/">Palomino horses</a></li><li><a href="/colours/buckskin/">Buckskin horses</a></li><li><a href="/colours/dun/">Dun horses</a></li><li><a href="/colours/roan/">Roan horses</a></li><li><a href="/colours/">All 11 coat colours →</a></li></ul></div>
+    <div><h3>Site &amp; data</h3><ul><li><a href="/">Size comparison tool</a></li><li><a href="/breeds/">All 24 horse breeds A–Z</a></li><li><a href="/colours/">Horse coat colours</a></li><li><a href="/photo-credits/">Photo credits</a></li><li><a href="/legal-notice/">Legal notice &amp; privacy</a></li></ul></div>
+  </div><div class="wrap foot-note">
+    <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
+    <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
+    <p class="copyright">© 2026 <a href="https://milivon.com">MILIVON</a>. Text, data compilation and custom scale illustrations are copyright MILIVON (scale illustrations are AI-generated). Breed photographs on profile pages come from Wikimedia Commons contributors under their own licences (CC BY, CC BY-SA or public domain); card thumbnails are cropped. <a href="/photo-credits/">Photo credits</a> · <a href="/legal-notice/">Legal notice &amp; privacy</a>.</p>
+  </div></footer>
+  <script src="/js/site.js?v=5ab1116e" defer></script>
+  <script src="/js/breeds.js?v=b72e16cc"></script>
+  <script src="/js/horse-images.js?v=5490e81c"></script>
+  <script src="/js/app.js?v=45e25ed4"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2dd2d9c17b34959bc233665b6be4c6f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
