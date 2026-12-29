@@ -24,6 +24,7 @@ ${body}
 </main>
 <footer class="wrap">Heights are measured at the withers. Individual horses can fall outside the ranges. Illustrations are AI-generated. <a href="/legal-notice/">Legal notice and privacy</a></footer>
 ${scripts}
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2dd2d9c17b34959bc233665b6be4c6f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
@@ -93,7 +94,8 @@ write("legal-notice/index.html", page({
 <p>Email: <a href="mailto:support@milivon.com">support@milivon.com</a></p>
 <p>Found an inaccuracy or missing a breed? Please let us know by email.</p>
 <h2 id="privacy">Privacy</h2>
-<p>Horse Breed Atlas runs without ads, accounts, cookies or visitor analytics, and stores nothing on your device. Your comparison choices are kept in the page address.</p>
+<p>Horse Breed Atlas runs without ads or accounts, sets no cookies and stores nothing on your device. Your comparison choices are kept in the page address.</p>
+<p>We count visits with Cloudflare Web Analytics. For each page view, Cloudflare receives technical data such as the page address, the referring page, your browser type and your IP address, and shows us only totals. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's privacy policy</a>.</p>
 <p>Our hosting provider, GitHub Pages, receives ordinary web requests, including your IP address. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>. Other sites have their own privacy policies.</p>
 <h2>Copyright and disclaimer</h2>
 <p>Text, data compilation and illustrations are copyright © 2026 MILIVON. The illustrations are AI-generated. Breed figures come from the sources listed on each breed page; individual horses differ, so check with a vet or breeder before relying on them.</p>
