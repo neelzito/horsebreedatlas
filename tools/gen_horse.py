@@ -1,101 +1,71 @@
 #!/usr/bin/env python3
-"""Generate a horse illustration with Replicate (google/nano-banana-2-lite).
+"""Draw breeds with a Gemini image model (Google AI Studio) into img/horses/<id>.png.
 
 Usage:
-  python3 tools/gen_horse.py "Shire horse" [--out img/test] [--tag v1]
-                           [--ref path/to/style.png] [--prompt-file tools/prompt.txt]
-  python3 tools/gen_horse.py --schema        # print the model's input schema
+  GEMINI_API_KEY=... python3 tools/gen_horse.py <id> [<id> ...] [--model ...] [--out img/horses]
 
-Reads REPLICATE_API_TOKEN from the environment or from .env in the project root.
+The breed's name and drawing hint come from tools/hints.json; the style from tools/prompt.txt.
+Existing files are skipped; delete a bad drawing to redo it.
 """
-import argparse, base64, json, mimetypes, os, re, sys, time, urllib.request
+import argparse, base64, io, json, os, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL = "google/nano-banana-2-lite"
+MODEL = "gemini-3.1-flash-lite-image"
 
 
-def token():
-    t = os.environ.get("REPLICATE_API_TOKEN")
-    if not t and os.path.exists(os.path.join(ROOT, ".env")):
-        for line in open(os.path.join(ROOT, ".env")):
-            m = re.match(r"\s*REPLICATE_API_TOKEN\s*=\s*['\"]?([^'\"\s]+)", line)
-            if m:
-                t = m.group(1)
-    if not t:
-        sys.exit("No REPLICATE_API_TOKEN found (env or .env).")
-    return t
-
-
-def api(method, url, body=None, extra=None):
-    h = {"Authorization": f"Bearer {token()}", "Content-Type": "application/json", "User-Agent": "horse-size-tool/1.0"}
-    h.update(extra or {})
-    data = json.dumps(body).encode() if body else None
-    for attempt in range(8):
-        req = urllib.request.Request(url, method=method, headers=h, data=data)
+def generate(prompt, model):
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "4:3"}}}
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    for attempt in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)
+            with urllib.request.urlopen(req, timeout=180) as r:
+                out = json.load(r)
+            break
         except urllib.error.HTTPError as e:
-            err_body = e.read().decode()[:500]
-            if e.code == 429 and attempt < 7:
-                try:
-                    wait = float(json.loads(err_body).get("retry_after", 5)) + 1.5
-                except Exception:
-                    wait = 6.0
-                time.sleep(wait)
+            if e.code in (429, 500, 503) and attempt < 4:
+                time.sleep(15 * (attempt + 1))
                 continue
-            sys.exit(f"HTTP {e.code}: {err_body}")
-
-
-def data_uri(path):
-    mime = mimetypes.guess_type(path)[0] or "image/png"
-    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
+            raise RuntimeError(f"HTTP {e.code}: {e.read().decode()[:300]}")
+    for part in out.get("candidates", [{}])[0].get("content", {}).get("parts", []):
+        if "inlineData" in part:
+            return base64.b64decode(part["inlineData"]["data"]), out.get("usageMetadata", {})
+    raise RuntimeError("no image returned: " + json.dumps(out)[:300])
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("breed", nargs="?")
-    ap.add_argument("--out", default="img/test")
-    ap.add_argument("--tag", default="v1")
-    ap.add_argument("--ref", action="append", default=[])
-    ap.add_argument("--prompt-file", default="tools/prompt.txt")
-    ap.add_argument("--aspect", default="4:3")
-    ap.add_argument("--slug", default="", help="output file name without extension")
-    ap.add_argument("--hint", default="", help="extra breed details appended to the prompt")
-    ap.add_argument("--schema", action="store_true")
+    ap.add_argument("ids", nargs="+")
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--out", default="img/horses")
     a = ap.parse_args()
+    hints = json.load(open(os.path.join(ROOT, "tools", "hints.json")))
+    template = open(os.path.join(ROOT, "tools", "prompt.txt")).read().strip()
+    out_dir = os.path.join(ROOT, a.out)
+    os.makedirs(out_dir, exist_ok=True)
 
-    if a.schema:
-        m = api("GET", f"https://api.replicate.com/v1/models/{MODEL}")
-        s = m["latest_version"]["openapi_schema"]["components"]["schemas"]
-        print(json.dumps({"Input": s.get("Input"), "Output": s.get("Output")}, indent=1))
-        return
+    def run(i):
+        dest = os.path.join(out_dir, i + ".png")
+        if os.path.exists(dest):
+            return f"{i}: exists"
+        try:
+            h = hints[i]
+            data, usage = generate(f"{template.replace('{breed}', h['name'])} Breed details: {h['hint']}.", a.model)
+            Image.open(io.BytesIO(data)).save(dest, "PNG")
+            return f"{i}: ok, tokens {usage.get('totalTokenCount')}"
+        except (RuntimeError, OSError, KeyError) as err:
+            return f"{i}: FAILED {err!r}"
 
-    tpl = open(os.path.join(ROOT, a.prompt_file)).read().strip()
-    prompt = tpl.replace("{breed}", a.breed)
-    if a.hint:
-        prompt += f" Breed details: {a.hint}."
-    inp = {"prompt": prompt, "aspect_ratio": a.aspect, "output_format": "png"}
-    if a.ref:
-        inp["image_input"] = [data_uri(os.path.join(ROOT, p)) for p in a.ref]
-
-    pred = api("POST", f"https://api.replicate.com/v1/models/{MODEL}/predictions",
-               {"input": inp}, {"Prefer": "wait=60"})
-    while pred["status"] in ("starting", "processing"):
-        time.sleep(2)
-        pred = api("GET", pred["urls"]["get"])
-    if pred["status"] != "succeeded":
-        sys.exit(f"{pred['status']}: {pred.get('error')}")
-
-    out = pred["output"]
-    url = out[0] if isinstance(out, list) else out
-    slug = re.sub(r"[^a-z0-9]+", "-", a.breed.lower()).strip("-")
-    os.makedirs(os.path.join(ROOT, a.out), exist_ok=True)
-    name = a.slug or (f"{slug}-{a.tag}" if a.tag else slug)
-    dest = os.path.join(ROOT, a.out, f"{name}.png")
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "horse-size-tool/1.0"}), timeout=120) as r:
-        open(dest, "wb").write(r.read())
-    print(dest, f"({pred.get('metrics', {}).get('predict_time', '?')}s)")
+    with ThreadPoolExecutor(4) as pool:
+        results = list(pool.map(run, a.ids))
+    print("\n".join(results))
+    sys.exit(any("FAILED" in r for r in results))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,98 @@
 {
-  "shetland-pony": "a small sturdy Shetland pony: very short legs relative to a deep round body, thick neck, small head with small ears, very thick shaggy mane, forelock and long full tail; liver chestnut coat with flaxen mane and tail; solid colour, no spots or patches",
-  "arabian": "a refined light Arabian horse: dished concave face profile, large eyes, small muzzle, arched neck, short level back, fine slender legs without feathering, tail carried high; flea-free light dappled grey coat with darker grey legs",
-  "friesian": "a Friesian horse: powerful elegant build, high arched neck, very long flowing wavy mane, forelock and tail, feathering on the lower legs; solid jet black with no white markings at all",
-  "shire": "a Shire draught horse: massive heavy body, very broad chest and hindquarters, thick powerful legs with abundant long white feathering covering the hooves, slightly Roman nose; bay coat with black mane and a white blaze; a full long flowing black tail hanging down to the hocks, never docked or cut short"
+ "shetland-pony": {
+  "name": "Shetland pony",
+  "hint": "a small sturdy Shetland pony: very short legs relative to a deep round body, thick neck, small head with small ears, very thick shaggy mane, forelock and long full tail; liver chestnut coat with flaxen mane and tail; solid colour, no spots or patches"
+ },
+ "arabian": {
+  "name": "Arabian horse",
+  "hint": "a refined light Arabian horse: dished concave face profile, large eyes, small muzzle, arched neck, short level back, fine slender legs without feathering, tail carried high; flea-free light dappled grey coat with darker grey legs"
+ },
+ "friesian": {
+  "name": "Friesian horse",
+  "hint": "a Friesian horse: powerful elegant build, high arched neck, very long flowing wavy mane, forelock and tail, feathering on the lower legs; solid jet black with no white markings at all"
+ },
+ "shire": {
+  "name": "Shire horse",
+  "hint": "a Shire draught horse: massive heavy body, very broad chest and hindquarters, thick powerful legs with abundant long white feathering covering the hooves, slightly Roman nose; bay coat with black mane and a white blaze; a full long flowing black tail hanging down to the hocks, never docked or cut short"
+ },
+ "quarter-horse": {
+  "name": "American Quarter Horse",
+  "hint": "compact and very muscular, broad chest, massive rounded hindquarters, short head, short cannon bones; sorrel coat with a small white star"
+ },
+ "thoroughbred": {
+  "name": "Thoroughbred horse",
+  "hint": "tall lean athletic racehorse, long fine legs, deep chest, long sloping shoulder, long neck, short thin coat; dark bay with black mane, tail and legs"
+ },
+ "andalusian": {
+  "name": "Andalusian (Pura Raza Espanola) horse",
+  "hint": "compact elegant baroque horse, thick strongly arched neck, convex-to-straight head profile, very long wavy mane and tail; light grey coat"
+ },
+ "hanoverian": {
+  "name": "Hanoverian warmblood horse",
+  "hint": "large powerful sport horse, long neck, prominent withers, strong hindquarters, neat mane; liver chestnut with two white socks and a blaze"
+ },
+ "holsteiner": {
+  "name": "Holsteiner warmblood horse",
+  "hint": "tall powerful show jumper, high-set arched neck, very strong hindquarters, neat short black mane; bright red bay coat with black mane, tail and lower legs and a white star"
+ },
+ "trakehner": {
+  "name": "Trakehner horse",
+  "hint": "refined lean elegant warmblood, long fine neck, small expressive head; black-bay coat with one white sock"
+ },
+ "morgan": {
+  "name": "Morgan horse",
+  "hint": "compact strong small horse, short back, upright arched neck, small ears, very full long mane and tail; rich dark chestnut"
+ },
+ "appaloosa": {
+  "name": "Appaloosa horse",
+  "hint": "sturdy stock horse with leopard complex pattern: white coat with dark oval spots all over, mottled skin on muzzle, striped hooves, sparse thin mane and tail"
+ },
+ "american-paint": {
+  "name": "American Paint Horse",
+  "hint": "muscular stock horse of Quarter Horse type with tobiano pinto pattern: large bold white and brown patches, white legs, two-tone mane and tail"
+ },
+ "haflinger": {
+  "name": "Haflinger horse",
+  "hint": "small sturdy mountain horse, broad body, short strong legs; golden chestnut coat with a very thick flaxen mane and tail and a white blaze"
+ },
+ "icelandic": {
+  "name": "Icelandic horse",
+  "hint": "small stocky horse with short legs, thick shaggy double mane and tail, sturdy head; silver dapple dark coat with pale mane"
+ },
+ "fjord": {
+  "name": "Norwegian Fjord horse",
+  "hint": "small muscular horse, brown dun coat, dorsal stripe, faint leg stripes, erect clipped two-tone mane with black centre and cream outer hair"
+ },
+ "welsh-pony": {
+  "name": "Welsh Mountain pony (Section A)",
+  "hint": "small refined pony with slightly dished face, large eyes, tiny ears, arched neck, high-set tail; grey coat"
+ },
+ "connemara": {
+  "name": "Connemara pony",
+  "hint": "athletic sturdy large pony, deep body, sloping shoulder; dun coat with black mane, tail and lower legs; background must be completely pure white"
+ },
+ "falabella": {
+  "name": "Falabella miniature horse",
+  "hint": "extremely small miniature horse with the slender proportions of a full-size horse, long mane and tail; black and white pinto"
+ },
+ "clydesdale": {
+  "name": "Clydesdale horse",
+  "hint": "tall leggy draught horse, high-stepping build, abundant white silky feathering, wide white blaze and white legs extending to the belly in patches; bay coat"
+ },
+ "percheron": {
+  "name": "Percheron horse",
+  "hint": "massive clean-legged draught horse without feathering, short powerful neck, deep body; dapple grey coat"
+ },
+ "belgian-draught": {
+  "name": "Belgian Draught horse",
+  "hint": "extremely broad heavy compact draught horse, short thick legs with some feathering, small head for the body; red roan coat with black legs; a full long black tail hanging down to the hocks, never docked"
+ },
+ "akhal-teke": {
+  "name": "Akhal-Teke horse",
+  "hint": "very slender long-legged horse, long thin neck set high, narrow chest, almond eyes, sparse short mane, thin tail; metallic shimmering golden palomino-buckskin coat"
+ },
+ "gypsy-vanner": {
+  "name": "Gypsy Vanner (Gypsy Cob) horse",
+  "hint": "small heavy cob, extremely long flowing mane and tail, profuse feathering from knees to hooves; black and white piebald coat"
+ }
 }

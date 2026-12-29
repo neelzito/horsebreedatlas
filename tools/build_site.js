@@ -4,6 +4,8 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const { BREEDS, fmt } = require("../js/breeds.js");
 const SITE = "https://horsebreedatlas.com";
+const byName = [...BREEDS].sort((a, b) => a.name.localeCompare(b.name));
+const aOrAn = (name) => (/^[AEIOU]/.test(name) ? "an" : "a");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const write = (file, html) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), html); };
 
@@ -29,14 +31,15 @@ ${scripts}
 </html>
 `;
 
-const cards = (skip) => `<ul class="cards">${BREEDS.filter((b) => b.id !== skip).map((b) =>
+const cards = (skip) => `<ul class="cards">${byName.filter((b) => b.id !== skip).map((b) =>
   `<li><a href="/breeds/${b.id}/"><img src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy"><b>${b.name}</b><span>${fmt.height(b)}</span></a></li>`).join("")}</ul>`;
 
 const scripts = `<script src="/js/breeds.js"></script><script src="/js/horse-images.js"></script><script src="/js/app.js"></script>`;
 
 const tool = (start) => `<section id="tool" data-start="${start}">
 <div class="panel">
-  <div class="group" role="group" aria-label="Breeds" id="breed-buttons"></div>
+  <div class="group"><input type="search" id="breed-search" list="breed-list" placeholder="Add a breed…" aria-label="Add a breed" autocomplete="off"><datalist id="breed-list">${byName.map((b) => `<option value="${b.name}">`).join("")}</datalist><span id="breed-note" role="status"></span></div>
+  <div class="group" id="chosen" aria-label="Breeds shown"></div>
   <div class="group" role="group" aria-label="Person for scale" id="person">
     <button data-h="175">Adult</button><button data-h="130">Child</button><button data-h="0">No person</button>
     <label>Height <input type="range" id="person-h" min="90" max="200"> <output id="person-out"></output></label>
@@ -53,9 +56,9 @@ write("index.html", page({
   description: "Compare horse breeds side by side, drawn to scale next to an adult or a child. Heights in hands and cm, weight, colours and origin.",
   body: `<h1>Horse breed size comparison</h1>
 <p>Pick breeds and see them side by side, drawn to scale next to an adult or a child.</p>
-${tool(BREEDS.map((b) => b.id).join(","))}
+${tool("shetland-pony,arabian,friesian,shire")}
 <h2>Heights and weights</h2>
-${table(BREEDS)}
+${table([...BREEDS].sort((a, b) => a.draw - b.draw))}
 <h2>Breeds</h2>
 ${cards()}`,
   scripts,
@@ -64,14 +67,14 @@ ${cards()}`,
 for (const b of BREEDS) {
   write(`breeds/${b.id}/index.html`, page({
     url: `/breeds/${b.id}/`, title: `${b.name} Size: Height, Weight and Colours | Horse Breed Atlas`,
-    description: `How big is a ${b.name}? ${fmt.height(b)} at the withers. See it to scale next to a person, with colours, origin and sources.`,
+    description: `How big is ${aOrAn(b.name)} ${b.name}? ${fmt.height(b)} at the withers. See it to scale next to a person, with colours, origin and sources.`,
     body: `<h1>${b.name}</h1>
 <p>${b.about}</p>
 ${tool(b.id)}
 <dl>
 <dt>Height</dt><dd>${fmt.height(b)}<br><small>${b.heightNote}</small></dd>
 <dt>Weight</dt><dd>${fmt.weight(b)}</dd>
-<dt>Colours</dt><dd>${b.colours.join(", ")}</dd>
+<dt>Colours</dt><dd>${b.colours.join(b.colours.some((c) => c.includes(",") || c.includes(" ")) ? "; " : ", ")}</dd>
 <dt>Origin</dt><dd>${b.origin}</dd>
 </dl>
 <h2>Sources</h2>

@@ -9,19 +9,24 @@
   const known = (s) => (s || "").split(",").filter((id) => BREEDS.some((b) => b.id === id));
   let chosen = known(params.get("b"));
   if (!chosen.length) chosen = known(tool.dataset.start);
+  chosen = chosen.slice(0, 6);
   let person = params.has("p") ? Math.min(200, Math.max(0, +params.get("p") || 0)) : 175;
 
-  const buttons = document.getElementById("breed-buttons");
-  for (const b of BREEDS) {
-    const el = document.createElement("button");
-    el.textContent = b.name;
-    el.dataset.id = b.id;
-    el.addEventListener("click", () => {
-      chosen = chosen.includes(b.id) ? chosen.filter((x) => x !== b.id) : [...chosen, b.id];
-      update();
-    });
-    buttons.append(el);
+  const MAX = 6; // more than this and the labels collide
+  const search = document.getElementById("breed-search");
+  const list = document.getElementById("chosen");
+  const note = document.getElementById("breed-note");
+  function add() {
+    const typed = search.value.trim().toLowerCase();
+    const b = BREEDS.find((x) => x.name.toLowerCase() === typed);
+    if (!b) return;
+    search.value = "";
+    if (chosen.includes(b.id)) return;
+    chosen = [...chosen, b.id].slice(-MAX);
+    update();
   }
+  search.addEventListener("input", add);
+  search.addEventListener("change", add);
   document.querySelectorAll("#person button").forEach((el) => el.addEventListener("click", () => { person = +el.dataset.h; update(); }));
   slider.addEventListener("input", () => { person = +slider.value; update(); });
 
@@ -71,7 +76,15 @@
   }
 
   function update() {
-    buttons.querySelectorAll("button").forEach((el) => el.setAttribute("aria-pressed", chosen.includes(el.dataset.id)));
+    list.replaceChildren(...chosen.map((id) => {
+      const b = BREEDS.find((x) => x.id === id);
+      const el = document.createElement("button");
+      el.textContent = `${b.name} ×`;
+      el.setAttribute("aria-label", `Remove ${b.name}`);
+      el.addEventListener("click", () => { chosen = chosen.filter((x) => x !== id); update(); });
+      return el;
+    }));
+    note.textContent = chosen.length === MAX ? `${MAX} shown; adding another removes the first.` : "";
     document.querySelectorAll("#person button").forEach((el) => el.setAttribute("aria-pressed", person === +el.dataset.h));
     slider.value = person || 175;
     slider.disabled = !person;

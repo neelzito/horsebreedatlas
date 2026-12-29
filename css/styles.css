@@ -12,6 +12,8 @@ h1, h2, .brand { font-family: Fraunces, Georgia, serif; line-height: 1.2; }
 a { color: var(--accent); }
 .panel { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+input[type=search] { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; width: min(320px, 100%); }
+#breed-note { font-size: 13px; color: var(--ink-2); }
 button { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
