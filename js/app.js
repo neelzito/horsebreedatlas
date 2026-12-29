@@ -1,5 +1,5 @@
 /*
- * Interactive horse breed size comparison tool (home page).
+ * Interactive horse breed size comparison tool (EN / and DE /de/).
  * Supports search with aliases, presets, up to 8 breeds, units (metric / imperial+hands),
  * min/typical/max height drawing, withers & range overlays, human height slider,
  * range bar charts, comparison table, filterable breed library, and PNG export.
@@ -7,6 +7,8 @@
 (function () {
   "use strict";
 
+  const DE = document.documentElement.lang === "de";
+  const I = DE ? window.I18N_DE : null;
   const toolRoot = document.getElementById("quick-search");
   const stage = document.getElementById("stage");
   if (!toolRoot || !stage || !window.HORSES || !window.HORSE_IMAGES) return;
@@ -17,19 +19,46 @@
   const MAX = 8;
   const COLORS = ["#a7421d", "#2f6db5", "#3d8b5a", "#8a4fbf", "#c9962a", "#1f8a8a", "#c2457a", "#5b5bd6"];
 
-  const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const slug = (s) =>
+    s
+      .toLowerCase()
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue")
+      .replace(/ß/g, "ss")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const PRESETS = [
-    ["Smallest to tallest", ["falabella", "shetland-pony", "icelandic", "arabian", "friesian", "shire"]],
-    ["Popular riding", ["quarter-horse", "arabian", "thoroughbred", "andalusian", "morgan", "appaloosa"]],
-    ["Heavy draught", ["belgian-draught", "percheron", "shire", "clydesdale"]],
-    ["Ponies & cobs", ["shetland-pony", "welsh-pony", "icelandic", "connemara", "fjord", "gypsy-vanner"]],
-    ["Warmbloods", ["trakehner", "hanoverian", "holsteiner", "thoroughbred"]],
-  ];
+  const nameOf = (b) => (I && I.names[b.id]) || b.name;
+  const urlOf = (b) => (I && I.urls[b.id]) || `/breeds/${b.id}/`;
+  const groupOf = (b) => (I && I.groups && I.groups[b.group]) || b.group || "";
+  const originOf = (b) => (I && I.origins && I.origins[b.id]) || b.origin;
+  const allAliasesOf = (b) => {
+    const deA = I && I.aliases ? I.aliases[b.id] || [] : [];
+    const enA = b.aliases || [];
+    return DE ? [...new Set([...deA, ...(nameOf(b) !== b.name ? [b.name] : []), ...enA])] : enA;
+  };
+
+  const PRESETS = DE
+    ? [
+        ["Von klein bis groß", ["falabella", "shetland-pony", "icelandic", "arabian", "friesian", "shire"]],
+        ["Beliebte Reitpferde", ["quarter-horse", "arabian", "thoroughbred", "andalusian", "morgan", "appaloosa"]],
+        ["Schwere Kaltblüter", ["belgian-draught", "percheron", "shire", "clydesdale"]],
+        ["Ponys & Kleinpferde", ["shetland-pony", "welsh-pony", "icelandic", "connemara", "fjord", "gypsy-vanner"]],
+        ["Warmblüter", ["trakehner", "hanoverian", "holsteiner", "thoroughbred"]],
+      ]
+    : [
+        ["Smallest to tallest", ["falabella", "shetland-pony", "icelandic", "arabian", "friesian", "shire"]],
+        ["Popular riding", ["quarter-horse", "arabian", "thoroughbred", "andalusian", "morgan", "appaloosa"]],
+        ["Heavy draught", ["belgian-draught", "percheron", "shire", "clydesdale"]],
+        ["Ponies & cobs", ["shetland-pony", "welsh-pony", "icelandic", "connemara", "fjord", "gypsy-vanner"]],
+        ["Warmbloods", ["trakehner", "hanoverian", "holsteiner", "thoroughbred"]],
+      ];
   const DEFAULT_IDS = ["shetland-pony", "arabian", "friesian", "shire"];
 
-  // Read state from #b=... or ?b=...
   function parseParams() {
     const rawHash = location.hash.startsWith("#") ? location.hash.slice(1) : "";
     const hp = new URLSearchParams(rawHash);
@@ -52,8 +81,8 @@
   let chosen = init.chosen;
   let humanOn = init.humanOn;
   let humanCm = init.humanCm;
-  let units = (window.HBA && window.HBA.getUnits()) || "metric"; // "metric" | "imperial"
-  let sizeMode = "avg"; // "min" | "avg" | "max"
+  let units = (window.HBA && window.HBA.getUnits()) || "metric";
+  let sizeMode = "avg";
   let rangesOn = false;
   let libQuery = "";
   let libGroup = "";
@@ -81,24 +110,30 @@
   function fmtHRange(b) {
     const [lo, hi] = b.height;
     if (units === "imperial") {
-      if (lo === null) return `up to ${fmt.hands(hi)} hh (${Math.round(hi / 2.54)} in)`;
+      if (lo === null) return `${DE ? "bis" : "up to"} ${fmt.hands(hi)} hh (${Math.round(hi / 2.54)} in)`;
       if (lo === hi) return `~${fmt.hands(hi)} hh (${Math.round(hi / 2.54)} in)`;
       return `${fmt.hands(lo)}–${fmt.hands(hi)} hh (${Math.round(lo / 2.54)}–${Math.round(hi / 2.54)} in)`;
+    }
+    if (DE) {
+      if (lo === null) return `bis ${hi} cm (${fmt.hands(hi)} hh)`;
+      if (lo === hi) return `ca. ${hi} cm (${fmt.hands(hi)} hh)`;
+      return `${lo}–${hi} cm (${fmt.hands(lo)}–${fmt.hands(hi)} hh)`;
     }
     return fmt.height(b);
   }
   function fmtWRange(b) {
-    if (!b.weight) return "—";
+    if (!b.weight) return DE ? "keine belastbare Angabe" : "no reliable figure";
     const [lo, hi] = b.weight;
-    if (units === "imperial") return `${fmt.lb(lo).toLocaleString("en-US")}–${fmt.lb(hi).toLocaleString("en-US")} lb`;
-    return `${lo}–${hi} kg`;
+    const loc = DE ? "de-DE" : "en-US";
+    if (lo === hi) return units === "imperial" ? `~${fmt.lb(lo).toLocaleString(loc)} lb` : `~${lo.toLocaleString(loc)} kg`;
+    if (units === "imperial") return `${fmt.lb(lo).toLocaleString(loc)}–${fmt.lb(hi).toLocaleString(loc)} lb`;
+    return `${lo.toLocaleString(loc)}–${hi.toLocaleString(loc)} kg`;
   }
   function fmtHuman(cmVal) {
     if (units === "imperial") return `${fmt.feetIn(cmVal)} (${cmVal} cm)`;
-    return `${cmVal} cm (${fmt.feetIn(cmVal)})`;
+    return DE ? `${cmVal} cm` : `${cmVal} cm (${fmt.feetIn(cmVal)})`;
   }
 
-  // Standing human silhouette, 1 unit tall, feet at y = 0, y pointing up.
   const HUMAN_SVG =
     '<g fill="currentColor" stroke="currentColor" stroke-width="0.004" stroke-linecap="round" stroke-linejoin="round">' +
     '<circle cx="0" cy="0.925" r="0.068"/>' +
@@ -145,20 +180,22 @@
   function renderSearch() {
     const q = slug(qInput.value.trim());
     if (!q) { closeSearch(); return; }
-    const starts = (b) => ([b.name, ...(b.aliases || [])].some((n) => slug(n).startsWith(q)) ? 0 : 1);
-    qResults = BREEDS.filter((b) => [b.name, b.id, ...(b.aliases || [])].some((n) => slug(n).includes(q)))
-      .sort((a, b) => starts(a) - starts(b) || a.name.localeCompare(b.name))
+    const starts = (b) => ([nameOf(b), ...allAliasesOf(b)].some((n) => slug(n).startsWith(q)) ? 0 : 1);
+    qResults = BREEDS.filter((b) => [nameOf(b), b.id, ...allAliasesOf(b)].some((n) => slug(n).includes(q)))
+      .sort((a, b) => starts(a) - starts(b) || nameOf(a).localeCompare(nameOf(b), DE ? "de" : "en"))
       .slice(0, 10);
     qActive = 0;
     if (!qResults.length) {
-      qList.innerHTML = `<li class="muted">No matching horse breed</li>`;
+      qList.innerHTML = `<li class="muted">${DE ? "Keine passende Pferderasse gefunden" : "No matching horse breed"}</li>`;
       qList.hidden = false;
       return;
     }
     qList.innerHTML = qResults.map((b, i) => {
       const on = chosen.includes(b.id);
-      const alias = slug(b.name).includes(q) ? "" : ((b.aliases || []).find((a) => slug(a).includes(q)) || "");
-      return `<li role="option" data-id="${b.id}" aria-selected="${i === qActive}"><span>${esc(b.name)}${alias ? ` <em class="aka">(${esc(alias)})</em>` : ""}</span><small>${on ? "Added ✓" : `${fmt.hands(b.draw)} hh · ${b.draw} cm`}</small></li>`;
+      const nm = nameOf(b);
+      const alias = slug(nm).includes(q) ? "" : (allAliasesOf(b).find((a) => slug(a).includes(q)) || "");
+      const addedLbl = DE ? "Ausgewählt ✓" : "Added ✓";
+      return `<li role="option" data-id="${b.id}" aria-selected="${i === qActive}"><span>${esc(nm)}${alias ? ` <em class="aka">(${esc(alias)})</em>` : ""}</span><small>${on ? addedLbl : `${b.draw} cm · ${fmt.hands(b.draw)} hh`}</small></li>`;
     }).join("");
     qList.hidden = false;
     qInput.setAttribute("aria-expanded", "true");
@@ -181,7 +218,7 @@
   qInput.addEventListener("blur", () => setTimeout(closeSearch, 140));
 
   // ---------- Controls ----------
-  function bindSeg(id, getter, setter) {
+  function bindSeg(id, setter) {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("click", (e) => {
@@ -191,8 +228,8 @@
       update();
     });
   }
-  bindSeg("units", () => units, (v) => { units = v; if (window.HBA) window.HBA.setUnits(v); });
-  bindSeg("size-mode", () => sizeMode, (v) => { sizeMode = v; });
+  bindSeg("units", (v) => { units = v; if (window.HBA) window.HBA.setUnits(v); });
+  bindSeg("size-mode", (v) => { sizeMode = v; });
 
   const humanOnEl = document.getElementById("human-on");
   const humanSlider = document.getElementById("human-h");
@@ -227,7 +264,8 @@
     const all = [...items];
     if (humanOn) all.unshift({ human: true, picW: humanCm * 0.34, picH: humanCm, hWithers: humanCm });
     if (!all.length) {
-      stage.innerHTML = `<svg viewBox="0 0 ${W} 260"><text class="empty-msg" x="${W / 2}" y="130" text-anchor="middle">Add a horse breed above to compare sizes.</text></svg>`;
+      const emptyTxt = DE ? "Wähle oben eine Pferderasse zum Größenvergleich aus." : "Add a horse breed above to compare sizes.";
+      stage.innerHTML = `<svg viewBox="0 0 ${W} 260"><text class="empty-msg" x="${W / 2}" y="130" text-anchor="middle">${emptyTxt}</text></svg>`;
       return;
     }
 
@@ -245,7 +283,6 @@
       if (v > 0) grid += `<line class="grid-line" x1="${padL - 4}" x2="${W - padR + 4}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
       grid += `<text class="grid-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${v}</text>`;
     }
-    // Right axis in hands (1 hand = 10.16 cm), every 4 hands
     for (let hh = 4; hh * 10.16 <= visCm; hh += 4) {
       const y = groundY - hh * 10.16 * k;
       grid += `<text class="grid-label" x="${W - padR + 8}" y="${(y + 4).toFixed(1)}">${hh} hh</text>`;
@@ -262,11 +299,13 @@
       const mid = x + w / 2;
       if (it.human) {
         body += `<g class="human" transform="translate(${mid.toFixed(2)} ${groundY}) scale(${(humanCm * k).toFixed(3)} ${(-humanCm * k).toFixed(3)})">${HUMAN_SVG}</g>`;
-        const sub = units === "imperial" ? `Person · ${fmt.feetIn(humanCm)}` : `Person · ${humanCm} cm`;
+        const pWord = DE ? "Mensch" : "Person";
+        const sub = units === "imperial" ? `${pWord} · ${fmt.feetIn(humanCm)}` : `${pWord} · ${humanCm} cm`;
         labels += `<text class="label-sub" x="${mid.toFixed(1)}" y="${groundY + 20}" text-anchor="middle">${esc(sub)}</text>`;
-        slots.push({ x: mid, w: 92, row: 0 });
+        slots.push({ x: mid, w: 94, row: 0 });
       } else {
-        body += `<image href="/img/horses/web/${it.b.id}.webp" x="${x.toFixed(2)}" y="${(groundY - h).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" preserveAspectRatio="none"><title>${esc(it.b.name)}</title></image>`;
+        const nm = nameOf(it.b);
+        body += `<image href="/img/horses/web/${it.b.id}.webp" x="${x.toFixed(2)}" y="${(groundY - h).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" preserveAspectRatio="none"><title>${esc(nm)}</title></image>`;
         body += `<line class="horse-key" x1="${(x + w * 0.12).toFixed(1)}" x2="${(x + w * 0.88).toFixed(1)}" y1="${groundY + 3}" y2="${groundY + 3}" stroke="${it.color}"/>`;
         if (rangesOn) {
           const wy = groundY - it.hWithers * k;
@@ -281,10 +320,10 @@
             body += `<line class="range-bar" x1="${(wx - 5).toFixed(1)}" x2="${(wx + 5).toFixed(1)}" y1="${yHi.toFixed(1)}" y2="${yHi.toFixed(1)}"/>`;
           }
         }
-        const name = `${it.idx + 1}. ${it.b.name}`;
+        const name = `${it.idx + 1}. ${nm}`;
         const wAvg = avgWeightKg(it.b);
         const sub = units === "imperial"
-          ? `${fmt.hands(it.hWithers)} hh${wAvg ? ` · ${fmt.lb(wAvg).toLocaleString("en-US")} lb` : ""}`
+          ? `${fmt.hands(it.hWithers)} hh${wAvg ? ` · ${fmt.lb(wAvg).toLocaleString(DE ? "de-DE" : "en-US")} lb` : ""}`
           : `${Math.round(it.hWithers)} cm · ${fmt.hands(it.hWithers)} hh`;
         const estW = Math.max(name.length * 7 + 14, sub.length * 6 + 10, 84);
         const lx = Math.min(Math.max(mid, estW / 2 + 4), W - estW / 2 - 4);
@@ -292,15 +331,15 @@
         while (slots.some((sl) => sl.row === row && Math.abs(sl.x - lx) < (sl.w + estW) / 2 + 6)) row++;
         slots.push({ x: lx, w: estW, row });
         const ly = groundY + 20 + row * 30;
-        labels += `<a class="label-link" href="/breeds/${it.b.id}/"><text class="label-name" x="${lx.toFixed(1)}" y="${ly}" text-anchor="middle">${esc(name)}</text><text class="label-sub" x="${lx.toFixed(1)}" y="${ly + 13}" text-anchor="middle">${esc(sub)}</text></a>`;
+        labels += `<a class="label-link" href="${urlOf(it.b)}"><text class="label-name" x="${lx.toFixed(1)}" y="${ly}" text-anchor="middle">${esc(name)}</text><text class="label-sub" x="${lx.toFixed(1)}" y="${ly + 13}" text-anchor="middle">${esc(sub)}</text></a>`;
       }
       x += w + gapCm * k;
     }
 
     const rows = Math.max(1, ...slots.map((s) => s.row + 1));
     const H = groundY + 18 + rows * 30;
-    const aria = all.map((i) => (i.human ? `person (${humanCm} cm)` : `${i.b.name} (${i.hWithers} cm)`)).join(", ");
-    stage.innerHTML = `<svg id="stage-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Drawn to scale: ${esc(aria)}">${grid}<line class="ground" x1="${padL - 4}" x2="${W - padR + 4}" y1="${groundY}" y2="${groundY}"/>${body}${labels}</svg>`;
+    const aria = all.map((i) => (i.human ? `${DE ? "Mensch" : "person"} (${humanCm} cm)` : `${nameOf(i.b)} (${i.hWithers} cm)`)).join(", ");
+    stage.innerHTML = `<svg id="stage-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${DE ? "Maßstabsgetreu" : "Drawn to scale"}: ${esc(aria)}">${grid}<line class="ground" x1="${padL - 4}" x2="${W - padR + 4}" y1="${groundY}" y2="${groundY}"/>${body}${labels}</svg>`;
   }
 
   // ---------- Chips, Insight, Bars, Table, Library ----------
@@ -308,20 +347,21 @@
     const chipsEl = document.getElementById("chips");
     if (!chipsEl) return;
     if (!chosen.length) {
-      chipsEl.innerHTML = `<li class="empty">No breeds selected — pick a preset or search above.</li>`;
+      chipsEl.innerHTML = `<li class="empty">${DE ? "Keine Rasse ausgewählt – wähle oben eine Vorlage oder suche nach einer Rasse." : "No breeds selected — pick a preset or search above."}</li>`;
       return;
     }
     chipsEl.innerHTML = chosen.map((id, i) => {
       const b = BY_ID[id];
+      const nm = nameOf(b);
       const col = COLORS[i % COLORS.length];
       return `<li class="chip">
         <span class="num" style="background:${col}">${i + 1}</span>
-        <a class="name" href="/breeds/${b.id}/" title="Open ${esc(b.name)} profile">${esc(b.name)}</a>
+        <a class="name" href="${urlOf(b)}" title="${esc(nm)}">${esc(nm)}</a>
         <span class="chip-move">
-          <button type="button" data-mv="-1" data-idx="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move ${esc(b.name)} left">‹</button>
-          <button type="button" data-mv="1" data-idx="${i}" ${i === chosen.length - 1 ? "disabled" : ""} aria-label="Move ${esc(b.name)} right">›</button>
+          <button type="button" data-mv="-1" data-idx="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move left">‹</button>
+          <button type="button" data-mv="1" data-idx="${i}" ${i === chosen.length - 1 ? "disabled" : ""} aria-label="Move right">›</button>
         </span>
-        <button type="button" class="x" data-rm="${b.id}" aria-label="Remove ${esc(b.name)}">×</button>
+        <button type="button" class="x" data-rm="${b.id}" aria-label="${DE ? `${esc(nm)} entfernen` : `Remove ${esc(nm)}`}">×</button>
       </li>`;
     }).join("");
   }
@@ -351,7 +391,11 @@
     if (list.length === 1) {
       const b = list[0];
       const h = drawnHeightCm(b);
-      el.innerHTML = `<span class="pill">At <strong>${fmtH1(h)}</strong> at the withers, the <a href="/breeds/${b.id}/"><strong>${esc(b.name)}</strong></a> reaches ${Math.round((h / humanCm) * 100)}% of a ${fmtHuman(humanCm)} person’s height. Add another breed above to compare side by side.</span>`;
+      if (DE) {
+        el.innerHTML = `<span class="pill">Mit <strong>${fmtH1(h)}</strong> am Widerrist erreicht <a href="${urlOf(b)}"><strong>${esc(nameOf(b))}</strong></a> rund ${Math.round((h / humanCm) * 100)} % der Körpergröße eines ${fmtHuman(humanCm)} großen Menschen. Füge oben weitere Rassen zum Vergleich hinzu.</span>`;
+      } else {
+        el.innerHTML = `<span class="pill">At <strong>${fmtH1(h)}</strong> at the withers, the <a href="${urlOf(b)}"><strong>${esc(nameOf(b))}</strong></a> reaches ${Math.round((h / humanCm) * 100)}% of a ${fmtHuman(humanCm)} person’s height. Add another breed above to compare side by side.</span>`;
+      }
       return;
     }
     const sorted = [...list].sort((a, b) => drawnHeightCm(b) - drawnHeightCm(a));
@@ -359,8 +403,15 @@
     const ht = drawnHeightCm(tall), hs = drawnHeightCm(short);
     const diff = Math.round(ht - hs);
     const wt = avgWeightKg(tall), ws = avgWeightKg(short);
-    const wBit = wt && ws && wt > ws * 1.15 ? ` and weighs about <strong>${(wt / ws >= 2 ? `${(wt / ws).toFixed(1)}×` : `${Math.round((wt / ws - 1) * 100)}% more`)}</strong>` : "";
-    el.innerHTML = `<span class="pill">The <a href="/breeds/${tall.id}/"><strong>${esc(tall.name)}</strong></a> (${fmtH1(ht)}) stands <strong>${units === "imperial" ? `${Math.round(diff / 2.54)} in` : `${diff} cm`} taller</strong> at the withers than the <a href="/breeds/${short.id}/"><strong>${esc(short.name)}</strong></a> (${fmtH1(hs)})${wBit}.</span>`;
+    if (DE) {
+      const ratioStr = wt && ws && wt > ws * 1.15
+        ? ` und wiegt rund <strong>${wt / ws >= 2 ? `${(wt / ws).toFixed(1).replace(".", ",")}-mal so viel` : `${Math.round((wt / ws - 1) * 100)} % mehr`}</strong>`
+        : "";
+      el.innerHTML = `<span class="pill"><a href="${urlOf(tall)}"><strong>${esc(nameOf(tall))}</strong></a> (${fmtH1(ht)}) ist am Widerrist <strong>${units === "imperial" ? `${Math.round(diff / 2.54)} in` : `${diff} cm`} größer</strong> als <a href="${urlOf(short)}"><strong>${esc(nameOf(short))}</strong></a> (${fmtH1(hs)})${ratioStr}.</span>`;
+    } else {
+      const wBit = wt && ws && wt > ws * 1.15 ? ` and weighs about <strong>${(wt / ws >= 2 ? `${(wt / ws).toFixed(1)}×` : `${Math.round((wt / ws - 1) * 100)}% more`)}</strong>` : "";
+      el.innerHTML = `<span class="pill">The <a href="${urlOf(tall)}"><strong>${esc(nameOf(tall))}</strong></a> (${fmtH1(ht)}) stands <strong>${units === "imperial" ? `${Math.round(diff / 2.54)} in` : `${diff} cm`} taller</strong> at the withers than the <a href="${urlOf(short)}"><strong>${esc(nameOf(short))}</strong></a> (${fmtH1(hs)})${wBit}.</span>`;
+    }
   }
 
   function renderBars() {
@@ -368,8 +419,9 @@
     const wEl = document.getElementById("weight-bars");
     if (!hEl || !wEl) return;
     if (!chosen.length) {
-      hEl.innerHTML = `<p class="muted">Select breeds above to compare ranges.</p>`;
-      wEl.innerHTML = `<p class="muted">Select breeds above to compare weights.</p>`;
+      const emptyMsg = DE ? "Wähle oben Rassen aus, um Spannen zu vergleichen." : "Select breeds above to compare ranges.";
+      hEl.innerHTML = `<p class="muted">${emptyMsg}</p>`;
+      wEl.innerHTML = `<p class="muted">${emptyMsg}</p>`;
       return;
     }
     const maxH = 195;
@@ -380,7 +432,7 @@
       const avg = b.draw;
       const left = (lo / maxH) * 100, width = Math.max(1.5, ((hi - lo) / maxH) * 100);
       return `<div class="bar-row">
-        <span class="lbl"><i class="dot" style="background:${col}"></i><a href="/breeds/${b.id}/">${esc(b.name)}</a></span>
+        <span class="lbl"><i class="dot" style="background:${col}"></i><a href="${urlOf(b)}">${esc(nameOf(b))}</a></span>
         <div class="bar-track">
           <span class="bar-range" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;background:${col}"></span>
           <span class="bar-avg" style="left:${((avg / maxH) * 100).toFixed(1)}%;background:${col}"></span>
@@ -391,11 +443,17 @@
 
     wEl.innerHTML = chosen.map((id, i) => {
       const b = BY_ID[id], col = COLORS[i % COLORS.length];
-      const [lo, hi] = b.weight || [0, 0];
-      const avg = avgWeightKg(b) || 0;
+      if (!b.weight) {
+        return `<div class="bar-row">
+        <span class="lbl"><i class="dot" style="background:${col}"></i><a href="${urlOf(b)}">${esc(nameOf(b))}</a></span>
+        <div class="bar-track"><span class="bar-val">${esc(fmtWRange(b))}</span></div>
+      </div>`;
+      }
+      const [lo, hi] = b.weight;
+      const avg = avgWeightKg(b);
       const left = (lo / maxW) * 100, width = Math.max(1.5, ((hi - lo) / maxW) * 100);
       return `<div class="bar-row">
-        <span class="lbl"><i class="dot" style="background:${col}"></i><a href="/breeds/${b.id}/">${esc(b.name)}</a></span>
+        <span class="lbl"><i class="dot" style="background:${col}"></i><a href="${urlOf(b)}">${esc(nameOf(b))}</a></span>
         <div class="bar-track">
           <span class="bar-range" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;background:${col}"></span>
           <span class="bar-avg" style="left:${((avg / maxW) * 100).toFixed(1)}%;background:${col}"></span>
@@ -410,11 +468,11 @@
     if (!tb) return;
     const list = chosen.length ? chosen.map((id) => BY_ID[id]) : [...BREEDS].sort((a, b) => a.draw - b.draw);
     tb.innerHTML = list.map((b) => `<tr>
-      <td class="breed"><a href="/breeds/${b.id}/">${esc(b.name)}</a></td>
-      <td>${esc(b.group || "")}</td>
+      <td class="breed"><a href="${urlOf(b)}">${esc(nameOf(b))}</a></td>
+      <td>${esc(groupOf(b))}</td>
       <td>${esc(fmtHRange(b))}</td>
       <td>${esc(fmtWRange(b))}</td>
-      <td>${esc(b.origin)}</td>
+      <td>${esc(originOf(b))}</td>
     </tr>`).join("");
   }
 
@@ -423,20 +481,21 @@
     if (!box) return;
     const q = slug(libQuery);
     const filtered = [...BREEDS]
-      .filter((b) => (!libGroup || b.group === libGroup) && (!q || [b.name, b.id, ...(b.aliases || []), b.origin].some((s) => slug(s).includes(q))))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .filter((b) => (!libGroup || b.group === libGroup) && (!q || [nameOf(b), b.id, ...allAliasesOf(b), originOf(b)].some((s) => slug(s).includes(q))))
+      .sort((a, b) => nameOf(a).localeCompare(nameOf(b), DE ? "de" : "en"));
     box.innerHTML = filtered.map((b) => {
       const on = chosen.includes(b.id);
+      const nm = nameOf(b);
       return `<div class="lib-cell">
         <button type="button" class="lib-item${on ? " selected" : ""}" data-toggle="${b.id}" aria-pressed="${on}">
           <img class="lib-thumb" src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy" width="68" height="48">
           <span class="meta">
-            <span class="nm">${esc(b.name)}</span>
-            <span class="st">${esc(fmt.heightHands(b))} · ${b.draw} cm · ${esc(fmtWRange(b))}</span>
+            <span class="nm">${esc(nm)}</span>
+            <span class="st">${b.draw} cm · ${esc(fmt.heightHands(b))} · ${esc(fmtWRange(b))}</span>
           </span>
           <span class="add" aria-hidden="true">${on ? "✓" : "+"}</span>
         </button>
-        <a class="info lib-info" href="/breeds/${b.id}/" title="${esc(b.name)} breed profile" aria-label="${esc(b.name)} breed profile">i</a>
+        <a class="info lib-info" href="${urlOf(b)}" title="${esc(nm)}" aria-label="${esc(nm)}">i</a>
       </div>`;
     }).join("");
   }
@@ -466,7 +525,6 @@
       clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
       clone.setAttribute("width", vb.width * scale);
       clone.setAttribute("height", vb.height * scale);
-      // Inline horse webp images as data URLs so canvas export stays clean
       const imgs = [...clone.querySelectorAll("image")];
       await Promise.all(imgs.map(async (im) => {
         const href = im.getAttribute("href");
@@ -528,7 +586,7 @@
     document.querySelectorAll("#size-mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === sizeMode)));
     if (humanOnEl) humanOnEl.checked = humanOn;
     if (humanSlider) { humanSlider.value = humanCm; humanSlider.disabled = !humanOn; }
-    if (humanOut) humanOut.textContent = humanOn ? fmtHuman(humanCm) : "Hidden";
+    if (humanOut) humanOut.textContent = humanOn ? fmtHuman(humanCm) : (DE ? "Aus" : "Hidden");
     document.querySelectorAll("#human-presets button").forEach((b) => b.setAttribute("aria-pressed", String(humanOn && +b.dataset.h === humanCm)));
     if (rangesOnEl) rangesOnEl.checked = rangesOn;
 

@@ -94,5 +94,325 @@
  "gypsy-vanner": {
   "name": "Gypsy Vanner (Gypsy Cob) horse",
   "hint": "small heavy cob, extremely long flowing mane and tail, profuse feathering from knees to hooves; black and white piebald coat"
+ },
+ "american-miniature": {
+  "name": "American Miniature Horse",
+  "hint": "a tiny fine-boned miniature horse with the proportions of a small riding horse, slender legs, small refined head, full mane; silver dapple bay coat (chocolate body, flaxen mane); a full long natural tail reaching the hocks, never docked"
+ },
+ "american-shetland": {
+  "name": "American Shetland pony",
+  "hint": "a refined, leggy, high-stepping type pony, finer than a Scottish Shetland, long arched neck, small head, high-set tail; solid black coat with one white sock; a full long natural tail reaching the hocks, never docked"
+ },
+ "welsh-pony-b": {
+  "name": "Welsh Pony (Section B)",
+  "hint": "an elegant riding pony, small dished head, long sloping shoulder, slim legs without feathering; palomino coat with white mane and tail; a full long natural tail reaching the hocks, never docked"
+ },
+ "dartmoor-pony": {
+  "name": "Dartmoor pony",
+  "hint": "a small sturdy riding-type moorland pony, small head, full flowing mane; dark brown bay coat with black points, no white patches; a full long natural tail reaching the hocks, never docked"
+ },
+ "exmoor-pony": {
+  "name": "Exmoor pony",
+  "hint": "a stocky wild-type moorland pony, deep chest, short legs, thick mane; dark brown bay coat with pale mealy oatmeal muzzle, mealy rings around the eyes and pale belly, black legs, no white markings; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "new-forest-pony": {
+  "name": "New Forest pony",
+  "hint": "a riding-type native pony, sloping shoulder, strong quarters, clean legs; bright bay with black mane, tail and lower legs, small star; a full long natural tail reaching the hocks, never docked"
+ },
+ "fell-pony": {
+  "name": "Fell pony",
+  "hint": "a strong compact British native pony, long thick wavy mane, silky feathering at the heels; solid jet black; a full long natural tail reaching the hocks, never docked"
+ },
+ "dales-pony": {
+  "name": "Dales pony",
+  "hint": "a powerful, muscular British pony, heavier than a Fell, thick neck, abundant straight mane, silky feathered heels; very dark brown-black coat; a full long natural tail reaching the hocks, never docked"
+ },
+ "highland-pony": {
+  "name": "Highland pony",
+  "hint": "a heavy-set strong Scottish pony, thick natural mane and forelock, soft feathering at the fetlocks; mouse dun coat with dark dorsal stripe and faint zebra leg bars; a full long natural tail reaching the hocks, never docked"
+ },
+ "gotland-pony": {
+  "name": "Gotland Russ pony",
+  "hint": "a small light Swedish forest pony, slim legs, short back, thick mane; yellow dun coat with black mane, dark dorsal stripe; a full long natural tail reaching the hocks, never docked"
+ },
+ "dulmen-pony": {
+  "name": "Dulmen pony",
+  "hint": "a small primitive semi-feral German pony, plain head, thick dark mane; grullo mouse-grey dun coat with black dorsal stripe and faint leg stripes; a full long natural tail reaching the hocks, never docked"
+ },
+ "german-riding-pony": {
+  "name": "German Riding Pony",
+  "hint": "an elegant miniature warmblood sport horse, long neck, long legs, small noble head, short neat mane; bright chestnut with blaze and two white socks; a full long natural tail reaching the hocks, never docked"
+ },
+ "pony-of-the-americas": {
+  "name": "Pony of the Americas",
+  "hint": "a muscular stock-type pony with slightly dished head, mottled muzzle, striped hooves; bay front with white blanket over the hips covered in dark leopard spots; a full long natural tail reaching the hocks, never docked"
+ },
+ "chincoteague-pony": {
+  "name": "Chincoteague pony",
+  "hint": "a stocky island pony with rounded belly, short legs, thick shaggy mane; chestnut and white tobiano pinto patches; a full long natural tail reaching the hocks, never docked"
+ },
+ "caspian": {
+  "name": "Caspian horse",
+  "hint": "a very small fine-boned oriental horse with horse-like proportions, short fine head, large eyes, slim legs, high tail; bright bay; a full long natural tail reaching the hocks, never docked"
+ },
+ "hackney-pony": {
+  "name": "Hackney pony",
+  "hint": "a compact brilliant show harness pony, very upright high-set neck, small pony head, slim legs; bay with black points and white hind socks; a full long natural tail reaching the hocks, never docked"
+ },
+ "australian-pony": {
+  "name": "Australian Pony",
+  "hint": "a refined riding pony with a small head, crested neck, deep girth; dappled mid-grey coat with dark mane; a full long natural tail reaching the hocks, never docked"
+ },
+ "welsh-cob": {
+  "name": "Welsh Cob (Section D)",
+  "hint": "a powerful stocky high-stepping cob, strong crested neck, deep body, short strong legs with light silky feather; liver chestnut coat with flaxen mane, blaze and four white stockings; a full long natural tail reaching the hocks, never docked"
+ },
+ "hucul": {
+  "name": "Hucul Carpathian horse",
+  "hint": "a small robust mountain horse, long low body, short strong legs, thick neck; brown bay dun with black dorsal stripe and leg bars; a full long natural tail reaching the hocks, never docked"
+ },
+ "konik": {
+  "name": "Konik horse",
+  "hint": "a small primitive Polish horse, stocky, deep chest, thick dark mane; blue-grey mouse dun with black dorsal stripe and dark legs; a full long natural tail reaching the hocks, never docked"
+ },
+ "camargue": {
+  "name": "Camargue horse",
+  "hint": "a rugged small wetland horse, square heavy head, short neck, deep chest, long full mane; light grey-white coat with greyish muzzle and knees; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "merens": {
+  "name": "Merens horse",
+  "hint": "a small sturdy Pyrenean mountain horse, thick curly mane, light feathering, slight beard on the jaw; solid black with brownish winter flanks, no white; a full long natural tail reaching the hocks, never docked"
+ },
+ "noriker": {
+  "name": "Noriker draught horse",
+  "hint": "a medium-heavy Alpine draught horse, long broad body, strong neck, wavy mane, light feathering; leopard spotted coat, white with many dark brown-black oval spots; a full long natural tail reaching the hocks, never docked"
+ },
+ "black-forest-horse": {
+  "name": "Black Forest Horse",
+  "hint": "a compact light draught horse, short powerful neck, broad muscular croup, clean legs without feathering; dark liver chestnut almost chocolate with long silvery flaxen mane and tail; a full long natural tail reaching the hocks, never docked"
+ },
+ "dole": {
+  "name": "Dole Gudbrandsdal horse",
+  "hint": "a small compact Norwegian draught horse, thick neck, broad chest, heavy mane, feathered lower legs; dark brown bay; a full long natural tail reaching the hocks, never docked"
+ },
+ "yakutian": {
+  "name": "Yakutian horse",
+  "hint": "a small very stocky Siberian horse in dense shaggy winter coat, short legs, huge thick mane; pale cream-grey light dun coat with dorsal stripe; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "mongolian": {
+  "name": "Mongolian horse",
+  "hint": "a small stocky steppe horse, large head, short neck, short strong legs, very long mane; yellow-brown dun with dark mane and legs; a full long natural tail reaching the hocks, never docked"
+ },
+ "bardigiano": {
+  "name": "Bardigiano horse",
+  "hint": "a small muscular Italian mountain horse, small head with straight profile, wide forehead, thick double mane, deep girth, light feather; dark bay almost black-brown; a full long natural tail reaching the hocks, never docked"
+ },
+ "dutch-warmblood": {
+  "name": "Dutch Warmblood horse",
+  "hint": "a tall athletic modern sport horse, long legs, uphill build, long neck, neat short mane; dark bay with a white star and one white hind sock; a full long natural tail reaching the hocks, never docked"
+ },
+ "oldenburg": {
+  "name": "Oldenburg warmblood horse",
+  "hint": "a tall elegant dressage horse, expressive head, long arched neck, long legs, neat mane; solid black with a small star and white hind fetlock; a full long natural tail reaching the hocks, never docked"
+ },
+ "westphalian": {
+  "name": "Westphalian warmblood horse",
+  "hint": "a strong solid sport horse, broad chest, muscular quarters, neat mane; deep red chestnut whose mane and tail are the SAME red chestnut colour (no black hair anywhere), a wide blaze and three white socks; a full long natural tail reaching the hocks, never docked"
+ },
+ "bavarian-warmblood": {
+  "name": "Bavarian Warmblood horse",
+  "hint": "a robust medium-frame riding horse with deep body and strong bones; chestnut coat, darker than copper, with a narrow stripe on the face; a full long natural tail reaching the hocks, never docked"
+ },
+ "selle-francais": {
+  "name": "Selle Francais horse",
+  "hint": "a powerful show jumper, long sloping shoulder, strong hindquarters, neat mane; light bright chestnut with a white blaze and two hind stockings; a full long natural tail reaching the hocks, never docked"
+ },
+ "belgian-warmblood": {
+  "name": "Belgian Warmblood horse",
+  "hint": "a big-framed show jumper with powerful sloping croup, muscular neck; mid bay with black points, no white; a full long natural tail reaching the hocks, never docked"
+ },
+ "irish-sport-horse": {
+  "name": "Irish Sport Horse",
+  "hint": "a tall strong hunter type, deep girth, big bone, sensible head, neat mane; dapple steel grey with darker legs; a full long natural tail reaching the hocks, never docked"
+ },
+ "swedish-warmblood": {
+  "name": "Swedish Warmblood horse",
+  "hint": "a noble tall riding horse, long neck, large eyes, elegant topline; golden light bay with black points and a small star; a full long natural tail reaching the hocks, never docked"
+ },
+ "danish-warmblood": {
+  "name": "Danish Warmblood horse",
+  "hint": "a refined tall dressage horse, long neck set high, long legs, neat mane; very dark brown bay with tan muzzle; a full long natural tail reaching the hocks, never docked"
+ },
+ "swiss-warmblood": {
+  "name": "Swiss Warmblood horse",
+  "hint": "a well-proportioned medium-tall sport horse, straight back, strong legs; plain chestnut with darker chestnut mane and a star; a full long natural tail reaching the hocks, never docked"
+ },
+ "anglo-arabian": {
+  "name": "Anglo-Arabian horse",
+  "hint": "a lean refined athletic horse between Arabian and Thoroughbred, straight fine head, long legs, prominent withers; golden chestnut with a stripe; a full long natural tail reaching the hocks, never docked"
+ },
+ "gelderland": {
+  "name": "Gelderland horse",
+  "hint": "a tall upstanding carriage horse, high-set strong arched neck, broad body, long legs, high tail; chestnut with a broad white blaze and four high white stockings; a full long natural tail reaching the hocks, never docked"
+ },
+ "knabstrupper": {
+  "name": "Knabstrupper horse",
+  "hint": "an elegant Danish riding horse, clean legs; full leopard pattern, pure white base coat evenly covered with small round black spots, light grey shading along the outline; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "wielkopolski": {
+  "name": "Wielkopolski horse",
+  "hint": "a medium-weight Polish riding horse, straight head, long neck, deep chest; brown-black seal brown coat with tan flanks; a full long natural tail reaching the hocks, never docked"
+ },
+ "budyonny": {
+  "name": "Budyonny horse",
+  "hint": "a lean Russian cavalry riding horse, straight head, long neck, light strong legs; golden chestnut with a clear metallic sheen; a full long natural tail reaching the hocks, never docked"
+ },
+ "lusitano": {
+  "name": "Lusitano horse",
+  "hint": "a compact Iberian horse, convex profile, thick arched neck, rounded croup, long wavy mane; buckskin golden coat with black mane, tail and lower legs; a full long natural tail reaching the hocks, never docked"
+ },
+ "lipizzan": {
+  "name": "Lipizzan horse",
+  "hint": "a compact muscular baroque riding horse, slightly convex head, thick arched neck, short strong legs, silky mane; light silver-grey with grey muzzle and faint dappling; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "kladruber": {
+  "name": "Kladruber horse",
+  "hint": "a tall heavy baroque carriage horse, markedly convex Roman nose, high-set thick arched neck, long wavy mane; solid black; a full long natural tail reaching the hocks, never docked"
+ },
+ "american-saddlebred": {
+  "name": "American Saddlebred horse",
+  "hint": "a tall elegant show horse, very long arched upright neck, refined head, level croup, high tail carriage; bright chestnut with a blaze; a full long natural tail reaching the hocks, never docked"
+ },
+ "tennessee-walking-horse": {
+  "name": "Tennessee Walking Horse",
+  "hint": "a riding horse with long neck, long sloping shoulder, short back, long flowing mane, natural unshod hooves; solid black with a star; a full long natural tail reaching the hocks, never docked"
+ },
+ "standardbred": {
+  "name": "Standardbred horse",
+  "hint": "a long-bodied, low-set solid racing horse, plain straight head, muscular quarters, strong legs; medium bay with black points; a full long natural tail reaching the hocks, never docked"
+ },
+ "missouri-fox-trotter": {
+  "name": "Missouri Fox Trotter horse",
+  "hint": "a sturdy ranch riding horse, straight head, muscular shoulders, short back; palomino with white mane and tail; a full long natural tail reaching the hocks, never docked"
+ },
+ "rocky-mountain-horse": {
+  "name": "Rocky Mountain Horse",
+  "hint": "a medium-sized gaited horse, wide chest, sloping shoulder, bold eyes; dark chocolate brown coat with long pale flaxen mane and tail; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "paso-fino": {
+  "name": "Paso Fino horse",
+  "hint": "a small refined horse with arched neck, short back, very long full mane; bright bay with long black mane; a full long natural tail reaching the hocks, never docked"
+ },
+ "peruvian-paso": {
+  "name": "Peruvian Paso horse",
+  "hint": "a compact deep-chested horse with thick arched neck, low-set quiet tail, long fine mane; solid golden chestnut with lighter mane; a full long natural tail reaching the hocks, never docked"
+ },
+ "mustang": {
+  "name": "American mustang",
+  "hint": "a tough compact feral horse, solid legs, hard hooves, wind-tousled mane; grullo slate dun with dark dorsal stripe and dark face; a full long natural tail reaching the hocks, never docked"
+ },
+ "criollo": {
+  "name": "Criollo horse",
+  "hint": "a compact stocky South American stock horse, broad forehead, muscular neck, short legs, mane roached short; yellow dun with dark dorsal stripe and zebra leg bars; a full long natural tail reaching the hocks, never docked"
+ },
+ "mangalarga-marchador": {
+  "name": "Mangalarga Marchador horse",
+  "hint": "a medium light riding horse, triangular head, straight profile, high tail, silky mane; light dapple grey; a full long natural tail reaching the hocks, never docked"
+ },
+ "barb": {
+  "name": "Barb horse of North Africa",
+  "hint": "a light desert horse with convex narrow head, arched neck, short back, sloping croup and low-set tail; iron grey with dark mane and legs; a full long natural tail reaching the hocks, never docked"
+ },
+ "shagya-arabian": {
+  "name": "Shagya Arabian horse",
+  "hint": "a taller, bigger-boned Arabian type, slightly dished head, large eyes, strong legs, high tail; pale silver grey with darker mane; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "marwari": {
+  "name": "Marwari horse",
+  "hint": "a lean Indian horse; the most important feature: both ears are lyre-shaped, sharply curved inward like crescent hooks so that the pointed ear tips curl over and touch each other at the top, clearly visible above the head; long neck, long slender legs, straight face; dark bay with metallic sheen; a full long natural tail reaching the hocks, never docked"
+ },
+ "orlov-trotter": {
+  "name": "Orlov Trotter horse",
+  "hint": "a large muscular Russian trotter, long arched neck, small dry head, long back, full mane and tail; heavily dappled grey; a full long natural tail reaching the hocks, never docked; absolutely no shadow or grey smudge under or behind the hooves"
+ },
+ "french-trotter": {
+  "name": "French Trotter horse",
+  "hint": "a tall tough racing trotter, strong shoulder, powerful sloping quarters, plain head; dark chestnut with small star; a full long natural tail reaching the hocks, never docked"
+ },
+ "hackney": {
+  "name": "Hackney horse",
+  "hint": "an elegant high-stepping carriage horse, small convex head, long upright neck, compact body, high-set tail; dark brown bay with four white stockings; a full long natural tail reaching the hocks, never docked"
+ },
+ "cleveland-bay": {
+  "name": "Cleveland Bay horse",
+  "hint": "a big well-muscled carriage horse, long body, strong short clean legs, large head; rich red bay with black mane, tail and fully black lower legs, no white markings; a full long natural tail reaching the hocks, never docked"
+ },
+ "curly-horse": {
+  "name": "American Bashkir Curly horse",
+  "hint": "a medium stocky horse whose entire winter coat is covered in tight curls and waves, curly mane, curly ear hair; chestnut; a full long natural tail reaching the hocks, never docked"
+ },
+ "azteca": {
+  "name": "Azteca horse",
+  "hint": "a muscular elegant Mexican horse combining Iberian neck and Quarter Horse hindquarters, long mane; steel dapple grey with dark mane; a full long natural tail reaching the hocks, never docked"
+ },
+ "frederiksborger": {
+  "name": "Frederiksborger horse",
+  "hint": "a baroque Danish horse, long back, strong upright neck, large convex-straight head; bright chestnut with flaxen mane, broad blaze and white socks; a full long natural tail reaching the hocks, never docked"
+ },
+ "australian-stock-horse": {
+  "name": "Australian Stock Horse",
+  "hint": "a lean strong working horse, alert head, sloping shoulder, strong hindquarters; bay with a small star, natural mane; a full long natural tail reaching the hocks, never docked"
+ },
+ "canadian-horse": {
+  "name": "Canadian Horse",
+  "hint": "a compact well-muscled horse, arched neck, short fine head, long thick wavy mane and tail; solid black; a full long natural tail reaching the hocks, never docked"
+ },
+ "suffolk-punch": {
+  "name": "Suffolk Punch draught horse",
+  "hint": "a massive rounded heavy horse on short clean legs without feathering, thick crested neck; solid bright red chestnut including mane and tail; a full long natural tail reaching the hocks, never docked"
+ },
+ "irish-draught": {
+  "name": "Irish Draught horse",
+  "hint": "a strong active light draught horse, clean legs with good bone, deep chest, pleasant head; pale dapple grey; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "ardennes": {
+  "name": "Ardennes draught horse",
+  "hint": "a very compact extremely heavy horse, short thick legs with feathering, broad body, small ears; bay roan with dark head and legs; a full long natural tail reaching the hocks, never docked"
+ },
+ "breton": {
+  "name": "Breton draught horse",
+  "hint": "a compact square muscular draught horse, short thick neck, broad short head, little feathering; light chestnut with flaxen mane; a full long natural tail reaching the hocks, never docked"
+ },
+ "boulonnais": {
+  "name": "Boulonnais draught horse",
+  "hint": "an elegant heavy horse with fine short head, thick arched neck, broad chest, clean legs, bushy mane, silky marble-like skin; light grey nearly white with visible blue-grey shading; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "comtois": {
+  "name": "Comtois draught horse",
+  "hint": "a medium draught horse, long straight back, short strong legs with slight feathering, square head; dark copper silver bay with flaxen-white mane and tail; a full long natural tail reaching the hocks, never docked"
+ },
+ "rhenish-german-coldblood": {
+  "name": "Rhenish German Coldblood draught horse",
+  "hint": "a very heavy compact German draught horse, massive quarters, short legs with heavy feathering; blue roan with black head and legs; a full long natural tail reaching the hocks, never docked"
+ },
+ "south-german-coldblood": {
+  "name": "South German Coldblood draught horse",
+  "hint": "a medium-heavy Bavarian draught horse, strong neck, broad chest, light feathering, wavy mane; red chestnut with light flaxen mane; a full long natural tail reaching the hocks, never docked"
+ },
+ "schleswig-coldblood": {
+  "name": "Schleswig Coldblood draught horse",
+  "hint": "a medium-sized compact draught horse, long deep body, short feathered legs; chestnut with cream-flaxen mane, blaze, white feathered feet; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "american-cream-draft": {
+  "name": "American Cream Draft horse",
+  "hint": "a medium-heavy draft horse, refined flat head, wide chest, light feathering; medium golden cream champagne coat, white mane and tail, pink skin, amber eyes; a full long natural tail reaching the hocks, never docked; background must be completely pure white, coat clearly shaded with soft grey tones so the outline is visible"
+ },
+ "jutland": {
+  "name": "Jutland draught horse",
+  "hint": "a heavy round Danish draught horse, short thick neck, plain convex head, short legs with thick feathering; dark chestnut with flaxen mane and light feathers; a full long natural tail reaching the hocks, never docked"
+ },
+ "italian-heavy-draft": {
+  "name": "Italian Heavy Draft horse",
+  "hint": "a compact powerful draught horse, fine small head for a draught, short thick neck, deep chest, light fetlock tufts; liver chestnut with flaxen mane and blaze; a full long natural tail reaching the hocks, never docked"
  }
 }

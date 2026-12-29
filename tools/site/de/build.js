@@ -1,0 +1,1102 @@
+/*
+ * Builds the complete German edition under /de/ and writes js/i18n-de.js.
+ * Mirrors every English page type with native German equestrian prose and pairs
+ * every English URL with its German counterpart for hreflang & topbar switching.
+ */
+const fs = require("fs");
+const path = require("path");
+const D = require("./lang");
+const { PAIR_NOTES } = require("../content-data");
+
+module.exports = function buildDe(ctx) {
+  const {
+    ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOURS, breedsIn, mayAlso,
+    PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
+    shapeOf, renderSceneSvg, nearest, distance,
+    markdown, frontMatter, crumbs, faqBlock, shareChartCard,
+    ogHorse, OG_JOBS, page, registerPage, write, today,
+    handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml,
+  } = ctx;
+
+  const {
+    slug, n, name, cap, pron, aliasesDe, BREED_SLUG_DE, breedUrlDe,
+    GROUP_DE, BREED_META_DE, COLOURS_DE, numDe, fmtDe, horseOrPonyDe, bodyLandmarkDe, listDe,
+  } = D;
+
+  const SITE_NAME_DE = "Pferderassen-Atlas";
+  const NAV_DE = [
+    ["/de/rassen/", "Rassen"],
+    ["/de/vergleich/", "Vergleiche"],
+    ["/de/fellfarben/", "Fellfarben"],
+    ["/de/ratgeber/", "Ratgeber"],
+  ];
+
+  const byNameDe = [...BREEDS].sort((a, b) => n(a).localeCompare(n(b), "de"));
+  const byHeightDesc = [...BREEDS].sort((a, b) => b.draw - a.draw || b.wEst - a.wEst);
+  const lcFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  const wTag = (b) => (b.weight ? ` · ~${Math.round(b.wAvg)} kg` : "");
+  const byWeightDesc = BREEDS.filter((b) => b.weight).sort((a, b) => b.wAvg - a.wAvg || b.draw - a.draw);
+
+  const deCompareUrl = (p) => `/de/vergleich/${BREED_SLUG_DE[p.a.id]}-vs-${BREED_SLUG_DE[p.b.id]}/`;
+  const deColourUrl = (c) => `/de/fellfarben/${COLOURS_DE[c.id].slug}/`;
+  const refHorseFor = (b) => (b.id === "thoroughbred" ? BY_ID["arabian"] : BY_ID["thoroughbred"]);
+  const other = (p, b) => (p.a === b ? p.b : p.a);
+
+  // Pre-compute EN -> DE URL map so links inside content/de/**/*.md rewrite cleanly
+  const urlPairs = {
+    "/": "/de/",
+    "/breeds/": "/de/rassen/",
+    "/compare/": "/de/vergleich/",
+    "/colours/": "/de/fellfarben/",
+    "/articles/": "/de/ratgeber/",
+    "/photo-credits/": "/de/bildnachweise/",
+    "/legal-notice/": "/de/impressum/",
+    "/articles/tallest-horse-breeds/": "/de/ratgeber/groesste-pferderassen/",
+    "/articles/smallest-horse-breeds/": "/de/ratgeber/kleinste-pferderassen/",
+    "/articles/heaviest-horse-breeds/": "/de/ratgeber/schwerste-pferderassen/",
+  };
+  for (const b of BREEDS) urlPairs[b.url] = breedUrlDe(b);
+  for (const c of COLOURS) urlPairs[`/colours/${c.id}/`] = deColourUrl(c);
+  for (const p of PAIRS) urlPairs[p.url] = deCompareUrl(p);
+
+  const deArtDir = path.join(ROOT, "content/de/articles");
+  if (fs.existsSync(deArtDir)) {
+    for (const f of fs.readdirSync(deArtDir).filter((x) => x.endsWith(".md"))) {
+      const { meta } = frontMatter(fs.readFileSync(path.join(deArtDir, f), "utf8"));
+      const deSlug = f.replace(/\.md$/, "");
+      if (meta.en) urlPairs[`/articles/${meta.en}/`] = `/de/ratgeber/${deSlug}/`;
+    }
+  }
+
+  function rewriteLinksDe(html) {
+    return html.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (m, pth, tail = "") => {
+      if (pth.startsWith("/de/")) return m;
+      const mapped = urlPairs[pth] || (pth.endsWith("/") ? null : urlPairs[pth + "/"]);
+      return mapped ? `href="${mapped}${tail}"` : m;
+    });
+  }
+
+  // Write js/i18n-de.js for topbar search & interactive comparison tool
+  const i18nPayload = {
+    names: Object.fromEntries(BREEDS.map((b) => [b.id, n(b)])),
+    urls: Object.fromEntries(BREEDS.map((b) => [b.id, breedUrlDe(b)])),
+    aliases: Object.fromEntries(BREEDS.map((b) => [b.id, aliasesDe(b)])),
+    groups: Object.fromEntries(GROUP_ORDER.map((g) => [g, GROUP_DE[g].name])),
+    origins: Object.fromEntries(BREEDS.map((b) => [b.id, BREED_META_DE[b.id].origin])),
+    colours: COLOURS.map((c) => ({
+      id: c.id,
+      name: COLOURS_DE[c.id].name,
+      url: deColourUrl(c),
+      aliases: [c.name],
+    })),
+  };
+  write("js/i18n-de.js", `window.I18N_DE = ${JSON.stringify(i18nPayload)};\n`);
+
+  // ---------- German OG helpers ----------
+  // Site-wide DE OG image
+  OG_JOBS.push({
+    out: "img/og-image-de.png",
+    kind: "site",
+    kicker: "",
+    title: "Pferderassen-Größenvergleich",
+    lines: [[`${N} Rassen maßstabsgetreu`, "fact"], ["Stockmaß in cm & Hands · Fellfarben", "fact"]],
+    horses: ["falabella", "shetland-pony", "arabian", "friesian", "shire"].map((id, i) => ({
+      ...ogHorse(BY_ID[id], COLORS[i], false),
+      name: n(BY_ID[id]),
+    })),
+  });
+
+  function breedOgDe(b, ref) {
+    const out = `img/og/de/rassen/${BREED_SLUG_DE[b.id]}.png`;
+    OG_JOBS.push({
+      out,
+      kind: "breed",
+      kicker: "Pferderasse · Größe",
+      title: n(b),
+      lines: [
+        [`Stockmaß  ${fmtDe.height(b)}`, "fact"],
+        ...(b.weight ? [[`Gewicht  ${fmtDe.weight(b)}`, "fact"]] : []),
+        [`${GROUP_DE[b.group].name} · ${BREED_META_DE[b.id].origin}`, "small"],
+      ],
+      horses: [
+        { ...ogHorse(b, "#a7421d", false), name: n(b) },
+        { ...ogHorse(ref, "#8c857a", true), name: n(ref) },
+      ],
+    });
+    return "/" + out;
+  }
+
+  function compareOgDe(A, B, deUrl) {
+    const out = `img/og${deUrl.replace(/\/$/, "")}.png`;
+    OG_JOBS.push({
+      out,
+      kind: "compare",
+      kicker: "",
+      title: `${n(A)} vs. ${n(B)}`,
+      lines: [["Maßstabsgetreuer Größenvergleich", "fact"], ["Stockmaß & Gewicht", "fact"]],
+      horses: [
+        { ...ogHorse(A, COLORS[0], false), name: n(A) },
+        { ...ogHorse(B, COLORS[1], false), name: n(B) },
+      ],
+    });
+    return "/" + out;
+  }
+
+  // ---------- German cards & layout ----------
+  function photoTitleDe(p) {
+    const lic = p.license === "Public domain" ? "gemeinfrei" : p.license;
+    return `Foto: ${p.artist === "Unknown author" ? "Urheber unbekannt" : p.artist}, ${lic}, Wikimedia Commons (zugeschnitten)`;
+  }
+  function photoCreditDe(p) {
+    const licTxt = p.license === "Public domain" ? "gemeinfrei" : p.license;
+    const lic = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="license noopener" target="_blank">${esc(licTxt)}</a>` : esc(licTxt);
+    const art = p.artist === "Unknown author" ? "Urheber unbekannt" : p.artist;
+    return `Foto: <a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(art)}</a>, ${lic}, über Wikimedia Commons`;
+  }
+  function photoLdDe(b) {
+    return (
+      b.photo && {
+        "@type": "ImageObject",
+        contentUrl: SITE + b.photo.src,
+        width: b.photo.width,
+        height: b.photo.height,
+        name: n(b),
+        creditText: b.photo.artist,
+        creator: { "@type": "Person", name: b.photo.artist },
+        license: b.photo.licenseUrl || undefined,
+        acquireLicensePage: b.photo.source,
+        copyrightNotice: `${b.photo.artist}, ${b.photo.license}`,
+      }
+    );
+  }
+
+  function breedCardDe(b) {
+    const img = b.photo
+      ? `<img class="bcard-photo" src="${b.photo.thumb}" alt="" title="${esc(photoTitleDe(b.photo))}" loading="lazy" decoding="async" width="80" height="60">`
+      : `<img class="bcard-ill" src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy" decoding="async" width="76" height="54">`;
+    return `<a class="bcard" href="${breedUrlDe(b)}">${img}<span class="bcard-meta"><span class="bcard-name">${esc(n(b))}</span><span class="bcard-st">${esc(fmtDe.height(b))}</span><span class="bcard-x">${esc([b.weight && fmtDe.weight(b), GROUP_DE[b.group].name].filter(Boolean).join(" · "))}</span></span></a>`;
+  }
+  const breedGridDe = (list) => `<div class="bgrid">${list.map(breedCardDe).join("")}</div>`;
+
+  function colourGridDe(skipId) {
+    return `<div class="colour-grid">${COLOURS.filter((c) => c.id !== skipId).map((c) => {
+      const cd = COLOURS_DE[c.id];
+      return `<a class="colour-card" href="${deColourUrl(c)}"><img class="coat-thumb" src="/img/colours/web/${c.id}.webp" alt="${esc(cd.name)} Fellfarbe" loading="lazy" decoding="async"><strong>${esc(cd.name)}</strong><span>${esc(cd.text)}</span></a>`;
+    }).join("")}</div>`;
+  }
+
+  function pageDe(opts) {
+    return page({
+      ...opts,
+      lang: "de",
+      siteName: SITE_NAME_DE,
+      nav: NAV_DE,
+      ogImage: opts.ogImage || "/img/og-image-de.png",
+      ogAlt: opts.ogAlt || "Pferderassen vom Falabella bis zum Shire Horse maßstabsgetreu nebeneinander",
+    });
+  }
+
+  function emitDe(file, deUrl, html, { noindex = false } = {}) {
+    registerPage(file, deUrl, html, { noindex });
+  }
+
+  // ======================================================================
+  // 1. German Home (/de/)
+  // ======================================================================
+  {
+    const url = "/de/";
+    const defaultScene = renderSceneSvg(
+      ["shetland-pony", "arabian", "friesian", "shire"].map((id, i) => ({
+        b: BY_ID[id],
+        hCm: BY_ID[id].draw,
+        label: `${i + 1}. ${n(BY_ID[id])}`,
+        sub: `${BY_ID[id].draw} cm · ${fmt.hands(BY_ID[id].draw)} hh`,
+        color: COLORS[i],
+      })),
+      { human: 175, width: 920, height: 420, lang: "de", title: "Shetlandpony, Araber, Friese und Shire Horse maßstabsgetreu neben einem 175 cm großen Menschen" }
+    ).replace(/^<figure class="scene">|<\/figure>$/g, "");
+
+    const hero = `<header class="site-header">
+    <div class="wrap">
+      <div class="horse-lineup" aria-hidden="true">
+        <img src="/img/horses/web/shetland-pony.webp" alt="" />
+        <img src="/img/horses/web/arabian.webp" alt="" />
+        <img src="/img/horses/web/shire.webp" alt="" />
+      </div>
+      <h1>Pferderassen im Größenvergleich</h1>
+      <p class="lede">Stelle bis zu 8 Pferde- und Ponyrassen maßstabsgetreu nebeneinander – neben einem Erwachsenen oder einem Kind. Mit Stockmaß in cm und Hands, Gewicht und Fellfarben.</p>
+    </div>
+  </header>`;
+
+    const allSorted = [...BREEDS].sort((a, b) => a.draw - b.draw);
+    const fullTable = `<div class="table-scroll"><table class="data-table"><thead><tr><th>Rasse</th><th>Kategorie</th><th>Stockmaß (cm &amp; Hands)</th><th>Gewicht</th><th>Herkunft</th></tr></thead><tbody>${allSorted.map((b) =>
+      `<tr><td class="breed"><a href="${breedUrlDe(b)}">${esc(n(b))}</a></td><td>${esc(GROUP_DE[b.group].name)}</td><td>${esc(fmtDe.height(b))}</td><td>${esc(fmtDe.weight(b))}</td><td>${esc(BREED_META_DE[b.id].origin)}</td></tr>`
+    ).join("")}</tbody></table></div>`;
+
+    const homeFaq = faqBlock([
+      ["Wie wird das Stockmaß eines Pferdes gemessen?", "Das Stockmaß wird senkrecht vom ebenen Boden bis zum höchsten Punkt des Widerrists gemessen – dem knöchernen Übergang vom Hals zum Rücken über den Schulterblättern. Da Kopf und Hals beweglich sind, bildet der Widerrist den festen Referenzpunkt. Alle Darstellungen auf dieser Website skalieren die Pferde nach ihrem Widerristmaß."],
+      ["Was bedeutet die englische Größenangabe in Hands (hh)?", "Ein Hand entspricht genau 4 Zoll (10,16 cm). Die Ziffer nach dem Punkt zählt ganze Zoll von 0 bis 3 (keine Zehntel): 15.2 hh bedeutet 15 Hands und 2 Zoll = 62 Zoll = 157 cm; 16.0 hh entspricht 64 Zoll = 163 cm."],
+      ["Ab wann gilt ein Pferd als Großpferd statt als Pony?", "Im internationalen Turniersport (FEI/FN) liegt die Grenze bei 148 cm Stockmaß ohne Hufeisen (149 cm mit Eisen). Züchterisch gelten robuste Rassen wie Islandpferd, Fjordpferd und Haflinger trotz Maßen unter 148 cm jedoch immer als Pferde, und das winzige Falabella (63–86 cm) zählt als Miniaturpferd."],
+      ["Welche sind die größten und kleinsten Pferderassen hier?", `Unter den ${N} Rassen auf dieser Website sind Clydesdale (167–183 cm), Shire Horse (163–178+ cm) und Percheron (bis 185 cm) mit Gewichten bis über 1.000 kg die größten. Die kleinste Rasse ist das argentinische Falabella mit 63–86 cm Stockmaß und 70–80 kg, gefolgt vom American Miniature Horse und dem Shetlandpony (bis 107 cm).`],
+      ["Woher stammen die Größen- und Gewichtsangaben?", "Jedes Rasseporträt nennt seine eigenen Quellen. Ein Teil der Werte stammt von Zuchtverbänden, Universitäten und aus Futtermittel-Tabellen. Bei vielen selteneren Rassen stützen wir uns auf Wikipedia in mehreren Sprachen und auf Erhaltungsorganisationen. Wo wir kein verlässliches Gewicht gefunden haben, sagen wir das, statt zu schätzen."],
+    ], "Häufige Fragen zur Pferdegröße");
+
+    const body = `<section class="panel" aria-label="Ausgewählte Rassen und Einstellungen">
+  <div class="add-row">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+      <input id="quick-search" type="search" role="combobox" placeholder="Pferderasse hinzufügen… (z. B. Haflinger, Hannoveraner, Isländer)" aria-label="Pferderasse hinzufügen" autocomplete="off" aria-autocomplete="list" aria-controls="quick-results" aria-expanded="false" />
+      <ul id="quick-results" class="quick-results" role="listbox" hidden></ul>
+    </div>
+    <div class="presets" id="presets" aria-label="Beispielvergleiche"></div>
+  </div>
+  <ul id="chips" class="chips" aria-label="Ausgewählte Rassen"></ul>
+  <div class="controls">
+    <div class="control">
+      <span class="control-label">Einheiten</span>
+      <div class="seg" id="units" role="group" aria-label="Einheiten">
+        <button type="button" data-v="metric" aria-pressed="true">cm · hh · kg</button>
+        <button type="button" data-v="imperial" aria-pressed="false">hh · in · lb</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="control-label">Darstellung</span>
+      <div class="seg" id="size-mode" role="group" aria-label="Größenwert im Bereich">
+        <button type="button" data-v="min" aria-pressed="false">Min.</button>
+        <button type="button" data-v="avg" aria-pressed="true">Typisch</button>
+        <button type="button" data-v="max" aria-pressed="false">Max.</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="control-label">Mensch zum Vergleich</span>
+      <div class="human-ctl">
+        <label class="switch"><input type="checkbox" id="human-on" checked aria-label="Mensch als Maßstab einblenden" /><span></span></label>
+        <input type="range" id="human-h" min="90" max="210" step="1" value="175" aria-label="Körpergröße Mensch" />
+        <output id="human-h-out">175 cm</output>
+      </div>
+      <div class="human-presets" id="human-presets" aria-label="Körpergrößen-Vorlagen">
+        <button type="button" data-h="175" aria-pressed="true">Erwachsener (175 cm)</button>
+        <button type="button" data-h="130" aria-pressed="false">Kind (130 cm)</button>
+        <button type="button" data-h="190" aria-pressed="false">Groß (190 cm)</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="control-label">Widerrist &amp; Spanne</span>
+      <label class="switch"><input type="checkbox" id="ranges-on" aria-label="Widerristlinie und Größenspanne anzeigen" /><span></span></label>
+    </div>
+  </div>
+</section>
+
+<section class="stage-card" aria-label="Größenvergleich">
+  <div class="stage-actions">
+    <span class="stage-kicker">Klicke auf einen Rassenamen, um das Rasseporträt zu öffnen</span>
+    <button type="button" id="dl-png" class="btn-ghost">⤓ Grafik speichern (PNG)</button>
+  </div>
+  <div id="stage" class="stage">${defaultScene}</div>
+  <p class="stage-note">Alle Pferde sind maßstabsgetreu nach ihrem Stockmaß am Widerrist skaliert. Hals und Kopf ragen – wie beim echten Pferd – über diese Linie hinaus.</p>
+</section>
+
+<section id="insight" class="insight" aria-live="polite"></section>
+
+<section class="data-grid" aria-label="Größen- und Gewichtsspannen">
+  <div class="card"><h2>Stockmaß (Widerristhöhe)</h2><div id="height-bars" class="bars"></div></div>
+  <div class="card"><h2>Gewicht ausgewachsen</h2><div id="weight-bars" class="bars"></div></div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Ausgewählte Rassen im Direktvergleich</h2><a class="btn-ghost" href="/de/rassen/">Alle ${N} Rasseporträts →</a></div>
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Rasse</th><th>Kategorie</th><th>Stockmaß</th><th>Gewicht</th><th>Herkunft</th></tr></thead><tbody id="selected-tbody"></tbody></table></div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Rassebibliothek (${N} Rassen)</h2><span class="muted small">Klick zum Hinzufügen/Entfernen, oder <em>i</em> für das vollständige Rasseporträt</span></div>
+  <div class="lib-filters">
+    <input type="search" id="lib-search" placeholder="Nach Rasse, Zweitname oder Herkunft filtern…" aria-label="Rassen filtern" autocomplete="off" />
+    <select id="lib-group" aria-label="Nach Kategorie filtern">
+      <option value="">Alle Kategorien (${N})</option>
+      ${GROUP_ORDER.map((g) => `<option value="${esc(g)}">${esc(GROUP_DE[g].name)} (${BREEDS.filter((b) => b.group === g).length})</option>`).join("")}
+    </select>
+  </div>
+  <div id="lib-list" class="lib-list"></div>
+</section>
+
+<section class="card">
+  <h2>Alle ${N} Pferderassen: Stockmaß und Gewicht</h2>
+  <p class="muted small" style="margin:0 0 10px;">Sortiert vom kleinsten typischen Stockmaß bis zum größten.</p>
+  ${fullTable}
+</section>
+
+<section>
+  <h2 class="sec-h">Fellfarben der Pferde</h2>
+  <p class="lede" style="margin-bottom:14px;">Dasselbe Referenzpferd in ${COLOURS.length} Fellfarben gezeichnet – vom Braunen, Fuchs und Rappen bis zum Falben und Tigerschecken.</p>
+  ${colourGridDe()}
+</section>
+
+${homeFaq.html}`;
+
+    emitDe(
+      "de/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/",
+        title: `Pferderassen-Größenvergleich: ${N} Rassen maßstabsgetreu | Pferderassen-Atlas`,
+        description: `Vergleiche ${N} Pferde- und Ponyrassen maßstabsgetreu nebeneinander neben einem Erwachsenen oder Kind. Mit Stockmaß in cm und Hands, Gewicht und Fellfarben.`,
+        hero,
+        body,
+        ld: [homeFaq.ld],
+        scripts: ["/js/breeds.js", "/js/i18n-de.js", "/js/horse-images.js", "/js/app.js"],
+      })
+    );
+  }
+
+  // ======================================================================
+  // 2. German Breeds Directory (/de/rassen/)
+  // ======================================================================
+  {
+    const url = "/de/rassen/";
+    const cr = crumbs([["/de/", "Start"], [url, "Rassen"]]);
+    const lineupIds = ["clydesdale", "hanoverian", "friesian", "arabian", "icelandic", "falabella"];
+    const lineupScene = renderSceneSvg(
+      lineupIds.map((id, i) => ({
+        b: BY_ID[id],
+        hCm: BY_ID[id].draw,
+        label: n(BY_ID[id]),
+        sub: `${BY_ID[id].draw} cm · ${fmt.hands(BY_ID[id].draw)} hh`,
+        color: COLORS[i],
+      })),
+      { human: 175, lang: "de", title: "Sechs Pferderassen vom größten Kaltblut bis zum Falabella maßstabsgetreu neben einem 175 cm großen Menschen" }
+    );
+    const letters = [...new Set(byNameDe.map((b) => n(b)[0].toUpperCase()))];
+
+    const body = `${cr.html}
+<header class="page-head">
+  <h1>Alle ${N} Pferderassen nach Größe</h1>
+  <p class="lede">Jede Pferde- und Ponyrasse auf dieser Website mit Stockmaß am Widerrist, Gewicht, Foto und ausführlichem Rasseporträt.</p>
+</header>
+<section class="card">
+  ${lineupScene}
+  <p class="scene-note">Querschnitt vom großen Kaltblut bis zum Miniaturpferd Falabella, maßstabsgetreu neben einem 175 cm großen Erwachsenen.</p>
+  <div class="cta-row"><a class="btn" href="/de/#b=${lineupIds.join(",")}">Diese Auswahl im Vergleichstool öffnen →</a></div>
+</section>
+<section class="card">
+  <h2>Nach Kategorie</h2>
+  <div class="pill-row">${GROUP_ORDER.map((g) => `<a class="pill-link" href="#group-${GROUP_DE[g].slug}">${esc(GROUP_DE[g].name)} <span>${BREEDS.filter((b) => b.group === g).length}</span></a>`).join("")}</div>
+  <h2>Nach Fellfarbe</h2>
+  <div class="pill-row">${COLOURS.map((c) => `<a class="pill-link" href="${deColourUrl(c)}">${esc(COLOURS_DE[c.id].name)}</a>`).join("")}</div>
+</section>
+${GROUP_ORDER.map((g) => {
+  const gd = GROUP_DE[g];
+  const bs = [...BREEDS].filter((b) => b.group === g).sort((a, b) => b.draw - a.draw);
+  return `<section id="group-${gd.slug}" class="az-sec">
+  <h2 class="sec-h">${esc(gd.name)} (${bs.length})</h2>
+  <p class="muted" style="margin:-6px 0 12px;max-width:74ch;">${esc(gd.blurb)}</p>
+  ${breedGridDe(bs)}
+</section>`;
+}).join("\n")}
+<h2 class="sec-h">Alle Rassen A–Z</h2>
+<nav class="az" aria-label="Zum Anfangsbuchstaben springen">${letters.map((l) => `<a href="#az-${l}">${l}</a>`).join("")}</nav>
+${letters.map((l) => `<section id="az-${l}" class="az-sec"><h3 class="sec-h" style="font-size:18px;margin:18px 0 8px;">${l}</h3>${breedGridDe(byNameDe.filter((b) => n(b)[0].toUpperCase() === l))}</section>`).join("\n")}`;
+
+    emitDe(
+      "de/rassen/index.html",
+      url,
+      pageDe({
+        url,
+        current: url,
+        title: `Alle ${N} Pferderassen nach Größe: Stockmaß & Gewicht A–Z | Pferderassen-Atlas`,
+        description: `Alle ${N} Pferde- und Ponyrassen A–Z und nach Kategorie: Stockmaß in cm und Hands, Gewicht, Fotos und maßstabsgetreue Größenvergleiche.`,
+        body,
+        ld: [
+          cr.ld,
+          {
+            "@type": "ItemList",
+            itemListElement: byHeightDesc.map((b, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + breedUrlDe(b), name: n(b) })),
+          },
+        ],
+      })
+    );
+  }
+
+  // ======================================================================
+  // 3. German Dedicated Breed Pages (/de/rassen/<slug>/)
+  // ======================================================================
+  for (const b of BREEDS) {
+    const url = breedUrlDe(b);
+    const ref = refHorseFor(b);
+    const meta = BREED_META_DE[b.id];
+    const gd = GROUP_DE[b.group];
+    const mdFile = path.join(ROOT, "content/de/breeds", `${b.id}.md`);
+    if (!fs.existsSync(mdFile)) throw new Error(`Missing German breed guide: content/de/breeds/${b.id}.md`);
+    const handWritten = rewriteLinksDe(markdown(fs.readFileSync(mdFile, "utf8")));
+
+    const cr = crumbs([
+      ["/de/", "Start"],
+      ["/de/rassen/", "Rassen"],
+      [`/de/rassen/#group-${gd.slug}`, gd.name],
+      [url, n(b)],
+    ]);
+
+    const og = breedOgDe(b, ref);
+    const sceneHtml = renderSceneSvg(
+      [
+        { b, hCm: b.draw, label: n(b), sub: `${b.draw} cm · ${fmt.hands(b.draw)} hh${wTag(b)}`, color: "#a7421d" },
+        { b: ref, hCm: ref.draw, label: `${n(ref)} (Vergleich)`, sub: `${ref.draw} cm · ${fmt.hands(ref.draw)} hh`, color: "#8c857a" },
+      ],
+      { human: 175, lang: "de", title: `${n(b)} maßstabsgetreu neben einem 175 cm großen Menschen und ${name.einem(ref)}` }
+    );
+
+    const hp = horseOrPonyDe(b);
+    const hRank = byHeightDesc.indexOf(b) + 1;
+    const wRank = byWeightDesc.indexOf(b) + 1;
+    const tallerThan = BREEDS.filter((x) => x !== b && x.draw < b.draw).length;
+    const heavierThan = BREEDS.filter((x) => x !== b && x.weight && b.weight && x.wAvg < b.wAvg).length;
+
+    const introParts = [
+      `${cap(name.der(b))} ist ein ${lcFirst(meta.build)} ${meta.aus} und zählt auf dieser Website zu ${gd.dat}.`,
+      `Ausgewachsene Pferde erreichen ein Stockmaß von ${fmtDe.height(b)} am Widerrist${b.weight ? ` und wiegen typischerweise ${fmtDe.weight(b)}` : ""}.`,
+      hRank === 1
+        ? `Nach dem typischen Stockmaß (${b.draw} cm) ist ${pron(b)} damit die größte der ${N} Rassen auf dieser Website.`
+        : hRank === N
+          ? `Nach dem typischen Stockmaß (${b.draw} cm) ist ${pron(b)} damit die kleinste der ${N} Rassen auf dieser Website.`
+          : `Unter den ${N} hier porträtierten Rassen ist ${pron(b)} damit größer als ${Math.round((tallerThan / (N - 1)) * 100)} %${wRank === 1 ? " und nach Durchschnittsgewicht die schwerste von allen" : b.weight ? ` und schwerer als ${Math.round((heavierThan / (byWeightDesc.length - 1)) * 100)} % der Rassen mit belegtem Gewicht (Platz ${wRank})` : ""}.`,
+    ];
+
+    const shape = shapeOf(b);
+    const pollCm = Math.round(shape.maxY * b.draw);
+    const mult = round(b.wAvg / 75, 1);
+    const humanParts = [
+      `Neben einem 175 cm großen Erwachsenen erreicht ${name.ein(b)} mit einem typischen Stockmaß von ${b.draw} cm (${fmt.hands(b.draw)} Hands) rund ${Math.round((b.draw / 175) * 100)} % der Körpergröße des Menschen – der Widerrist liegt damit ${bodyLandmarkDe(b.draw, 175)}.`,
+      `Da Hals, Genick und Ohren beim stehenden Pferd deutlich über die Schulter hinausragen, liegt der höchste Punkt des Kopfes bei rund ${pollCm} cm, wodurch das Pferd in natura spürbar größer wirkt als der reine Widerristwert.`,
+      `Neben einem 130 cm großen Kind liegt der Widerrist ${bodyLandmarkDe(b.draw, 130)}.`,
+      !b.weight ? "" : `Beim Gewicht bringt ${name.ein(b)} (im Schnitt rund ${Math.round(b.wAvg).toLocaleString("de-DE")} kg) ${mult < 1.3 ? "etwa genauso viel" : `rund das ${numDe(mult)}-Fache`} eines 75 kg schweren Menschen auf die Waage.`,
+    ];
+
+    const directColours = COLOURS.filter((c) => breedsIn(c, [b]).length);
+    const matchedColours = COLOURS.filter((c) => breedsIn(c, [b]).length || mayAlso(c, [b]).length);
+    const colourCardsMini = (directColours.length ? directColours : matchedColours).length
+      ? `<div class="colour-mini-list">${(directColours.length ? directColours : matchedColours)
+          .map((c) => `<a class="colour-mini" href="${deColourUrl(c)}"><img src="/img/colours/web/${c.id}.webp" alt="" loading="lazy"><span>${esc(COLOURS_DE[c.id].name)}</span></a>`)
+          .join("")}</div>`
+      : "";
+
+    const bPairs = PAIRS_BY_BREED[b.id] || [];
+    const similar = nearest(b, 6);
+    const sameGroup = BREEDS.filter((x) => x.group === b.group && x !== b).sort((x, y) => distance(b, x) - distance(b, y));
+
+    const facts = [
+      ["Stockmaß (cm)", `${esc(fmtDe.heightCmOnly(b))}<span class="fact-sub">Typisch gezeichnet: ${b.draw} cm</span>`],
+      ["Maß in Hands", `${esc(fmt.heightHands(b))}<span class="fact-sub">${esc(fmt.heightImperial(b))}</span>`],
+      ["Gewicht", `${esc(fmtDe.weight(b))}${b.weight ? `<span class="fact-sub">${fmt.weightLb(b, "de-DE")}</span>` : ""}`],
+      ["Kategorie", `<a href="/de/rassen/#group-${gd.slug}">${esc(gd.name)}</a>`],
+      ["Einstufung", esc(hp.short)],
+      ["Herkunft", esc(meta.origin)],
+      ["Größen-Rang", `${hRank}. von ${N}<span class="fact-sub">nach Stockmaß</span>`],
+    ];
+
+    const specsTable = `<div class="table-scroll"><table class="data-table"><thead><tr><th>Maß</th><th>${esc(n(b))}</th><th>Hinweise</th></tr></thead><tbody>
+      <tr><td>Stockmaß in Zentimetern</td><td><strong>${esc(fmtDe.heightCmOnly(b))}</strong></td><td>${esc(meta.heightNote || "Typischer Bereich ausgewachsener Pferde am Widerrist")}</td></tr>
+      <tr><td>Größe in Hands (hh)</td><td><strong>${esc(fmt.heightHands(b))}</strong></td><td>1 Hand = 4 Zoll (10,16 cm); Skizze gezeichnet bei ${b.draw} cm (${fmt.hands(b.draw)} hh)</td></tr>
+      <tr><td>Gewicht ausgewachsen</td><td><strong>${esc(fmtDe.weight(b))}</strong></td><td>${esc(meta.weightNote || (b.weight ? "Typisches Gewicht ausgewachsener Tiere" : "Ohne verlässliche Quelle nennen wir keinen Wert"))}</td></tr>
+      <tr><td>Herkunft</td><td>${esc(meta.origin)}</td><td>Kategorie: ${esc(gd.name)}</td></tr>
+    </tbody></table></div>`;
+
+    const faq = faqBlock([
+      [`Wie groß wird ${name.ein(b)} (Stockmaß)?`, `Ausgewachsen erreicht ${name.ein(b)} ein Stockmaß von ${fmtDe.height(b)} am Widerrist.${meta.heightNote ? ` ${meta.heightNote}` : ""} In unserer Maßstabsgrafik ist die Rasse mit repräsentativen ${b.draw} cm (${fmt.hands(b.draw)} Hands) dargestellt.`],
+      [`Wie schwer wird ${name.ein(b)}?`, !b.weight ? `Für ${name.den(b)} haben wir keine Gewichtsangabe gefunden, die sich auf eine verlässliche Quelle zurückführen lässt. Deshalb nennen wir keine. Das Stockmaß beträgt ${fmtDe.height(b)}.` : `Das typische Gewicht ausgewachsener Tiere liegt bei ${fmtDe.weight(b)}.${meta.weightNote ? ` ${meta.weightNote}` : ""} Das entspricht rund dem ${numDe(mult)}-Fachen eines 75 kg schweren Menschen.`],
+      [`Zählt ${name.der(b)} als Pferd oder als Pony?`, hp.detail],
+      [`Welche Fellfarben gibt es bei ${name.dem(b)}?`, `${meta.colours}.`],
+      [`Woher stammt ${name.der(b)}?`, `${cap(name.der(b))} stammt ${meta.aus} und wird heute vor allem für ${meta.uses} eingesetzt.`],
+    ], `${n(b)}: häufige Fragen`);
+
+    const photoHtml = b.photo
+      ? `<figure class="breed-photo">
+      <img src="${b.photo.src}" width="${b.photo.width}" height="${b.photo.height}" alt="${esc(`${n(b)} — ${meta.build}`)}" loading="eager" decoding="async">
+      <figcaption>${photoCreditDe(b.photo)}</figcaption>
+    </figure>`
+      : "";
+
+    const allDeAliases = [...aliasesDe(b), ...(n(b) !== b.name ? [`engl. ${b.name}`] : [])];
+
+    const body = `${cr.html}
+<header class="page-head">
+  <h1>${esc(n(b))}: Stockmaß &amp; Größe im Vergleich zum Menschen</h1>
+  <p class="lede">${esc(n(b))}: ${esc(lcFirst(meta.build))} ${esc(meta.aus)}.${allDeAliases.length ? ` Auch bekannt als ${esc(listDe(allDeAliases))}.` : ""} Stockmaß in cm und Hands, Gewicht, Fellfarben und Geschichte – maßstabsgetreu gezeichnet.</p>
+</header>
+
+<section class="card">
+  ${sceneHtml}
+  <p class="scene-note">Maßstabsgetreu bei typischen ${b.draw} cm (${fmt.hands(b.draw)} Hands) am Widerrist, neben einem 175 cm großen Menschen und ${name.einem(ref)} (${ref.draw} cm) als Referenz.</p>
+  <div class="cta-row">
+    <a class="btn" href="/de/#b=${b.id},${ref.id}">${esc(n(b))} mit anderen Rassen vergleichen →</a>
+    <a class="btn-ghost" href="${og}" download>Grafik herunterladen (PNG)</a>
+  </div>
+</section>
+
+<section class="facts">${facts.map(([k, v]) => `<div class="fact"><span class="fact-k">${esc(k)}</span><span class="fact-v">${v}</span></div>`).join("")}</section>
+
+<nav class="page-toc" aria-label="Auf dieser Seite">
+  <a href="#groesse">Stockmaß &amp; Daten</a>
+  <a href="#mensch">vs. Mensch</a>
+  <a href="#fellfarben">Fellfarben</a>
+  <a href="#portraet">Porträt &amp; Geschichte</a>
+  <a href="#quellen">Quellen</a>
+  <a href="#aehnliche">Ähnliche Rassen</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<div class="cols">
+<article class="prose">
+  ${photoHtml}
+  <h2 id="groesse">Wie groß ist ${esc(name.ein(b))}?</h2>
+  <p>${esc(introParts.join(" "))}</p>
+  ${specsTable}
+  ${bPairs.length ? `<p class="inline-links">Direktvergleiche: ${bPairs.slice(0, 4).map((p) => `<a href="${deCompareUrl(p)}">${esc(n(p.a))} vs. ${esc(n(p.b))}</a>`).join(" · ")}</p>` : ""}
+
+  <h2 id="mensch">${esc(n(b))} im Vergleich zum Menschen</h2>
+  <p>${esc(humanParts.filter(Boolean).join(" "))}</p>
+  <p class="inline-links">Ratgeber: <a href="/de/ratgeber/unterschied-pferd-und-pony/">Unterschied Pferd &amp; Pony (148-cm-Regel)</a> · <a href="/de/ratgeber/stockmass-hand-in-cm-tabelle/">Hands in cm umrechnen</a></p>
+
+  <h2 id="fellfarben">Fellfarben bei ${esc(name.dem(b))}</h2>
+  <p>${esc(meta.colours)}. ${directColours.length ? "In diesen Farbporträts siehst du die Merkmale im Detail:" : matchedColours.length ? "Da in dieser Rasse fast alle Farben vorkommen, sind unter anderem folgende Fellfarben möglich:" : ""}</p>
+  ${colourCardsMini}
+  <p class="inline-links"><a href="/de/fellfarben/">Alle ${COLOURS.length} Pferde-Fellfarben im direkten Bildvergleich →</a></p>
+
+  <h2 id="portraet">Über ${esc(name.den(b))}</h2>
+  ${handWritten}
+
+  <h2 id="quellen">Quellen</h2>
+  <ul class="src-note">${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join("")}</ul>
+
+  ${shareChartCard(og, `${n(b)} Größenvergleich maßstabsgetreu neben ${name.einem(ref)}`, "de")}
+</article>
+
+<aside class="side">
+  <div class="card">
+    <h2>${esc(n(b))} auf einen Blick</h2>
+    <ul class="trait-list">
+      <li><span class="tr-k">Kategorie</span><span class="tr-v">${esc(gd.name)}</span></li>
+      <li><span class="tr-k">Einstufung</span><span class="tr-v">${esc(hp.short)}</span></li>
+      <li><span class="tr-k">Typ</span><span class="tr-v">${esc(meta.build)}</span></li>
+      <li><span class="tr-k">Stockmaß</span><span class="tr-v">${esc(fmtDe.heightCmOnly(b))} (${fmt.hands(b.draw)} hh)</span></li>
+      <li><span class="tr-k">Gewicht</span><span class="tr-v">${esc(fmtDe.weight(b))}</span></li>
+      <li><span class="tr-k">Behang</span><span class="tr-v">${esc(meta.feathering)}</span></li>
+      <li><span class="tr-k">Einsatz</span><span class="tr-v">${esc(meta.uses)}</span></li>
+    </ul>
+  </div>
+
+  ${bPairs.length ? `<div class="card">
+    <h2>${esc(n(b))}-Vergleiche</h2>
+    <ul class="link-list">
+      ${bPairs.slice(0, 7).map((p) => `<li><a href="${deCompareUrl(p)}">${esc(n(p.a))} vs. ${esc(n(p.b))}</a></li>`).join("")}
+    </ul>
+    <p><a href="/de/vergleich/">Alle Rassevergleiche →</a></p>
+  </div>` : ""}
+
+  <div class="card">
+    <h2>Weitere ${esc(gd.name)}</h2>
+    <ul class="link-list">
+      ${sameGroup.slice(0, 12).map((x) => `<li><a href="${breedUrlDe(x)}">${esc(n(x))}</a><span class="meta">${esc(fmtDe.heightCmOnly(x))}</span></li>`).join("")}
+    </ul>
+    <p><a href="/de/rassen/#group-${gd.slug}">Alle ${esc(gd.name)} →</a></p>
+  </div>
+</aside>
+</div>
+
+<section id="aehnliche">
+  <h2 class="sec-h">Ähnlich große Pferderassen</h2>
+  ${breedGridDe(similar)}
+  <p><a href="/de/#b=${[b.id, ...similar.map((x) => x.id)].join(",")}">Alle ${similar.length + 1} Rassen nebeneinander im Vergleichstool ansehen →</a></p>
+</section>
+
+<div id="faq">${faq.html}</div>
+
+<aside class="disclaimer" role="note">Stockmaße und Gewichte sind Zuchtbuch- oder typische Richtwerte für ausgewachsene Pferde; einzelne Tiere sowie Sport- und Arbeitslinien können abweichen. <a href="/de/impressum/">Impressum &amp; Haftungshinweis</a>.</aside>`;
+
+    emitDe(
+      `de/rassen/${BREED_SLUG_DE[b.id]}/index.html`,
+      url,
+      pageDe({
+        url,
+        current: "/de/rassen/",
+        title: `${n(b)} Größe, Stockmaß & Gewicht: Vergleich zum Menschen | Pferderassen-Atlas`,
+        description: `Wie groß ist ${name.ein(b)}? Stockmaß ${fmtDe.height(b)}${b.weight ? `, Gewicht ${fmtDe.weight(b)}` : ""}. Maßstabsgetreu neben einem Menschen mit Fellfarben, Geschichte und Quellen.`,
+        body,
+        ld: [cr.ld, faq.ld, photoLdDe(b)].filter(Boolean),
+        ogImage: og,
+        ogAlt: `${n(b)} maßstabsgetreu neben ${name.einem(ref)}`,
+      })
+    );
+  }
+
+  // ======================================================================
+  // 4. German Head-to-Head Comparisons (/de/vergleich/ & /de/vergleich/<a-vs-b>/)
+  // ======================================================================
+  for (const p of PAIRS) {
+    const { a: A, b: B, curated } = p;
+    const url = deCompareUrl(p);
+    const cr = crumbs([["/de/", "Start"], ["/de/vergleich/", "Vergleiche"], [url, `${n(A)} vs. ${n(B)}`]]);
+    const og = curated ? compareOgDe(A, B, url) : "/img/og-image-de.png";
+
+    const [tall, short] = A.draw >= B.draw ? [A, B] : [B, A];
+    const diffCm = Math.abs(A.draw - B.draw);
+    const [heavy, light] = A.wAvg >= B.wAvg ? [A, B] : [B, A];
+    const bothW = A.weight && B.weight;
+    const wRatio = heavy.wAvg / light.wAvg;
+
+    const sentences = [];
+    if (diffCm <= 2) {
+      sentences.push(`${cap(name.der(A))} und ${name.der(B)} liegen im typischen Stockmaß nahezu gleichauf: ${n(A)} wird hier bei ${A.draw} cm (${fmt.hands(A.draw)} hh) dargestellt, ${n(B)} bei ${B.draw} cm (${fmt.hands(B.draw)} hh).`);
+    } else {
+      sentences.push(`${cap(name.der(tall))} ist die größere Rasse am Widerrist: Mit typischen ${tall.draw} cm (${fmt.hands(tall.draw)} hh) überragt ${pron(tall)} ${name.den(short)} (${short.draw} cm / ${fmt.hands(short.draw)} hh) um rund ${diffCm} cm${tall.draw / short.draw >= 1.25 ? ` – also etwa das ${numDe(round(tall.draw / short.draw, 1))}-Fache der Widerristhöhe` : ""}.`);
+    }
+    if (!bothW) {
+      sentences.push(`Für ${listDe([A, B].filter((x) => !x.weight).map((x) => name.den(x)))} liegt uns kein verlässliches Gewicht vor, deshalb vergleichen wir hier nur die Größe.`);
+    } else if (wRatio < 1.08) {
+      sentences.push(`Auch beim Körpergewicht liegen beide dicht beieinander (${n(A)}: ${fmtDe.weight(A)}, ${n(B)}: ${fmtDe.weight(B)}).`);
+    } else {
+      sentences.push(`Beim Gewicht ist ${name.der(heavy)} ${wRatio >= 1.95 ? `rund ${numDe(round(wRatio, 1))}-mal so schwer` : `rund ${Math.round((wRatio - 1) * 100)} % schwerer`}: ${fmtDe.weight(heavy)} gegenüber ${fmtDe.weight(light)} bei ${name.dem(light)}.`);
+    }
+    if (A.group === B.group) {
+      sentences.push(`Beide Rassen gehören zu ${GROUP_DE[A.group].dat} (${n(A)}: ${BREED_META_DE[A.id].origin}; ${n(B)}: ${BREED_META_DE[B.id].origin}).`);
+    } else {
+      sentences.push(`${cap(name.der(A))} zählt zu ${GROUP_DE[A.group].dat} (${BREED_META_DE[A.id].origin}), während ${name.der(B)} zu ${GROUP_DE[B.group].dat} (${BREED_META_DE[B.id].origin}) gehört.`);
+    }
+
+    const pairKey = [A.id, B.id].sort().join("|");
+    const extraNote = PAIR_NOTES[pairKey] ? PAIR_NOTES[pairKey].de : "";
+
+    const sceneHtml = renderSceneSvg(
+      [
+        { b: A, hCm: A.draw, label: n(A), sub: `${A.draw} cm · ${fmt.hands(A.draw)} hh${wTag(A)}`, color: COLORS[0] },
+        { b: B, hCm: B.draw, label: n(B), sub: `${B.draw} cm · ${fmt.hands(B.draw)} hh${wTag(B)}`, color: COLORS[1] },
+      ],
+      { human: 175, lang: "de", title: `${n(A)} und ${n(B)} maßstabsgetreu neben einem 175 cm großen Menschen` }
+    );
+
+    const photosHtml =
+      A.photo && B.photo
+        ? `<div class="cmp-photos">
+        ${[A, B].map((x) => `<figure><a href="${breedUrlDe(x)}"><img src="${x.photo.src}" width="${x.photo.width}" height="${x.photo.height}" alt="${esc(n(x))}" loading="lazy" decoding="async"></a><span class="cmp-name"><a href="${breedUrlDe(x)}">${esc(n(x))}</a></span><figcaption>${photoCreditDe(x.photo)}</figcaption></figure>`).join("")}
+      </div>`
+        : "";
+
+    const row = (k, va, vb) => `<tr><td>${k}</td><td>${va}</td><td>${vb}</td></tr>`;
+    const table = `<div class="table-scroll"><table class="data-table cmp-table"><thead><tr><th>Merkmal</th><th><a href="${breedUrlDe(A)}">${esc(n(A))}</a></th><th><a href="${breedUrlDe(B)}">${esc(n(B))}</a></th></tr></thead><tbody>
+      ${row("Stockmaß (cm)", esc(fmtDe.heightCmOnly(A)), esc(fmtDe.heightCmOnly(B)))}
+      ${row("Größe in Hands", esc(fmt.heightHands(A)), esc(fmt.heightHands(B)))}
+      ${row("Typischer Richtwert", `${A.draw} cm (${fmt.hands(A.draw)} hh)`, `${B.draw} cm (${fmt.hands(B.draw)} hh)`)}
+      ${row("Gewicht", esc(fmtDe.weight(A)), esc(fmtDe.weight(B)))}
+      ${row("Kategorie", esc(GROUP_DE[A.group].name), esc(GROUP_DE[B.group].name))}
+      ${row("Einstufung", esc(horseOrPonyDe(A).short), esc(horseOrPonyDe(B).short))}
+      ${row("Herkunft", esc(BREED_META_DE[A.id].origin), esc(BREED_META_DE[B.id].origin))}
+      ${row("Fellfarben", esc(BREED_META_DE[A.id].colours), esc(BREED_META_DE[B.id].colours))}
+      ${row("Behang", esc(BREED_META_DE[A.id].feathering), esc(BREED_META_DE[B.id].feathering))}
+      ${row("Einsatz", esc(BREED_META_DE[A.id].uses), esc(BREED_META_DE[B.id].uses))}
+    </tbody></table></div>`;
+
+    const faq = faqBlock([
+      [`Welche Rasse ist größer: ${n(A)} oder ${n(B)}?`, sentences[0]],
+      ...(!bothW ? [] : [[`Wie unterscheiden sich ${n(A)} und ${n(B)} beim Gewicht?`, `${cap(name.ein(A))} wiegt ausgewachsen ${fmtDe.weight(A)}, während ${name.ein(B)} ${fmtDe.weight(B)} auf die Waage bringt.`]]),
+    ], `${n(A)} vs. ${n(B)}: kurze Antworten`);
+
+    const moreFor = (x) => (PAIRS_BY_BREED[x.id] || []).filter((q) => q !== p).slice(0, 6);
+    const moreCard = (x) =>
+      moreFor(x).length
+        ? `<div class="card"><h2>Weitere Vergleiche mit ${esc(name.dem(x))}</h2><ul class="link-list">${moreFor(x).map((q) => `<li><a href="${deCompareUrl(q)}">${esc(n(x))} vs. ${esc(n(other(q, x)))}</a></li>`).join("")}</ul></div>`
+        : "";
+
+    const body = `${cr.html}
+<header class="page-head">
+  <h1>${esc(n(A))} vs. ${esc(n(B))}: Größenvergleich</h1>
+  <p class="lede">${esc(n(tall))} oder ${esc(n(short))}? Stockmaß am Widerrist, Gewicht, Fellfarben und beide Rassen maßstabsgetreu neben einem 175 cm großen Menschen.</p>
+</header>
+<section class="card">
+  ${sceneHtml}
+  <p class="scene-note">Beide Rassen im selben Maßstab bei typischem Stockmaß neben einem 175 cm großen Erwachsenen.</p>
+  <div class="cta-row">
+    <a class="btn" href="/de/#b=${A.id},${B.id}">Im interaktiven Vergleichstool öffnen →</a>
+    ${curated ? `<a class="btn-ghost" href="${og}" download>Grafik herunterladen (PNG)</a>` : ""}
+  </div>
+</section>
+<div class="cols">
+  <article class="prose">
+    ${photosHtml}
+    <h2>Größe und Körperbau im Vergleich</h2>
+    ${sentences.map((s) => `<p>${esc(s)}</p>`).join("")}
+    ${extraNote ? `<aside class="note"><strong>Woran man sie unterscheidet:</strong> ${esc(extraNote)}</aside>` : ""}
+    <h2>Alle Daten nebeneinander</h2>
+    ${table}
+    ${curated ? shareChartCard(og, `${n(A)} vs. ${n(B)} Größenvergleich maßstabsgetreu`, "de") : ""}
+  </article>
+  <aside class="side">
+    <div class="card"><h2>Rasseporträts</h2>${breedCardDe(A)}${breedCardDe(B)}</div>
+    ${moreCard(A)}${moreCard(B)}
+  </aside>
+</div>
+${faq.html}`;
+
+    emitDe(
+      `de/vergleich/${BREED_SLUG_DE[A.id]}-vs-${BREED_SLUG_DE[B.id]}/index.html`,
+      url,
+      pageDe({
+        url,
+        current: "/de/vergleich/",
+        title: `${n(A)} vs. ${n(B)}: Welche Rasse ist größer? (Maßstabsgrafik)`,
+        description: `${n(A)} vs. ${n(B)} im Direktvergleich: Stockmaß (${A.draw} cm vs. ${B.draw} cm), Gewicht, Fellfarben und Einsatz maßstabsgetreu neben einem Menschen.`,
+        body,
+        ld: [cr.ld, faq.ld, photoLdDe(A), photoLdDe(B)].filter(Boolean),
+        ogImage: og,
+        ogAlt: `${n(A)} und ${n(B)} maßstabsgetreu nebeneinander`,
+        noindex: !curated,
+      }),
+      { noindex: !curated }
+    );
+  }
+
+  // /de/vergleich/ index
+  {
+    const url = "/de/vergleich/";
+    const cr = crumbs([["/de/", "Start"], [url, "Vergleiche"]]);
+    const li = (p) => `<li><a href="${deCompareUrl(p)}">${esc(n(p.a))} vs. ${esc(n(p.b))}</a></li>`;
+    const autoPairs = PAIRS.filter((p) => !p.curated);
+    const body = `${cr.html}
+<header class="page-head">
+  <h1>Pferderassen im Direktvergleich</h1>
+  <p class="lede">${PAIRS.length} Gegenüberstellungen beliebter und leicht zu verwechselnder Pferderassen – jeweils maßstabsgetreu gezeichnet. Eigene Kombination gewünscht? <a href="/de/">Stelle bis zu 8 Rassen frei zusammen →</a></p>
+</header>
+<section class="card"><h2>Beliebte Vergleiche &amp; ähnliche Rassen</h2><ul class="link-cols">${PAIRS.filter((p) => p.curated).map(li).join("")}</ul></section>
+${autoPairs.length ? `<section class="card"><h2>Weitere Nachbarvergleiche nach Größe</h2><ul class="link-cols">${autoPairs.map(li).join("")}</ul></section>` : ""}`;
+
+    emitDe(
+      "de/vergleich/index.html",
+      url,
+      pageDe({
+        url,
+        current: url,
+        title: "Pferderassen-Vergleiche: Welche Rasse ist größer? | Pferderassen-Atlas",
+        description: `${PAIRS.length} Direktvergleiche bekannter Pferde- und Ponyrassen mit maßstabsgetreuer Grafik, Stockmaß, Gewicht und Fotos.`,
+        body,
+        ld: [cr.ld],
+      })
+    );
+  }
+
+  // ======================================================================
+  // 5. German Coat Colours (/de/fellfarben/ & /de/fellfarben/<slug>/)
+  // ======================================================================
+  {
+    const idxUrl = "/de/fellfarben/";
+    const crIdx = crumbs([["/de/", "Start"], [idxUrl, "Fellfarben"]]);
+    const idxFaq = faqBlock([
+      ["Welche Grundfarben gibt es beim Pferd?", "Genetisch basieren alle Pferdefarben auf nur zwei Grundfarben: Fuchs (ausschließlich rotes Pigment ohne schwarzes Haar) und Rappe (schwarzes Pigment), das durch das Agouti-Gen beim Braunen auf Mähne, Schweif, Ohrränder und Unterbeine beschränkt wird. Aufhellungsgene (Cream, Dun/Falbe), Scheckungs- und Stichelhaargene sowie das Schimmelgen erzeugen daraus alle weiteren Fellfarben."],
+      ["Was unterscheidet einen Schimmel von einem weißen Pferd oder Cremello?", "Ein Schimmel wird dunkel (z. B. als Rappe, Brauner oder Fuchs) mit dunkler Haut geboren und wird mit jedem Fellwechsel heller, bis das Fell im Alter weiß erscheint. Ein Cremello trägt dagegen zwei Kopien des Cream-Gens auf Fuchsbasis und wird bereits hell rahmfarben mit rosafarbener Haut und blauen Augen geboren."],
+      ["Wie unterscheidet man Brauner, Fuchs, Buckskin und Falbe?", "Entscheidend sind die Extremitäten (Beine, Mähne, Schweif) und der Rücken: Ein Brauner hat rotbraunes Fell und schwarze Beine/Langhaar; ein Fuchs hat keinerlei schwarzes Haar; ein Buckskin hat gold- bis sandfarbenes Fell mit schwarzen Beinen ohne Aalstrich; ein echter Falbe zeigt immer einen dunklen Aalstrich entlang der Wirbelsäule."],
+    ], "Häufige Fragen zu Fellfarben beim Pferd");
+
+    emitDe(
+      "de/fellfarben/index.html",
+      idxUrl,
+      pageDe({
+        url: idxUrl,
+        current: idxUrl,
+        title: `Fellfarben beim Pferd mit Bildern: ${COLOURS.length} Farben erklärt | Pferderassen-Atlas`,
+        description: `Alle wichtigen Pferde-Fellfarben am selben Pferd gezeichnet: Brauner, Fuchs, Rappe, Schimmel, Palomino, Buckskin, Falbe, Roan, Cremello, Schecke und Tigerschecke.`,
+        body: `${crIdx.html}
+<header class="page-head">
+  <h1>Fellfarben der Pferde</h1>
+  <p class="lede">Dasselbe Pferd in ${COLOURS.length} verschiedenen Jacken – damit allein Farbe und Abzeichen den Unterschied machen. Wähle eine Farbe aus, um Erkennungsmerkmale und typische Rassen zu sehen.</p>
+</header>
+${colourGridDe()}
+${idxFaq.html}`,
+        ld: [crIdx.ld, idxFaq.ld],
+      })
+    );
+
+    for (const c of COLOURS) {
+      const cd = COLOURS_DE[c.id];
+      const url = deColourUrl(c);
+      const cr = crumbs([["/de/", "Start"], ["/de/fellfarben/", "Fellfarben"], [url, cd.name]]);
+      const named = breedsIn(c, byNameDe);
+      const also = mayAlso(c, byNameDe);
+      const source = `https://de.wikipedia.org/wiki/${cd.wiki}`;
+      const faq = faqBlock([
+        [`Woran erkennt man die Fellfarbe ${cd.name}?`, `${cd.text} ${cd.tell}`],
+        [
+          `Bei welchen Pferderassen kommt ${cd.name} vor?`,
+          named.length
+            ? `Zu den Rassen auf dieser Website, bei denen ${cd.name} ausdrücklich zum Farbspektrum zählt, gehören ${listDe(named.slice(0, 8).map(n))}${named.length > 8 ? " und weitere" : ""}${also.length ? ` sowie farboffene Rassen wie ${listDe(also.map(n))}` : ""}.`
+            : `Unter den Rassen auf dieser Website tritt ${cd.name} vor allem bei Rassen auf, die nahezu alle Pferdefarben zulassen, darunter ${listDe(also.map(n))}.`,
+        ],
+      ], `${cd.name}: wichtige Fragen`);
+
+      emitDe(
+        `de/fellfarben/${cd.slug}/index.html`,
+        url,
+        pageDe({
+          url,
+          current: "/de/fellfarben/",
+          title: `${cd.name} beim Pferd: Fellfarbe, Merkmale & Rassen | Pferderassen-Atlas`,
+          description: `Was zeichnet die Pferdefarbe ${cd.name} aus? ${cd.text} Erkennungsmerkmale und Pferderassen in dieser Farbe.`,
+          body: `${cr.html}
+<header class="page-head">
+  <h1>${esc(cd.name)} (Pferdefarbe)</h1>
+  <p class="lede">${esc(cd.text)}</p>
+</header>
+<div class="cols">
+  <article class="prose">
+    <figure class="coat-stage"><img src="/img/colours/web/${c.id}.webp" alt="Pferd in der Fellfarbe ${esc(cd.name)} in Seitenansicht" loading="eager" decoding="async"></figure>
+    <h2>Erkennungsmerkmale &amp; Genetik</h2>
+    <p>${esc(cd.tell)}</p>
+    <h2>Quelle</h2>
+    <ul class="src-note"><li><a href="${esc(source)}" rel="noopener" target="_blank">Wikipedia: ${esc(cd.wiki.replace(/_/g, " "))}</a></li></ul>
+  </article>
+  <aside class="side">
+    <div class="card">
+      <h2>Kurzcheck: ${esc(cd.name)}</h2>
+      <p>${esc(cd.text)}</p>
+      <p class="muted small" style="margin-top:10px;">Alle ${COLOURS.length} Farbtafeln zeigen exakt denselben Pferdeumriss, damit Grundfarbe, Langhaar und Abzeichen direkt vergleichbar sind.</p>
+    </div>
+  </aside>
+</div>
+${named.length ? `<section><h2 class="sec-h">Pferderassen in der Farbe ${esc(cd.name)} (${named.length})</h2>${breedGridDe(named)}</section>` : ""}
+${also.length ? `<section><h2 class="sec-h">${named.length ? "Ebenfalls möglich bei" : "Möglich bei"}</h2><p class="muted" style="margin:-6px 0 12px;">Diese Rassen lassen nahezu alle Pferdefarben zu:</p>${breedGridDe(also)}</section>` : ""}
+${faq.html}
+<section><h2 class="sec-h">Weitere Fellfarben</h2>${colourGridDe(c.id)}</section>`,
+          ld: [cr.ld, faq.ld],
+        })
+      );
+    }
+  }
+
+  // ======================================================================
+  // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
+  // ======================================================================
+  const DE_ARTICLES = [];
+
+  function rankedArticleDe({ slug: s, title, h1, description, lede, intro, ranked, count = 10, itemText, outro = "" }) {
+    const url = `/de/ratgeber/${s}/`;
+    const top = ranked.slice(0, count);
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, h1]]);
+    const sc = renderSceneSvg(
+      top.slice(0, 5).map((b, i) => ({
+        b,
+        hCm: b.draw,
+        label: `${i + 1}. ${n(b)}`,
+        sub: `${b.draw} cm${wTag(b)}`,
+        color: COLORS[i],
+      })),
+      { human: 175, lang: "de", title: h1 }
+    );
+    const items = top.map((b, i) => `<li class="rank-item" id="${b.id}">
+      <div class="rank-head"><span class="rank-n">${i + 1}</span><h3><a href="${breedUrlDe(b)}">${esc(n(b))}</a></h3></div>
+      <div class="rank-body"><img src="/img/horses/web/${b.id}.webp" alt="${esc(n(b))}" loading="lazy" decoding="async" width="144" height="100">
+        <div><p class="rank-st">Stockmaß: ${esc(fmtDe.height(b))}${b.weight ? ` · Gewicht: ${esc(fmtDe.weight(b))}` : ""} · ${esc(BREED_META_DE[b.id].origin)}</p><p>${esc(itemText(b, i))}</p></div>
+      </div>
+    </li>`).join("");
+
+    const body = `${cr.html}
+<header class="page-head"><h1>${esc(h1)}</h1><p class="lede">${esc(lede)}</p><p class="byline">Aktualisiert ${today} · Quellen stehen auf jeder Rasseseite</p></header>
+<section class="card">${sc}<p class="scene-note">Die Top 5 maßstabsgetreu bei typischem Stockmaß neben einem 175 cm großen Erwachsenen.</p>
+<div class="cta-row"><a class="btn" href="/de/#b=${top.slice(0, 8).map((b) => b.id).join(",")}">Top-Rassen im Vergleichstool öffnen →</a></div></section>
+<article class="prose">${intro}<ol class="rank-list">${items}</ol>${outro}</article>`;
+
+    DE_ARTICLES.push({ url, title: h1, description });
+    emitDe(
+      `de/ratgeber/${s}/index.html`,
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title,
+        description,
+        body,
+        ld: [
+          cr.ld,
+          { "@type": "Article", headline: h1, dateModified: today, author: { "@type": "Organization", name: SITE_NAME_DE }, publisher: { "@type": "Organization", name: "MILIVON" } },
+          { "@type": "ItemList", itemListElement: top.map((b, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + breedUrlDe(b), name: n(b) })) },
+        ],
+      })
+    );
+  }
+
+  rankedArticleDe({
+    slug: "groesste-pferderassen",
+    title: "Die 10 größten Pferderassen der Welt nach Stockmaß (mit Grafik)",
+    h1: "Die 10 größten Pferderassen nach Stockmaß",
+    description: `Die größten Pferderassen im Ranking nach Widerristhöhe – angeführt von ${n(byHeightDesc[0])} und ${n(byHeightDesc[1])} – maßstabsgetreu neben einem Menschen.`,
+    lede: "Sortiert nach typischem Stockmaß am Widerrist: Vom fast zwei Meter aufragenden britischen Kaltblut bis zu den großen deutschen Sportwarmblütern.",
+    intro: `<p>Gemessen wird jedes Pferd am <strong>Widerrist</strong>, nicht am Scheitel. Bei einem 175 bis 180 cm großen Kaltblut liegt bereits die Schulter auf Kopfhöhe eines erwachsenen Menschen – Hals und Ohren ragen über zwei Meter hoch auf.</p>`,
+    ranked: byHeightDesc,
+    itemText: (b, i) => `${i === 0 ? "Die im Schnitt höchste Rasse unserer Übersicht. " : ""}${cap(name.der(b))} steht typischerweise bei ${b.draw} cm (${fmt.hands(b.draw)} hh; Spanne ${fmtDe.heightCmOnly(b)}) und reicht einem 175 cm großen Menschen ${bodyLandmarkDe(b.draw, 175)}. ${BREED_META_DE[b.id].build} ${BREED_META_DE[b.id].aus}.`,
+    outro: `<h2>Groß heißt nicht immer am schwersten</h2><p>Warmblüter wie <a href="${breedUrlDe(BY_ID["hanoverian"])}">Hannoveraner</a> und <a href="${breedUrlDe(BY_ID["holsteiner"])}">Holsteiner</a> erreichen zwar fast das Stockmaß mancher Kaltblüter, wiegen aber deutlich weniger. Das reine Gewichts-Ranking findest du unter <a href="/de/ratgeber/schwerste-pferderassen/">den schwersten Pferderassen</a>.</p>`,
+  });
+
+  const byHeightAsc = [...BREEDS].sort((a, b) => a.draw - b.draw || a.wEst - b.wEst);
+  rankedArticleDe({
+    slug: "kleinste-pferderassen",
+    title: "Die 10 kleinsten Pferde- und Ponyrassen der Welt im Vergleich",
+    h1: "Die 10 kleinsten Pferde- und Ponyrassen",
+    description: `Die kleinsten Pferde- und Ponyrassen nach Stockmaß – vom ${n(byHeightAsc[0])} (${fmtDe.heightCmOnly(byHeightAsc[0])}) und Shetlandpony bis zu robusten Moorponys.`,
+    lede: "Vom 76 cm kleinen argentinischen Miniaturpferd bis zu den robusten Ponys Großbritanniens und Nordeuropas.",
+    intro: `<p>Nicht jedes kleine Pferd ist ein Pony: Während <a href="${breedUrlDe(BY_ID["shetland-pony"])}">Shetlandpony</a> und <a href="${breedUrlDe(BY_ID["welsh-pony"])}">Welsh-Mountain-Pony</a> echte Ponys sind, zählt das noch kleinere <a href="${breedUrlDe(BY_ID["falabella"])}">Falabella</a> als Miniaturpferd – und <a href="${breedUrlDe(BY_ID["icelandic"])}">Islandpferd</a>, <a href="${breedUrlDe(BY_ID["fjord"])}">Fjordpferd</a> sowie <a href="${breedUrlDe(BY_ID["haflinger"])}">Haflinger</a> gelten trotz Maßen unter 148 cm traditionell als Pferde.</p>`,
+    ranked: byHeightAsc,
+    itemText: (b, i) => `${i === 0 ? "Die kleinste Rasse im gesamten Atlas. " : ""}Mit typischen ${b.draw} cm am Widerrist (${fmtDe.heightCmOnly(b)})${b.weight ? ` und ${fmtDe.weight(b)}` : ""} reicht ${name.der(b)} einem Erwachsenen ${bodyLandmarkDe(b.draw, 175)}. ${BREED_META_DE[b.id].uses}.`,
+    outro: `<h2>Pony oder Kleinpferd?</h2><p>Wo genau die sportliche 148-cm-Grenze verläuft und welche Rassen Erwachsene tragen können, erklärt unser Ratgeber <a href="/de/ratgeber/unterschied-pferd-und-pony/">Unterschied zwischen Pferd und Pony</a>.</p>`,
+  });
+
+  rankedArticleDe({
+    slug: "schwerste-pferderassen",
+    title: "Die 10 schwersten Pferderassen: Kaltblüter im Ranking",
+    h1: "Die 10 schwersten Pferderassen nach Gewicht",
+    description: `Die schwersten Pferderassen im Ranking nach Körpergewicht – angeführt von ${n(byWeightDesc[0])}, ${n(byWeightDesc[1])} und ${n(byWeightDesc[2])} mit bis über 1.000 kg.`,
+    lede: "Sortiert nach dem durchschnittlichen Gewicht ausgewachsener Tiere: Die großen europäischen Kaltblutrassen rund um die Ein-Tonnen-Marke. Rassen ohne belegtes Gewicht fehlen.",
+    intro: `<p>Ein ausgewachsenes Kaltblut bringt locker das Zwölf- bis Vierzehnfache eines erwachsenen Menschen auf die Waage. Entscheidend für das Gewicht ist neben dem Stockmaß vor allem die Rumpftiefe, Brustbreite und Knochenstärke – weshalb kompakte Rassen wie das <a href="${breedUrlDe(BY_ID["belgian-draught"])}">Belgische Kaltblut</a> oder der <a href="${breedUrlDe(BY_ID["gypsy-vanner"])}">Tinker</a> deutlich schwerer sind als gleich hohe Reitpferde.</p>`,
+    ranked: byWeightDesc,
+    itemText: (b) => `Gewicht: ${fmtDe.weight(b)} bei einem Stockmaß von ${fmtDe.height(b)}. ${BREED_META_DE[b.id].weightNote || BREED_META_DE[b.id].build + "."}`,
+  });
+
+  const blocksDe = {
+    hands_table: handsTableHtml("de"),
+    pony_cutoff_scene: ponyCutoffSceneHtml("de"),
+    measure_diagram: measureDiagramHtml("de"),
+  };
+
+  if (fs.existsSync(deArtDir)) {
+    for (const f of fs.readdirSync(deArtDir).filter((x) => x.endsWith(".md")).sort()) {
+      const { meta, body: md } = frontMatter(fs.readFileSync(path.join(deArtDir, f), "utf8"));
+      const s = f.replace(/\.md$/, "");
+      const url = `/de/ratgeber/${s}/`;
+      const h1 = meta.h1 || meta.title;
+      const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, h1]]);
+      const rendered = rewriteLinksDe(markdown(md, blocksDe));
+      const body = `${cr.html}
+<header class="page-head"><h1>${esc(h1)}</h1>${meta.lede ? `<p class="lede">${esc(meta.lede)}</p>` : ""}<p class="byline">Aktualisiert ${today}</p></header>
+<article class="prose prose-wide">${rendered}</article>`;
+      DE_ARTICLES.push({ url, title: h1, description: meta.description });
+      emitDe(
+        `de/ratgeber/${s}/index.html`,
+        url,
+        pageDe({
+          url,
+          current: "/de/ratgeber/",
+          title: `${meta.title} | Pferderassen-Atlas`,
+          description: meta.description,
+          body,
+          ld: [
+            cr.ld,
+            { "@type": "Article", headline: h1, dateModified: today, author: { "@type": "Organization", name: SITE_NAME_DE }, publisher: { "@type": "Organization", name: "MILIVON" } },
+          ],
+        })
+      );
+    }
+  }
+
+  // /de/ratgeber/ index
+  {
+    const url = "/de/ratgeber/";
+    const cr = crumbs([["/de/", "Start"], [url, "Ratgeber"]]);
+    const body = `${cr.html}
+<header class="page-head">
+  <h1>Ratgeber &amp; Größen-Rankings</h1>
+  <p class="lede">Ranglisten der größten, kleinsten und schwersten Pferderassen sowie praktische Anleitungen zu Stockmaß, Hands-Umrechnung und dem Unterschied zwischen Pferd und Pony.</p>
+</header>
+<div class="art-grid">${DE_ARTICLES.map((a) => `<a class="art-card" href="${a.url}"><h2>${esc(a.title)}</h2><p>${esc(a.description)}</p></a>`).join("")}</div>`;
+
+    emitDe(
+      "de/ratgeber/index.html",
+      url,
+      pageDe({
+        url,
+        current: url,
+        title: "Pferdegröße Ratgeber & Rankings: Stockmaß, Hands & Rassen | Pferderassen-Atlas",
+        description: "Die größten, kleinsten und schwersten Pferderassen, Hands in cm umrechnen, Stockmaß am Widerrist messen und Pferd vs. Pony erklärt.",
+        body,
+        ld: [cr.ld],
+      })
+    );
+  }
+
+  // ======================================================================
+  // 7. German Photo Credits (/de/bildnachweise/) & Legal (/de/impressum/)
+  // ======================================================================
+  {
+    const url = "/de/bildnachweise/";
+    const cr = crumbs([["/de/", "Start"], [url, "Bildnachweise"]]);
+    const rows = byNameDe.filter((b) => b.photo);
+    const table = `<div class="table-scroll"><table class="data-table credits-table">
+      <thead><tr><th>Foto</th><th>Rasse</th><th>Urheber</th><th>Lizenz</th><th>Quelle</th></tr></thead>
+      <tbody>${rows.map((b) => {
+        const p = b.photo;
+        const licTxt = p.license === "Public domain" ? "gemeinfrei" : p.license;
+        const lic = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="license noopener" target="_blank">${esc(licTxt)}</a>` : esc(licTxt);
+        const art = p.artist === "Unknown author" ? "Urheber unbekannt" : p.artist;
+        return `<tr id="${b.id}"><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="${breedUrlDe(b)}">${esc(n(b))}</a></td><td>${esc(art)}</td><td>${lic}</td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`;
+      }).join("\n")}</tbody>
+    </table></div>`;
+
+    emitDe(
+      "de/bildnachweise/index.html",
+      url,
+      pageDe({
+        url,
+        title: "Bildnachweise · Pferderassen-Atlas",
+        description: `Urheber, Lizenzen und Wikimedia-Commons-Quellen der ${rows.length} Rassefotos auf Pferderassen-Atlas.`,
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Bildnachweise</h1>
+  <p class="lede">Die ${rows.length} Rassefotos auf den Porträtseiten stammen von Wikimedia Commons. Vielen Dank an alle Fotografinnen und Fotografen.</p>
+</header>
+<section class="card prose prose-wide">
+  <p>Jedes Foto wird unter der unten angegebenen freien Lizenz verwendet: Creative Commons Namensnennung (CC BY), Namensnennung – Weitergabe unter gleichen Bedingungen (CC BY-SA) oder gemeinfrei (Public Domain). Über den Quellenlink gelangst du zur Originaldatei auf Wikimedia Commons.</p>
+  <p><strong>Bearbeitungen:</strong> Fotos wurden auf maximal 800 px Breite skaliert und ins WebP-Format konvertiert; die kleinen Vorschaubilder auf Rassekarten sind auf das Format 4:3 zugeschnitten. Bei CC-BY-SA-Dateien stehen diese Bearbeitungen unter derselben Lizenz wie das Original.</p>
+</section>
+<section class="card">${table}</section>`,
+        ld: [cr.ld],
+      })
+    );
+  }
+
+  {
+    const url = "/de/impressum/";
+    const cr = crumbs([["/de/", "Start"], [url, "Impressum & Datenschutz"]]);
+    emitDe(
+      "de/impressum/index.html",
+      url,
+      pageDe({
+        url,
+        title: "Impressum und Datenschutz | Pferderassen-Atlas",
+        description: "Impressum, Anbieterkennzeichnung, Urheberrecht und Datenschutzhinweise für Pferderassen-Atlas (MILIVON, Singapur).",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Impressum &amp; Datenschutz</h1>
+  <p class="lede">Pferderassen-Atlas (horsebreedatlas.com) wird herausgegeben von MILIVON.</p>
+</header>
+<article class="card prose prose-wide">
+  <h2>Anbieter</h2>
+  <p><strong>MILIVON</strong><br>Einzelunternehmen (Sole Proprietorship), eingetragen in Singapur</p>
+  <p>60 Paya Lebar Road, #06-28<br>Paya Lebar Square<br>Singapore 409051</p>
+
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href="mailto:support@milivon.com">support@milivon.com</a></p>
+  <p>Fehler in einer Maßangabe entdeckt oder fehlt eine Pferderasse? Schreib uns gern per E-Mail – wir prüfen Korrekturen anhand der veröffentlichten Zuchtbuchstandards.</p>
+
+  <h2 id="datenschutz">Datenschutz</h2>
+  <p>Pferderassen-Atlas kommt ohne Werbung und ohne Benutzerkonten aus und setzt keine Cookies. Deine Auswahl im Vergleichstool wird direkt in der Seitenadresse gehalten. Wenn du das helle/dunkle Design oder die Maßeinheit umschaltest, speichert dein Browser diese Einstellung lokal auf deinem Gerät (durch Löschen der Website-Daten jederzeit zurücksetzbar).</p>
+  <p>Wir zählen Seitenaufrufe mit Cloudflare Web Analytics. Dieser Dienst setzt keine Cookies und speichert nichts auf deinem Gerät. Bei jedem Seitenaufruf erhält Cloudflare technische Verbindungsdaten wie Seitenadresse, verweisende Seite, Browsertyp und IP-Adresse und stellt uns ausschließlich aggregierte Gesamtzahlen bereit. Siehe die <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
+  <p>Unser Hosting-Anbieter GitHub Pages verarbeitet reguläre Webanfragen einschließlich deiner IP-Adresse. Siehe die <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+
+  <h2 id="urheberrecht">Urheberrecht &amp; Haftungshinweis</h2>
+  <p>Texte, Datenzusammenstellung sowie die Maßstabs- und Fellfarben-Illustrationen unterliegen dem Urheberrecht © 2026 MILIVON. Die Maßstabs- und Fellfarben-Illustrationen sind KI-generiert. Die Rassefotos auf den Porträtseiten stammen von Wikimedia Commons und stehen unter ihren jeweiligen freien Lizenzen (<a href="/de/bildnachweise/">Bildnachweise</a>).</p>
+  <p>Alle Größen- und Gewichtsangaben stammen aus den auf jeder Rasseseite genannten Quellen. Einzelne Pferde weichen ab; alle Angaben dienen ausschließlich der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
+
+  <h2>Schwesterseiten</h2>
+  <p>MILIVON betreibt außerdem <a href="https://dogsizecomparison.com/de/">Hundegrößen-Vergleich</a>, <a href="https://animalsize.com/de/">Animal Size</a> und <a href="https://www.explainmyworld.com/de/">Explain my World</a>.</p>
+</article>`,
+        ld: [cr.ld],
+      })
+    );
+  }
+
+  return urlPairs;
+};

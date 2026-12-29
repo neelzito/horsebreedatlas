@@ -1,7 +1,8 @@
-/* Shared site-wide helpers: theme toggle, unit preference persistence, mobile menu, and topbar quick-jump search. */
+/* Shared site-wide helpers: theme toggle, unit preference persistence, mobile menu, and topbar quick-jump search (EN + DE). */
 (function () {
   "use strict";
 
+  const DE = document.documentElement.lang === "de";
   const STORAGE_THEME = "hba_theme";
   const STORAGE_UNITS = "hba_units";
 
@@ -37,7 +38,9 @@
     if (!btn) return;
     const isDark = t === "dark";
     btn.setAttribute("aria-pressed", String(isDark));
-    const lbl = isDark ? "Switch to light mode" : "Switch to dark mode";
+    const lbl = DE
+      ? (isDark ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln")
+      : (isDark ? "Switch to light mode" : "Switch to dark mode");
     btn.setAttribute("aria-label", lbl);
     btn.title = lbl;
     btn.innerHTML = isDark
@@ -83,12 +86,22 @@
     });
   }
 
-  // ---------- topbar quick-jump search (breeds + coat colours) ----------
+  // ---------- topbar quick-jump search (breeds + coat colours, EN + DE) ----------
   const input = document.getElementById("nav-search");
   const list = document.getElementById("nav-results");
   if (!input || !list) return;
 
-  const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const slug = (s) =>
+    s
+      .toLowerCase()
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue")
+      .replace(/ß/g, "ss")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let loadPromise = null;
@@ -103,13 +116,16 @@
     });
   }
   function ensureData() {
-    if (window.HORSES) return Promise.resolve();
+    if (window.HORSES && (!DE || window.I18N_DE)) return Promise.resolve();
     if (loadPromise) return loadPromise;
-    loadPromise = loadScript("/js/breeds.js");
+    const tasks = [];
+    if (!window.HORSES) tasks.push(loadScript("/js/breeds.js"));
+    if (DE && !window.I18N_DE) tasks.push(loadScript("/js/i18n-de.js"));
+    loadPromise = Promise.all(tasks);
     return loadPromise;
   }
 
-  const COLOUR_ITEMS = [
+  const COLOUR_ITEMS_EN = [
     ["bay", "Bay", ["bay coat"]],
     ["chestnut", "Chestnut", ["sorrel"]],
     ["black", "Black", ["black coat"]],
@@ -131,18 +147,36 @@
   function getItems() {
     if (itemsCache) return itemsCache;
     if (!window.HORSES) return [];
+    const I = DE ? window.I18N_DE : null;
     const breeds = window.HORSES.BREEDS.map((b) => {
-      const aliases = b.aliases || [];
+      const dname = I ? (I.names[b.id] || b.name) : b.name;
+      const deAliases = I && I.aliases ? (I.aliases[b.id] || []) : [];
+      const enAliases = b.aliases || [];
+      const allAliases = DE
+        ? [...new Set([...deAliases, ...(dname !== b.name ? [b.name] : []), ...enAliases])]
+        : enAliases;
       return {
         id: b.id,
-        dname: b.name,
-        aliases,
-        keys: [slug(b.name), b.id, ...aliases.map(slug)],
-        url: `/breeds/${b.id}/`,
-        kind: "Breed",
+        dname,
+        aliases: allAliases,
+        keys: [slug(dname), b.id, ...allAliases.map(slug)],
+        url: I ? I.urls[b.id] : `/breeds/${b.id}/`,
+        kind: DE ? "Rasse" : "Breed",
       };
-    }).sort((a, b) => a.dname.localeCompare(b.dname, "en"));
-    itemsCache = [...breeds, ...COLOUR_ITEMS];
+    }).sort((a, b) => a.dname.localeCompare(b.dname, DE ? "de" : "en"));
+
+    const colours = I && I.colours
+      ? I.colours.map((c) => ({
+          id: c.id,
+          dname: `${c.name} (Fellfarbe)`,
+          aliases: c.aliases || [],
+          keys: [slug(c.name), c.id, ...(c.aliases || []).map(slug)],
+          url: c.url,
+          kind: "Farbe",
+        }))
+      : COLOUR_ITEMS_EN;
+
+    itemsCache = [...breeds, ...colours];
     return itemsCache;
   }
 
@@ -159,7 +193,9 @@
     const q = slug(raw);
     if (!q) { close(); return; }
     if (!results.length) {
-      list.innerHTML = `<li id="nav-result-none" role="option" aria-selected="true" data-url="/breeds/">No match for “${esc(raw)}” — browse all breeds →</li>`;
+      const fallbackUrl = DE ? "/de/rassen/" : "/breeds/";
+      const msg = DE ? `Kein Treffer für „${esc(raw)}“ – alle Rassen ansehen →` : `No match for “${esc(raw)}” — browse all breeds →`;
+      list.innerHTML = `<li id="nav-result-none" role="option" aria-selected="true" data-url="${fallbackUrl}">${msg}</li>`;
       input.setAttribute("aria-activedescendant", "nav-result-none");
       list.hidden = false;
       input.setAttribute("aria-expanded", "true");
@@ -179,9 +215,10 @@
     if (!q) { close(); return; }
     const all = getItems();
     const starts = (b) => (b.keys.some((k) => k.startsWith(q)) ? 0 : 1);
+    const isBreed = (b) => b.kind === "Breed" || b.kind === "Rasse";
     results = all
       .filter((b) => b.keys.some((k) => k.includes(q)))
-      .sort((a, b) => starts(a) - starts(b) || (a.kind === "Breed" ? -1 : 1) || a.dname.localeCompare(b.dname, "en"))
+      .sort((a, b) => starts(a) - starts(b) || (isBreed(a) === isBreed(b) ? 0 : isBreed(a) ? -1 : 1) || a.dname.localeCompare(b.dname, DE ? "de" : "en"))
       .slice(0, 10);
     active = 0;
     draw();

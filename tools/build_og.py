@@ -148,9 +148,15 @@ def render(job):
         d.text((left, 562), "horsebreedatlas.com", font=font("demi", 22), fill=INK2)
     else:
         f = fit(d, job["title"], "serif", 60, W - 128, 44)
+        if text_w(d, job["title"], f) <= W - 128:
+            lines = [job["title"]]
+        else:
+            f, lines = wrap(d, job["title"], "serif", 58, W - 128, max_lines=2, min_size=38)
         y = 46
-        d.text((64, y), job["title"], font=f, fill=INK)
-        y += f.size * 1.15 + 8
+        for l in lines:
+            d.text((64, y), l, font=f, fill=INK)
+            y += f.size * 1.12
+        y += 8
         sub = "  ·  ".join(t for t, _ in job["lines"])
         d.text((64, y), sub, font=font("medium", 24), fill=INK2)
         brand, fb = "horsebreedatlas.com", font("demi", 22)

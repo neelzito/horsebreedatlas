@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /*
- * Builds all static pages for Horse Breed Atlas (horsebreedatlas.com):
- *   index.html, breeds/index.html, breeds/<id>/index.html,
- *   colours/index.html, colours/<id>/index.html,
- *   photo-credits/index.html, legal-notice/index.html,
- *   img/og/... (via tools/build_og.py), sitemap.xml, robots.txt.
+ * Builds all static pages (English + German /de/) for Horse Breed Atlas (horsebreedatlas.com):
+ *   /, /breeds/, /breeds/<id>/, /compare/, /compare/<a-vs-b>/,
+ *   /articles/, /articles/<slug>/, /colours/, /colours/<id>/,
+ *   /photo-credits/, /legal-notice/,
+ *   plus the complete German edition under /de/ (via tools/site/de/build.js),
+ *   img/og/... (via tools/build_og.py), js/i18n-de.js, sitemap.xml, robots.txt.
  *
  * Run: node tools/build_site.js
  */
@@ -16,16 +17,25 @@ const { spawnSync } = require("child_process");
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://horsebreedatlas.com";
 const SITE_NAME = "Horse Breed Atlas";
+const today = new Date().toISOString().slice(0, 10);
 
 global.window = global.window || {};
 const { BREEDS, fmt } = require("../js/breeds.js");
 require("../js/horse-images.js");
 const IMAGES = global.window.HORSE_IMAGES || {};
 const { COLOURS, breedsIn, mayAlso } = require("../js/colours.js");
+const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
+const D = require("./site/de/lang.js");
+const buildDe = require("./site/de/build.js");
 
 const PHOTOS_PATH = path.join(ROOT, "content/photos.json");
 const PHOTOS = fs.existsSync(PHOTOS_PATH) ? JSON.parse(fs.readFileSync(PHOTOS_PATH, "utf8")) : {};
 const PD_MARK = "https://creativecommons.org/publicdomain/mark/1.0/";
+
+// Clean generated content directories before rebuilding so removed slugs don't linger
+for (const dir of ["breeds", "compare", "articles", "colours", "photo-credits", "legal-notice", "de"]) {
+  fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+}
 
 // ---------- basic helpers ----------
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -35,7 +45,7 @@ const list = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") +
 const pct = (v) => `${Math.round(v * 100)}%`;
 const article = (w) => (/^[aeiou]/i.test(w) && !/^(eu|uni|one)/i.test(w) ? "an" : "a");
 const aName = (b) => `${article(b.name)} ${b.name}`;
-const place = (o) => (/^(United States|Netherlands|Middle East|Shetland)/.test(o) ? `the ${o}` : o);
+const place = (o) => (/^(United States|Western United|Netherlands|Middle East|Shetland|New Forest|Yorkshire Dales|Scottish Highlands|Carpathian|Camargue|Pyrenees|Austrian Alps|Black Forest|Maghreb|Ardennes|Rostov|Voronezh|Boulogne|Rhineland)/.test(o) ? `the ${o}` : o);
 const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
 
 function clipDesc(s, max = 155) {
@@ -46,19 +56,18 @@ function clipDesc(s, max = 155) {
   return (sp > 90 ? cut.slice(0, sp) : cut).replace(/[,;:\-–—]+$/, "") + "…";
 }
 
-// Enrich breeds with computed helpers & photo objects
 const GROUP_ORDER = ["Ponies & miniature", "Cob & mountain", "Light & riding", "Warmblood", "Draught"];
 const GROUP_BLURBS = {
-  "Ponies & miniature": "True native mountain and moorland ponies under 14.2 hands (148 cm), plus the Argentine Falabella miniature horse.",
+  "Ponies & miniature": "True native mountain and moorland ponies under 14.2 hands (148 cm), plus riding and show ponies from around the world and miniature horses such as the Falabella.",
   "Cob & mountain": "Sturdy, sure-footed small horses and heavy-boned feathered cobs bred for mountain trails, harness and family riding.",
   "Light & riding": "Hot-blooded desert horses, Iberian baroque mounts, versatile American stock horses and classic saddle breeds.",
-  "Warmblood": "Athletic European sport-horse studbooks bred for Olympic dressage, show jumping and three-day eventing.",
-  "Draught": "Heavy harness and farm horses built for pulling power, often tipping the scales between 700 and 1,100 kg.",
+  "Warmblood": "Athletic sport-horse studbooks bred for Olympic dressage, show jumping and three-day eventing.",
+  "Draught": "Heavy harness and farm horses built for pulling power, from about 500 kg to well over a tonne.",
 };
 
 for (const b of BREEDS) {
   b.url = `/breeds/${b.id}/`;
-  b.wAvg = b.weight ? (b.weight[0] + b.weight[1]) / 2 : 450;
+  b.wAvg = b.weight ? (b.weight[0] + b.weight[1]) / 2 : null;
   b.hLo = b.height[0] != null ? b.height[0] : Math.min(b.draw, b.height[1] - 10);
   b.hHi = b.height[1] != null ? b.height[1] : b.draw;
   b.groupSlug = slug(b.group);
@@ -73,34 +82,60 @@ for (const b of BREEDS) {
     : null;
 }
 
+// Breeds without a sourced weight get an estimate from same-group neighbours, used only to find
+// breeds of a similar size. It is never printed.
+for (const b of BREEDS) {
+  if (b.weight) { b.wEst = b.wAvg; continue; }
+  const near = BREEDS.filter((x) => x.weight && x.group === b.group).sort((x, y) => Math.abs(x.draw - b.draw) - Math.abs(y.draw - b.draw)).slice(0, 4);
+  b.wEst = near.reduce((s, x) => s + (x.weight[0] + x.weight[1]) / 2, 0) / near.length;
+}
+const wTag = (b) => (b.weight ? ` · ~${Math.round(b.wAvg)} kg` : "");
+
 const N = BREEDS.length;
 const BY_ID = Object.fromEntries(BREEDS.map((b) => [b.id, b]));
 const byName = [...BREEDS].sort((a, b) => a.name.localeCompare(b.name));
-const byHeightDesc = [...BREEDS].sort((a, b) => b.draw - a.draw || b.wAvg - a.wAvg);
-const byWeightDesc = [...BREEDS].sort((a, b) => b.wAvg - a.wAvg || b.draw - a.draw);
+const byHeightDesc = [...BREEDS].sort((a, b) => b.draw - a.draw || b.wEst - a.wEst);
+const byHeightAsc = [...BREEDS].sort((a, b) => a.draw - b.draw || a.wEst - b.wEst);
+const byWeightDesc = BREEDS.filter((b) => b.weight).sort((a, b) => b.wAvg - a.wAvg || b.draw - a.draw);
 
-// ---------- asset versioning ----------
-const ASSET_VER = new Map();
-function assetVersion(rel) {
-  if (!ASSET_VER.has(rel)) {
-    const f = path.join(ROOT, rel);
-    ASSET_VER.set(rel, fs.existsSync(f) ? crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 8) : null);
-  }
-  return ASSET_VER.get(rel);
+// ---------- similarity & comparison pairs ----------
+function distance(a, b) {
+  return Math.abs(Math.log(a.wEst / b.wEst)) * 0.7 + (1.8 * Math.abs(a.draw - b.draw)) / ((a.draw + b.draw) / 2);
 }
-const versionAssets = (html) =>
-  html.replace(/(src|href)="(\/?)((?:js|css)\/[^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, attr, slash, rel) => {
-    const v = assetVersion(rel);
-    return v ? `${attr}="${slash}${rel}?v=${v}"` : m;
-  });
+const nearest = (b, n, filter = () => true) =>
+  BREEDS.filter((x) => x !== b && filter(x))
+    .sort((x, y) => distance(b, x) - distance(b, y))
+    .slice(0, n);
 
-const write = (file, content) => {
-  const full = path.join(ROOT, file);
-  fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, content);
-};
+const PAIRS = [];
+const seenPairs = new Set();
+function addPair(a, b, curated) {
+  if (!BY_ID[a] || !BY_ID[b]) throw new Error(`Unknown breed in pair ${a} / ${b}`);
+  const k = [a, b].sort().join("|");
+  if (a === b || seenPairs.has(k)) return;
+  seenPairs.add(k);
+  PAIRS.push({ a: BY_ID[a], b: BY_ID[b], curated, url: `/compare/${a}-vs-${b}/` });
+}
+PAIRS_CURATED.forEach(([a, b]) => addPair(a, b, true));
+for (const b of BREEDS) {
+  const [nb] = nearest(b, 1, (x) => x.group === b.group);
+  if (nb) addPair(...[b.id, nb.id].sort(), false);
+}
+const PAIRS_BY_BREED = {};
+for (const p of PAIRS) for (const x of [p.a, p.b]) (PAIRS_BY_BREED[x.id] ||= []).push(p);
+const other = (p, b) => (p.a === b ? p.b : p.a);
 
-// ---------- Markdown renderer (matching ../Dog comparison/tools/site/lib.js) ----------
+// ---------- Markdown & front-matter ----------
+function frontMatter(src) {
+  const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) return { meta: {}, body: src };
+  const meta = {};
+  for (const line of m[1].split("\n")) {
+    const i = line.indexOf(":");
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return { meta, body: src.slice(m[0].length) };
+}
 function inline(s) {
   return esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
@@ -108,7 +143,7 @@ function inline(s) {
     .replace(/`(.+?)`/g, "<code>$1</code>")
     .replace(/\[(.+?)\]\((.+?)\)/g, (_, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' rel="noopener"' : ""}>${t}</a>`);
 }
-function markdown(src) {
+function markdown(src, blocks = {}) {
   const lines = src.replace(/\r/g, "").split("\n");
   const out = [];
   let i = 0;
@@ -117,10 +152,25 @@ function markdown(src) {
     const l = lines[i];
     if (!l.trim()) { i++; continue; }
     let m;
+    if ((m = l.match(/^\{\{(\w+)\}\}$/))) {
+      if (!(m[1] in blocks)) throw new Error(`Unknown Markdown block {{${m[1]}}}`);
+      out.push(blocks[m[1]]);
+      i++;
+      continue;
+    }
     if ((m = l.match(/^(#{2,4}) (.+)$/))) {
       const n = m[1].length;
       out.push(`<h${n} id="${headingId(m[2])}">${inline(m[2])}</h${n}>`);
       i++;
+      continue;
+    }
+    if (/^\|/.test(l)) {
+      const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const head = cells(rows[0]);
+      const body = rows.slice(2).map(cells);
+      out.push(`<div class="table-scroll"><table class="data-table"><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
       continue;
     }
     if (/^[-*] /.test(l) || /^\d+\. /.test(l)) {
@@ -139,7 +189,7 @@ function markdown(src) {
       continue;
     }
     const p = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{2,4} |[-*] |\d+\. |> )/.test(lines[i])) p.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4} |\||[-*] |\d+\. |> |\{\{)/.test(lines[i])) p.push(lines[i++]);
     out.push(`<p>${inline(p.join(" "))}</p>`);
   }
   return out.join("\n");
@@ -166,7 +216,8 @@ function shapeOf(b) {
   return { img: `/img/horses/web/${b.id}.webp`, minX: 0, maxX: w, maxY: h, withersX: wx * w };
 }
 
-function renderSceneSvg(horses, { human = 175, width = 780, height = 390, title = "" } = {}) {
+function renderSceneSvg(horses, { human = 175, width = 780, height = 390, title = "", lang = "en" } = {}) {
+  const de = lang === "de";
   const objs = [];
   if (human) objs.push({ kind: "human", minX: -0.17, maxX: 0.17, maxY: 1, hCm: human });
   for (const h of horses) objs.push({ kind: "horse", ...h, shape: shapeOf(h.b) });
@@ -207,31 +258,118 @@ function renderSceneSvg(horses, { human = 175, width = 780, height = 390, title 
     const cx = x + (o.wCm * k) / 2;
     if (o.kind === "human") {
       body += `<g class="sc-human" transform="translate(${round(cx, 2)} ${groundY}) scale(${round(s, 3)} ${round(-s, 3)})">${HUMAN_MARKUP}</g>`;
-      labels += `<text class="sc-sub" x="${round(cx, 1)}" y="${groundY + 19}" text-anchor="middle">Person · ${o.hCm} cm</text>`;
+      labels += `<text class="sc-sub" x="${round(cx, 1)}" y="${groundY + 19}" text-anchor="middle">${de ? "Mensch" : "Person"} · ${o.hCm} cm</text>`;
       slots.push({ x: cx, w: 96, row: 0 });
     } else {
       const iw = o.shape.maxX * s, ih = o.shape.maxY * s;
-      body += `<image href="${o.shape.img}" x="${round(x, 2)}" y="${round(groundY - ih, 2)}" width="${round(iw, 2)}" height="${round(ih, 2)}" preserveAspectRatio="none"><title>${esc(o.b.name)}</title></image>`;
+      const tName = o.label || (de ? D.n(o.b) : o.b.name);
+      body += `<image href="${o.shape.img}" x="${round(x, 2)}" y="${round(groundY - ih, 2)}" width="${round(iw, 2)}" height="${round(ih, 2)}" preserveAspectRatio="none"><title>${esc(tName)}</title></image>`;
       body += `<line class="sc-key" x1="${round(x + iw * 0.12, 1)}" x2="${round(x + iw * 0.88, 1)}" y1="${groundY + 3}" y2="${groundY + 3}" stroke="${o.color}"/>`;
-      const label = o.label || o.b.name;
       const sub = o.sub || "";
-      const estW = Math.max(label.length * 7 + 12, sub.length * 6 + 10, 82);
+      const estW = Math.max(tName.length * 7 + 12, sub.length * 6 + 10, 82);
       const lx = Math.min(Math.max(cx, estW / 2 + 4), width - estW / 2 - 4);
       let row = 0;
       while (slots.some((sl) => sl.row === row && Math.abs(sl.x - lx) < (sl.w + estW) / 2 + 5)) row++;
       slots.push({ x: lx, w: estW, row });
       const ly = groundY + 19 + row * 30;
-      labels += `<text class="sc-name" x="${round(lx, 1)}" y="${ly}" text-anchor="middle">${esc(label)}</text>`;
+      labels += `<text class="sc-name" x="${round(lx, 1)}" y="${ly}" text-anchor="middle">${esc(tName)}</text>`;
       if (sub) labels += `<text class="sc-sub" x="${round(lx, 1)}" y="${ly + 13}" text-anchor="middle">${esc(sub)}</text>`;
     }
     x += o.wCm * k;
   }
   const rows = Math.max(1, ...slots.map((s) => s.row + 1));
   const totalH = groundY + 16 + rows * 30;
-  return `<figure class="scene"><svg class="sc-svg" viewBox="0 0 ${width} ${totalH}" role="img" aria-label="${esc(title || "Horses drawn to scale")}">${grid}<line class="sc-ground" x1="${padL - 4}" x2="${width - padR + 4}" y1="${groundY}" y2="${groundY}"/>${body}${labels}</svg></figure>`;
+  return `<figure class="scene"><svg class="sc-svg" viewBox="0 0 ${width} ${totalH}" role="img" aria-label="${esc(title || (de ? "Pferde maßstabsgetreu" : "Horses drawn to scale"))}">${grid}<line class="sc-ground" x1="${padL - 4}" x2="${width - padR + 4}" y1="${groundY}" y2="${groundY}"/>${body}${labels}</svg></figure>`;
 }
 
-// ---------- OG image jobs (tools/build_og.py) ----------
+// ---------- Dynamic article blocks (hands table, pony cutoff scene, measure diagram) ----------
+function handsTableHtml(lang = "en") {
+  const de = lang === "de";
+  const rows = [];
+  const examples = {
+    "7.2": "falabella",
+    "9.2": "shetland-pony",
+    "11.2": "welsh-pony",
+    "13.2": "icelandic",
+    "14.0": "fjord",
+    "14.1": "haflinger",
+    "14.2": "connemara",
+    "14.3": "arabian",
+    "15.0": "quarter-horse",
+    "15.1": "andalusian",
+    "15.3": "friesian",
+    "16.0": "thoroughbred",
+    "16.2": "hanoverian",
+    "17.0": "shire",
+    "17.1": "clydesdale",
+    "18.0": "percheron",
+  };
+  const keyHands = [
+    [6, 0], [7, 0], [7, 2], [8, 0], [8, 2], [9, 0], [9, 2], [10, 0], [10, 2],
+    [11, 0], [11, 2], [12, 0], [12, 2], [13, 0], [13, 2],
+    [14, 0], [14, 1], [14, 2], [14, 3],
+    [15, 0], [15, 1], [15, 2], [15, 3],
+    [16, 0], [16, 1], [16, 2], [16, 3],
+    [17, 0], [17, 1], [17, 2], [17, 3],
+    [18, 0], [18, 2], [19, 0],
+  ];
+  for (const [h, sub] of keyHands) {
+    const inches = h * 4 + sub;
+    const cmExact = (inches * 2.54).toFixed(1);
+    const cmDisp = de ? cmExact.replace(".", ",") : cmExact;
+    const ft = Math.floor(inches / 12), rem = inches % 12;
+    const ftStr = `${ft} ft${rem ? ` ${rem} in` : ""}`;
+    const hhKey = `${h}.${sub}`;
+    const exId = examples[hhKey];
+    const exB = exId ? BY_ID[exId] : null;
+    const exLink = exB
+      ? `<a href="${de ? D.breedUrlDe(exB) : exB.url}">${esc(de ? D.n(exB) : exB.name)}</a>`
+      : hhKey === "14.2"
+        ? (de ? "Pony-Obergrenze (148 cm FEI)" : "Traditional pony cutoff")
+        : "—";
+    rows.push(`<tr><td><strong>${hhKey} hh</strong></td><td><strong>${cmDisp} cm</strong></td><td>${inches} in (${ftStr})</td><td>${exLink}</td></tr>`);
+  }
+  return `<div class="table-scroll"><table class="data-table"><thead><tr><th>Hands (hh)</th><th>${de ? "Stockmaß (cm)" : "Centimetres"}</th><th>${de ? "Zoll / Fuß" : "Inches / Feet"}</th><th>${de ? "Typisches Beispiel" : "Breed / benchmark"}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
+
+function ponyCutoffSceneHtml(lang = "en") {
+  const de = lang === "de";
+  const ids = ["falabella", "shetland-pony", "welsh-pony", "icelandic", "connemara", "arabian", "thoroughbred"];
+  return renderSceneSvg(
+    ids.map((id, i) => ({
+      b: BY_ID[id],
+      hCm: BY_ID[id].draw,
+      label: de ? D.n(BY_ID[id]) : BY_ID[id].name,
+      sub: `${BY_ID[id].draw} cm · ${fmt.hands(BY_ID[id].draw)} hh`,
+      color: COLORS[i % COLORS.length],
+    })),
+    { human: 175, lang, title: de ? "Miniaturpferd, Ponys, Islandpferd und Großpferde im Größenvergleich" : "Miniature horse, ponies, Icelandic horse and riding horses drawn to scale" }
+  );
+}
+
+function measureDiagramHtml(lang = "en") {
+  const de = lang === "de";
+  const b = BY_ID["thoroughbred"];
+  const s = shapeOf(b);
+  const k = 190; // px per withers unit
+  const w = s.maxX * k, h = s.maxY * k;
+  const gx = 95, gy = 38 + h;
+  const wx = gx + s.withersX * k, wy = gy - k;
+  const viewW = Math.round(gx + w + 150), viewH = Math.round(gy + 54);
+  return `<figure class="scene diagram"><svg viewBox="0 0 ${viewW} ${viewH}" role="img" aria-label="${de ? "Wo ein Pferd gemessen wird: Stockmaß am Widerrist, Kopfhöhe und Rumpflänge" : "Where to measure a horse: height at the withers, poll height and body length"}">
+    <image href="${s.img}" x="${gx}" y="${round(gy - h, 1)}" width="${round(w, 1)}" height="${round(h, 1)}" preserveAspectRatio="none"/>
+    <line class="sc-ground" x1="24" x2="${viewW - 24}" y1="${round(gy, 1)}" y2="${round(gy, 1)}"/>
+    <line class="dg-line" x1="${round(wx, 1)}" x2="${round(wx, 1)}" y1="${round(gy, 1)}" y2="${round(wy, 1)}"/>
+    <line class="dg-line" x1="${round(wx - 34, 1)}" x2="${round(wx + 34, 1)}" y1="${round(wy, 1)}" y2="${round(wy, 1)}"/>
+    <text class="dg-text" x="${round(wx - 40, 1)}" y="${round(wy + 4, 1)}" text-anchor="end">${de ? "Stockmaß (Widerrist)" : "Withers height (hands / cm)"}</text>
+    <line class="dg-line dg-alt" x1="${round(gx + w + 22, 1)}" x2="${round(gx + w + 22, 1)}" y1="${round(gy, 1)}" y2="${round(gy - h + 6, 1)}"/>
+    <text class="dg-text" x="${round(gx + w + 30, 1)}" y="${round(gy - h + 20, 1)}">${de ? "Kopfhöhe" : "Poll / head height"}</text>
+    <line class="dg-line dg-alt2" x1="${round(gx + w * 0.12, 1)}" x2="${round(gx + w * 0.78, 1)}" y1="${round(gy + 22, 1)}" y2="${round(gy + 22, 1)}"/>
+    <text class="dg-text" x="${round(gx + w * 0.45, 1)}" y="${round(gy + 42, 1)}" text-anchor="middle">${de ? "Körperlänge: Buggelenk bis Sitzbeinhöcker" : "Body length: point of shoulder to buttock"}</text>
+  </svg></figure>`;
+}
+
+// ---------- OG image jobs ----------
 const OG_JOBS = [];
 function ogHorse(b, color, muted = false) {
   const s = shapeOf(b);
@@ -255,14 +393,25 @@ function breedOg(b, ref) {
     title: b.name,
     lines: [
       [`Height  ${fmt.height(b)}`, "fact"],
-      [`Weight  ${b.weight ? `${b.weight[0]}–${b.weight[1]} kg (${fmt.lb(b.weight[0]).toLocaleString("en-US")}–${fmt.lb(b.weight[1]).toLocaleString("en-US")} lb)` : "—"}`, "fact"],
+      ...(b.weight ? [[`Weight  ${fmt.weight(b)}`, "fact"]] : []),
       [`${b.group} · ${b.origin}`, "small"],
     ],
     horses: [ogHorse(b, "#a7421d", false), ogHorse(ref, "#8c857a", true)],
   });
   return "/" + out;
 }
-// Default site-wide OG image
+function compareOg(A, B, url) {
+  const out = `img/og${url.replace(/\/$/, "")}.png`;
+  OG_JOBS.push({
+    out,
+    kind: "compare",
+    kicker: "",
+    title: `${A.name} vs ${B.name}`,
+    lines: [["Drawn to scale", "fact"], ["heights in hands & cm · weights", "fact"]],
+    horses: [ogHorse(A, COLORS[0], false), ogHorse(B, COLORS[1], false)],
+  });
+  return "/" + out;
+}
 OG_JOBS.push({
   out: "img/og-image.png",
   kind: "site",
@@ -272,76 +421,79 @@ OG_JOBS.push({
   horses: ["falabella", "shetland-pony", "arabian", "friesian", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
 });
 
-// ---------- similarity & human body landmarks ----------
-function distance(a, b) {
-  return Math.abs(Math.log(a.wAvg / b.wAvg)) * 0.7 + (1.8 * Math.abs(a.draw - b.draw)) / ((a.draw + b.draw) / 2);
-}
-const nearest = (b, n, filter = () => true) =>
-  BREEDS.filter((x) => x !== b && filter(x))
-    .sort((x, y) => distance(b, x) - distance(b, y))
-    .slice(0, n);
-
-function bodyLandmark(hCm, personCm = 175) {
-  const f = hCm / personCm;
-  if (f < 0.42) return "around mid-thigh";
-  if (f < 0.52) return "around hip height";
-  if (f < 0.61) return "around waist height";
-  if (f < 0.72) return "around mid-chest";
-  if (f < 0.82) return "around shoulder height";
-  if (f < 0.90) return "around chin level";
-  if (f < 0.97) return "around eye level";
-  if (f <= 1.03) return "right level with the top of the head";
-  return `${Math.round(hCm - personCm)} cm above the top of the head`;
-}
-
-function horseOrPonyClass(b) {
-  if (b.id === "falabella") return { short: "Miniature horse", detail: "Despite standing only 63–86 cm (6.1–8.2 hands), the Falabella is classified as a miniature horse rather than a pony because it shares the fine bone and proportions of a full-sized riding horse." };
-  if (["icelandic", "fjord", "haflinger"].includes(b.id)) return { short: "Horse (pony height)", detail: `Although many individuals stand at or under the 14.2-hand (147 cm) height cutoff used in competition rules to define ponies, breed registries always classify the ${b.name} as a horse.` };
-  if (b.group === "Ponies & miniature") return { short: "Pony (under 14.2 hh)", detail: `Under international equestrian rules, equines maturing at or under 148 cm (14.2 hands) without shoes are ponies, and the ${b.name} is an established true pony breed.` };
-  if (b.hLo < 147 && b.hHi >= 148) return { short: "Horse", detail: `The ${b.name} is classified as a horse breed across registries, even when smaller individuals measure slightly under the 14.2-hand (147 cm) show-ring pony threshold.` };
-  return { short: "Horse", detail: `Standing well above the 14.2-hand (148 cm) pony cutoff at maturity, the ${b.name} is a full-sized horse breed.` };
-}
-
-// ---------- reusable layout & fragments ----------
-const NAV = [
+// ---------- layout, hreflang & asset versioning ----------
+const HREFLANG = "<!--hreflang-->";
+const LANG_ALT = "__LANG_ALT__";
+const NAV_EN = [
   ["/breeds/", "Breeds"],
+  ["/compare/", "Comparisons"],
   ["/colours/", "Coat colours"],
+  ["/articles/", "Guides"],
 ];
 
-function familyLinks() {
-  return `<a href="https://www.explainmyworld.com/en/">Explain my World</a>
-    <a href="https://www.explainmyworld.com/en/explore/">Explore topics</a>
-    <a href="https://www.explainmyworld.com/en/tools/">Interactive tools</a>
-    <a href="https://dogsizecomparison.com/">Dog Size Comparison</a>
-    <a href="https://animalsize.com/">Animal Size</a>`;
+function familyLinks(de = false) {
+  const world = de ? "https://www.explainmyworld.com/de/" : "https://www.explainmyworld.com/en/";
+  return `<a href="${world}">Explain my World</a>
+    <a href="${world}${de ? "entdecken" : "explore"}/">${de ? "Themen entdecken" : "Explore topics"}</a>
+    <a href="${world}tools/">${de ? "Zum Ausprobieren" : "Interactive tools"}</a>
+    <a href="https://dogsizecomparison.com/${de ? "de/" : ""}">${de ? "Hundegrößen-Vergleich" : "Dog Size Comparison"}</a>
+    <a href="https://animalsize.com/${de ? "de/" : ""}">Animal Size</a>`;
 }
 
-function topbar(current = "") {
-  return `<a class="skip" href="#main">Skip to content</a>
+function topbar(current = "", nav = NAV_EN, siteName = SITE_NAME, de = false) {
+  const home = de ? "/de/" : "/";
+  const alt = de ? "en" : "de";
+  return `<a class="skip" href="#main">${de ? "Zum Inhalt springen" : "Skip to content"}</a>
   <header class="topbar"><div class="wrap topbar-in">
     <div class="identity">
-      <a class="brand" href="/"><img src="/img/star.svg" width="30" height="30" alt="" />${SITE_NAME}</a>
+      <a class="brand" href="${home}"><img src="/img/star.svg" width="30" height="30" alt="" />${esc(siteName)}</a>
       <details class="family">
-        <summary>An Explain my World project</summary>
-        <nav aria-label="Explore our world"><strong>Explore our world</strong>${familyLinks()}</nav>
+        <summary>${de ? "Ein Projekt von Explain my World" : "An Explain my World project"}</summary>
+        <nav aria-label="${de ? "Unsere Welt entdecken" : "Explore our world"}"><strong>${de ? "Unsere Welt entdecken" : "Explore our world"}</strong>${familyLinks(de)}</nav>
       </details>
     </div>
-    <button class="menu-btn" type="button" aria-controls="sections" aria-expanded="false">Menu</button>
-    <nav class="topnav" id="sections" aria-label="Main">
-      <a href="/"${current === "/" ? ' aria-current="page"' : ""}>Compare tool</a>
-      ${NAV.map(([u, t]) => `<a href="${u}"${current.startsWith(u) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
+    <button class="menu-btn" type="button" aria-controls="sections" aria-expanded="false">${de ? "Menü" : "Menu"}</button>
+    <nav class="topnav" id="sections" aria-label="${de ? "Hauptmenü" : "Main"}">
+      <a href="${home}"${current === home ? ' aria-current="page"' : ""}>${de ? "Vergleichstool" : "Compare tool"}</a>
+      ${nav.map(([u, t]) => `<a href="${u}"${current.startsWith(u) ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}
     </nav>
     <div class="nav-search">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
-      <input id="nav-search" type="search" role="combobox" placeholder="Find breed or colour…" aria-label="Jump to breed or coat colour" autocomplete="off" aria-autocomplete="list" aria-controls="nav-results" aria-expanded="false" />
+      <input id="nav-search" type="search" role="combobox" placeholder="${de ? "Rasse oder Farbe…" : "Find breed or colour…"}" aria-label="${de ? "Zu Rasse oder Fellfarbe springen" : "Jump to breed or coat colour"}" autocomplete="off" aria-autocomplete="list" aria-controls="nav-results" aria-expanded="false" />
       <ul id="nav-results" class="quick-results" role="listbox" hidden></ul>
     </div>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="${de ? "Design wechseln" : "Switch theme"}" title="${de ? "Design wechseln" : "Switch theme"}"></button>
+    <a class="lang-switch" href="${LANG_ALT}" hreflang="${alt}" lang="${alt}" title="${de ? "This page in English" : "Diese Seite auf Deutsch"}">${alt.toUpperCase()}</a>
   </div></header>`;
 }
 
-function siteFooter() {
+function siteFooter(de = false) {
   const col = (title, links) => `<div><h3>${esc(title)}</h3><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></div>`;
+  if (de) {
+    return `<footer class="site-foot"><div class="wrap family-strip">
+      <div><a class="brand" href="https://www.explainmyworld.com/de/"><img src="/img/star.svg" width="28" height="28" alt="" />Explain my World</a>
+        <p>Komplexes, einfach gezeigt.</p>
+        <div class="app-promo">
+          <img src="/img/app-space-160.webp" width="56" height="56" alt="" loading="lazy" />
+          <div>
+            <strong>Explain my World: Weltraum</strong>
+            <p>Flieg durchs Sonnensystem und schau in einen Planeten hinein. Für 5- bis 10-Jährige, offline, ohne Werbung. Für iPad, iPhone und Mac.</p>
+            <a class="store-btn" href="https://apps.apple.com/app/apple-store/id6845380141?pt=127791179&amp;ct=horsebreedatlas-web-de&amp;mt=8">Im App Store ansehen <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Unsere Welt entdecken">${familyLinks(true)}</nav>
+    </div><div class="wrap foot-grid">
+      ${col("Nach Kategorie", GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]))}
+      ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
+      ${col("Fellfarben", COLOURS.slice(0, 7).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]).concat([["/de/fellfarben/", "Alle 11 Fellfarben →"]]))}
+      ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+    </div><div class="wrap foot-note">
+      <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
+      <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
+      <p class="copyright">© 2026 <a href="https://milivon.com">MILIVON</a>. Texte, Datenzusammenstellung und Maßstabs-Illustrationen sind urheberrechtlich geschützt (Illustrationen KI-generiert). Rassefotos stammen von Wikimedia Commons unter freien Lizenzen (CC BY, CC BY-SA oder gemeinfrei); Vorschaubilder sind zugeschnitten. <a href="/de/bildnachweise/">Bildnachweise</a> · <a href="/de/impressum/">Impressum &amp; Datenschutz</a>.</p>
+    </div></footer>`;
+  }
   return `<footer class="site-foot"><div class="wrap family-strip">
     <div><a class="brand" href="https://www.explainmyworld.com/en/"><img src="/img/star.svg" width="28" height="28" alt="" />Explain my World</a>
       <p>Complex things, simply shown.</p>
@@ -354,12 +506,12 @@ function siteFooter() {
         </div>
       </div>
     </div>
-    <nav aria-label="Explore our world">${familyLinks()}</nav>
+    <nav aria-label="Explore our world">${familyLinks(false)}</nav>
   </div><div class="wrap foot-grid">
     ${col("By category", GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]))}
-    ${col("Popular breeds", ["arabian", "quarter-horse", "thoroughbred", "friesian", "shire", "shetland-pony", "icelandic", "gypsy-vanner"].map((id) => [BY_ID[id].url, BY_ID[id].name]))}
-    ${col("Coat colours", COLOURS.slice(0, 8).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]).concat([["/colours/", "All 11 coat colours →"]]))}
-    ${col("Site & data", [["/", "Size comparison tool"], ["/breeds/", `All ${N} horse breeds A–Z`], ["/colours/", "Horse coat colours"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
+    ${col("Coat colours", COLOURS.slice(0, 7).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]).concat([["/colours/", "All 11 coat colours →"]]))}
+    ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -377,6 +529,126 @@ function faqBlock(faq, title = "Frequently asked questions") {
   const html = `<section class="faq-block"><h2>${esc(title)}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>`;
   const ld = { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return { html, ld };
+}
+
+function shareChartCard(og, alt, lang = "en") {
+  if (!og) return "";
+  const de = lang === "de";
+  return `<figure class="card share-chart"><img src="${og}" alt="${esc(alt)}" width="1200" height="630" loading="lazy" decoding="async"><figcaption><span>${esc(alt)}</span><a class="btn-ghost" href="${og}" download>${de ? "Grafik speichern (PNG)" : "Save chart (PNG)"}</a></figcaption></figure>`;
+}
+
+const ANALYTICS_SNIPPET = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2dd2d9c17b34959bc233665b6be4c6f"}'></script><!-- End Cloudflare Web Analytics -->`;
+
+function page({
+  url,
+  title,
+  description,
+  body,
+  hero = "",
+  current = "",
+  ld = [],
+  ogImage = "/img/og-image.png",
+  ogAlt = "Illustrated horse breeds from Falabella to Shire standing side by side to scale",
+  scripts = [],
+  noindex = false,
+  lang = "en",
+  siteName = SITE_NAME,
+  nav = NAV_EN,
+}) {
+  const de = lang === "de";
+  const legalUrl = de ? "/de/impressum/" : "/legal-notice/";
+  const chartLd =
+    ogImage && ogImage !== "/img/og-image.png" && ogImage !== "/img/og-image-de.png"
+      ? {
+          "@type": "ImageObject",
+          contentUrl: SITE + ogImage,
+          width: 1200,
+          height: 630,
+          name: ogAlt || title,
+          license: `${SITE}${legalUrl}`,
+          acquireLicensePage: `${SITE}${legalUrl}`,
+          creditText: siteName,
+          copyrightNotice: "© 2026 MILIVON",
+          creator: { "@type": "Organization", name: "MILIVON" },
+        }
+      : null;
+  const graph = { "@context": "https://schema.org", "@graph": [...ld, ...(chartLd ? [chartLd] : [])] };
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(clipDesc(description))}" />
+  <meta name="copyright" content="© 2026 MILIVON" />
+  <link rel="canonical" href="${SITE}${url}" />
+  ${HREFLANG}${noindex ? '\n  <meta name="robots" content="noindex" />' : ""}
+  <meta name="theme-color" content="#0b1c32" />
+  <link rel="icon" href="/img/star.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${esc(siteName)}" />${de ? '\n  <meta property="og:locale" content="de_DE" />' : ""}
+  <meta property="og:url" content="${SITE}${url}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(clipDesc(description))}" />
+  <meta property="og:image" content="${SITE}${ogImage}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(ogAlt)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  ${graph["@graph"].length ? `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>` : ""}
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script>try{var t=localStorage.getItem("hba_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  ${topbar(current, nav, siteName, de)}
+  ${hero}
+  <main id="main" class="wrap${hero ? "" : " content"}">
+${body}
+  </main>
+  ${siteFooter(de)}
+  <script src="/js/site.js" defer></script>
+${scripts.map((s) => `  <script src="${s}"></script>`).join("\n")}
+  ${ANALYTICS_SNIPPET}
+</body>
+</html>
+`;
+}
+
+const write = (file, content) => {
+  const full = path.join(ROOT, file);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, content);
+};
+
+const PAGES = []; // { file, url, html, noindex }
+function registerPage(file, url, html, { noindex = false } = {}) {
+  PAGES.push({ file, url, html, noindex });
+}
+
+// ---------- English helpers ----------
+function bodyLandmark(hCm, personCm = 175) {
+  const f = hCm / personCm;
+  if (f < 0.42) return "around mid-thigh";
+  if (f < 0.52) return "around hip height";
+  if (f < 0.61) return "around waist height";
+  if (f < 0.72) return "around mid-chest";
+  if (f < 0.82) return "around shoulder height";
+  if (f < 0.90) return "around chin level";
+  if (f < 0.97) return "around eye level";
+  if (f <= 1.03) return "right level with the top of the head";
+  return `${Math.round(hCm - personCm)} cm above the top of the head`;
+}
+
+function horseOrPonyClass(b) {
+  if (b.id === "falabella") return { short: "Miniature horse", detail: "Despite standing only 63–86 cm (6.1–8.2 hands), the Falabella is classified as a miniature horse rather than a pony because it shares the fine bone and proportions of a full-sized riding horse." };
+  if (b.id === "american-miniature") return { short: "Miniature horse", detail: "The American Miniature Horse is registered as a miniature horse, bred to look like a full-sized horse on a small scale. Genetically it is no different from pony breeds such as the Shetland." };
+  if (SMALL_HORSES.includes(b.id)) return { short: "Horse (pony height)", detail: `Although many individuals stand at or under the 14.2-hand (147 cm) height cutoff used in competition rules to define ponies, the ${b.name} is traditionally called a horse.` };
+  if (b.group === "Ponies & miniature") return { short: "Pony (under 14.2 hh)", detail: `Under international equestrian rules, equines maturing at or under 148 cm (14.2 hands) without shoes are ponies, and the ${b.name} is an established true pony breed.` };
+  if (b.hLo < 147 && b.hHi >= 148) return { short: "Horse", detail: `The ${b.name} is classified as a horse breed across registries, even when smaller individuals measure slightly under the 14.2-hand (147 cm) show-ring pony threshold.` };
+  return { short: "Horse", detail: `Standing well above the 14.2-hand (148 cm) pony cutoff at maturity, the ${b.name} is a full-sized horse breed.` };
 }
 
 function photoTitle(p) {
@@ -403,15 +675,14 @@ function photoLd(b) {
   );
 }
 
-function breedCard(b, { useIllustration = false } = {}) {
-  const img =
-    b.photo && !useIllustration
-      ? `<img class="bcard-photo" src="${b.photo.thumb}" alt="" title="${esc(photoTitle(b.photo))}" loading="lazy" decoding="async" width="80" height="60">`
-      : `<img class="bcard-ill" src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy" decoding="async" width="76" height="54">`;
-  const wTxt = b.weight ? `${b.weight[0]}–${b.weight[1]} kg` : "";
+function breedCard(b) {
+  const img = b.photo
+    ? `<img class="bcard-photo" src="${b.photo.thumb}" alt="" title="${esc(photoTitle(b.photo))}" loading="lazy" decoding="async" width="80" height="60">`
+    : `<img class="bcard-ill" src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy" decoding="async" width="76" height="54">`;
+  const wTxt = fmt.weightShort(b);
   return `<a class="bcard" href="${b.url}">${img}<span class="bcard-meta"><span class="bcard-name">${esc(b.name)}</span><span class="bcard-st">${esc(fmt.height(b))}</span><span class="bcard-x">${esc([wTxt, b.group].filter(Boolean).join(" · "))}</span></span></a>`;
 }
-const breedGrid = (list, opts) => `<div class="bgrid">${list.map((b) => breedCard(b, opts)).join("")}</div>`;
+const breedGrid = (items) => `<div class="bgrid">${items.map(breedCard).join("")}</div>`;
 
 function colourGrid(skipId) {
   return `<div class="colour-grid">${COLOURS.filter((c) => c.id !== skipId).map((c) =>
@@ -419,101 +690,16 @@ function colourGrid(skipId) {
   ).join("")}</div>`;
 }
 
-function shareChartCard(og, alt) {
-  if (!og) return "";
-  return `<figure class="card share-chart"><img src="${og}" alt="${esc(alt)}" width="1200" height="630" loading="lazy" decoding="async"><figcaption><span>${esc(alt)}</span><a class="btn-ghost" href="${og}" download>Save chart (PNG)</a></figcaption></figure>`;
-}
-
-const ANALYTICS_SNIPPET = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2dd2d9c17b34959bc233665b6be4c6f"}'></script><!-- End Cloudflare Web Analytics -->`;
-
-function page({
-  url,
-  title,
-  description,
-  body,
-  hero = "",
-  current = "",
-  ld = [],
-  ogImage = "/img/og-image.png",
-  ogAlt = "Illustrated horse breeds from Falabella to Shire standing side by side to scale",
-  scripts = [],
-}) {
-  const chartLd =
-    ogImage && ogImage !== "/img/og-image.png"
-      ? {
-          "@type": "ImageObject",
-          contentUrl: SITE + ogImage,
-          width: 1200,
-          height: 630,
-          name: ogAlt || title,
-          license: `${SITE}/legal-notice/`,
-          acquireLicensePage: `${SITE}/legal-notice/`,
-          creditText: SITE_NAME,
-          copyrightNotice: "© 2026 MILIVON",
-          creator: { "@type": "Organization", name: "MILIVON" },
-        }
-      : null;
-  const graph = { "@context": "https://schema.org", "@graph": [...ld, ...(chartLd ? [chartLd] : [])] };
-  const html = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(clipDesc(description))}" />
-  <meta name="copyright" content="© 2026 MILIVON" />
-  <link rel="canonical" href="${SITE}${url}" />
-  <meta name="theme-color" content="#0b1c32" />
-  <link rel="icon" href="/img/star.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="${SITE_NAME}" />
-  <meta property="og:url" content="${SITE}${url}" />
-  <meta property="og:title" content="${esc(title)}" />
-  <meta property="og:description" content="${esc(clipDesc(description))}" />
-  <meta property="og:image" content="${SITE}${ogImage}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="${esc(ogAlt)}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  ${graph["@graph"].length ? `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>` : ""}
-  <link rel="stylesheet" href="/css/styles.css" />
-  <script>try{var t=localStorage.getItem("hba_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
-</head>
-<body>
-  ${topbar(current)}
-  ${hero}
-  <main id="main" class="wrap${hero ? "" : " content"}">
-${body}
-  </main>
-  ${siteFooter()}
-  <script src="/js/site.js" defer></script>
-${scripts.map((s) => `  <script src="${s}"></script>`).join("\n")}
-  ${ANALYTICS_SNIPPET}
-</body>
-</html>
-`;
-  return versionAssets(html);
-}
-
-const emittedUrls = [];
-function emit(file, url, html) {
-  write(file, html);
-  emittedUrls.push(url);
-}
-
 // ======================================================================
-// 1. Home page: Interactive Horse Breed Size Comparison Tool
+// 1. English Home Page (/)
 // ======================================================================
 function buildHomePage() {
   const homeFaq = faqBlock([
     ["How is a horse’s height measured?", "Horse height is measured vertically from level ground to the highest point of the withers—the ridge between the shoulder blades at the base of the neck—because the withers stay at a fixed height while the head and neck move up and down. Every horse on this site is scaled by its withers height."],
     ["What is a hand (hh) in horse height?", "One hand equals 4 inches (10.16 cm). Digits after the decimal point count whole inches from 0 to 3, not tenths: 15.2 hands (written 15.2 hh, for 'hands high') means 15 hands plus 2 inches, or 62 inches (157 cm). Adding two more inches brings the measurement to 16.0 hands (163 cm)."],
     ["What is the difference between a horse and a pony?", "In international equestrian competition rules (such as the FEI), an equine measuring 148 cm (14.2 hands) or under at the withers without shoes is a pony, while taller animals are horses. However, breed tradition also matters: the Icelandic horse, Fjord horse and Haflinger often measure under 14.2 hands yet are always classified as horses, and the tiny Falabella (63–86 cm) is a miniature horse rather than a pony."],
-    ["What are the tallest and smallest horse breeds here?", `Among the ${N} breeds on this site, the Clydesdale (167–183 cm / 16.2–18.0 hands), Shire (163–178+ cm / 16.0–17.2+ hands) and Percheron (up to 185 cm in France) are the tallest, weighing up to 1,000–1,200 kg. The smallest is the Argentine Falabella at 63–86 cm (6.1–8.2 hands) and 70–80 kg, followed by the Shetland pony (up to 107 cm / 10.2 hands).`],
-    ["Where do the height and weight figures come from?", "Figures come from official breed-society standards (such as the Shire Horse Society, Shetland Pony Stud-Book Society, Welsh Pony and Cob Society, KFPS Royal Friesian), university equine extension publications, Equi-Analytical laboratory breed tables and peer-cited breed references. Every breed profile lists the exact sources used."],
+    ["What are the tallest and smallest horse breeds here?", `Among the ${N} breeds on this site, the Clydesdale (167–183 cm / 16.2–18.0 hands), Shire (163–178+ cm / 16.0–17.2+ hands) and Percheron (up to 185 cm in France) are the tallest, weighing up to 1,000–1,200 kg. The smallest is the Argentine Falabella at 63–86 cm (6.1–8.2 hands) and 70–80 kg, followed by the American Miniature Horse and the Shetland pony (up to 107 cm / 10.2 hands).`],
+    ["Where do the height and weight figures come from?", "Every breed profile lists its own sources. Some figures come from breed societies (such as the Shire Horse Society and the Shetland Pony Stud-Book Society), university extension publications and Equi-Analytical breed tables. For many rarer breeds we rely on Wikipedia, in several languages, and on conservation bodies. Where we found no weight we could trust, we say so instead of guessing."],
   ], "Horse breed sizes: common questions");
 
   const defaultScene = renderSceneSvg(
@@ -624,6 +810,11 @@ function buildHomePage() {
 </section>
 
 <section class="card">
+  <div class="card-head"><h2>Popular head-to-head comparisons</h2><a class="btn-ghost" href="/compare/">All ${PAIRS.length} comparisons →</a></div>
+  <ul class="link-cols">${PAIRS.filter((p) => p.curated).slice(0, 15).map((p) => `<li><a href="${p.url}">${esc(p.a.name)} vs ${esc(p.b.name)}</a></li>`).join("")}</ul>
+</section>
+
+<section class="card">
   <h2>All ${N} horse breeds: heights and weights</h2>
   <p class="muted small" style="margin:0 0 10px;">Sorted from smallest typical withers height to tallest. Open any breed for its full history, human comparison and sources.</p>
   ${fullTable}
@@ -654,7 +845,7 @@ ${homeFaq.html}`;
     homeFaq.ld,
   ];
 
-  emit(
+  registerPage(
     "index.html",
     "/",
     page({
@@ -671,7 +862,7 @@ ${homeFaq.html}`;
 }
 
 // ======================================================================
-// 2. Breeds directory (/breeds/)
+// 2. English Breeds Directory (/breeds/)
 // ======================================================================
 function buildBreedsIndex() {
   const url = "/breeds/";
@@ -692,7 +883,7 @@ function buildBreedsIndex() {
   const body = `${cr.html}
 <header class="page-head">
   <h1>All ${N} horse breeds by size</h1>
-  <p class="lede">Every horse and pony breed on the site with its height at the withers (in centimetres and hands), adult weight, Wikimedia Commons photograph and full breed guide.</p>
+  <p class="lede">Every horse and pony breed on the site with its height at the withers (in centimetres and hands), adult weight, photo and full breed guide.</p>
 </header>
 
 <section class="card">
@@ -721,7 +912,7 @@ ${GROUP_ORDER.map((g) => {
 <nav class="az" aria-label="Jump to letter">${letters.map((l) => `<a href="#az-${l}">${l}</a>`).join("")}</nav>
 ${letters.map((l) => `<section id="az-${l}" class="az-sec"><h3 class="sec-h" style="font-size:18px;margin:18px 0 8px;">${l}</h3>${breedGrid(byName.filter((b) => b.name[0].toUpperCase() === l))}</section>`).join("\n")}`;
 
-  emit(
+  registerPage(
     "breeds/index.html",
     url,
     page({
@@ -742,7 +933,7 @@ ${letters.map((l) => `<section id="az-${l}" class="az-sec"><h3 class="sec-h" sty
 }
 
 // ======================================================================
-// 3. Dedicated Breed Pages (/breeds/<id>/)
+// 3. English Dedicated Breed Pages (/breeds/<id>/)
 // ======================================================================
 function refHorseFor(b) {
   return b.id === "thoroughbred" ? BY_ID["arabian"] : BY_ID["thoroughbred"];
@@ -753,22 +944,22 @@ function breedSizeIntro(b) {
   const hRankIdx = byHeightDesc.indexOf(b) + 1;
   const wRankIdx = byWeightDesc.indexOf(b) + 1;
   const tallerThan = BREEDS.filter((x) => x !== b && x.draw < b.draw).length;
-  const heavierThan = BREEDS.filter((x) => x !== b && x.wAvg < b.wAvg).length;
+  const heavierThan = BREEDS.filter((x) => x !== b && x.weight && b.weight && x.wAvg < b.wAvg).length;
 
   s.push(`The ${b.name} is ${article(b.build)} ${b.build.toLowerCase()} originating in ${place(b.origin)}, grouped here under ${b.group.toLowerCase()} breeds.`);
   if (b.height[0] === null) {
-    s.push(`Under its breed standard it measures ${fmt.height(b)} — ${fmt.heightImperial(b)} — at the withers, with a typical adult weight of ${fmt.weight(b)}.`);
+    s.push(`Under its breed standard it measures ${fmt.height(b)} — ${fmt.heightImperial(b)} — at the withers${b.weight ? `, with a typical adult weight of ${fmt.weight(b)}` : ""}.`);
   } else if (b.height[0] === b.height[1]) {
-    s.push(`Adults average ${fmt.height(b)} — ${fmt.heightImperial(b)} — at the withers and weigh ${fmt.weight(b)}.`);
+    s.push(`Adults average ${fmt.height(b)} — ${fmt.heightImperial(b)} — at the withers${b.weight ? ` and weigh ${fmt.weight(b)}` : ""}.`);
   } else {
-    s.push(`Mature horses stand ${fmt.height(b)} at the withers — ${fmt.heightImperial(b)} — and typically weigh ${fmt.weight(b)}.`);
+    s.push(`Mature horses stand ${fmt.height(b)} at the withers — ${fmt.heightImperial(b)}${b.weight ? ` — and typically weigh ${fmt.weight(b)}` : ""}.`);
   }
 
   if (hRankIdx === 1) s.push(`By typical withers height (${b.draw} cm / ${fmt.hands(b.draw)} hands), that makes it the tallest of the ${N} breeds on this site.`);
   else if (hRankIdx === N) s.push(`By typical withers height (${b.draw} cm / ${fmt.hands(b.draw)} hands), that makes it the smallest of the ${N} breeds on this site.`);
   else if (hRankIdx <= 4) s.push(`That places it as the ${ordinal(hRankIdx)} tallest of the ${N} breeds profiled on this site.`);
   else if (hRankIdx >= N - 3) s.push(`That makes it the ${ordinal(N - hRankIdx + 1)} shortest of the ${N} breeds profiled on this site.`);
-  else s.push(`Across the ${N} breeds on this site, its typical height is taller than ${pct(tallerThan / (N - 1))} of breeds, and its average weight is heavier than ${pct(heavierThan / (N - 1))} (ranked ${ordinal(wRankIdx)} heaviest overall).`);
+  else s.push(`Across the ${N} breeds on this site, its typical height is taller than ${pct(tallerThan / (N - 1))} of breeds${wRankIdx === 1 ? ", and by average weight it is the heaviest of all" : b.weight ? `, and its average weight is heavier than ${pct(heavierThan / (byWeightDesc.length - 1))} of those with a sourced weight (ranked ${ordinal(wRankIdx)} heaviest)` : ""}.`);
 
   return s.join(" ");
 }
@@ -805,7 +996,7 @@ function buildBreedPage(b) {
   const og = breedOg(b, ref);
   const sceneHtml = renderSceneSvg(
     [
-      { b, hCm: b.draw, label: b.name, sub: `${b.draw} cm · ${fmt.hands(b.draw)} hh · ~${Math.round(b.wAvg)} kg`, color: "#a7421d" },
+      { b, hCm: b.draw, label: b.name, sub: `${b.draw} cm · ${fmt.hands(b.draw)} hh${wTag(b)}`, color: "#a7421d" },
       { b: ref, hCm: ref.draw, label: `${ref.name} (ref.)`, sub: `${ref.draw} cm · ${fmt.hands(ref.draw)} hh`, color: "#8c857a" },
     ],
     { human: 175, title: `${b.name} drawn to scale next to a 175 cm person and a ${ref.name}` }
@@ -819,16 +1010,16 @@ function buildBreedPage(b) {
   const facts = [
     ["Height (hands)", `${esc(fmt.heightHands(b))}<span class="fact-sub">${esc(fmt.heightImperial(b))}</span>`],
     ["Height (metric)", `${b.height[0] === null ? `up to ${b.height[1]} cm` : b.height[0] === b.height[1] ? `~${b.height[1]} cm` : `${b.height[0]}–${b.height[1]} cm`}<span class="fact-sub">Drawn at ${b.draw} cm (${fmt.hands(b.draw)} hh)</span>`],
-    ["Adult weight", `${b.weight[0]}–${b.weight[1]} kg<span class="fact-sub">${fmt.lb(b.weight[0]).toLocaleString("en-US")}–${fmt.lb(b.weight[1]).toLocaleString("en-US")} lb</span>`],
+    ["Adult weight", b.weight ? `${fmt.weightShort(b)}<span class="fact-sub">${fmt.weightLb(b)}</span>` : `Not given<span class="fact-sub">no reliable figure found</span>`],
     ["Category", `<a href="/breeds/#group-${b.groupSlug}">${esc(b.group)}</a>`],
     ["Classification", esc(hp.short)],
     ["Origin", esc(b.origin)],
     ["Height rank", `${ordinal(hRank)} of ${N}<span class="fact-sub">among breeds on this site</span>`],
   ];
 
+  const bPairs = PAIRS_BY_BREED[b.id] || [];
   const similar = nearest(b, 6);
   const sameGroup = BREEDS.filter((x) => x.group === b.group && x !== b).sort((x, y) => distance(b, x) - distance(b, y));
-  const compareTargets = [...new Set([ref, ...nearest(b, 3), ...sameGroup.slice(0, 2)])].filter((x) => x && x !== b).slice(0, 5);
 
   const colourText = b.colours.join(b.colours.some((c) => c.includes(",") || c.includes(";")) ? ". " : ", ");
   const faq = faqBlock(
@@ -839,7 +1030,7 @@ function buildBreedPage(b) {
       ],
       [
         `How much does ${aName(b)} weigh?`,
-        `Typical adult weight for ${aName(b)} is ${fmt.weight(b)}.${b.weightNote ? ` ${b.weightNote}` : ""} That is roughly ${round(b.wAvg / 75, 1)}× the weight of a 75 kg (165 lb) person.`,
+        !b.weight ? `We have not found a weight for the ${b.name} that we can trace to a reliable source, so we don’t give one. Its height is ${fmt.height(b)}.` : `Typical adult weight for ${aName(b)} is ${fmt.weight(b)}.${b.weightNote ? ` ${b.weightNote}` : ""} That is roughly ${round(b.wAvg / 75, 1)}× the weight of a 75 kg (165 lb) person.`,
       ],
       [`Is the ${b.name} classified as a horse or a pony?`, hp.detail],
       [
@@ -865,7 +1056,7 @@ function buildBreedPage(b) {
     <tr><td>Height in hands</td><td><strong>${esc(fmt.heightHands(b))}</strong></td><td>1 hand = 4 in (10.16 cm), measured at the withers</td></tr>
     <tr><td>Height in centimetres</td><td><strong>${b.height[0] === null ? `Up to ${b.height[1]} cm` : b.height[0] === b.height[1] ? `About ${b.height[1]} cm` : `${b.height[0]}–${b.height[1]} cm`}</strong></td><td>${esc(b.heightNote || "Typical adult range at maturity")}</td></tr>
     <tr><td>Height in feet &amp; inches</td><td>${esc(fmt.heightImperial(b))}</td><td>Drawn at ${b.draw} cm (${fmt.hands(b.draw)} hh) in scale charts</td></tr>
-    <tr><td>Adult weight</td><td><strong>${esc(fmt.weight(b))}</strong></td><td>${esc(b.weightNote || "Typical mature working/condition range")}</td></tr>
+    <tr><td>Adult weight</td><td><strong>${esc(fmt.weight(b))}</strong></td><td>${esc(b.weightNote || (b.weight ? "Typical mature working/condition range" : "We leave a figure out when we can’t trace it to a reliable source"))}</td></tr>
     <tr><td>Origin</td><td>${esc(b.origin)}</td><td>${esc(b.group)} category</td></tr>
   </tbody></table></div>`;
 
@@ -908,10 +1099,11 @@ function buildBreedPage(b) {
   <h2 id="size">How big is ${aName(b)}?</h2>
   <p>${esc(breedSizeIntro(b))}</p>
   ${specsTable}
-  <p class="inline-links">Compare side by side: ${compareTargets.slice(0, 3).map((x) => `<a href="/#b=${b.id},${x.id}">${esc(b.name)} vs ${esc(x.name)}</a>`).join(" · ")}</p>
+  ${bPairs.length ? `<p class="inline-links">Head to head: ${bPairs.slice(0, 4).map((p) => `<a href="${p.url}">${esc(p.a.name)} vs ${esc(p.b.name)}</a>`).join(" · ")}</p>` : ""}
 
   <h2 id="vs-human">${esc(b.name)} compared to a human</h2>
   <p>${esc(breedHumanText(b))}</p>
+  <p class="inline-links">Guides: <a href="/articles/horse-vs-pony-size/">horse vs pony (14.2-hand rule)</a> · <a href="/articles/horse-hands-to-cm-chart/">hands (hh) to cm chart</a></p>
 
   <h2 id="colours">${esc(b.name)} coat colours</h2>
   <p>${esc(colourText.endsWith(".") ? colourText : colourText + ".")} ${directColours.length ? "Explore the individual coat colour guides below to see how each shade is identified:" : matchedColours.length ? "Because this breed accepts a wide palette of coats, many of the colours below appear in it:" : ""}</p>
@@ -935,24 +1127,24 @@ function buildBreedPage(b) {
       <li><span class="tr-k">Classification</span><span class="tr-v">${esc(hp.short)}</span></li>
       <li><span class="tr-k">Build</span><span class="tr-v">${esc(b.build)}</span></li>
       <li><span class="tr-k">Height</span><span class="tr-v">${esc(fmt.heightHands(b))} (${b.draw} cm typ.)</span></li>
-      <li><span class="tr-k">Weight</span><span class="tr-v">${b.weight[0]}–${b.weight[1]} kg</span></li>
+      <li><span class="tr-k">Weight</span><span class="tr-v">${esc(fmt.weightShort(b) || "no reliable figure")}</span></li>
       <li><span class="tr-k">Coat &amp; legs</span><span class="tr-v">${esc(b.feathering)}</span></li>
       <li><span class="tr-k">Common uses</span><span class="tr-v">${esc(b.uses)}</span></li>
     </ul>
   </div>
 
-  <div class="card">
-    <h2>Compare in the tool</h2>
+  ${bPairs.length ? `<div class="card">
+    <h2>${esc(b.name)} comparisons</h2>
     <ul class="link-list">
-      ${compareTargets.map((x) => `<li><a href="/#b=${b.id},${x.id}">${esc(b.name)} vs ${esc(x.name)}</a><span class="meta">${fmt.hands(b.draw)} vs ${fmt.hands(x.draw)} hh</span></li>`).join("")}
+      ${bPairs.slice(0, 7).map((p) => `<li><a href="${p.url}">${esc(p.a.name)} vs ${esc(p.b.name)}</a></li>`).join("")}
     </ul>
-    <p><a href="/#b=${b.id}">Build a custom comparison →</a></p>
-  </div>
+    <p><a href="/compare/">All head-to-head comparisons →</a></p>
+  </div>` : ""}
 
   <div class="card">
     <h2>More ${esc(b.group.toLowerCase())} breeds</h2>
     <ul class="link-list">
-      ${sameGroup.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a><span class="meta">${esc(fmt.heightHands(x))}</span></li>`).join("")}
+      ${sameGroup.slice(0, 12).map((x) => `<li><a href="${x.url}">${esc(x.name)}</a><span class="meta">${esc(fmt.heightHands(x))}</span></li>`).join("")}
     </ul>
     <p><a href="/breeds/#group-${b.groupSlug}">All ${esc(b.group.toLowerCase())} breeds →</a></p>
   </div>
@@ -969,14 +1161,14 @@ function buildBreedPage(b) {
 
 <aside class="disclaimer" role="note">Heights and weights are breed-standard or published typical ranges for mature animals; individual horses, regional studbooks and working vs sport lines can fall outside these ranges. Illustrations are drawn to scale at a representative height within the breed’s range. <a href="/legal-notice/">Legal notice &amp; disclaimer</a>.</aside>`;
 
-  emit(
+  registerPage(
     `breeds/${b.id}/index.html`,
     url,
     page({
       url,
       current: "/breeds/",
       title: `${b.name} Size, Height in Hands & Weight: vs Human | Horse Breed Atlas`,
-      description: `How big is ${aName(b)}? ${fmt.height(b)} at the withers, ${b.weight[0]}–${b.weight[1]} kg. See it drawn to scale next to a human, with coat colours, history and sources.`,
+      description: `How big is ${aName(b)}? ${fmt.height(b)} at the withers${b.weight ? `, ${fmt.weightShort(b)}` : ""}. See it drawn to scale next to a human, with coat colours, history and sources.`,
       body,
       ld: [cr.ld, faq.ld, photoLd(b)].filter(Boolean),
       ogImage: og,
@@ -986,7 +1178,307 @@ function buildBreedPage(b) {
 }
 
 // ======================================================================
-// 4. Coat Colours (/colours/ and /colours/<id>/)
+// 4. English Head-to-Head Comparison Pages (/compare/ & /compare/<a-vs-b>/)
+// ======================================================================
+function buildComparisons() {
+  for (const p of PAIRS) {
+    const { a: A, b: B, url, curated } = p;
+    const cr = crumbs([["/", "Home"], ["/compare/", "Comparisons"], [url, `${A.name} vs ${B.name}`]]);
+    const og = curated ? compareOg(A, B, url) : "/img/og-image.png";
+
+    const [tall, short] = A.draw >= B.draw ? [A, B] : [B, A];
+    const diffCm = Math.abs(A.draw - B.draw);
+    const [heavy, light] = A.wAvg >= B.wAvg ? [A, B] : [B, A];
+    const bothW = A.weight && B.weight;
+    const wRatio = heavy.wAvg / light.wAvg;
+
+    const sentences = [];
+    if (diffCm <= 2) {
+      sentences.push(`The ${A.name} and the ${B.name} stand virtually the same height at the withers: a typical ${A.name} measures around ${A.draw} cm (${fmt.hands(A.draw)} hands; full range ${fmt.height(A)}) and a typical ${B.name} around ${B.draw} cm (${fmt.hands(B.draw)} hands; ${fmt.height(B)}).`);
+    } else {
+      sentences.push(`The ${tall.name} is the taller breed. At a representative ${tall.draw} cm (${fmt.hands(tall.draw)} hands) at the withers, it stands ${diffCm} cm (${round(diffCm / 2.54, 1)} in) higher than a typical ${short.name} at ${short.draw} cm (${fmt.hands(short.draw)} hands)${tall.draw / short.draw >= 1.25 ? ` — roughly ${round(tall.draw / short.draw, 1)}× the withers height` : ""}.`);
+    }
+    if (!bothW) {
+      sentences.push(`We have no reliable weight for ${list([A, B].filter((x) => !x.weight).map((x) => `the ${x.name}`))}, so the two can only be compared by height here.`);
+    } else if (wRatio < 1.08) {
+      sentences.push(`They also weigh very similarly as mature adults: ${fmt.weight(A)} for the ${A.name} versus ${fmt.weight(B)} for the ${B.name}.`);
+    } else {
+      sentences.push(`By body weight, the ${heavy.name} is ${wRatio >= 1.95 ? `around ${round(wRatio, 1)}× as heavy` : `about ${pct(wRatio - 1)} heavier`}: ${fmt.weight(heavy)} compared with ${fmt.weight(light)} for the ${light.name}.`);
+    }
+    if (A.group === B.group) {
+      sentences.push(`Both belong to the ${A.group.toLowerCase()} category (${A.name} from ${place(A.origin)}; ${B.name} from ${place(B.origin)}).`);
+    } else {
+      sentences.push(`The ${A.name} is grouped under ${A.group.toLowerCase()} breeds from ${place(A.origin)}, whereas the ${B.name} belongs to ${B.group.toLowerCase()} breeds from ${place(B.origin)}.`);
+    }
+
+    const pairKey = [A.id, B.id].sort().join("|");
+    const extraNote = PAIR_NOTES[pairKey] ? PAIR_NOTES[pairKey].en : "";
+
+    const sceneHtml = renderSceneSvg(
+      [
+        { b: A, hCm: A.draw, label: A.name, sub: `${A.draw} cm · ${fmt.hands(A.draw)} hh${wTag(A)}`, color: COLORS[0] },
+        { b: B, hCm: B.draw, label: B.name, sub: `${B.draw} cm · ${fmt.hands(B.draw)} hh${wTag(B)}`, color: COLORS[1] },
+      ],
+      { human: 175, title: `${A.name} and ${B.name} drawn to scale next to a 175 cm person` }
+    );
+
+    const photosHtml =
+      A.photo && B.photo
+        ? `<div class="cmp-photos">
+        ${[A, B].map((x) => `<figure><a href="${x.url}"><img src="${x.photo.src}" width="${x.photo.width}" height="${x.photo.height}" alt="${esc(x.name)}" loading="lazy" decoding="async"></a><span class="cmp-name"><a href="${x.url}">${esc(x.name)}</a></span><figcaption>${photoCredit(x.photo)}</figcaption></figure>`).join("")}
+      </div>`
+        : "";
+
+    const row = (k, va, vb) => `<tr><td>${k}</td><td>${va}</td><td>${vb}</td></tr>`;
+    const colStr = (x) => x.colours.join("; ");
+    const table = `<div class="table-scroll"><table class="data-table cmp-table"><thead><tr><th>Attribute</th><th><a href="${A.url}">${esc(A.name)}</a></th><th><a href="${B.url}">${esc(B.name)}</a></th></tr></thead><tbody>
+      ${row("Height in hands", esc(fmt.heightHands(A)), esc(fmt.heightHands(B)))}
+      ${row("Height in cm", esc(fmt.height(A)), esc(fmt.height(B)))}
+      ${row("Typical drawn height", `${A.draw} cm (${fmt.hands(A.draw)} hh)`, `${B.draw} cm (${fmt.hands(B.draw)} hh)`)}
+      ${row("Adult weight", esc(fmt.weight(A)), esc(fmt.weight(B)))}
+      ${row("Category", `<a href="/breeds/#group-${A.groupSlug}">${esc(A.group)}</a>`, `<a href="/breeds/#group-${B.groupSlug}">${esc(B.group)}</a>`)}
+      ${row("Classification", esc(horseOrPonyClass(A).short), esc(horseOrPonyClass(B).short))}
+      ${row("Origin", esc(A.origin), esc(B.origin))}
+      ${row("Coat colours", esc(colStr(A)), esc(colStr(B)))}
+      ${row("Coat &amp; leg feathering", esc(A.feathering), esc(B.feathering))}
+      ${row("Common uses", esc(A.uses), esc(B.uses))}
+    </tbody></table></div>`;
+
+    const faq = faqBlock([
+      [`Which is bigger, the ${A.name} or the ${B.name}?`, sentences[0]],
+      ...(bothW ? [[`How much does ${aName(A)} weigh compared with ${aName(B)}?`, `A mature ${A.name} weighs ${fmt.weight(A)}, while a mature ${B.name} weighs ${fmt.weight(B)}.`]] : []),
+    ], `${A.name} vs ${B.name}: quick answers`);
+
+    const moreFor = (x) => (PAIRS_BY_BREED[x.id] || []).filter((q) => q !== p).slice(0, 6);
+    const moreCard = (x) =>
+      moreFor(x).length
+        ? `<div class="card"><h2>More ${esc(x.name)} comparisons</h2><ul class="link-list">${moreFor(x).map((q) => `<li><a href="${q.url}">${esc(x.name)} vs ${esc(other(q, x).name)}</a></li>`).join("")}</ul></div>`
+        : "";
+
+    const body = `${cr.html}
+<header class="page-head">
+  <h1>${esc(A.name)} vs ${esc(B.name)}: size comparison</h1>
+  <p class="lede">${esc(tall.name)} or ${esc(short.name)}? Withers heights in hands and centimetres, adult weights, coat differences and both breeds drawn to scale beside a 175 cm person.</p>
+</header>
+<section class="card">
+  ${sceneHtml}
+  <p class="scene-note">Both breeds drawn to scale at their typical withers height next to a 175 cm (5′9″) adult.</p>
+  <div class="cta-row">
+    <a class="btn" href="/#b=${A.id},${B.id}">Open in the comparison tool →</a>
+    ${curated ? `<a class="btn-ghost" href="${og}" download>Download chart (PNG)</a>` : ""}
+  </div>
+</section>
+<div class="cols">
+  <article class="prose">
+    ${photosHtml}
+    <h2>How the two breeds compare</h2>
+    ${sentences.map((s) => `<p>${esc(s)}</p>`).join("")}
+    ${extraNote ? `<aside class="note"><strong>How to tell them apart:</strong> ${esc(extraNote)}</aside>` : ""}
+    <h2>Side by side</h2>
+    ${table}
+    ${curated ? shareChartCard(og, `${A.name} vs ${B.name} size comparison drawn to scale`) : ""}
+  </article>
+  <aside class="side">
+    <div class="card"><h2>Breed profiles</h2>${breedCard(A)}${breedCard(B)}</div>
+    ${moreCard(A)}${moreCard(B)}
+  </aside>
+</div>
+${faq.html}`;
+
+    registerPage(
+      `compare/${A.id}-vs-${B.id}/index.html`,
+      url,
+      page({
+        url,
+        current: "/compare/",
+        title: `${A.name} vs ${B.name}: Which Is Bigger? (To-Scale Chart)`,
+        description: `${A.name} vs ${B.name}: compare height (${fmt.hands(A.draw)} vs ${fmt.hands(B.draw)} hh / ${A.draw} vs ${B.draw} cm), weight, colours & build drawn to scale.`,
+        body,
+        ld: [cr.ld, faq.ld, photoLd(A), photoLd(B)].filter(Boolean),
+        ogImage: og,
+        ogAlt: `${A.name} and ${B.name} drawn to scale side by side`,
+        noindex: !curated,
+      }),
+      { noindex: !curated }
+    );
+  }
+
+  // /compare/ index
+  const url = "/compare/";
+  const cr = crumbs([["/", "Home"], [url, "Comparisons"]]);
+  const li = (p) => `<li><a href="${p.url}">${esc(p.a.name)} vs ${esc(p.b.name)}</a></li>`;
+  const autoPairs = PAIRS.filter((p) => !p.curated);
+  const body = `${cr.html}
+<header class="page-head">
+  <h1>Horse breed size comparisons</h1>
+  <p class="lede">${PAIRS.length} head-to-head matchups of popular and look-alike horse and pony breeds, each drawn to scale. Want any other combination? <a href="/">Build your own comparison</a> with up to 8 breeds.</p>
+</header>
+<section class="card"><h2>Popular &amp; look-alike matchups</h2><ul class="link-cols">${PAIRS.filter((p) => p.curated).map(li).join("")}</ul></section>
+${autoPairs.length ? `<section class="card"><h2>More close-neighbour matchups</h2><ul class="link-cols">${autoPairs.map(li).join("")}</ul></section>` : ""}`;
+
+  registerPage(
+    "compare/index.html",
+    url,
+    page({
+      url,
+      current: url,
+      title: "Horse Breed Size Comparisons: Which Breed Is Bigger? | Horse Breed Atlas",
+      description: `${PAIRS.length} side-by-side horse and pony breed size comparisons, drawn to scale next to a human, with heights in hands and cm, weights and photos.`,
+      body,
+      ld: [cr.ld],
+    })
+  );
+}
+
+// ======================================================================
+// 5. English Ranked & Practical Articles (/articles/ & /articles/<slug>/)
+// ======================================================================
+function buildArticles() {
+  const ARTICLES = [];
+
+  function rankedArticle({ slug: s, title, h1, description, lede, intro, ranked, count = 10, itemText, outro = "" }) {
+    const url = `/articles/${s}/`;
+    const top = ranked.slice(0, count);
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, h1]]);
+    const sc = renderSceneSvg(
+      top.slice(0, 5).map((b, i) => ({
+        b,
+        hCm: b.draw,
+        label: `${i + 1}. ${b.name}`,
+        sub: `${b.draw} cm · ${fmt.hands(b.draw)} hh`,
+        color: COLORS[i],
+      })),
+      { human: 175, title: h1 }
+    );
+    const items = top.map((b, i) => `<li class="rank-item" id="${b.id}">
+      <div class="rank-head"><span class="rank-n">${i + 1}</span><h3><a href="${b.url}">${esc(b.name)}</a></h3></div>
+      <div class="rank-body"><img src="/img/horses/web/${b.id}.webp" alt="${esc(b.name)}" loading="lazy" decoding="async" width="144" height="100">
+        <div><p class="rank-st">${esc([fmt.height(b), b.weight && fmt.weight(b), b.origin].filter(Boolean).join(" · "))}</p><p>${esc(itemText(b, i))}</p></div>
+      </div>
+    </li>`).join("");
+
+    const body = `${cr.html}
+<header class="page-head"><h1>${esc(h1)}</h1><p class="lede">${esc(lede)}</p><p class="byline">Updated ${today} · Sources are listed on each breed page</p></header>
+<section class="card">${sc}<p class="scene-note">The top 5 drawn to scale at typical withers height beside a 175 cm (5′9″) adult.</p>
+<div class="cta-row"><a class="btn" href="/#b=${top.slice(0, 8).map((b) => b.id).join(",")}">Compare the top breeds in the tool →</a></div></section>
+<article class="prose">${intro}<ol class="rank-list">${items}</ol>${outro}</article>`;
+
+    ARTICLES.push({ url, title: h1, description });
+    registerPage(
+      `articles/${s}/index.html`,
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title,
+        description,
+        body,
+        ld: [
+          cr.ld,
+          { "@type": "Article", headline: h1, dateModified: today, author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: "MILIVON" } },
+          { "@type": "ItemList", itemListElement: top.map((b, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + b.url, name: b.name })) },
+        ],
+      })
+    );
+  }
+
+  rankedArticle({
+    slug: "tallest-horse-breeds",
+    title: "The 10 Tallest Horse Breeds, Ranked by Height (To-Scale Chart)",
+    h1: "The 10 tallest horse breeds",
+    description: `The tallest horse breeds ranked by height at the withers, led by the ${byHeightDesc[0].name} and ${byHeightDesc[1].name}, drawn to scale next to a human.`,
+    lede: "Ranked by typical adult height at the withers in centimetres and hands—from giant British draught breeds down to Olympic German warmbloods.",
+    intro: `<p>Horse height is measured at the <strong>withers</strong> (top of the shoulder), not the head. On a 175–183 cm (17.1–18.0 hh) draught horse, the withers alone match the top of a standing adult’s head, while the poll and ears tower well above two metres.</p>`,
+    ranked: byHeightDesc,
+    itemText: (b, i) => `${i === 0 ? "The tallest breed on this site on average. " : ""}A mature ${b.name} stands ${fmt.height(b)} (drawn at ${b.draw} cm / ${fmt.hands(b.draw)} hh), placing its withers ${bodyLandmark(b.draw, 175)} on a 175 cm adult. ${b.build} from ${place(b.origin)}.`,
+    outro: `<h2>Tall vs heavy</h2><p>Warmbloods like the <a href="/breeds/hanoverian/">Hanoverian</a> and <a href="/breeds/holsteiner/">Holsteiner</a> stand nearly as tall at the shoulder as some draught breeds while weighing hundreds of kilograms less. Compare pure body mass in <a href="/articles/heaviest-horse-breeds/">the heaviest horse breeds</a>.</p>`,
+  });
+
+  rankedArticle({
+    slug: "smallest-horse-breeds",
+    title: "The 10 Smallest Horse & Pony Breeds in the World, Ranked",
+    h1: "The 10 smallest horse and pony breeds",
+    description: `The smallest horse and pony breeds ranked by height at the withers, from the ${byHeightAsc[0].name} (63–86 cm) and Shetland pony up to sturdy mountain horses.`,
+    lede: "Ranked from smallest typical withers height up—from the 76 cm Argentine Falabella to the hardy ponies of Britain and northern Europe.",
+    intro: `<p>Not every small equine is a pony: while the <a href="/breeds/shetland-pony/">Shetland pony</a> and <a href="/breeds/welsh-pony/">Welsh Mountain Pony</a> are true native ponies, the even tinier <a href="/breeds/falabella/">Falabella</a> is a fine-boned miniature horse—and the <a href="/breeds/icelandic/">Icelandic horse</a>, <a href="/breeds/fjord/">Fjord horse</a> and <a href="/breeds/haflinger/">Haflinger</a> are always classified as horses despite standing below 14.2 hands.</p>`,
+    ranked: byHeightAsc,
+    itemText: (b, i) => `${i === 0 ? "The smallest breed profiled on Horse Breed Atlas. " : ""}Standing ${fmt.height(b)} (drawn at ${b.draw} cm / ${fmt.hands(b.draw)} hh)${b.weight ? ` and weighing ${fmt.weight(b)}` : ""}, its withers reach ${bodyLandmark(b.draw, 175)} on a 175 cm person. Used for ${b.uses.toLowerCase()}.`,
+    outro: `<h2>Horse, pony or miniature?</h2><p>See how the 14.2-hand (148 cm) competition cutoff works—and why several breeds ignore it—in <a href="/articles/horse-vs-pony-size/">horse vs pony size explained</a>.</p>`,
+  });
+
+  rankedArticle({
+    slug: "heaviest-horse-breeds",
+    title: "The 10 Heaviest Horse Breeds, Ranked by Weight",
+    h1: "The 10 heaviest horse breeds",
+    description: `The heaviest horse breeds ranked by average adult weight, led by the ${byWeightDesc[0].name}, ${byWeightDesc[1].name} and ${byWeightDesc[2].name} at around a tonne.`,
+    lede: "Ranked by average adult weight: the one-tonne European draught breeds built to haul drays and plough heavy clay. Breeds without a sourced weight are left out.",
+    intro: `<p>A full-grown heavy draught horse weighs 11 to 14 times as much as an average human. Depth of body matters as much as height: compact breeds like the <a href="/breeds/ardennes/">Ardennes</a>, the <a href="/breeds/belgian-draught/">Belgian Draught</a> and the feathered <a href="/breeds/gypsy-vanner/">Gypsy Vanner</a> outweigh much taller light riding horses.</p>`,
+    ranked: byWeightDesc,
+    itemText: (b) => `Adult weight: ${fmt.weight(b)} at ${fmt.height(b)} tall. ${b.weightNote || b.build + "."}`,
+  });
+
+  const blocksEn = {
+    hands_table: handsTableHtml("en"),
+    pony_cutoff_scene: ponyCutoffSceneHtml("en"),
+    measure_diagram: measureDiagramHtml("en"),
+  };
+
+  const artDir = path.join(ROOT, "content/articles");
+  if (fs.existsSync(artDir)) {
+    for (const f of fs.readdirSync(artDir).filter((x) => x.endsWith(".md")).sort()) {
+      const { meta, body: md } = frontMatter(fs.readFileSync(path.join(artDir, f), "utf8"));
+      const s = f.replace(/\.md$/, "");
+      const url = `/articles/${s}/`;
+      const h1 = meta.h1 || meta.title;
+      const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, h1]]);
+      const body = `${cr.html}
+<header class="page-head"><h1>${esc(h1)}</h1>${meta.lede ? `<p class="lede">${esc(meta.lede)}</p>` : ""}<p class="byline">Updated ${today}</p></header>
+<article class="prose prose-wide">${markdown(md, blocksEn)}</article>`;
+      ARTICLES.push({ url, title: h1, description: meta.description });
+      registerPage(
+        `articles/${s}/index.html`,
+        url,
+        page({
+          url,
+          current: "/articles/",
+          title: `${meta.title} | Horse Breed Atlas`,
+          description: meta.description,
+          body,
+          ld: [
+            cr.ld,
+            { "@type": "Article", headline: h1, dateModified: today, author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: "MILIVON" } },
+          ],
+        })
+      );
+    }
+  }
+
+  // /articles/ index
+  const url = "/articles/";
+  const cr = crumbs([["/", "Home"], [url, "Guides"]]);
+  const body = `${cr.html}
+<header class="page-head">
+  <h1>Horse size guides &amp; rankings</h1>
+  <p class="lede">Rankings built from studbook and equine reference data, plus practical guides to hands (hh), the 14.2-hand pony rule and measuring a horse at the withers.</p>
+</header>
+<div class="art-grid">${ARTICLES.map((a) => `<a class="art-card" href="${a.url}"><h2>${esc(a.title)}</h2><p>${esc(a.description)}</p></a>`).join("")}</div>`;
+
+  registerPage(
+    "articles/index.html",
+    url,
+    page({
+      url,
+      current: url,
+      title: "Horse Size Guides & Rankings: Tallest, Smallest & Hands Chart | Horse Breed Atlas",
+      description: "Tallest, smallest and heaviest horse breeds ranked, complete hands (hh) to cm conversion chart, horse vs pony rules and how to measure a horse.",
+      body,
+      ld: [cr.ld],
+    })
+  );
+}
+
+// ======================================================================
+// 6. English Coat Colours, Photo Credits & Legal Notice
 // ======================================================================
 function buildColoursPages() {
   const idxUrl = "/colours/";
@@ -997,7 +1489,7 @@ function buildColoursPages() {
     ["How do you tell bay, chestnut and buckskin apart?", "Check the 'points'—mane, tail, lower legs and ear rims. Bay has a reddish-brown body with jet-black points; chestnut has a reddish or brown body with a matching or paler flaxen mane and tail and zero black hair; buckskin dilutes a bay's red body to tan or gold while keeping the black mane, tail and lower legs (without the dark dorsal stripe of a dun)."],
   ], "Horse coat colours: common questions");
 
-  emit(
+  registerPage(
     "colours/index.html",
     idxUrl,
     page({
@@ -1032,7 +1524,7 @@ ${idxFaq.html}`,
       ],
     ], `${c.name} horses: quick answers`);
 
-    emit(
+    registerPage(
       `colours/${c.id}/index.html`,
       url,
       page({
@@ -1071,9 +1563,6 @@ ${faq.html}
   }
 }
 
-// ======================================================================
-// 5. Photo credits (/photo-credits/) & Legal notice (/legal-notice/)
-// ======================================================================
 function buildPhotoCreditsPage() {
   const url = "/photo-credits/";
   const cr = crumbs([["/", "Home"], [url, "Photo credits"]]);
@@ -1087,7 +1576,7 @@ function buildPhotoCreditsPage() {
     }).join("\n")}</tbody>
   </table></div>`;
 
-  emit(
+  registerPage(
     "photo-credits/index.html",
     url,
     page({
@@ -1113,7 +1602,7 @@ function buildPhotoCreditsPage() {
 function buildLegalNoticePage() {
   const url = "/legal-notice/";
   const cr = crumbs([["/", "Home"], [url, "Legal notice"]]);
-  emit(
+  registerPage(
     "legal-notice/index.html",
     url,
     page({
@@ -1152,11 +1641,27 @@ function buildLegalNoticePage() {
 }
 
 // ======================================================================
-// Build everything
+// Execute full EN + DE build
 // ======================================================================
+buildHomePage();
+buildBreedsIndex();
 for (const b of BREEDS) buildBreedPage(b);
+buildComparisons();
+buildArticles();
+buildColoursPages();
+buildPhotoCreditsPage();
+buildLegalNoticePage();
 
-// Render OG images & favicons before writing index/breeds so file hashes/manifests exist cleanly
+const urlPairs = buildDe({
+  ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOURS, breedsIn, mayAlso,
+  PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
+  shapeOf, renderSceneSvg, nearest, distance,
+  markdown, frontMatter, crumbs, faqBlock, shareChartCard,
+  ogHorse, OG_JOBS, page, registerPage, write, today,
+  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml,
+});
+
+// Render all OG charts (EN + DE breed, compare & site charts)
 const pyVenv = path.join(ROOT, ".venv/bin/python");
 const pyCmd = fs.existsSync(pyVenv) ? pyVenv : "python3";
 const ogRes = spawnSync(pyCmd, [path.join(__dirname, "build_og.py")], {
@@ -1168,19 +1673,50 @@ if (ogRes.status !== 0) {
   console.warn("Warning: tools/build_og.py exited with status", ogRes.status);
 }
 
-buildHomePage();
-buildBreedsIndex();
-buildColoursPages();
-buildPhotoCreditsPage();
-buildLegalNoticePage();
+// Asset versioning (computed after js/i18n-de.js is written!)
+const ASSET_VER = new Map();
+function assetVersion(rel) {
+  if (!ASSET_VER.has(rel)) {
+    const f = path.join(ROOT, rel);
+    ASSET_VER.set(rel, fs.existsSync(f) ? crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 8) : null);
+  }
+  return ASSET_VER.get(rel);
+}
+const versionAssets = (html) =>
+  html.replace(/(src|href)="(\/?)((?:js|css)\/[^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, attr, slash, rel) => {
+    const v = assetVersion(rel);
+    return v ? `${attr}="${slash}${rel}?v=${v}"` : m;
+  });
+
+const deToEn = Object.fromEntries(Object.entries(urlPairs).map(([en, de]) => [de, en]));
+function finalizeHtml(html, url) {
+  const isDe = url === "/de/" || url.startsWith("/de/");
+  const en = isDe ? deToEn[url] : url;
+  const de = isDe ? url : urlPairs[url];
+  const alt = isDe ? (en || "/") : (de || "/de/");
+  const hreflang =
+    en && de
+      ? `<link rel="alternate" hreflang="en" href="${SITE}${en}" />\n  <link rel="alternate" hreflang="de" href="${SITE}${de}" />\n  <link rel="alternate" hreflang="x-default" href="${SITE}${en}" />`
+      : "";
+  return versionAssets(html.split(HREFLANG).join(hreflang).split(LANG_ALT).join(alt));
+}
+
+for (const p of PAGES) {
+  write(p.file, finalizeHtml(p.html, p.url));
+}
+
+const sitemapUrls = PAGES.filter((p) => !p.noindex)
+  .map((p) => p.url)
+  .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)));
 
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${emittedUrls.sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b))).map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
+${sitemapUrls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
 </urlset>
 `
 );
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built ${emittedUrls.length} pages`);
+
+console.log(`Built ${PAGES.length} pages (${sitemapUrls.length} indexed in sitemap.xml)`);

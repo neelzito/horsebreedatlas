@@ -40,8 +40,11 @@ const COLOURS = [
 // Breeds whose list is "any colour" or names exceptions aren't matched by word.
 const anyColour = (b) => /^(any|nearly all)/i.test(b.colours[0]);
 const breedsIn = (c, breeds) => breeds.filter((b) => !anyColour(b) && b.colours.some((x) => c.match.test(x)));
+const NO_PATTERNS = ["welsh-pony-b", "welsh-cob", "new-forest-pony", "bavarian-warmblood", "swedish-warmblood", "danish-warmblood", "irish-sport-horse", "wielkopolski", "lusitano", "rocky-mountain-horse", "azteca"];
+const NO_SPOTS = ["american-shetland", "chincoteague-pony", "american-saddlebred", "tennessee-walking-horse", "missouri-fox-trotter", "paso-fino", "mangalarga-marchador", "marwari", "australian-stock-horse", "mongolian"];
 // Breeds that accept most colours, leaving out the ones they don't come in.
 const mayAlso = (c, breeds) => breeds.filter((b) => anyColour(b) && !(
-  (c.id === "pinto" && ["welsh-pony", "quarter-horse", "trakehner"].includes(b.id)) ||
-  (c.id === "leopard-spotted" && ["shetland-pony", "quarter-horse", "trakehner"].includes(b.id))));
+  (c.id === "pinto" && ["welsh-pony", "quarter-horse", "trakehner", ...NO_PATTERNS].includes(b.id)) ||
+  (c.id === "cremello" && b.id === "new-forest-pony") ||
+  (c.id === "leopard-spotted" && ["shetland-pony", "quarter-horse", "trakehner", ...NO_PATTERNS, ...NO_SPOTS].includes(b.id))));
 if (typeof module !== "undefined") module.exports = { COLOURS, breedsIn, mayAlso };

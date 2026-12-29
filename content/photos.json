@@ -9,6 +9,26 @@
     "height": 380,
     "article": "Akhal-Teke"
   },
+  "american-cream-draft": {
+    "file": "File:American Cream Draft Horse.jpg",
+    "artist": "[https see  Just chaos]",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Cream_Draft_Horse.jpg",
+    "width": 500,
+    "height": 437,
+    "article": "American Cream Draft"
+  },
+  "american-miniature": {
+    "file": "File:Charming.JPG",
+    "artist": "Larrywalmart",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Charming.JPG",
+    "width": 800,
+    "height": 482,
+    "article": "American Miniature Horse"
+  },
   "american-paint": {
     "file": "File:Paint Horse REFON.jpg",
     "artist": "Unknown author",
@@ -19,6 +39,26 @@
     "height": 587,
     "article": "American Paint Horse"
   },
+  "american-saddlebred": {
+    "file": "File:American Saddlebred3.jpg",
+    "artist": "Just chaos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Saddlebred3.jpg",
+    "width": 500,
+    "height": 418,
+    "article": "American Saddlebred"
+  },
+  "american-shetland": {
+    "file": "File:Harness pony.jpg",
+    "artist": "Montanabw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harness_pony.jpg",
+    "width": 800,
+    "height": 744,
+    "article": "American Shetland Pony"
+  },
   "andalusian": {
     "file": "File:Andalusian.jpg",
     "artist": "Just chaos",
@@ -28,6 +68,16 @@
     "width": 500,
     "height": 375,
     "article": "Andalusian horse"
+  },
+  "anglo-arabian": {
+    "file": "File:Etalon Anglo-arabe.JPG",
+    "artist": "Wikikoko",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Etalon_Anglo-arabe.JPG",
+    "width": 800,
+    "height": 633,
+    "article": "Anglo-Arabian"
   },
   "appaloosa": {
     "file": "File:THIEL 619.jpg",
@@ -49,6 +99,66 @@
     "height": 640,
     "article": "Arabian horse"
   },
+  "ardennes": {
+    "file": "File:Etalon race ardennaise 1.jpg",
+    "artist": "Vassil",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Etalon_race_ardennaise_1.jpg",
+    "width": 800,
+    "height": 608,
+    "article": "Ardennais"
+  },
+  "australian-stock-horse": {
+    "file": "File:Stock Horse ready for work.jpg",
+    "artist": "Cgoodwin at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stock_Horse_ready_for_work.jpg",
+    "width": 500,
+    "height": 354,
+    "article": "Australian Stock Horse"
+  },
+  "azteca": {
+    "file": "File:Azteca1.jpg",
+    "artist": "Just chaos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Azteca1.jpg",
+    "width": 500,
+    "height": 436,
+    "article": "Azteca horse"
+  },
+  "barb": {
+    "file": "File:Barbe bai fantasia.jpg",
+    "artist": "Tsaag Valren",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbe_bai_fantasia.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Barb horse"
+  },
+  "bardigiano": {
+    "file": "File:Bardigiano.JPG",
+    "artist": "Fioravante Patrone",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bardigiano.JPG",
+    "width": 800,
+    "height": 593,
+    "article": "Bardigiano"
+  },
+  "bavarian-warmblood": {
+    "file": "File:Bavarian Warmblood.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bavarian_Warmblood.jpg",
+    "width": 500,
+    "height": 375,
+    "article": "Bavarian Warmblood"
+  },
   "belgian-draught": {
     "file": "File:Galmaarden - Vollezele - Congobergstraat 3 (cropped).jpg",
     "artist": "Johan Allard",
@@ -58,6 +168,106 @@
     "width": 800,
     "height": 656,
     "article": "Belgian Draught"
+  },
+  "belgian-warmblood": {
+    "file": "File:CHI Genève 2013 - 20131213 - Janika Sprunger et Electra Van't Roosaker.jpg",
+    "artist": "Clément Bucco-Lechat",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CHI_Gen%C3%A8ve_2013_-_20131213_-_Janika_Sprunger_et_Electra_Van%27t_Roosaker.jpg",
+    "width": 800,
+    "height": 800,
+    "article": "Belgian Warmblood"
+  },
+  "black-forest-horse": {
+    "file": "File:Paarden in Oude IJsselstreek PM220506 03.jpg",
+    "artist": "Pieter Delicaat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paarden_in_Oude_IJsselstreek_PM220506_03.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Black Forest Horse"
+  },
+  "boulonnais": {
+    "file": "File:Bambou étalon de 2 ans.jpg",
+    "artist": "Ib51",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bambou_%C3%A9talon_de_2_ans.jpg",
+    "width": 330,
+    "height": 223,
+    "article": "Boulonnais horse"
+  },
+  "breton": {
+    "file": "File:Chevaux trait breton Creyssac (1).JPG",
+    "artist": "Père Igor",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chevaux_trait_breton_Creyssac_(1).JPG",
+    "width": 800,
+    "height": 600,
+    "article": "Breton horse"
+  },
+  "budyonny": {
+    "file": "File:Two year old budjonny stallions in russia.jpg",
+    "artist": "Aes~commonswiki",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_year_old_budjonny_stallions_in_russia.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Budyonny horse"
+  },
+  "camargue": {
+    "file": "File:Camargue Horse (26645657776, cropped).jpg",
+    "artist": "Bernard DUPONT from FRANCE",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Camargue_Horse_(26645657776,_cropped).jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Camargue horse"
+  },
+  "canadian-horse": {
+    "file": "File:Cheval canadien au trot 3372.jpg",
+    "artist": "David Campbell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheval_canadien_au_trot_3372.jpg",
+    "width": 300,
+    "height": 210,
+    "article": "Canadian horse"
+  },
+  "caspian": {
+    "file": "File:Runnymede Felfel.jpg",
+    "artist": "Akearley",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Runnymede_Felfel.jpg",
+    "width": 500,
+    "height": 466,
+    "article": "Caspian horse"
+  },
+  "chincoteague-pony": {
+    "file": "File:Wild Pony at Assateague.jpg",
+    "artist": "dbking",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wild_Pony_at_Assateague.jpg",
+    "width": 800,
+    "height": 588,
+    "article": "Chincoteague pony"
+  },
+  "cleveland-bay": {
+    "file": "File:Cleveland Bay.jpg",
+    "artist": "Les Meloures at Luxembourgish Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cleveland_Bay.jpg",
+    "width": 800,
+    "height": 479,
+    "article": null
   },
   "clydesdale": {
     "file": "File:Clydesdale horse by Bonnie Gruenberg.JPG",
@@ -69,6 +279,16 @@
     "height": 599,
     "article": "Clydesdale horse"
   },
+  "comtois": {
+    "file": "File:Cheval Comtois 2.jpg",
+    "artist": "Arnaud 25",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheval_Comtois_2.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Comtois"
+  },
   "connemara": {
     "file": "File:Connemara mare.jpg",
     "artist": "Satu Pitkänen",
@@ -78,6 +298,96 @@
     "width": 500,
     "height": 375,
     "article": "Connemara pony"
+  },
+  "criollo": {
+    "file": "File:Yeguacriolla.jpg",
+    "artist": "Luciodec",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yeguacriolla.jpg",
+    "width": 800,
+    "height": 623,
+    "article": "Criollo horse"
+  },
+  "curly-horse": {
+    "file": "File:Curly horse mane.jpg",
+    "artist": "Penella22",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Curly_horse_mane.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "American Bashkir Curly"
+  },
+  "dales-pony": {
+    "file": "File:Champion Dales Pony.jpg",
+    "artist": "Annapennell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Champion_Dales_Pony.jpg",
+    "width": 800,
+    "height": 578,
+    "article": "Dales Pony"
+  },
+  "danish-warmblood": {
+    "file": "File:Dánský kůň.jpg",
+    "artist": "Nicole Slanařová",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%A1nsk%C3%BD_k%C5%AF%C5%88.jpg",
+    "width": 500,
+    "height": 379,
+    "article": "Danish Warmblood"
+  },
+  "dartmoor-pony": {
+    "file": "File:Dartmoorpony.JPG",
+    "artist": "DFoidl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dartmoorpony.JPG",
+    "width": 800,
+    "height": 747,
+    "article": "Dartmoor pony"
+  },
+  "dole": {
+    "file": "File:Dole eating grass.jpg",
+    "artist": "HaXXa",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dole_eating_grass.jpg",
+    "width": 800,
+    "height": 548,
+    "article": "Dølehest"
+  },
+  "dulmen-pony": {
+    "file": "File:Merfeld, Merfelder Bruch, Dülmener Wildpferde -- 2021 -- 9344.jpg",
+    "artist": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Merfeld,_Merfelder_Bruch,_D%C3%BClmener_Wildpferde_--_2021_--_9344.jpg",
+    "width": 800,
+    "height": 533,
+    "article": "Dülmener"
+  },
+  "dutch-warmblood": {
+    "file": "File:Ubility.jpg",
+    "artist": "Remy Overkempe",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ubility.jpg",
+    "width": 500,
+    "height": 411,
+    "article": "Dutch Warmblood"
+  },
+  "exmoor-pony": {
+    "file": "File:Exmoor PonyWindswept.jpg",
+    "artist": "Wsupermain2",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Exmoor_PonyWindswept.jpg",
+    "width": 500,
+    "height": 334,
+    "article": "Exmoor pony"
   },
   "falabella": {
     "file": "File:Falabella on pasture.jpg",
@@ -89,6 +399,16 @@
     "height": 533,
     "article": null
   },
+  "fell-pony": {
+    "file": "File:Fellpony.jpg",
+    "artist": "Heather Moreton",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fellpony.jpg",
+    "width": 800,
+    "height": 598,
+    "article": "Fell pony"
+  },
   "fjord": {
     "file": "File:Cheval fjord 00003.jpg",
     "artist": "Plasma at French Wikipedia",
@@ -98,6 +418,26 @@
     "width": 500,
     "height": 428,
     "article": "Fjord horse"
+  },
+  "frederiksborger": {
+    "file": "File:Frederiksborghest.jpg",
+    "artist": "Pia Gaarslev (uploaded by Ane Jensen) from Denmark",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Frederiksborghest.jpg",
+    "width": 500,
+    "height": 667,
+    "article": "Frederiksborger"
+  },
+  "french-trotter": {
+    "file": "File:Sulky racing Vincennes DSC03735 cropped.JPG",
+    "artist": "David Monniaux",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sulky_racing_Vincennes_DSC03735_cropped.JPG",
+    "width": 800,
+    "height": 609,
+    "article": "French Trotter"
   },
   "friesian": {
     "file": "File:Friesian Horse Side View 3.jpg",
@@ -109,6 +449,36 @@
     "height": 589,
     "article": "Friesian horse"
   },
+  "gelderland": {
+    "file": "File:Gelderländer trabend.jpg",
+    "artist": "--Xocolatl 22:45, 28 February 2009 (UTC)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Gelderl%C3%A4nder_trabend.jpg",
+    "width": 800,
+    "height": 716,
+    "article": "Gelderlander"
+  },
+  "german-riding-pony": {
+    "file": "File:Deutsches Reitpony Wallach.jpg",
+    "artist": "Sara Landvogt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deutsches_Reitpony_Wallach.jpg",
+    "width": 800,
+    "height": 537,
+    "article": "German Riding Pony"
+  },
+  "gotland-pony": {
+    "file": "File:Gotlandsruss.jpg",
+    "artist": "Sallis Lindqvist",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gotlandsruss.jpg",
+    "width": 800,
+    "height": 533,
+    "article": "Gotland Russ"
+  },
   "gypsy-vanner": {
     "file": "File:GypsyMareLeft.jpg",
     "artist": "Mary E. Graybeal",
@@ -118,6 +488,26 @@
     "width": 800,
     "height": 621,
     "article": "Gypsy horse"
+  },
+  "hackney": {
+    "file": "File:Hackney Horse Stallion CANADANCE.jpg",
+    "artist": "Panachehh at English Wikipedia",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Hackney_Horse_Stallion_CANADANCE.jpg",
+    "width": 322,
+    "height": 259,
+    "article": "Hackney horse"
+  },
+  "hackney-pony": {
+    "file": "File:Hackney Pony (7714709846).jpg",
+    "artist": "Heather Moreton from Louisville, KY, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hackney_Pony_(7714709846).jpg",
+    "width": 800,
+    "height": 533,
+    "article": "Hackney pony"
   },
   "haflinger": {
     "file": "File:Haflinger Westfalensonne und Almfee.JPG",
@@ -139,6 +529,16 @@
     "height": 598,
     "article": "Hanoverian horse"
   },
+  "highland-pony": {
+    "file": "File:Gracie-rhs2005.jpg",
+    "artist": "Confuslefu at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Gracie-rhs2005.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Highland pony"
+  },
   "holsteiner": {
     "file": "File:Holsteiner Apfelschimmel-2005.jpg",
     "artist": "Unknown author",
@@ -148,6 +548,16 @@
     "width": 800,
     "height": 542,
     "article": "Holsteiner"
+  },
+  "hucul": {
+    "file": "File:Hucul.JPG",
+    "artist": "Karakal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hucul.JPG",
+    "width": 800,
+    "height": 598,
+    "article": "Hucul pony"
   },
   "icelandic": {
     "file": "File:043 Sævar frá Stangarholti.jpg",
@@ -159,6 +569,146 @@
     "height": 533,
     "article": "Icelandic horse"
   },
+  "irish-draught": {
+    "file": "File:Irish Draught 2017 (cropped).jpg",
+    "artist": "Wasechun tashunka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Irish_Draught_2017_(cropped).jpg",
+    "width": 800,
+    "height": 499,
+    "article": "Irish Draught"
+  },
+  "irish-sport-horse": {
+    "file": "File:Irish Sport Horse - Assagart Lord Lancer standing.jpg",
+    "artist": "Wasechun tashunka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Irish_Sport_Horse_-_Assagart_Lord_Lancer_standing.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Irish Sport Horse"
+  },
+  "italian-heavy-draft": {
+    "file": "File:TPR horse.jpg",
+    "artist": "Salvatore Capalbi from Italy",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TPR_horse.jpg",
+    "width": 800,
+    "height": 657,
+    "article": "Italian Heavy Draft"
+  },
+  "jutland": {
+    "file": "File:Jydske heste vorup enge.jpg",
+    "artist": "Malene Thyssen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jydske_heste_vorup_enge.jpg",
+    "width": 800,
+    "height": 481,
+    "article": "Jutland horse"
+  },
+  "kladruber": {
+    "file": "File:Kladruber.jpg",
+    "artist": "Hü",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Kladruber.jpg",
+    "width": 800,
+    "height": 773,
+    "article": "Kladruber"
+  },
+  "knabstrupper": {
+    "file": "File:Danish Knabstrupper - Xantos.jpg",
+    "artist": "Melyni at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Danish_Knabstrupper_-_Xantos.jpg",
+    "width": 500,
+    "height": 375,
+    "article": "Knabstrupper"
+  },
+  "konik": {
+    "file": "File:Equus ferus caballus (conic) pony.jpg",
+    "artist": "Alethe",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Equus_ferus_caballus_(conic)_pony.jpg",
+    "width": 800,
+    "height": 697,
+    "article": "Konik"
+  },
+  "lipizzan": {
+    "file": "File:Lipizzaner Conversano Traviata.jpg",
+    "artist": "AtjanHop",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Lipizzaner_Conversano_Traviata.jpg",
+    "width": 330,
+    "height": 268,
+    "article": "Lipizzan"
+  },
+  "lusitano": {
+    "file": "File:Lusitano stallion1.jpg",
+    "artist": "Lbpetersen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lusitano_stallion1.jpg",
+    "width": 800,
+    "height": 606,
+    "article": "Lusitano"
+  },
+  "mangalarga-marchador": {
+    "file": "File:Mangalarga Marchador.jpg",
+    "artist": "Fábio Vidigal",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Mangalarga_Marchador.jpg",
+    "width": 800,
+    "height": 572,
+    "article": "Mangalarga Marchador"
+  },
+  "marwari": {
+    "file": "File:Humayun, Marwari Stallion of Virendra Kankariya.jpg",
+    "artist": "Virendra.kankariya",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Humayun,_Marwari_Stallion_of_Virendra_Kankariya.jpg",
+    "width": 800,
+    "height": 536,
+    "article": "Marwari horse"
+  },
+  "merens": {
+    "file": "File:Nickel de Vives.jpg",
+    "artist": "Didier.tresse",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nickel_de_Vives.jpg",
+    "width": 500,
+    "height": 402,
+    "article": "Mérens horse"
+  },
+  "missouri-fox-trotter": {
+    "file": "File:Quick Trigger Missouri Fox Trotter.jpeg",
+    "artist": "Kayla Oakes",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quick_Trigger_Missouri_Fox_Trotter.jpeg",
+    "width": 800,
+    "height": 578,
+    "article": "Missouri Fox Trotter"
+  },
+  "mongolian": {
+    "file": "File:Koń mongolski w Parku Narodowym Gorchi-Tereldż 10.JPG",
+    "artist": "Marcin Konsek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%84_mongolski_w_Parku_Narodowym_Gorchi-Tereld%C5%BC_10.JPG",
+    "width": 800,
+    "height": 533,
+    "article": "Mongolian horse"
+  },
   "morgan": {
     "file": "File:ChestnutSilver.jpg",
     "artist": "Anthony Domire JR",
@@ -168,6 +718,66 @@
     "width": 500,
     "height": 403,
     "article": "Morgan horse"
+  },
+  "mustang": {
+    "file": "File:Mustanggelding.jpg",
+    "artist": "Ealdgyth",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mustanggelding.jpg",
+    "width": 800,
+    "height": 575,
+    "article": "Mustang"
+  },
+  "new-forest-pony": {
+    "file": "File:White and dark bay ponies in the New Forest (cropped).jpg",
+    "artist": "CompleteAnonymity",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_and_dark_bay_ponies_in_the_New_Forest_(cropped).jpg",
+    "width": 800,
+    "height": 472,
+    "article": "New Forest pony"
+  },
+  "noriker": {
+    "file": "File:Noriker horse in Salzburg (state) 3336.jpg",
+    "artist": "Karl Gruber",
+    "license": "CC BY 3.0 at",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/at/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Noriker_horse_in_Salzburg_(state)_3336.jpg",
+    "width": 800,
+    "height": 533,
+    "article": "Noriker"
+  },
+  "oldenburg": {
+    "file": "File:Bess2.jpg",
+    "artist": "Martin Bahmann",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bess2.jpg",
+    "width": 800,
+    "height": 688,
+    "article": "Oldenburger"
+  },
+  "orlov-trotter": {
+    "file": "File:Орловский рысак.jpg",
+    "artist": "Ponyart",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%80%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D1%8B%D1%81%D0%B0%D0%BA.jpg",
+    "width": 500,
+    "height": 404,
+    "article": "Orlov Trotter"
+  },
+  "paso-fino": {
+    "file": "File:Puerto rican-Paso-Fino-Horse-chestnut.jpg",
+    "artist": "Arsdelicata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puerto_rican-Paso-Fino-Horse-chestnut.jpg",
+    "width": 800,
+    "height": 833,
+    "article": "Paso Fino"
   },
   "percheron": {
     "file": "File:Cheval-percheron-gris SDA2014 (cropped).jpg",
@@ -179,6 +789,26 @@
     "height": 600,
     "article": "Percheron"
   },
+  "peruvian-paso": {
+    "file": "File:Peruvian Paso3.jpg",
+    "artist": "Just chaos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peruvian_Paso3.jpg",
+    "width": 500,
+    "height": 496,
+    "article": "Peruvian Paso"
+  },
+  "pony-of-the-americas": {
+    "file": "File:Foreva Bling it On aka Jackson.jpg",
+    "artist": "Rene Turnbull",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Foreva_Bling_it_On_aka_Jackson.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Pony of the Americas"
+  },
   "quarter-horse": {
     "file": "File:Roan.jpg",
     "artist": "Rumo",
@@ -188,6 +818,56 @@
     "width": 500,
     "height": 352,
     "article": "American Quarter Horse"
+  },
+  "rhenish-german-coldblood": {
+    "file": "File:WillowRDK (cropped).jpg",
+    "artist": "Amberhattar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:WillowRDK_(cropped).jpg",
+    "width": 800,
+    "height": 799,
+    "article": "Rhenish German Coldblood"
+  },
+  "rocky-mountain-horse": {
+    "file": "File:RockySilverhorse.jpg",
+    "artist": "Andersson LS, Juras R, Ramsey DT, Eason-Butler J, Ewart S, Cothran G, Lindgren G",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RockySilverhorse.jpg",
+    "width": 800,
+    "height": 869,
+    "article": "Rocky Mountain Horse"
+  },
+  "schleswig-coldblood": {
+    "file": "File:Gutkamp1.jpg",
+    "artist": "Asmedia66",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gutkamp1.jpg",
+    "width": 800,
+    "height": 1200,
+    "article": "Schleswig Coldblood"
+  },
+  "selle-francais": {
+    "file": "File:Cheval selle.JPG",
+    "artist": "Karlyne at French Wikipedia",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheval_selle.JPG",
+    "width": 800,
+    "height": 802,
+    "article": "Selle Français"
+  },
+  "shagya-arabian": {
+    "file": "File:Etalon-shagya-bai.JPG",
+    "artist": "Véronique Mestre Gibaud (Association française du Cheval Arabe-Shagya)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Etalon-shagya-bai.JPG",
+    "width": 800,
+    "height": 606,
+    "article": "Shagya Arabian"
   },
   "shetland-pony": {
     "file": "File:289-o-Galant-SWE-71-SH-03.jpg",
@@ -209,6 +889,66 @@
     "height": 333,
     "article": "Shire horse"
   },
+  "south-german-coldblood": {
+    "file": "File:Süddeutsches Kaltblut 3 (cropped).jpg",
+    "artist": "Sciencia58",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:S%C3%BCddeutsches_Kaltblut_3_(cropped).jpg",
+    "width": 800,
+    "height": 601,
+    "article": "South German Coldblood"
+  },
+  "standardbred": {
+    "file": "File:Standardbred Hunter.jpg",
+    "artist": "Izzypie Isabella Marks, AU",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Standardbred_Hunter.jpg",
+    "width": 800,
+    "height": 677,
+    "article": "Standardbred"
+  },
+  "suffolk-punch": {
+    "file": "File:A Suffolk stallion.jpg",
+    "artist": "Suffolkp at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Suffolk_stallion.jpg",
+    "width": 295,
+    "height": 259,
+    "article": "Suffolk Punch"
+  },
+  "swedish-warmblood": {
+    "file": "File:2018FEI-WORLD-CUP-DRESSAGE-Patrik-Kittel (cropped).jpg",
+    "artist": "Eponimm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018FEI-WORLD-CUP-DRESSAGE-Patrik-Kittel_(cropped).jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Swedish Warmblood"
+  },
+  "swiss-warmblood": {
+    "file": "File:54eme CHI de Genève, Prix de la Fédération d’Elevage du Cheval de Sport CH, Pénélope Leprevost et Cayman Athletic CH 3 (cropped).jpg",
+    "artist": "Clément Bucco-Lechat",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:54eme_CHI_de_Gen%C3%A8ve,_Prix_de_la_F%C3%A9d%C3%A9ration_d%E2%80%99Elevage_du_Cheval_de_Sport_CH,_P%C3%A9n%C3%A9lope_Leprevost_et_Cayman_Athletic_CH_3_(cropped).jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Swiss Warmblood"
+  },
+  "tennessee-walking-horse": {
+    "file": "File:Tennessee Walking Horse2.jpg",
+    "artist": "Just chaos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tennessee_Walking_Horse2.jpg",
+    "width": 800,
+    "height": 606,
+    "article": "Tennessee Walking Horse"
+  },
   "thoroughbred": {
     "file": "File:Applebite-Gentlemen.jpg",
     "artist": "Managing farm",
@@ -229,6 +969,16 @@
     "height": 705,
     "article": "Trakehner"
   },
+  "welsh-cob": {
+    "file": "File:389-o-Cathael-Idris-13-WD-1.jpg",
+    "artist": "Pitke",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:389-o-Cathael-Idris-13-WD-1.jpg",
+    "width": 800,
+    "height": 553,
+    "article": null
+  },
   "welsh-pony": {
     "file": "File:325-t-Moondelight-Marilyn-0.jpg",
     "artist": "Pitke",
@@ -238,5 +988,45 @@
     "width": 800,
     "height": 515,
     "article": null
+  },
+  "welsh-pony-b": {
+    "file": "File:Welshb shangri-la.JPG",
+    "artist": "Hanna V",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Welshb_shangri-la.JPG",
+    "width": 800,
+    "height": 533,
+    "article": null
+  },
+  "westphalian": {
+    "file": "File:Avenger - Westphalian horse.jpg",
+    "artist": "Karlyne at fr.wikipedia",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Avenger_-_Westphalian_horse.jpg",
+    "width": 800,
+    "height": 698,
+    "article": "Westphalian horse"
+  },
+  "wielkopolski": {
+    "file": "File:Wielkopolski horse, August 2002.jpg",
+    "artist": "Photo by mzopw",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Wielkopolski_horse,_August_2002.jpg",
+    "width": 500,
+    "height": 360,
+    "article": "Wielkopolski"
+  },
+  "yakutian": {
+    "file": "File:A Yakutian horse (9762345674).jpg",
+    "artist": "Maarten Takens from Germany",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Yakutian_horse_(9762345674).jpg",
+    "width": 800,
+    "height": 530,
+    "article": "Yakutian horse"
   }
 }

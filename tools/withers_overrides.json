@@ -94,5 +94,325 @@
  "welsh-pony": {
   "y": 0.723,
   "x": 0.536
+ },
+ "american-miniature": {
+  "y": 0.732,
+  "x": 0.55
+ },
+ "american-shetland": {
+  "y": 0.75,
+  "x": 0.563
+ },
+ "welsh-pony-b": {
+  "y": 0.732,
+  "x": 0.547
+ },
+ "dartmoor-pony": {
+  "y": 0.75,
+  "x": 0.542
+ },
+ "exmoor-pony": {
+  "y": 0.763,
+  "x": 0.538
+ },
+ "new-forest-pony": {
+  "y": 0.763,
+  "x": 0.564
+ },
+ "fell-pony": {
+  "y": 0.74,
+  "x": 0.545
+ },
+ "dales-pony": {
+  "y": 0.741,
+  "x": 0.529
+ },
+ "highland-pony": {
+  "y": 0.76,
+  "x": 0.528
+ },
+ "gotland-pony": {
+  "y": 0.756,
+  "x": 0.518
+ },
+ "dulmen-pony": {
+  "y": 0.778,
+  "x": 0.541
+ },
+ "german-riding-pony": {
+  "y": 0.735,
+  "x": 0.547
+ },
+ "pony-of-the-americas": {
+  "y": 0.756,
+  "x": 0.556
+ },
+ "chincoteague-pony": {
+  "y": 0.763,
+  "x": 0.518
+ },
+ "caspian": {
+  "y": 0.735,
+  "x": 0.579
+ },
+ "hackney-pony": {
+  "y": 0.714,
+  "x": 0.57
+ },
+ "australian-pony": {
+  "y": 0.761,
+  "x": 0.549
+ },
+ "welsh-cob": {
+  "y": 0.745,
+  "x": 0.527
+ },
+ "hucul": {
+  "y": 0.763,
+  "x": 0.522
+ },
+ "konik": {
+  "y": 0.766,
+  "x": 0.525
+ },
+ "camargue": {
+  "y": 0.752,
+  "x": 0.531
+ },
+ "merens": {
+  "y": 0.735,
+  "x": 0.514
+ },
+ "noriker": {
+  "y": 0.744,
+  "x": 0.536
+ },
+ "black-forest-horse": {
+  "y": 0.743,
+  "x": 0.543
+ },
+ "dole": {
+  "y": 0.752,
+  "x": 0.541
+ },
+ "yakutian": {
+  "y": 0.781,
+  "x": 0.529
+ },
+ "mongolian": {
+  "y": 0.763,
+  "x": 0.529
+ },
+ "bardigiano": {
+  "y": 0.742,
+  "x": 0.541
+ },
+ "dutch-warmblood": {
+  "y": 0.75,
+  "x": 0.559
+ },
+ "oldenburg": {
+  "y": 0.746,
+  "x": 0.549
+ },
+ "westphalian": {
+  "y": 0.737,
+  "x": 0.545
+ },
+ "bavarian-warmblood": {
+  "y": 0.752,
+  "x": 0.534
+ },
+ "selle-francais": {
+  "y": 0.743,
+  "x": 0.539
+ },
+ "belgian-warmblood": {
+  "y": 0.745,
+  "x": 0.549
+ },
+ "irish-sport-horse": {
+  "y": 0.745,
+  "x": 0.554
+ },
+ "swedish-warmblood": {
+  "y": 0.724,
+  "x": 0.539
+ },
+ "danish-warmblood": {
+  "y": 0.745,
+  "x": 0.553
+ },
+ "swiss-warmblood": {
+  "y": 0.734,
+  "x": 0.547
+ },
+ "anglo-arabian": {
+  "y": 0.733,
+  "x": 0.567
+ },
+ "gelderland": {
+  "y": 0.731,
+  "x": 0.542
+ },
+ "knabstrupper": {
+  "y": 0.736,
+  "x": 0.552
+ },
+ "wielkopolski": {
+  "y": 0.745,
+  "x": 0.563
+ },
+ "budyonny": {
+  "y": 0.74,
+  "x": 0.553
+ },
+ "lusitano": {
+  "y": 0.737,
+  "x": 0.538
+ },
+ "lipizzan": {
+  "y": 0.745,
+  "x": 0.549
+ },
+ "kladruber": {
+  "y": 0.731,
+  "x": 0.535
+ },
+ "american-saddlebred": {
+  "y": 0.691,
+  "x": 0.568
+ },
+ "tennessee-walking-horse": {
+  "y": 0.721,
+  "x": 0.557
+ },
+ "standardbred": {
+  "y": 0.759,
+  "x": 0.579
+ },
+ "missouri-fox-trotter": {
+  "y": 0.756,
+  "x": 0.564
+ },
+ "rocky-mountain-horse": {
+  "y": 0.727,
+  "x": 0.549
+ },
+ "paso-fino": {
+  "y": 0.735,
+  "x": 0.55
+ },
+ "peruvian-paso": {
+  "y": 0.741,
+  "x": 0.545
+ },
+ "mustang": {
+  "y": 0.762,
+  "x": 0.546
+ },
+ "criollo": {
+  "y": 0.764,
+  "x": 0.557
+ },
+ "mangalarga-marchador": {
+  "y": 0.734,
+  "x": 0.543
+ },
+ "barb": {
+  "y": 0.758,
+  "x": 0.557
+ },
+ "shagya-arabian": {
+  "y": 0.725,
+  "x": 0.552
+ },
+ "marwari": {
+  "y": 0.716,
+  "x": 0.545
+ },
+ "orlov-trotter": {
+  "y": 0.743,
+  "x": 0.539
+ },
+ "french-trotter": {
+  "y": 0.739,
+  "x": 0.575
+ },
+ "hackney": {
+  "y": 0.705,
+  "x": 0.574
+ },
+ "cleveland-bay": {
+  "y": 0.754,
+  "x": 0.542
+ },
+ "curly-horse": {
+  "y": 0.752,
+  "x": 0.553
+ },
+ "azteca": {
+  "y": 0.751,
+  "x": 0.554
+ },
+ "frederiksborger": {
+  "y": 0.748,
+  "x": 0.541
+ },
+ "australian-stock-horse": {
+  "y": 0.749,
+  "x": 0.563
+ },
+ "canadian-horse": {
+  "y": 0.726,
+  "x": 0.532
+ },
+ "suffolk-punch": {
+  "y": 0.765,
+  "x": 0.542
+ },
+ "irish-draught": {
+  "y": 0.736,
+  "x": 0.536
+ },
+ "ardennes": {
+  "y": 0.751,
+  "x": 0.522
+ },
+ "breton": {
+  "y": 0.76,
+  "x": 0.527
+ },
+ "boulonnais": {
+  "y": 0.75,
+  "x": 0.531
+ },
+ "comtois": {
+  "y": 0.749,
+  "x": 0.538
+ },
+ "rhenish-german-coldblood": {
+  "y": 0.749,
+  "x": 0.541
+ },
+ "south-german-coldblood": {
+  "y": 0.743,
+  "x": 0.532
+ },
+ "schleswig-coldblood": {
+  "y": 0.749,
+  "x": 0.535
+ },
+ "american-cream-draft": {
+  "y": 0.762,
+  "x": 0.527
+ },
+ "jutland": {
+  "y": 0.742,
+  "x": 0.542
+ },
+ "italian-heavy-draft": {
+  "y": 0.76,
+  "x": 0.531
  }
 }
