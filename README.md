@@ -10,3 +10,6 @@ Push to `main` publishes the site.
    `.venv/bin/python tools/gen_horse.py <id>` (needs `GEMINI_API_KEY` from Google AI Studio).
 3. `.venv/bin/python tools/process_images.py <id>`, check the withers height by eye, and correct it in `tools/withers_overrides.json`.
 4. `node tools/build_site.js`
+
+## Colours
+Text and matching: `js/colours.js`. Pictures: `.venv/bin/python tools/gen_colours.py <id>` (needs `GEMINI_API_KEY`).

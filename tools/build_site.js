@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const { BREEDS, fmt } = require("../js/breeds.js");
+const { COLOURS, breedsIn, mayAlso } = require("../js/colours.js");
 const SITE = "https://horsebreedatlas.com";
 const byName = [...BREEDS].sort((a, b) => a.name.localeCompare(b.name));
 const aOrAn = (name) => (/^[AEIOU]/.test(name) ? "an" : "a");
@@ -20,7 +21,7 @@ const page = ({ url, title, description, body, scripts = "" }) => `<!doctype htm
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="/">Horse Breed Atlas</a><a class="family" href="https://www.explainmyworld.com/en/">An Explain my World project</a></header>
+<header class="wrap top"><a class="brand" href="/">Horse Breed Atlas</a><nav><a href="/colours/">Horse colours</a></nav><a class="family" href="https://www.explainmyworld.com/en/">An Explain my World project</a></header>
 <main class="wrap">
 ${body}
 </main>
@@ -33,6 +34,15 @@ ${scripts}
 
 const cards = (skip) => `<ul class="cards">${byName.filter((b) => b.id !== skip).map((b) =>
   `<li><a href="/breeds/${b.id}/"><img src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy"><b>${b.name}</b><span>${fmt.height(b)}</span></a></li>`).join("")}</ul>`;
+
+const breedCards = (list) => `<ul class="cards">${list.map((b) =>
+  `<li><a href="/breeds/${b.id}/"><img src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy"><b>${b.name}</b><span>${fmt.height(b)}</span></a></li>`).join("")}</ul>`;
+const colourCards = (skip) => `<ul class="cards">${COLOURS.filter((c) => c.id !== skip).map((c) =>
+  `<li><a href="/colours/${c.id}/"><img src="/img/colours/web/${c.id}.webp" alt="" loading="lazy"><b>${c.name}</b></a></li>`).join("")}</ul>`;
+const colourLinks = (b) => {
+  const list = COLOURS.filter((c) => breedsIn(c, [b]).length);
+  return list.length ? `<br><small>More about: ${list.map((c) => `<a href="/colours/${c.id}/">${c.name.toLowerCase()}</a>`).join(", ")}</small>` : "";
+};
 
 const scripts = `<script src="/js/breeds.js"></script><script src="/js/horse-images.js"></script><script src="/js/app.js"></script>`;
 
@@ -59,6 +69,8 @@ write("index.html", page({
 ${tool("shetland-pony,arabian,friesian,shire")}
 <h2>Heights and weights</h2>
 ${table([...BREEDS].sort((a, b) => a.draw - b.draw))}
+<h2>Horse colours</h2>
+<p>Bay, chestnut, palomino, dun and more: <a href="/colours/">see each colour and the breeds that come in it</a>.</p>
 <h2>Breeds</h2>
 ${cards()}`,
   scripts,
@@ -74,7 +86,7 @@ ${tool(b.id)}
 <dl>
 <dt>Height</dt><dd>${fmt.height(b)}<br><small>${b.heightNote}</small></dd>
 <dt>Weight</dt><dd>${fmt.weight(b)}</dd>
-<dt>Colours</dt><dd>${b.colours.join(b.colours.some((c) => c.includes(",") || c.includes(" ")) ? "; " : ", ")}</dd>
+<dt>Colours</dt><dd>${b.colours.join(b.colours.some((c) => c.includes(",") || c.includes(" ")) ? "; " : ", ")}${colourLinks(b)}</dd>
 <dt>Origin</dt><dd>${b.origin}</dd>
 </dl>
 <h2>Sources</h2>
@@ -82,6 +94,35 @@ ${tool(b.id)}
 <h2>Other breeds</h2>
 ${cards(b.id)}`,
     scripts,
+  }));
+}
+
+write("colours/index.html", page({
+  url: "/colours/", title: "Horse Colours with Pictures | Horse Breed Atlas",
+  description: "Horse coat colours with pictures: bay, chestnut, black, grey, palomino, buckskin, dun, roan, cremello, pinto and leopard spotted.",
+  body: `<h1>Horse colours</h1>
+<p>The same horse in ${COLOURS.length} coats, so the colour is the only difference. Pick one to see how to recognise it and which breeds come in it.</p>
+${colourCards()}`,
+}));
+
+for (const c of COLOURS) {
+  const named = breedsIn(c, byName);
+  const also = mayAlso(c, byName);
+  const source = `https://en.wikipedia.org/wiki/${c.wiki}`;
+  write(`colours/${c.id}/index.html`, page({
+    url: `/colours/${c.id}/`, title: `${c.name} Horse: Colour, Pictures and Breeds | Horse Breed Atlas`,
+    description: `What is ${aOrAn(c.name)} ${c.name.toLowerCase()} horse? ${c.text}`,
+    body: `<h1>${c.name} horses</h1>
+<p>${c.text}</p>
+<div class="stage"><img class="coat" src="/img/colours/web/${c.id}.webp" alt="A ${c.name.toLowerCase()} horse seen from the side"></div>
+<h2>Good to know</h2>
+<p>${c.tell}</p>
+${named.length ? `<h2>Breeds that come in ${c.name.toLowerCase()}</h2>\n${breedCards(named)}` : ""}
+${also.length ? `<h2>${named.length ? "Also possible in" : "Possible in"}</h2>\n<p>These breeds accept most colours: ${also.map((b) => `<a href="/breeds/${b.id}/">${b.name}</a>`).join(", ")}.</p>` : ""}
+<h2>Source</h2>
+<ul><li><a href="${source}" rel="noopener">Wikipedia: ${c.wiki.replace(/_/g, " ")}</a></li></ul>
+<h2>Other colours</h2>
+${colourCards(c.id)}`,
   }));
 }
 
@@ -108,8 +149,8 @@ write("legal-notice/index.html", page({
 
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["/", ...BREEDS.map((b) => `/breeds/${b.id}/`), "/legal-notice/"].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
+${["/", ...BREEDS.map((b) => `/breeds/${b.id}/`), "/colours/", ...COLOURS.map((c) => `/colours/${c.id}/`), "/legal-notice/"].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
 </urlset>
 `);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built ${BREEDS.length + 2} pages`);
+console.log(`Built ${BREEDS.length + COLOURS.length + 3} pages`);
