@@ -754,6 +754,7 @@
       sources: [
         ["Wikipedia: Gotland Russ (height, colours, history)", "https://en.wikipedia.org/wiki/Gotland_Russ"],
         ["Wikipedia (French): Gotland (cheval) (weight)", "https://fr.wikipedia.org/wiki/Gotland_(cheval)"],
+        ["Wikipedia (German): Gotland-Pony (history, character)", "https://de.wikipedia.org/wiki/Gotland-Pony"],
       ],
     },
     {
@@ -1083,6 +1084,7 @@
       about: "Norway's small draught horse, with a famously good trot.",
       sources: [
         ["Wikipedia: Dølehest (height, colours, history)", "https://en.wikipedia.org/wiki/D%C3%B8lehest"],
+        ["Wikipedia (German): Dölepferd (history)", "https://de.wikipedia.org/wiki/D%C3%B6lepferd"],
       ],
     },
     {
@@ -1104,6 +1106,7 @@
       about: "A Siberian horse that lives outdoors at minus 70 °C.",
       sources: [
         ["Wikipedia: Yakutian horse (height, colours, history)", "https://en.wikipedia.org/wiki/Yakutian_horse"],
+        ["Wikipedia (German): Jakuten-Pferd (gait, coat, history)", "https://de.wikipedia.org/wiki/Jakuten-Pferd"],
       ],
     },
     {
@@ -1412,6 +1415,7 @@
       about: "A showy Dutch carriage horse and a founder of the Dutch Warmblood.",
       sources: [
         ["Wikipedia: Gelderlander (height, colours, history)", "https://en.wikipedia.org/wiki/Gelderlander"],
+        ["Wikipedia (German): Gelderländer (build, movement, numbers)", "https://de.wikipedia.org/wiki/Gelderl%C3%A4nder"],
       ],
     },
     {
@@ -1477,6 +1481,7 @@
       about: "A Russian cavalry horse with a golden shimmer in its chestnut coat.",
       sources: [
         ["Wikipedia: Budyonny horse (height, colours, history)", "https://en.wikipedia.org/wiki/Budyonny_horse"],
+        ["Wikipedia (German): Budjonny (Pferd) (character, sport)", "https://de.wikipedia.org/wiki/Budjonny_(Pferd)"],
       ],
     },
     {
@@ -1985,6 +1990,7 @@
       sources: [
         ["Wikipedia: Frederiksborger (height, colours, history)", "https://en.wikipedia.org/wiki/Frederiksborger"],
         ["Wikipedia (French): Frederiksborg (cheval) (height, weight)", "https://fr.wikipedia.org/wiki/Frederiksborg_(cheval)"],
+        ["Wikipedia (German): Frederiksborger (history, colours)", "https://de.wikipedia.org/wiki/Frederiksborger"],
       ],
     },
     {
@@ -2180,6 +2186,7 @@
       about: "Germany's heaviest native horse, bred from Belgian stallions.",
       sources: [
         ["Wikipedia: Rhenish German Coldblood (height, colours, history)", "https://en.wikipedia.org/wiki/Rhenish_German_Coldblood"],
+        ["Wikipedia (German): Rheinisch-Deutsches Kaltblut (weight, colours, history)", "https://de.wikipedia.org/wiki/Rheinisch-Deutsches_Kaltblut"],
       ],
     },
     {
@@ -2224,7 +2231,7 @@
       sources: [
         ["Wikipedia: Schleswig Coldblood (height, colours, history)", "https://en.wikipedia.org/wiki/Schleswig_Coldblood"],
         ["Wikipedia (French): Trait du Schleswig (weight)", "https://fr.wikipedia.org/wiki/Trait_du_Schleswig"],
-        ["Wikipedia (German): Schleswiger Kaltblut (colours)", "https://de.wikipedia.org/wiki/Schleswiger_Kaltblut"],
+        ["Wikipedia (German): Schleswiger Kaltblut (colours, weight, history)", "https://de.wikipedia.org/wiki/Schleswiger_Kaltblut"],
       ],
     },
     {
@@ -2246,6 +2253,7 @@
       about: "America's own draught breed, with a pale golden coat and amber eyes.",
       sources: [
         ["Wikipedia: American Cream Draft (height, colours, history)", "https://en.wikipedia.org/wiki/American_Cream_Draft"],
+        ["Wikipedia (German): American Cream Draft Horse (character, foals)", "https://de.wikipedia.org/wiki/American_Cream_Draft_Horse"],
       ],
     },
     {
@@ -2288,6 +2296,7 @@
       about: "A compact Italian draught horse built for strength and speed.",
       sources: [
         ["Wikipedia: Italian Heavy Draft (height, colours, history)", "https://en.wikipedia.org/wiki/Italian_Heavy_Draft"],
+        ["Wikipedia (German): Italienisches Kaltblut (history)", "https://de.wikipedia.org/wiki/Italienisches_Kaltblut"],
       ],
     },
   ];
