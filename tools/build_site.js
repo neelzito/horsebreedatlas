@@ -37,6 +37,7 @@ const TACK = require("./site/tack.js");
 const VITALS = require("./site/vitals.js");
 const GLOSSARY = require("./site/glossary.js");
 const DISCIPLINES = require("./site/disciplines.js");
+const CARE = require("./site/care.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -1790,6 +1791,7 @@ function buildArticles() {
     { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
     { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
+    { url: "/care/", title: "Horse care, toxic plants (18 hazards) & first-time owner guide", description: "Interactive toxic-plant lookup for horses (yew, sycamore maple, ragwort, red maple, black walnut), annual farrier/vet calendar and beginner checklist." },
     { url: "/disciplines/", title: "Equestrian disciplines & best horse breeds (10 sports)", description: "Explore Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited & Baroque riding—and compare top breeds to scale." },
     { url: "/glossary/", title: `Equestrian glossary: ${GLOSSARY.GLOSSARY_TERMS.length} essential horse terms A–Z`, description: "Searchable bilingual A–Z horse dictionary covering anatomy, gaits, coat genetics, tack, vital signs and disciplines with German translations." },
     { url: "/vitals/", title: "Horse vital signs, Body Condition Score (1–9) & hay estimator", description: "Normal equine temperature, pulse, respiration, gums and gut sounds (AAEP), interactive Henneke BCS 1–9 selector and NRC daily forage/water calculator." },
@@ -3607,6 +3609,99 @@ ${faq.html}
       })
     );
   }
+
+  // --- 7. /care/ (Wave 11: Horse Care, Toxic Plants & First-Time Owner Guide) ---
+  {
+    const url = "/care/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Horse care & toxic plants"]]);
+    const payload = {
+      risks: CARE.RISK_LEVELS.map((r) => ({ id: r.id, color: r.color, label: r.en })),
+      plants: CARE.TOXIC_PLANTS.map((p) => ({
+        id: p.id, risk: p.risk, hayToxic: p.hayToxic, latin: p.latin,
+        name: p.en.name, other: p.de.name, parts: p.en.parts, toxin: p.en.toxin, signs: p.en.signs,
+      })),
+    };
+    const ogRel = "img/og/care/horse-care-toxic-plants.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horse Care & Toxic Plants",
+      lines: [["18 poisonous pasture & hay plants (ASPCA / CliniTox)", "fact"], ["Annual vet/farrier calendar · First-time owner guide", "small"]],
+      horses: ["haflinger", "quarter-horse", "fjord", "welsh-cob"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["Which plants are most deadly to horses?", "Yew (Taxus), sycamore maple / box elder seeds (causing Atypical Myopathy), wilted red maple leaves, oleander, water hemlock, autumn crocus, deadly nightshade and rhododendron can all be rapidly fatal—sometimes from a single mouthful."],
+      ["Do poisonous plants become safe once dried in hay?", "No—many of the worst hazards stay fully toxic when dried in hay, including tansy ragwort, autumn crocus, sycamore maple, yew, bracken fern, horsetail and hoary alyssum. Even black walnut wood shavings in stall bedding can trigger acute laminitis through hoof contact alone."],
+      ["How often does a horse need the farrier, dentist and vet?", "Most horses require hoof trimming or shoeing every 6–8 weeks, an equine dental exam every 6–12 months, annual/biannual core vaccinations (always including tetanus) and 2–4 targeted fecal egg counts per year under veterinary guidance."],
+    ], "Horse care & toxic plants: common questions");
+
+    registerPage(
+      "care/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Horse Care, Toxic Plants Lookup (18 Hazards) & First-Time Owner Guide | Horse Breed Atlas",
+        description: "Interactive toxic plants guide for horses (yew, sycamore, ragwort, red maple, black walnut), annual farrier/vet/dental calendar and beginner owner checklist.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Horse care guide, toxic plants lookup and annual preventive calendar",
+        scripts: ["/js/care-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Horse care, toxic plants &amp; first-time owner guide</h1>
+  <p class="lede">Essential beginner and barn reference: search 18 poisonous pasture and hay plants (ASPCA &amp; CliniTox Zurich), review the annual farrier, dental and veterinary calendar, and check the core welfare pillars before buying your first horse.</p>
+</header>
+
+<aside class="alert-warn"><strong>Emergency notice:</strong> If you suspect your horse has eaten yew, sycamore seeds, red maple, oleander or another toxic plant—or shows colic, dark urine, trembling or a bounding digital pulse—call an equine veterinarian immediately and save a sample of the plant or hay.</aside>
+
+<div id="toxic-plants-studio"><noscript>
+  <section class="card">
+    <h2>18 major toxic plants for horses</h2>
+    <ul>${CARE.TOXIC_PLANTS.map((p) => `<li><strong>${esc(p.en.name)}</strong> (<em>${esc(p.latin)}</em>) — ${esc(p.en.toxin)}: ${esc(p.en.signs)}</li>`).join("")}</ul>
+  </section>
+</noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Annual horse care &amp; preventive maintenance calendar</h2>
+  <p class="muted small">Healthy horsekeeping relies on consistent, scheduled basics—the '3 Fs' (Friends, Forage, Freedom) paired with regular hoof, dental and veterinary care.</p>
+  <div class="care-cal-grid" style="margin-top:12px;">
+    ${CARE.ANNUAL_CARE.map((c) => `<article class="care-cal-card">
+      <span class="care-freq">${esc(c.freqEn)}</span>
+      <h3>${esc(c.en.title)}</h3>
+      <p class="small muted" style="margin:0;line-height:1.5;">${esc(c.en.desc)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>First-time horse owner essentials</h2>
+  <div class="owner-grid" style="margin-top:10px;">
+    ${CARE.FIRST_OWNER_CHECKLIST.map((x) => `<article class="owner-card">
+      <h3>${esc(x.en.title)}</h3>
+      <p class="small muted" style="margin:0;line-height:1.5;">${esc(x.en.desc)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Veterinary toxicology &amp; welfare references</h2>
+  <ul class="link-list">
+    ${CARE.CARE_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Related tools: <a href="/vitals/">Normal horse vital signs (TPR), BCS 1–9 &amp; hay calculator →</a> · <a href="/glossary/">Equestrian glossary A–Z</a> · <a href="/finder/">Find a beginner-friendly breed</a></p>
+${faq.html}
+<script>window.CARE_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Horse Care & Toxic Plants Lookup", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
 }
 
 buildHomePage();
@@ -3625,7 +3720,7 @@ buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, IMAGES,
   GAITED_IDS, breedDisciplineTags, breedContinent,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -3712,6 +3807,7 @@ const llmsLines = [
   `- [Horse Vital Signs, Henneke BCS 1–9 & Forage Guide (EN)](${SITE}/vitals/) | [Vitalwerte, BCS & Heu-Rechner (DE)](${SITE}/de/gesundheit-werte/): AAEP normal TPR reference, interactive Henneke 1–9 Body Condition Score selector and NRC daily hay & water estimator.`,
   `- [Equestrian Glossary A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Terms, EN)](${SITE}/glossary/) | [Pferde-Lexikon A–Z (DE)](${SITE}/de/pferde-lexikon/): Searchable bilingual dictionary of horse anatomy, gaits, coat genetics, tack, vital signs and riding terms.`,
   `- [Equestrian Disciplines & Best Breeds (EN)](${SITE}/disciplines/) | [Reitsport-Disziplinen (DE)](${SITE}/de/reitsport/): 10 global riding sports (Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited, Baroque) mapped to matching breeds to scale.`,
+  `- [Horse Care, Toxic Plants & First-Time Owner Guide (EN)](${SITE}/care/) | [Pferdehaltung & Giftpflanzen (DE)](${SITE}/de/pferdehaltung/): Interactive lookup of 18 poisonous pasture & hay plants (ASPCA / CliniTox Zurich), annual farrier/dental/vet calendar and beginner ownership checklist.`,
   `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",

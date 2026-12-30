@@ -17,6 +17,7 @@
 - [Horse Vital Signs, Henneke BCS 1–9 & Forage Guide (EN)](https://horsebreedatlas.com/vitals/) | [Vitalwerte, BCS & Heu-Rechner (DE)](https://horsebreedatlas.com/de/gesundheit-werte/): AAEP normal TPR reference, interactive Henneke 1–9 Body Condition Score selector and NRC daily hay & water estimator.
 - [Equestrian Glossary A–Z (84 Terms, EN)](https://horsebreedatlas.com/glossary/) | [Pferde-Lexikon A–Z (DE)](https://horsebreedatlas.com/de/pferde-lexikon/): Searchable bilingual dictionary of horse anatomy, gaits, coat genetics, tack, vital signs and riding terms.
 - [Equestrian Disciplines & Best Breeds (EN)](https://horsebreedatlas.com/disciplines/) | [Reitsport-Disziplinen (DE)](https://horsebreedatlas.com/de/reitsport/): 10 global riding sports (Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited, Baroque) mapped to matching breeds to scale.
+- [Horse Care, Toxic Plants & First-Time Owner Guide (EN)](https://horsebreedatlas.com/care/) | [Pferdehaltung & Giftpflanzen (DE)](https://horsebreedatlas.com/de/pferdehaltung/): Interactive lookup of 18 poisonous pasture & hay plants (ASPCA / CliniTox Zurich), annual farrier/dental/vet calendar and beginner ownership checklist.
 - [Embeddable Size Comparison Widget & Printable Posters (EN)](https://horsebreedatlas.com/embed/) | [Widget & Druck-Poster (DE)](https://horsebreedatlas.com/de/einbetten/): Free iframe embed builder and print-ready study sheets.
 
 ## Core Reference Hubs
@@ -59,6 +60,7 @@
 - [Parts of a saddle & bridle: interactive tack lab & quiz](https://horsebreedatlas.com/tack/): Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz.
 - [Horse gaits lab: animated footfall & beat visualizer](https://horsebreedatlas.com/gaits/): Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio.
 - [Equine genetic health & DNA panels guide](https://horsebreedatlas.com/genetics-health/): UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes.
+- [Horse care, toxic plants (18 hazards) & first-time owner guide](https://horsebreedatlas.com/care/): Interactive toxic-plant lookup for horses (yew, sycamore maple, ragwort, red maple, black walnut), annual farrier/vet calendar and beginner checklist.
 - [Equestrian disciplines & best horse breeds (10 sports)](https://horsebreedatlas.com/disciplines/): Explore Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited & Baroque riding—and compare top breeds to scale.
 - [Equestrian glossary: 84 essential horse terms A–Z](https://horsebreedatlas.com/glossary/): Searchable bilingual A–Z horse dictionary covering anatomy, gaits, coat genetics, tack, vital signs and disciplines with German translations.
 - [Horse vital signs, Body Condition Score (1–9) & hay estimator](https://horsebreedatlas.com/vitals/): Normal equine temperature, pulse, respiration, gums and gut sounds (AAEP), interactive Henneke BCS 1–9 selector and NRC daily forage/water calculator.
@@ -74,4 +76,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (466 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (468 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)

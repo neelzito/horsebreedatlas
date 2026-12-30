@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, IMAGES,
     GAITED_IDS, breedDisciplineTags, breedContinent,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -69,6 +69,7 @@ module.exports = function buildDe(ctx) {
     "/vitals/": "/de/gesundheit-werte/",
     "/glossary/": "/de/pferde-lexikon/",
     "/disciplines/": "/de/reitsport/",
+    "/care/": "/de/pferdehaltung/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -130,6 +131,7 @@ module.exports = function buildDe(ctx) {
       { id: "vitalwerte", name: "Pferde-Vitalwerte (PAT), BCS 1–9 & Heubedarf", url: "/de/gesundheit-werte/", aliases: ["vitalwerte", "pat", "puls", "atmung", "temperatur", "bcs", "henneke", "heubedarf", "futter", "vitals"] },
       { id: "pferde-lexikon", name: `Pferde-Lexikon A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Begriffe)`, url: "/de/pferde-lexikon/", aliases: ["lexikon", "glossar", "fachbegriffe", "woerterbuch", "anfaenger", "glossary"] },
       { id: "reitsport", name: "Reitsport-Disziplinen & passende Rassen (10 Sportarten)", url: "/de/reitsport/", aliases: ["reitsport", "disziplinen", "dressur", "springen", "vielseitigkeit", "distanzreiten", "western", "fahrsport", "working equitation", "disciplines"] },
+      { id: "pferdehaltung", name: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", url: "/de/pferdehaltung/", aliases: ["pferdehaltung", "giftpflanzen", "eibe", "jakobskreuzkraut", "bergahorn", "herbstzeitlose", "hufschmied", "impfung", "erstes pferd", "care", "toxic plants"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -2488,11 +2490,105 @@ ${faq.html}
     );
   }
 
+  // --- Wave 11 German: /de/pferdehaltung/ ---
+  {
+    const url = "/de/pferdehaltung/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Pferdehaltung & Giftpflanzen"]]);
+    const payload = {
+      risks: CARE.RISK_LEVELS.map((r) => ({ id: r.id, color: r.color, label: r.de })),
+      plants: CARE.TOXIC_PLANTS.map((p) => ({
+        id: p.id, risk: p.risk, hayToxic: p.hayToxic, latin: p.latin,
+        name: p.de.name, other: p.en.name, parts: p.de.parts, toxin: p.de.toxin, signs: p.de.signs,
+      })),
+    };
+    const ogRel = "img/og/de/pferdehaltung/pferdehaltung-giftpflanzen.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferdehaltung & Giftpflanzen",
+      lines: [["18 giftige Weide- & Heupflanzen (CliniTox / ASPCA)", "fact"], ["Jahres-Pflegekalender · Checkliste fürs erste Pferd", "small"]],
+      horses: ["haflinger", "quarter-horse", "fjord", "welsh-cob"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Welche Giftpflanzen sind für Pferde am gefährlichsten?", "Eibe (Taxus), Bergahorn-Samen und Keimlinge (Atypische Weidemyopathie), Jakobskreuzkraut, Herbstzeitlose, Oleander, Wasserschierling, Tollkirsche und Rhododendron können bereits in kleinen Mengen akut tödlich oder irreversibel leberschädigend wirken."],
+      ["Werden Giftpflanzen durch Trocknen im Heu ungefährlich?", "Nein – viele der gefährlichsten Pflanzen bleiben im Heu voll giftig, darunter Jakobskreuzkraut, Herbstzeitlose, Eibe, Bergahorn, Adlerfarn, Schachtelhalm und Graukresse. Auch Schwarznuss-Hobelspäne in der Einstreu können allein durch Hufkontakt akute Hufrehe auslösen."],
+      ["Wie oft braucht ein Pferd Hufschmied, Zahnarzt und Tierarzt?", "Hufbearbeitung alle 6–8 Wochen, Zahnkontrolle alle 6–12 Monate, regelmäßige Core-Impfungen (Tetanus ist unverzichtbar, dazu Influenza/Herpes nach StIKo Vet) sowie 2–4 gezielte Kotproben pro Jahr gehören zur Grundversorgung."],
+    ], "Pferdehaltung & Giftpflanzen: häufige Fragen");
+
+    emitDe(
+      "de/pferdehaltung/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Pferdehaltung, Giftpflanzen-Datenbank (18 Gefahren) & Erstbesitzer-Guide | Pferderassen-Atlas",
+        description: "Interaktive Giftpflanzen-Suche für Pferde (Eibe, Bergahorn, Jakobskreuzkraut, Herbstzeitlose), Jahres-Pflegekalender und Checkliste fürs erste Pferd.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Pferdehaltung, Giftpflanzen-Datenbank und Jahres-Pflegekalender",
+        scripts: ["/js/care-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Pferdehaltung, Giftpflanzen &amp; Erstbesitzer-Guide</h1>
+  <p class="lede">Praxisnahes Stall- und Einsteiger-Handbuch: Durchsuche 18 wichtige Giftpflanzen auf Weide und im Heu (CliniTox Zürich &amp; ASPCA), plane Hufschmied, Zahnarzt und Impfungen über das Jahr und prüfe die Grundlagen vor dem ersten eigenen Pferd.</p>
+</header>
+
+<aside class="alert-warn"><strong>Notfall-Hinweis:</strong> Bei Verdacht auf Aufnahme von Eibe, Bergahorn-Samen, Oleander oder anderen Giftpflanzen – sowie bei Kolik, dunklem Urin, Zittern oder stark pochendem Digitalpuls – sofort eine Tierärztin oder einen Tierarzt rufen und eine Pflanzen-/Heuprobe sichern.</aside>
+
+<div id="toxic-plants-studio"><noscript>
+  <section class="card">
+    <h2>18 wichtige Giftpflanzen für Pferde</h2>
+    <ul>${CARE.TOXIC_PLANTS.map((p) => `<li><strong>${esc(p.de.name)}</strong> (<em>${esc(p.latin)}</em>) – ${esc(p.de.toxin)}: ${esc(p.de.signs)}</li>`).join("")}</ul>
+  </section>
+</noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Jahres-Pflegekalender &amp; Vorsorge im Überblick</h2>
+  <p class="muted small">Gesunde Pferdehaltung beruht auf klaren, regelmäßigen Routinen – den 3 Tierschutz-Säulen (Sozialkontakt, Raufutter, freie Bewegung) plus konsequenter Huf-, Zahn- und Gesundheitsvorsorge.</p>
+  <div class="care-cal-grid" style="margin-top:12px;">
+    ${CARE.ANNUAL_CARE.map((c) => `<article class="care-cal-card">
+      <span class="care-freq">${esc(c.freqDe)}</span>
+      <h3>${esc(c.de.title)}</h3>
+      <p class="small muted" style="margin:0;line-height:1.5;">${esc(c.de.desc)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Checkliste für Einsteiger &amp; das erste eigene Pferd</h2>
+  <div class="owner-grid" style="margin-top:10px;">
+    ${CARE.FIRST_OWNER_CHECKLIST.map((x) => `<article class="owner-card">
+      <h3>${esc(x.de.title)}</h3>
+      <p class="small muted" style="margin:0;line-height:1.5;">${esc(x.de.desc)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Veterinärtoxikologische &amp; Tierschutz-Quellen</h2>
+  <ul class="link-list">
+    ${CARE.CARE_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Passende Tools: <a href="/de/gesundheit-werte/">Normale Pferde-Vitalwerte (PAT), BCS 1–9 &amp; Heurechner →</a> · <a href="/de/pferde-lexikon/">Pferde-Lexikon A–Z</a> · <a href="/de/rassenfinder/">Anfängerfreundliche Rassen filtern</a></p>
+${faq.html}
+<script>window.CARE_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Pferdehaltung & Giftpflanzen-Datenbank", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
   // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
     { url: "/de/rassenfinder/", title: `Interaktiver Pferderassen-Finder (${N} Rassen)`, description: `Filtere alle ${N} Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus.` },
+    { url: "/de/pferdehaltung/", title: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", description: "Interaktive Giftpflanzen-Suche für Pferde (Eibe, Bergahorn, Jakobskreuzkraut, Herbstzeitlose), Jahres-Pflegekalender und Checkliste fürs erste Pferd." },
     { url: "/de/reitsport/", title: "Reitsport-Disziplinen & passende Rassen (10 Sportarten)", description: "Dressur, Springen, Vielseitigkeit, Distanzreiten, Western, Fahrsport, Working Equitation, Rennsport, Gangpferde & Barock mit Rassenvergleich." },
     { url: "/de/pferde-lexikon/", title: `Pferde-Lexikon A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Begriffe)`, description: "Durchsuchbares Nachschlagewerk zu Anatomie, Gangarten, Farbgenetik, Sattelzeug, Vitalwerten und Reitsport samt englischen Fachbegriffen." },
     { url: "/de/rechner/", title: "Praktische Pferde- & Reiter-Rechner (5 Tools)", description: "Hands-cm-Umrechner, Gewichtsrechner nach Carroll & Huntington, EU/US/UK-Deckengrößen, Pferdealter mit Zahnalter sowie Reiter-Pferd-Check." },
