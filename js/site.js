@@ -126,22 +126,32 @@
   }
 
   const COLOUR_ITEMS_EN = [
-    ["bay", "Bay", ["bay coat"]],
-    ["chestnut", "Chestnut", ["sorrel"]],
-    ["black", "Black", ["black coat"]],
-    ["grey", "Grey", ["gray", "dapple grey"]],
-    ["palomino", "Palomino", []],
+    ["bay", "Bay", ["bay coat", "dark bay", "brown"]],
+    ["chestnut", "Chestnut", ["sorrel", "liver chestnut", "flaxen"]],
+    ["black", "Black", ["black coat", "raven black"]],
+    ["grey", "Grey", ["gray", "dapple grey", "flea-bitten"]],
+    ["palomino", "Palomino", ["golden"]],
     ["buckskin", "Buckskin", []],
-    ["dun", "Dun", ["grullo", "red dun"]],
-    ["roan", "Roan", ["blue roan", "red roan"]],
-    ["cremello", "Cremello", ["cream", "perlino"]],
-    ["pinto", "Pinto", ["piebald", "skewbald", "tobiano", "overo"]],
-    ["leopard-spotted", "Leopard spotted", ["spotted", "blanket"]],
+    ["smoky-black", "Smoky black", ["hidden cream"]],
+    ["cremello", "Cremello", ["cream", "double dilute"]],
+    ["perlino", "Perlino", ["double cream bay"]],
+    ["dun", "Dun (Bay dun)", ["zebra dun", "bay dun"]],
+    ["red-dun", "Red dun", ["chestnut dun", "apricot dun"]],
+    ["grullo", "Grullo (Blue dun)", ["grulla", "blue dun", "mouse dun"]],
+    ["silver-dapple", "Silver dapple", ["silver black", "silver bay", "taffy"]],
+    ["champagne", "Champagne", ["amber champagne", "gold champagne"]],
+    ["roan", "Roan", ["blue roan", "red roan", "strawberry roan"]],
+    ["pinto", "Pinto (Tobiano & Overo)", ["piebald", "skewbald", "tobiano", "overo", "sabino"]],
+    ["leopard-spotted", "Leopard spotted", ["spotted", "blanket", "appaloosa"]],
+    ["dominant-white", "Dominant white", ["white horse", "true white"]],
   ].map(([id, dname, aliases]) => ({
     id, dname: `${dname} (colour)`, aliases,
     keys: [slug(dname), id, ...aliases.map(slug)],
     url: `/colours/${id}/`, kind: "Colour",
-  }));
+  })).concat([
+    { id: "coat-calculator", dname: "Foal coat colour calculator", aliases: ["genetics", "foal color", "punnett"], keys: ["foal-coat-colour-calculator", "coat-calculator", "genetics", "foal-color", "color-calculator"], url: "/colours/calculator/", kind: "Tool" },
+    { id: "face-leg-markings", dname: "Face & leg markings", aliases: ["star", "blaze", "stripe", "snip", "sock", "stocking", "markings"], keys: ["face-leg-markings", "markings", "star", "blaze", "stripe", "snip", "sock", "stocking"], url: "/colours/markings/", kind: "Guide" },
+  ]);
 
   let itemsCache = null;
   function getItems() {

@@ -23,7 +23,8 @@ global.window = global.window || {};
 const { BREEDS, WILD_HORSES, fmt } = require("../js/breeds.js");
 require("../js/horse-images.js");
 const IMAGES = global.window.HORSE_IMAGES || {};
-const { COLOURS, breedsIn, mayAlso } = require("../js/colours.js");
+const { COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso } = require("../js/colours.js");
+const { FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg } = require("./site/markings.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -578,7 +579,7 @@ function siteFooter(de = false) {
     </div><div class="wrap foot-grid">
       ${col("Nach Kategorie", GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]))}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
-      ${col("Fellfarben", COLOURS.slice(0, 7).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]).concat([["/de/fellfarben/", "Alle 11 Fellfarben →"]]))}
+      ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
       ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
@@ -602,7 +603,7 @@ function siteFooter(de = false) {
   </div><div class="wrap foot-grid">
     ${col("By category", GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]))}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
-    ${col("Coat colours", COLOURS.slice(0, 7).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]).concat([["/colours/", "All 11 coat colours →"]]))}
+    ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
     ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
@@ -1779,12 +1780,17 @@ function buildArticles() {
 // 6. English Coat Colours, Photo Credits & Legal Notice
 // ======================================================================
 function buildColoursPages() {
+  const byCid = Object.fromEntries(COLOURS.map((c) => [c.id, c]));
+  const familyGrid = (famId) =>
+    `<div class="colour-grid">${COLOURS.filter((c) => c.family === famId).map((c) => `<a class="colour-card" href="/colours/${c.id}/"><img class="coat-thumb" src="/img/colours/web/${c.id}.webp" alt="${esc(c.name)} coat colour illustration" loading="lazy" decoding="async"><div class="colour-card-top"><strong>${esc(c.name)}</strong><span class="geno-pill">${esc(c.genotype)}</span></div><span>${esc(c.text)}</span></a>`).join("")}</div>`;
+
   const idxUrl = "/colours/";
   const crIdx = crumbs([["/", "Home"], [idxUrl, "Coat colours"]]);
   const idxFaq = faqBlock([
-    ["What are the base colours of all horses?", "Genetically, every horse coat starts from just two base pigments controlled by the Extension and Agouti genes: chestnut (red pigment only, with no black points) and black, which the Agouti gene restricts to the mane, tail, ear rims and lower legs to produce bay. Dilution genes (cream, dun), white-spotting patterns (pinto, roan, leopard complex) and progressive greying build every other coat colour on top of those foundations."],
-    ["What is the difference between a grey horse and a white horse?", "A grey horse is born dark (bay, black, chestnut or another colour) with dark skin and progressively grows more white hairs with each moult until its coat appears white in maturity. A true dominant-white horse is born white with pink skin under the white hair, while a cremello carries two copies of the cream dilution gene over chestnut, giving pale cream hair, pink skin and blue eyes."],
-    ["How do you tell bay, chestnut and buckskin apart?", "Check the 'points'—mane, tail, lower legs and ear rims. Bay has a reddish-brown body with jet-black points; chestnut has a reddish or brown body with a matching or paler flaxen mane and tail and zero black hair; buckskin dilutes a bay's red body to tan or gold while keeping the black mane, tail and lower legs (without the dark dorsal stripe of a dun)."],
+    ["What are the base colours of all horses?", "Genetically, every horse coat starts from just two base pigments controlled by the Extension (MC1R) and Agouti (ASIP) genes: chestnut (red pigment only, with no black points) and black, which the Agouti gene restricts to the mane, tail, ear rims and lower legs to produce bay. Dilution genes (cream, dun, silver, champagne), white-spotting patterns and progressive greying build every other coat colour on top of those foundations."],
+    ["What is the difference between a grey horse, a cremello and a dominant white horse?", "A grey horse is born dark with dark skin and progressively turns white with age. A cremello carries two Cream alleles over chestnut, giving pale ivory-cream hair, pink skin and blue eyes from birth. A true dominant white horse is born pure snow-white with pink skin and typically dark brown eyes."],
+    ["How do you tell bay, chestnut, buckskin and dun apart?", "Check the points (mane, tail, lower legs, ear rims) and spine. Bay has a reddish body with black points; chestnut has zero black hair; buckskin dilutes bay to gold with black points and no dorsal stripe; bay dun adds a crisp dark dorsal stripe down the back and often leg barring."],
+    ["Can two palominos always produce a palomino foal?", "No. Palomino is heterozygous for the Cream gene (ee Cr/n). Crossing two palominos statistically yields 50% palomino, 25% chestnut (nn) and 25% cremello (Cr/Cr). To guarantee 100% palomino foals, breeders cross a cremello with a chestnut."],
   ], "Horse coat colours: common questions");
 
   registerPage(
@@ -1793,32 +1799,182 @@ function buildColoursPages() {
     page({
       url: idxUrl,
       current: idxUrl,
-      title: `Horse Coat Colours with Pictures: ${COLOURS.length} Coats Explained | Horse Breed Atlas`,
-      description: `All ${COLOURS.length} horse coat colours illustrated on one horse: bay, chestnut, black, grey, palomino, buckskin, dun, roan, cremello, pinto and spotted.`,
+      title: `Horse Coat Colours & Genetics: ${COLOURS.length} Coats Explained | Horse Breed Atlas`,
+      description: `All ${COLOURS.length} horse coat colours illustrated on one horse—from bay and chestnut to grullo, silver dapple and champagne—plus foal calculator and markings.`,
       body: `${crIdx.html}
 <header class="page-head">
-  <h1>Horse coat colours</h1>
-  <p class="lede">The same reference horse illustrated in ${COLOURS.length} coats, so the colour and markings are the only difference. Open any coat to see how to tell it apart and which breeds come in it.</p>
+  <h1>Horse coat colours &amp; genetics</h1>
+  <p class="lede">The same reference horse illustrated in ${COLOURS.length} coats across every major genetic family, so colour, dilution and markings are the only difference.</p>
 </header>
-${colourGrid()}
+<div class="colour-tools-grid">
+  <a class="tool-banner" href="/colours/calculator/">
+    <span class="kicker">Interactive genetics lab</span>
+    <strong>Foal Coat Colour Calculator &amp; Gene Builder →</strong>
+    <span>Cross any two horse coats across 11 DNA loci (Extension, Agouti, Cream, Dun, Silver, Champagne, Grey, Roan, Tobiano, Overo, Leopard) with visual foal previews and OLWS alerts.</span>
+  </a>
+  <a class="tool-banner" href="/colours/markings/">
+    <span class="kicker">Illustrated guide &amp; quiz</span>
+    <strong>Horse Face &amp; Leg Markings Guide →</strong>
+    <span>Learn star, stripe, blaze, snip, bald face, coronet, pastern, fetlock, sock and stocking with clear diagrams and an interactive identification quiz.</span>
+  </a>
+</div>
+${COLOUR_FAMILIES.map((f) => `<section class="az-sec" id="family-${f.id}"><h2 class="sec-h">${esc(f.title)}</h2><p class="muted" style="margin:-6px 0 12px;max-width:76ch;">${esc(f.blurb)}</p>${familyGrid(f.id)}</section>`).join("")}
 ${idxFaq.html}`,
       ld: [crIdx.ld, idxFaq.ld],
     })
   );
+
+  // Interactive Foal Coat Colour Genetics Calculator (/colours/calculator/)
+  {
+    const url = "/colours/calculator/";
+    const cr = crumbs([["/", "Home"], ["/colours/", "Coat colours"], [url, "Foal colour calculator"]]);
+    const calcFaq = faqBlock([
+      ["How accurate is a horse coat colour calculator?", "Mendelian probabilities for single-gene traits (Extension, Agouti, Cream, Dun, Silver, Champagne, Grey, Tobiano, Frame Overo and Leopard Complex) are mathematically exact when both parents' genotypes are known via DNA testing. Without DNA tests, heterozygous defaults (such as Ee Aa for bay) show the full range of hidden alleles a horse can carry."],
+      ["Why does Frame Overo × Frame Overo trigger an OLWS warning?", "Frame Overo is caused by a mutation in the EDNRB gene. One copy (O/n) produces the healthy overo pattern, but two copies (O/O) cause Overo Lethal White Syndrome—foals are born white with an underdeveloped digestive tract and do not survive. Breeders avoid crossing two O/n carriers."],
+      ["Why can a chestnut horse carry Silver or Agouti invisibly?", "Chestnut horses (ee) produce only red pigment. Because Agouti (ASIP) and Silver (PMEL17) act exclusively on black pigment, a chestnut shows no visual sign of carrying them—yet can still pass them to a foal that inherits a dominant E allele from the other parent."],
+    ], "Equine coat genetics: common questions");
+
+    const ogRel = "img/og/colours/calculator.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "colour",
+      kicker: "Interactive genetics studio",
+      title: "Horse Coat Colour Calculator",
+      lines: [
+        ["Predict foal coat colours across 11 equine DNA loci with visual previews.", "fact"],
+        ["Mendelian probabilities · OLWS & MCOA checks", "small"],
+      ],
+      img: "img/colours/web/palomino.webp",
+    });
+
+    registerPage(
+      "colours/calculator/index.html",
+      url,
+      page({
+        url,
+        current: "/colours/",
+        title: "Horse Coat Colour Calculator: Visual Foal Genetics Predictor | Horse Breed Atlas",
+        description: "Predict foal coat colours from Sire × Dam across 11 equine DNA loci (Cream, Dun, Silver, Champagne, Grey, Pinto, Leopard) with visual previews.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Horse Coat Colour Calculator — visual foal genetics predictor",
+        scripts: ["/js/coat-calc.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Horse coat colour calculator &amp; genetics studio</h1>
+  <p class="lede">Pick any stallion and mare—or toggle exact DNA alleles across 11 equine coat loci—to calculate exact Mendelian foal colour probabilities with visual previews.</p>
+</header>
+<div id="coat-studio"><noscript><p class="card">Enable JavaScript to use the interactive foal coat colour calculator.</p></noscript></div>
+<section class="card prose prose-wide" style="margin-top:22px;">
+  <h2>How equine coat colour inheritance works</h2>
+  <p>Every horse inherits one allele from its sire and one from its dam at each genetic locus. Two base genes—<strong>Extension (MC1R)</strong> and <strong>Agouti (ASIP)</strong>—decide whether the foundation coat is <a href="/colours/chestnut/">chestnut</a> (<code>ee</code>), <a href="/colours/black/">black</a> (<code>E_ aa</code>) or <a href="/colours/bay/">bay</a> (<code>E_ A_</code>). Dilution genes such as <a href="/colours/palomino/">Cream</a> (<code>SLC45A2</code>), <a href="/colours/dun/">Dun</a> (<code>TBX3</code>), <a href="/colours/silver-dapple/">Silver</a> (<code>PMEL17</code>) and <a href="/colours/champagne/">Champagne</a> (<code>SLC36A1</code>) lighten that base coat, while <a href="/colours/grey/">Grey</a> (<code>STX17</code>), <a href="/colours/roan/">Roan</a> and white-spotting genes layer white hair over top.</p>
+  <p class="small muted">Reference sources: <a href="https://vgl.ucdavis.edu/resources/horse-coat-color" rel="noopener" target="_blank">UC Davis Veterinary Genetics Laboratory</a> · Marklund et al. (1996) · Rieder et al. (2001) · Mariat et al. (2003) · Brunberg et al. (2006) · Cook et al. (2008) · Pielberg et al. (2008) · Bellone et al. (2013) · Imsland et al. (2016).</p>
+</section>
+${calcFaq.html}`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Horse Coat Colour Calculator", url: SITE + url, applicationCategory: "ReferenceApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          calcFaq.ld,
+        ],
+      })
+    );
+  }
+
+  // Illustrated Face & Leg Markings Guide + Quiz (/colours/markings/)
+  {
+    const url = "/colours/markings/";
+    const cr = crumbs([["/", "Home"], ["/colours/", "Coat colours"], [url, "Face & leg markings"]]);
+    const markFaq = faqBlock([
+      ["What is the difference between a stripe, a blaze and a bald face?", "Width is the key test. A stripe is a narrow vertical line down the nasal bone; a blaze is a wider band covering most of the bridge of the nose without reaching the eyes; a bald face is so wide that it extends out to or past at least one eye and often covers the nostrils."],
+      ["How do you tell a sock from a stocking on a horse?", "Measure against the leg joints. A sock rises above the fetlock partway up the cannon bone but stops clearly below the knee or hock; a stocking extends all the way up to or above the knee (front leg) or hock (hind leg)."],
+      ["Why are white markings recorded on horse passports?", "White hair grows over unpigmented pink skin and stays permanent for life (unlike seasonal coat shade changes or progressive greying). Breed registries, FEI passports and veterinary ID charts map every face and leg marking to verify a horse's identity."],
+    ], "Horse markings: common questions");
+
+    const ogRel = "img/og/colours/markings.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "colour",
+      kicker: "Illustrated guide & quiz",
+      title: "Horse Face & Leg Markings",
+      lines: [
+        ["Star, stripe, blaze, snip, bald face, coronet, pastern, fetlock, sock and stocking.", "fact"],
+        ["14 standard identification diagrams + quiz", "small"],
+      ],
+      img: "img/colours/web/bay.webp",
+    });
+
+    registerPage(
+      "colours/markings/index.html",
+      url,
+      page({
+        url,
+        current: "/colours/",
+        title: "Horse Face & Leg Markings Explained (Diagrams + Quiz) | Horse Breed Atlas",
+        description: "Illustrated guide to horse face markings (star, stripe, blaze, snip, bald face) and leg markings (coronet, pastern, fetlock, sock, stocking) with quiz.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Horse face and leg markings identification guide",
+        scripts: ["/js/coat-calc.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Horse face &amp; leg markings</h1>
+  <p class="lede">Standard white identification markings used on equine passports, breed registries and Pony Club / BHS exams—illustrated side by side with an interactive quiz below.</p>
+</header>
+
+<section class="az-sec">
+  <h2 class="sec-h">Face markings (7 standard types)</h2>
+  <p class="muted" style="margin:-6px 0 14px;max-width:76ch;">Facial markings are classified by position (forehead, nasal bone, muzzle) and width relative to the eyes. Multiple markings on the same horse are listed from top to bottom.</p>
+  <div class="mark-grid">
+    ${FACE_MARKINGS.map((m) => `<article class="mark-card" data-mark-id="${m.id}" data-mark-kind="face" data-mark-name="${esc(m.en.name)}">
+      ${faceSvg(m)}
+      <h3>${esc(m.en.name)}</h3>
+      <p class="mark-short">${esc(m.en.short)}</p>
+      <p class="muted small">${esc(m.en.detail)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="az-sec">
+  <h2 class="sec-h">Leg markings (from lowest to highest)</h2>
+  <p class="muted" style="margin:-6px 0 14px;max-width:76ch;">Leg markings are named strictly by which anatomical joint the white hair reaches—from the coronary band right above the hoof up to the knee (front leg) or hock (hind leg).</p>
+  <div class="mark-grid">
+    ${LEG_MARKINGS.map((m) => `<article class="mark-card" data-mark-id="${m.id}" data-mark-kind="leg" data-mark-name="${esc(m.en.name)}">
+      ${legSvg(m, "en")}
+      <h3>${esc(m.en.name)}</h3>
+      <p class="mark-short">${esc(m.en.short)}</p>
+      <p class="muted small">${esc(m.en.detail)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" id="quiz">
+  <div class="card-head">
+    <h2>Test yourself: horse markings quiz</h2>
+    <span class="muted small">Identify all 14 face &amp; leg markings</span>
+  </div>
+  <div id="markings-quiz"><noscript><p class="muted">Enable JavaScript to take the interactive markings quiz.</p></noscript></div>
+</section>
+
+<p class="inline-links" style="margin-top:16px;">Explore more: <a href="/colours/">All ${COLOURS.length} horse coat colours</a> · <a href="/colours/calculator/">Foal coat colour genetics calculator →</a></p>
+${markFaq.html}`,
+        ld: [cr.ld, markFaq.ld],
+      })
+    );
+  }
 
   for (const c of COLOURS) {
     const url = `/colours/${c.id}/`;
     const cr = crumbs([["/", "Home"], ["/colours/", "Coat colours"], [url, c.name]]);
     const named = breedsIn(c, byName);
     const also = mayAlso(c, byName);
-    const source = `https://en.wikipedia.org/wiki/${c.wiki}`;
     const faq = faqBlock([
       [`What does ${article(c.name)} ${c.name.toLowerCase()} horse look like?`, `${c.text} ${c.tell}`],
+      [`What genes cause ${c.name.toLowerCase()} in horses?`, `${c.geneLabel} (${c.genotype}). ${c.genetics}`],
       [
         `Which horse breeds come in ${c.name.toLowerCase()}?`,
         named.length
           ? `Breeds on this site that specifically list ${c.name.toLowerCase()} include ${list(named.slice(0, 8).map((b) => b.name))}${named.length > 8 ? " and others" : ""}${also.length ? `, alongside breeds that accept almost all colours such as ${list(also.map((b) => b.name))}` : ""}.`
-          : `Among the breeds on this site, ${c.name.toLowerCase()} appears in breeds that accept most horse colours, including ${list(also.map((b) => b.name))}.`,
+          : also.length
+            ? `Among the breeds on this site, ${c.name.toLowerCase()} appears in breeds that accept most horse colours, including ${list(also.map((b) => b.name))}.`
+            : `${c.name} is relatively rare and appears selectively in breeds carrying the ${c.geneLabel} allele.`,
       ],
     ], `${c.name} horses: quick answers`);
 
@@ -1826,14 +1982,27 @@ ${idxFaq.html}`,
     OG_JOBS.push({
       out: ogRel,
       kind: "colour",
-      kicker: "Horse coat colour",
+      kicker: `Horse coat colour · ${c.genotype}`,
       title: `${c.name} horses`,
       lines: [
         [c.text, "fact"],
-        [`${named.length + also.length} breeds on Horse Breed Atlas`, "small"],
+        [c.geneLabel, "small"],
       ],
       img: `img/colours/web/${c.id}.webp`,
     });
+
+    const confusedHtml = (c.confusedWith || []).length
+      ? `<h2>Often confused with</h2><div class="confused-list">${c.confusedWith.map(([oid, diff]) => {
+          const o = byCid[oid];
+          if (!o) return "";
+          return `<a class="confused-item" href="/colours/${o.id}/"><img src="/img/colours/web/${o.id}.webp" alt="" loading="lazy" width="84" height="74"><div><strong>vs. ${esc(o.name)}</strong><p>${esc(diff)}</p></div></a>`;
+        }).join("")}</div>`
+      : "";
+
+    const srcList = (c.sources || [[`Wikipedia: ${c.wiki.replace(/_/g, " ")}`, `https://en.wikipedia.org/wiki/${c.wiki}`]])
+      .map(([lbl, href]) => `<li><a href="${esc(href)}" rel="noopener" target="_blank">${esc(lbl)}</a></li>`).join("");
+
+    const calcPreset = c.id === "dominant-white" ? "grey" : c.id;
 
     registerPage(
       `colours/${c.id}/index.html`,
@@ -1841,39 +2010,54 @@ ${idxFaq.html}`,
       page({
         url,
         current: "/colours/",
-        title: `${c.name} Horse: Coat Colour, Identification & Breeds | Horse Breed Atlas`,
+        title: `${c.name} Horse: Coat Colour, Genetics & Breeds | Horse Breed Atlas`,
         description: fitDesc([
-          `${c.name} horses: ${c.text} How to recognise it and which horse breeds come in ${c.name.toLowerCase()}.`,
-          `${c.name} horses: ${c.text} Identification tips and breeds.`,
-          `What is ${article(c.name)} ${c.name.toLowerCase()} horse? Identification tips, markings and horse breeds that come in ${c.name.toLowerCase()}.`,
+          `${c.name} horses (${c.genotype}): ${c.text} Identification, genetics and breeds.`,
+          `${c.name} horses: ${c.text} Identification, genetics and breeds.`,
+          `What is ${article(c.name)} ${c.name.toLowerCase()} horse? Coat identification, genetics (${c.genotype}) and breeds.`,
         ]),
         ogImage: `/${ogRel}`,
         ogAlt: `${c.name} horse coat colour illustration`,
         body: `${cr.html}
 <header class="page-head">
+  <span class="geno-pill" style="margin-bottom:8px;display:inline-block;">${esc(c.genotype)} · ${esc(c.geneLabel)}</span>
   <h1>${esc(c.name)} horses</h1>
   <p class="lede">${esc(c.text)}</p>
 </header>
 <div class="cols">
   <article class="prose">
-    <figure class="coat-stage"><img src="/img/colours/web/${c.id}.webp" alt="A ${esc(c.name.toLowerCase())} horse seen from the side" loading="eager" decoding="async"></figure>
+    <figure class="coat-stage"><img src="/img/colours/web/${c.id}.webp" alt="${article(c.name).replace(/^./, (x) => x.toUpperCase())} ${esc(c.name.toLowerCase())} horse seen from the side" loading="eager" decoding="async"></figure>
     <h2>How to recognise ${article(c.name)} ${esc(c.name.toLowerCase())} horse</h2>
     <p>${esc(c.tell)}</p>
-    <h2>Source</h2>
-    <ul class="src-note"><li><a href="${esc(source)}" rel="noopener" target="_blank">Wikipedia: ${esc(c.wiki.replace(/_/g, " "))}</a></li></ul>
+    <h2>Genetics &amp; inheritance</h2>
+    <p>${esc(c.genetics)}</p>
+    ${c.shades ? `<h2>Shades &amp; variations</h2><p>${esc(c.shades)}</p>` : ""}
+    ${c.healthNote ? `<aside class="alert-warn"><strong>Health &amp; breeding note:</strong> ${esc(c.healthNote)}</aside>` : ""}
+    ${confusedHtml}
+    <h2>Sources</h2>
+    <ul class="src-note">${srcList}</ul>
   </article>
   <aside class="side">
     <div class="card">
-      <h2>Quick colour check</h2>
-      <p>${esc(c.text)}</p>
-      <p class="muted small" style="margin-top:10px;">All ${COLOURS.length} coat illustrations recolour the same horse outline so markings and pigment stand out clearly.</p>
+      <h2>Genetics at a glance</h2>
+      <ul class="trait-list">
+        <li><span class="tr-k">Genotype</span><span class="tr-v"><code>${esc(c.genotype)}</code></span></li>
+        <li><span class="tr-k">Gene locus</span><span class="tr-v">${esc(c.geneLabel)}</span></li>
+        <li><span class="tr-k">Family</span><span class="tr-v"><a href="/colours/#family-${c.family}">${esc(COLOUR_FAMILIES.find((f) => f.id === c.family).title)}</a></span></li>
+      </ul>
+      <div style="margin-top:12px;"><a class="btn" style="width:100%;text-align:center;" href="/colours/calculator/#sire=${calcPreset}&amp;dam=bay">Test ${esc(c.name)} in Foal Calculator →</a></div>
+    </div>
+    <div class="card">
+      <h2>Face &amp; leg markings</h2>
+      <p class="small muted">White markings (star, blaze, sock, stocking) can appear over any ${esc(c.name.toLowerCase())} coat without changing its base colour.</p>
+      <p style="margin:8px 0 0;"><a href="/colours/markings/">See all 14 markings + quiz →</a></p>
     </div>
   </aside>
 </div>
 ${named.length ? `<section><h2 class="sec-h">Breeds that come in ${esc(c.name.toLowerCase())} (${named.length})</h2>${breedGrid(named)}</section>` : ""}
 ${also.length ? `<section><h2 class="sec-h">${named.length ? "Also possible in" : "Possible in"}</h2><p class="muted" style="margin:-6px 0 12px;">These breeds accept almost every horse coat colour:</p>${breedGrid(also)}</section>` : ""}
 ${faq.html}
-<section><h2 class="sec-h">Other horse coat colours</h2>${colourGrid(c.id)}</section>`,
+<section><h2 class="sec-h">All ${COLOURS.length} horse coat colours</h2>${colourGrid(c.id)}</section>`,
         ld: [cr.ld, faq.ld],
       })
     );
@@ -1970,7 +2154,8 @@ buildPhotoCreditsPage();
 buildLegalNoticePage();
 
 const urlPairs = buildDe({
-  ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOURS, breedsIn, mayAlso,
+  ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -2044,6 +2229,8 @@ const llmsLines = [
   "## Interactive Tools",
   `- [Horse Breed Size Comparison Tool (EN)](${SITE}/): Compare up to 8 horse breeds or Przewalski's horse side by side, drawn to scale next to a configurable human (90–210 cm), with heights in hands (hh) and cm, weights, and PNG export.`,
   `- [Pferderassen-Größenvergleich (DE)](${SITE}/de/): German version of the interactive to-scale comparison tool.`,
+  `- [Horse Coat Colour Calculator & Genetics Studio (EN)](${SITE}/colours/calculator/) | [Fohlenfarben-Rechner (DE)](${SITE}/de/fellfarben/farbrechner/): Predict Mendelian foal coat probabilities across 11 equine DNA loci with visual previews and OLWS/MCOA safety checks.`,
+  `- [Horse Face & Leg Markings Guide + Quiz (EN)](${SITE}/colours/markings/) | [Kopf- & Beinabzeichen (DE)](${SITE}/de/fellfarben/abzeichen/): 14 illustrated identification markings with interactive quiz.`,
   "",
   "## Core Reference Hubs",
   `- [All ${N} Horse Breeds by Size](${SITE}/breeds/) | [German directory](${SITE}/de/rassen/)`,

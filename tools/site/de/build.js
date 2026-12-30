@@ -10,7 +10,8 @@ const { PAIR_NOTES } = require("../content-data");
 
 module.exports = function buildDe(ctx) {
   const {
-    ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOURS, breedsIn, mayAlso,
+    ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -20,7 +21,7 @@ module.exports = function buildDe(ctx) {
 
   const {
     slug, n, name, cap, pron, aliasesDe, BREED_SLUG_DE, breedUrlDe,
-    GROUP_DE, BREED_META_DE, COLOURS_DE, numDe, fmtDe, horseOrPonyDe, bodyLandmarkDe, listDe,
+    GROUP_DE, BREED_META_DE, COLOUR_FAMILIES_DE, COLOURS_DE, numDe, fmtDe, horseOrPonyDe, bodyLandmarkDe, listDe,
   } = D;
 
   const SITE_NAME_DE = "Pferderassen-Atlas";
@@ -48,6 +49,8 @@ module.exports = function buildDe(ctx) {
     "/breeds/": "/de/rassen/",
     "/compare/": "/de/vergleich/",
     "/colours/": "/de/fellfarben/",
+    "/colours/calculator/": "/de/fellfarben/farbrechner/",
+    "/colours/markings/": "/de/fellfarben/abzeichen/",
     "/articles/": "/de/ratgeber/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
@@ -85,12 +88,16 @@ module.exports = function buildDe(ctx) {
     aliases: Object.fromEntries([...BREEDS.map((b) => [b.id, aliasesDe(b)]), ...WILD.map((w) => [w.id, w.aliasesDe])]),
     groups: { ...Object.fromEntries(GROUP_ORDER.map((g) => [g, GROUP_DE[g].name])), "Wild horse": "Wildpferd" },
     origins: Object.fromEntries([...BREEDS.map((b) => [b.id, BREED_META_DE[b.id].origin]), ...WILD.map((w) => [w.id, w.originDe])]),
-    colours: COLOURS.map((c) => ({
-      id: c.id,
-      name: COLOURS_DE[c.id].name,
-      url: deColourUrl(c),
-      aliases: [c.name],
-    })),
+    colours: [
+      ...COLOURS.map((c) => ({
+        id: c.id,
+        name: COLOURS_DE[c.id].name,
+        url: deColourUrl(c),
+        aliases: [...new Set([c.name, ...(COLOURS_DE[c.id].aliases || [])])],
+      })),
+      { id: "farbrechner", name: "Fohlenfarben-Rechner (Genetik)", url: "/de/fellfarben/farbrechner/", aliases: ["farbrechner", "fohlenfarbe", "genetik", "coat calculator"] },
+      { id: "abzeichen", name: "Kopf- & Beinabzeichen", url: "/de/fellfarben/abzeichen/", aliases: ["abzeichen", "blesse", "stern", "schnippe", "socke", "markings"] },
+    ],
   };
   write("js/i18n-de.js", `window.I18N_DE = ${JSON.stringify(i18nPayload)};\n`);
 
@@ -794,15 +801,23 @@ ${autoPairs.length ? `<section class="card"><h2>Weitere Nachbarvergleiche nach G
   }
 
   // ======================================================================
-  // 5. German Coat Colours (/de/fellfarben/ & /de/fellfarben/<slug>/)
+  // 5. German Coat Colours (/de/fellfarben/, /farbrechner/, /abzeichen/, & 18 colours)
   // ======================================================================
   {
+    const byCid = Object.fromEntries(COLOURS.map((c) => [c.id, c]));
+    const familyGridDe = (famId) =>
+      `<div class="colour-grid">${COLOURS.filter((c) => c.family === famId).map((c) => {
+        const cd = COLOURS_DE[c.id];
+        return `<a class="colour-card" href="${deColourUrl(c)}"><img class="coat-thumb" src="/img/colours/web/${c.id}.webp" alt="Pferdefarbe ${esc(cd.name)}" loading="lazy" decoding="async"><div class="colour-card-top"><strong>${esc(cd.name)}</strong><span class="geno-pill">${esc(c.genotype)}</span></div><span>${esc(cd.text)}</span></a>`;
+      }).join("")}</div>`;
+
     const idxUrl = "/de/fellfarben/";
     const crIdx = crumbs([["/de/", "Start"], [idxUrl, "Fellfarben"]]);
     const idxFaq = faqBlock([
-      ["Welche Grundfarben gibt es beim Pferd?", "Genetisch basieren alle Pferdefarben auf nur zwei Grundfarben: Fuchs (ausschließlich rotes Pigment ohne schwarzes Haar) und Rappe (schwarzes Pigment), das durch das Agouti-Gen beim Braunen auf Mähne, Schweif, Ohrränder und Unterbeine beschränkt wird. Aufhellungsgene (Cream, Dun/Falbe), Scheckungs- und Stichelhaargene sowie das Schimmelgen erzeugen daraus alle weiteren Fellfarben."],
-      ["Was unterscheidet einen Schimmel von einem weißen Pferd oder Cremello?", "Ein Schimmel wird dunkel (z. B. als Rappe, Brauner oder Fuchs) mit dunkler Haut geboren und wird mit jedem Fellwechsel heller, bis das Fell im Alter weiß erscheint. Ein Cremello trägt dagegen zwei Kopien des Cream-Gens auf Fuchsbasis und wird bereits hell rahmfarben mit rosafarbener Haut und blauen Augen geboren."],
-      ["Wie unterscheidet man Brauner, Fuchs, Buckskin und Falbe?", "Entscheidend sind die Extremitäten (Beine, Mähne, Schweif) und der Rücken: Ein Brauner hat rotbraunes Fell und schwarze Beine/Langhaar; ein Fuchs hat keinerlei schwarzes Haar; ein Buckskin hat gold- bis sandfarbenes Fell mit schwarzen Beinen ohne Aalstrich; ein echter Falbe zeigt immer einen dunklen Aalstrich entlang der Wirbelsäule."],
+      ["Welche Grundfarben gibt es beim Pferd?", "Genetisch basieren alle Pferdefarben auf nur zwei Grundpigmenten (Extension MC1R & Agouti ASIP): Fuchs (nur rotes Pigment ohne schwarzes Haar) und Rappe (schwarzes Pigment), das beim Braunen durch Agouti auf Mähne, Schweif, Ohrränder und Unterbeine beschränkt wird. Aufhellungsgene (Cream, Dun, Silver, Champagne), Scheckungen und das Schimmelgen erzeugen daraus alle weiteren Farben."],
+      ["Was unterscheidet Schimmel, Cremello und Dominant Weiß?", "Ein Schimmel wird dunkel mit dunkler Haut geboren und wird im Alter weiß. Ein Cremello hat zwei Cream-Allele auf Fuchsbasis (rahmfarben, rosa Haut, blaue Augen). Ein weißgeborenes Pferd (Dominant Weiß) kommt reinweiß mit rosa Haut und meist dunklen Augen zur Welt."],
+      ["Wie unterscheidet man Brauner, Fuchs, Buckskin und Falbe?", "Entscheidend sind die Points (Beine, Mähne, Schweif) und der Rücken: Ein Brauner hat rotbraunes Fell und schwarze Points; ein Fuchs hat keinerlei schwarzes Haar; ein Buckskin ist goldfarben mit schwarzen Beinen ohne Aalstrich; ein echter Falbe trägt immer einen scharfen dunklen Aalstrich."],
+      ["Bekommen zwei Palominos immer ein Palomino-Fohlen?", "Nein. Palomino ist mischerbig für das Cream-Gen (ee Cr/n). Zwei Palominos ergeben statistisch 50 % Palomino, 25 % Fuchs und 25 % Cremello. Für 100 % Palominos verpaart man Cremello mit Fuchs."],
     ], "Häufige Fragen zu Fellfarben beim Pferd");
 
     emitDe(
@@ -811,18 +826,166 @@ ${autoPairs.length ? `<section class="card"><h2>Weitere Nachbarvergleiche nach G
       pageDe({
         url: idxUrl,
         current: idxUrl,
-        title: `Fellfarben beim Pferd mit Bildern: ${COLOURS.length} Farben erklärt | Pferderassen-Atlas`,
-        description: `Alle ${COLOURS.length} Pferdefarben am selben Pferd gezeichnet: Brauner, Fuchs, Rappe, Schimmel, Palomino, Buckskin, Falbe, Roan, Cremello und Schecken.`,
+        title: `Fellfarben beim Pferd & Genetik: ${COLOURS.length} Farben erklärt | Pferderassen-Atlas`,
+        description: `Alle ${COLOURS.length} Pferdefarben am selben Pferd gezeichnet – von Brauner und Fuchs bis Mausfalbe, Windfarben und Champagne – plus Fohlenfarben-Rechner & Abzeichen.`,
         body: `${crIdx.html}
 <header class="page-head">
-  <h1>Fellfarben der Pferde</h1>
-  <p class="lede">Dasselbe Pferd in ${COLOURS.length} verschiedenen Jacken – damit allein Farbe und Abzeichen den Unterschied machen. Wähle eine Farbe aus, um Erkennungsmerkmale und typische Rassen zu sehen.</p>
+  <h1>Fellfarben &amp; Farbgenetik beim Pferd</h1>
+  <p class="lede">Dasselbe Referenzpferd in ${COLOURS.length} Fellfarben aus allen wichtigen Genfamilien – damit allein Pigment, Aufhellung und Abzeichen den Unterschied machen.</p>
 </header>
-${colourGridDe()}
+<div class="colour-tools-grid">
+  <a class="tool-banner" href="/de/fellfarben/farbrechner/">
+    <span class="kicker">Interaktives Genetik-Labor</span>
+    <strong>Fohlenfarben-Rechner &amp; Gen-Baukasten →</strong>
+    <span>Kreuze Hengst &amp; Stute über 11 Farbgenorte (Extension, Agouti, Cream, Dun, Silver, Champagne, Schimmel, Roan, Tobiano, Overo, Tigerschecke) mit visueller Vorschau &amp; OLWS-Warnung.</span>
+  </a>
+  <a class="tool-banner" href="/de/fellfarben/abzeichen/">
+    <span class="kicker">Bildratgeber &amp; Reitabzeichen-Quiz</span>
+    <strong>Kopf- &amp; Beinabzeichen beim Pferd →</strong>
+    <span>Stern, Strich, Blesse, Schnippe, Laterne sowie Krone, Fessel, Socke und hochweißer Fuß mit klaren Zeichnungen und interaktivem Quiz.</span>
+  </a>
+</div>
+${COLOUR_FAMILIES_DE.map((f) => `<section class="az-sec" id="familie-${f.id}"><h2 class="sec-h">${esc(f.title)}</h2><p class="muted" style="margin:-6px 0 12px;max-width:76ch;">${esc(f.blurb)}</p>${familyGridDe(f.id)}</section>`).join("")}
 ${idxFaq.html}`,
         ld: [crIdx.ld, idxFaq.ld],
       })
     );
+
+    // German Foal Coat Colour Calculator (/de/fellfarben/farbrechner/)
+    {
+      const url = "/de/fellfarben/farbrechner/";
+      const cr = crumbs([["/de/", "Start"], ["/de/fellfarben/", "Fellfarben"], [url, "Fohlenfarben-Rechner"]]);
+      const calcFaq = faqBlock([
+        ["Wie genau ist ein Fohlenfarben-Rechner?", "Für monogene Merkmale (Extension, Agouti, Cream, Dun, Silver, Champagne, Schimmel, Tobiano, Frame Overo, Leopard-Komplex) sind die Mendelschen Wahrscheinlichkeiten exakt, wenn die Genotypen beider Eltern per DNA-Test bekannt sind."],
+        ["Warum warnt der Rechner bei Frame Overo × Frame Overo vor OLWS?", "Zwei Kopien des Frame-Overo-Gens (O/O im EDNRB-Gen) verursachen das tödliche Overo Lethal White Syndrome. Zwei O/n-Träger dürfen daher niemals miteinander verpaart werden."],
+        ["Warum kann ein Fuchs unsichtbar Silver oder Agouti vererben?", "Füchse (ee) bilden nur rotes Pigment. Da Agouti (ASIP) und Silver (PMEL17) ausschließlich auf schwarzes Pigment wirken, bleiben sie beim Fuchs äußerlich unsichtbar – werden aber normal an die Fohlen weitergegeben."],
+      ], "Häufige Fragen zur Farbgenetik beim Pferd");
+
+      const ogRel = "img/og/de/colours/calculator.png";
+      OG_JOBS.push({
+        out: ogRel,
+        kind: "colour",
+        kicker: "Interaktives Genetik-Labor",
+        title: "Fohlenfarben-Rechner",
+        lines: [
+          ["Fohlenfarben über 11 Pferdefarb-Genorte berechnen – mit visueller Vorschau.", "fact"],
+          ["Mendelsche Vererbung · OLWS- & MCOA-Check", "small"],
+        ],
+        img: "img/colours/web/palomino.webp",
+      });
+
+      emitDe(
+        "de/fellfarben/farbrechner/index.html",
+        url,
+        pageDe({
+          url,
+          current: "/de/fellfarben/",
+          title: "Fohlenfarben-Rechner: Pferde-Farbgenetik visuell berechnen | Pferderassen-Atlas",
+          description: "Fohlenfarbe aus Hengst × Stute über 11 Genorte berechnen (Cream, Falbe, Silver, Champagne, Schimmel, Schecke, Tigerschecke) – mit Vorschau & OLWS-Check.",
+          ogImage: `/${ogRel}`,
+          ogAlt: "Fohlenfarben-Rechner – Pferde-Farbgenetik visuell berechnen",
+          scripts: ["/js/coat-calc.js"],
+          body: `${cr.html}
+<header class="page-head">
+  <h1>Fohlenfarben-Rechner &amp; Farbgenetik-Studio</h1>
+  <p class="lede">Wähle Hengst und Stute – oder stelle exakte DNA-Allele an 11 Farbgenorten ein – und berechne die genauen Mendelschen Wahrscheinlichkeiten mit visueller Fohlenvorschau.</p>
+</header>
+<div id="coat-studio"><noscript><p class="card">Bitte aktiviere JavaScript für den interaktiven Fohlenfarben-Rechner.</p></noscript></div>
+<section class="card prose prose-wide" style="margin-top:22px;">
+  <h2>So funktioniert die Farbvererbung beim Pferd</h2>
+  <p>Jedes Fohlen erbt an jedem Genort ein Allel vom Vater und eines von der Mutter. Die beiden Grundgene <strong>Extension (MC1R)</strong> und <strong>Agouti (ASIP)</strong> entscheiden über die Basis: <a href="/de/fellfarben/fuchs/">Fuchs</a> (<code>ee</code>), <a href="/de/fellfarben/rappe/">Rappe</a> (<code>E_ aa</code>) oder <a href="/de/fellfarben/brauner/">Brauner</a> (<code>E_ A_</code>). Aufhellungsgene wie <a href="/de/fellfarben/palomino/">Cream</a>, <a href="/de/fellfarben/falbe/">Dun (Falbe)</a>, <a href="/de/fellfarben/windfarben/">Silver</a> und <a href="/de/fellfarben/champagne/">Champagne</a> verändern diese Grundfarbe, während <a href="/de/fellfarben/schimmel/">Schimmel</a>, <a href="/de/fellfarben/stichelhaarig/">Roan</a> und Scheckungsgene weißes Haar darüberlegen.</p>
+  <p class="small muted">Wissenschaftliche Quellen: <a href="https://vgl.ucdavis.edu/resources/horse-coat-color" rel="noopener" target="_blank">UC Davis Veterinary Genetics Laboratory</a> · Marklund et al. (1996) · Rieder et al. (2001) · Mariat et al. (2003) · Brunberg et al. (2006) · Cook et al. (2008) · Pielberg et al. (2008) · Bellone et al. (2013) · Imsland et al. (2016).</p>
+</section>
+${calcFaq.html}`,
+          ld: [
+            cr.ld,
+            { "@type": "WebApplication", name: "Fohlenfarben-Rechner", url: SITE + url, applicationCategory: "ReferenceApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+            calcFaq.ld,
+          ],
+        })
+      );
+    }
+
+    // German Face & Leg Markings Guide + Quiz (/de/fellfarben/abzeichen/)
+    {
+      const url = "/de/fellfarben/abzeichen/";
+      const cr = crumbs([["/de/", "Start"], ["/de/fellfarben/", "Fellfarben"], [url, "Abzeichen"]]);
+      const markFaq = faqBlock([
+        ["Was unterscheidet Strich, Blesse und Laterne?", "Entscheidend ist die Breite: Ein Strich ist ein schmaler weißer Streifen auf dem Nasenrücken; eine Blesse bedeckt den Nasenrücken breit, bleibt aber zwischen den Augen; eine Laterne reicht seitlich über mindestens ein Auge hinaus."],
+        ["Wann spricht man von weißer Fessel, halbweißem Fuß und hochweißem Fuß?", "Beinabzeichen richten sich exakt nach den Gelenken: Weiße Fessel endet unter dem Fesselkopf; halbweißer Fuß reicht etwa bis zur Mitte des Röhrbeins; ein hochweißer Fuß (Stiefel) reicht bis auf oder über das Knie bzw. Sprunggelenk."],
+        ["Warum stehen weiße Abzeichen im Equidenpass?", "Weiße Abzeichen wachsen über unpigmentierter Haut und bleiben lebenslang unverändert – anders als saisonale Fellschattierungen oder Ausschimmeln. Deshalb dienen sie in Equidenpässen und Zuchtbüchern zur eindeutigen Identifizierung."],
+      ], "Häufige Fragen zu Pferde-Abzeichen");
+
+      const ogRel = "img/og/de/colours/markings.png";
+      OG_JOBS.push({
+        out: ogRel,
+        kind: "colour",
+        kicker: "Bildratgeber & Quiz",
+        title: "Kopf- & Beinabzeichen",
+        lines: [
+          ["Stern, Strich, Blesse, Schnippe, Laterne, Krone, Fessel, Socke & Stiefel.", "fact"],
+          ["14 Abzeichen-Zeichnungen + Quiz fürs Reitabzeichen", "small"],
+        ],
+        img: "img/colours/web/bay.webp",
+      });
+
+      emitDe(
+        "de/fellfarben/abzeichen/index.html",
+        url,
+        pageDe({
+          url,
+          current: "/de/fellfarben/",
+          title: "Kopf- & Beinabzeichen beim Pferd erklärt (Zeichnungen + Quiz) | Pferderassen-Atlas",
+          description: "Alle Pferde-Abzeichen mit Zeichnungen: Stern, Strich, Blesse, Schnippe, Laterne sowie Krone, Fessel, Socke und hochweißer Fuß – inkl. Quiz.",
+          ogImage: `/${ogRel}`,
+          ogAlt: "Kopf- und Beinabzeichen beim Pferd im Überblick",
+          scripts: ["/js/coat-calc.js"],
+          body: `${cr.html}
+<header class="page-head">
+  <h1>Kopf- &amp; Beinabzeichen beim Pferd</h1>
+  <p class="lede">Die wichtigsten weißen Abzeichen für Equidenpass, Pferdeführerschein und Reitabzeichen – klar gezeichnet mit interaktivem Übungsquiz.</p>
+</header>
+
+<section class="az-sec">
+  <h2 class="sec-h">Kopfabzeichen (7 Grundformen)</h2>
+  <p class="muted" style="margin:-6px 0 14px;max-width:76ch;">Kopfabzeichen werden von oben nach unten beschrieben – nach Lage (Stirn, Nasenrücken, Nüstern) und Breite im Verhältnis zu den Augen.</p>
+  <div class="mark-grid">
+    ${FACE_MARKINGS.map((m) => `<article class="mark-card" data-mark-id="${m.id}" data-mark-kind="face" data-mark-name="${esc(m.de.name)}">
+      ${faceSvg(m)}
+      <h3>${esc(m.de.name)}</h3>
+      <p class="mark-short">${esc(m.de.short)}</p>
+      <p class="muted small">${esc(m.de.detail)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="az-sec">
+  <h2 class="sec-h">Beinabzeichen (von unten nach oben)</h2>
+  <p class="muted" style="margin:-6px 0 14px;max-width:76ch;">Beinabzeichen werden genau danach benannt, bis zu welchem Gelenk das weiße Haar reicht – vom Kronrand direkt über dem Huf bis zum Knie oder Sprunggelenk.</p>
+  <div class="mark-grid">
+    ${LEG_MARKINGS.map((m) => `<article class="mark-card" data-mark-id="${m.id}" data-mark-kind="leg" data-mark-name="${esc(m.de.name)}">
+      ${legSvg(m, "de")}
+      <h3>${esc(m.de.name)}</h3>
+      <p class="mark-short">${esc(m.de.short)}</p>
+      <p class="muted small">${esc(m.de.detail)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" id="quiz">
+  <div class="card-head">
+    <h2>Teste dein Wissen: Abzeichen-Quiz</h2>
+    <span class="muted small">Erkenne alle 14 Kopf- &amp; Beinabzeichen</span>
+  </div>
+  <div id="markings-quiz"><noscript><p class="muted">Bitte aktiviere JavaScript für das interaktive Abzeichen-Quiz.</p></noscript></div>
+</section>
+
+<p class="inline-links" style="margin-top:16px;">Mehr entdecken: <a href="/de/fellfarben/">Alle ${COLOURS.length} Pferdefarben</a> · <a href="/de/fellfarben/farbrechner/">Fohlenfarben-Rechner →</a></p>
+${markFaq.html}`,
+          ld: [cr.ld, markFaq.ld],
+        })
+      );
+    }
 
     for (const c of COLOURS) {
       const cd = COLOURS_DE[c.id];
@@ -830,14 +993,16 @@ ${idxFaq.html}`,
       const cr = crumbs([["/de/", "Start"], ["/de/fellfarben/", "Fellfarben"], [url, cd.name]]);
       const named = breedsIn(c, byNameDe);
       const also = mayAlso(c, byNameDe);
-      const source = `https://de.wikipedia.org/wiki/${cd.wiki}`;
       const faq = faqBlock([
         [`Woran erkennt man die Fellfarbe ${cd.name}?`, `${cd.text} ${cd.tell}`],
+        [`Welche Gene verursachen ${cd.name} beim Pferd?`, `${cd.geneLabel} (${c.genotype}). ${cd.genetics}`],
         [
           `Bei welchen Pferderassen kommt ${cd.name} vor?`,
           named.length
             ? `Zu den Rassen auf dieser Website, bei denen ${cd.name} ausdrücklich zum Farbspektrum zählt, gehören ${listDe(named.slice(0, 8).map(n))}${named.length > 8 ? " und weitere" : ""}${also.length ? ` sowie farboffene Rassen wie ${listDe(also.map(n))}` : ""}.`
-            : `Unter den Rassen auf dieser Website tritt ${cd.name} vor allem bei Rassen auf, die nahezu alle Pferdefarben zulassen, darunter ${listDe(also.map(n))}.`,
+            : also.length
+              ? `Unter den Rassen auf dieser Website tritt ${cd.name} vor allem bei Rassen auf, die nahezu alle Pferdefarben zulassen, darunter ${listDe(also.map(n))}.`
+              : `${cd.name} ist vergleichsweise selten und tritt gezielt in Rassen mit dem entsprechenden Genort (${cd.geneLabel}) auf.`,
         ],
       ], `${cd.name}: wichtige Fragen`);
 
@@ -845,14 +1010,30 @@ ${idxFaq.html}`,
       OG_JOBS.push({
         out: ogRel,
         kind: "colour",
-        kicker: "Fellfarbe beim Pferd",
+        kicker: `Fellfarbe · ${c.genotype}`,
         title: cd.name,
         lines: [
           [cd.text, "fact"],
-          [`${named.length + also.length} Rassen im Pferderassen-Atlas`, "small"],
+          [cd.geneLabel, "small"],
         ],
         img: `img/colours/web/${c.id}.webp`,
       });
+
+      const confusedHtml = (cd.confusedWith || []).length
+        ? `<h2>Häufig verwechselt mit</h2><div class="confused-list">${cd.confusedWith.map(([oid, diff]) => {
+            const o = byCid[oid];
+            const od = COLOURS_DE[oid];
+            if (!o || !od) return "";
+            return `<a class="confused-item" href="${deColourUrl(o)}"><img src="/img/colours/web/${o.id}.webp" alt="" loading="lazy" width="84" height="74"><div><strong>vs. ${esc(od.name)}</strong><p>${esc(diff)}</p></div></a>`;
+          }).join("")}</div>`
+        : "";
+
+      const srcItems = [
+        ...(c.sources || []).filter(([, href]) => !href.includes("en.wikipedia.org")),
+        [`Wikipedia (DE): ${cd.wiki.replace(/_/g, " ")}`, `https://de.wikipedia.org/wiki/${cd.wiki}`],
+      ].map(([lbl, href]) => `<li><a href="${esc(href)}" rel="noopener" target="_blank">${esc(lbl)}</a></li>`).join("");
+
+      const calcPreset = c.id === "dominant-white" ? "grey" : c.id;
 
       emitDe(
         `de/fellfarben/${cd.slug}/index.html`,
@@ -860,39 +1041,54 @@ ${idxFaq.html}`,
         pageDe({
           url,
           current: "/de/fellfarben/",
-          title: `${cd.name} beim Pferd: Fellfarbe, Merkmale & Rassen | Pferderassen-Atlas`,
+          title: `${cd.name} beim Pferd: Fellfarbe, Genetik & Rassen | Pferderassen-Atlas`,
           description: fitDesc([
-            `${cd.name} beim Pferd: ${cd.text} Erkennungsmerkmale und typische Rassen.`,
-            `${cd.name}: ${cd.text} Merkmale und passende Pferderassen.`,
-            `Fellfarbe ${cd.name} beim Pferd: Erkennungsmerkmale, Abgrenzung und typische Pferderassen.`,
+            `${cd.name} (${c.genotype}): ${cd.text} Merkmale, Genetik und Rassen.`,
+            `${cd.name}: ${cd.text} Merkmale und Genetik.`,
+            `Fellfarbe ${cd.name} beim Pferd: Erkennungsmerkmale, Genetik (${c.genotype}) und typische Pferderassen.`,
           ]),
           ogImage: `/${ogRel}`,
           ogAlt: `Pferdefarbe ${cd.name} als Illustration`,
           body: `${cr.html}
 <header class="page-head">
+  <span class="geno-pill" style="margin-bottom:8px;display:inline-block;">${esc(c.genotype)} · ${esc(cd.geneLabel)}</span>
   <h1>${esc(cd.name)} (Pferdefarbe)</h1>
   <p class="lede">${esc(cd.text)}</p>
 </header>
 <div class="cols">
   <article class="prose">
     <figure class="coat-stage"><img src="/img/colours/web/${c.id}.webp" alt="Pferd in der Fellfarbe ${esc(cd.name)} in Seitenansicht" loading="eager" decoding="async"></figure>
-    <h2>Erkennungsmerkmale &amp; Genetik</h2>
+    <h2>Erkennungsmerkmale</h2>
     <p>${esc(cd.tell)}</p>
-    <h2>Quelle</h2>
-    <ul class="src-note"><li><a href="${esc(source)}" rel="noopener" target="_blank">Wikipedia: ${esc(cd.wiki.replace(/_/g, " "))}</a></li></ul>
+    <h2>Genetik &amp; Vererbung</h2>
+    <p>${esc(cd.genetics)}</p>
+    ${cd.shades ? `<h2>Nuancen &amp; Varianten</h2><p>${esc(cd.shades)}</p>` : ""}
+    ${cd.healthNote ? `<aside class="alert-warn"><strong>Zucht- &amp; Genetik-Hinweis:</strong> ${esc(cd.healthNote)}</aside>` : ""}
+    ${confusedHtml}
+    <h2>Quellen</h2>
+    <ul class="src-note">${srcItems}</ul>
   </article>
   <aside class="side">
     <div class="card">
-      <h2>Kurzcheck: ${esc(cd.name)}</h2>
-      <p>${esc(cd.text)}</p>
-      <p class="muted small" style="margin-top:10px;">Alle ${COLOURS.length} Farbtafeln zeigen exakt denselben Pferdeumriss, damit Grundfarbe, Langhaar und Abzeichen direkt vergleichbar sind.</p>
+      <h2>Genetik auf einen Blick</h2>
+      <ul class="trait-list">
+        <li><span class="tr-k">Genotyp</span><span class="tr-v"><code>${esc(c.genotype)}</code></span></li>
+        <li><span class="tr-k">Genort</span><span class="tr-v">${esc(cd.geneLabel)}</span></li>
+        <li><span class="tr-k">Familie</span><span class="tr-v"><a href="/de/fellfarben/#familie-${c.family}">${esc(COLOUR_FAMILIES_DE.find((f) => f.id === c.family).title)}</a></span></li>
+      </ul>
+      <div style="margin-top:12px;"><a class="btn" style="width:100%;text-align:center;" href="/de/fellfarben/farbrechner/#sire=${calcPreset}&amp;dam=bay">${esc(cd.name)} im Farbrechner testen →</a></div>
+    </div>
+    <div class="card">
+      <h2>Kopf- &amp; Beinabzeichen</h2>
+      <p class="small muted">Weiße Abzeichen wie Blesse, Stern oder Socke können auf jeder Fellfarbe auftreten, ohne die Grundfarbe zu verändern.</p>
+      <p style="margin:8px 0 0;"><a href="/de/fellfarben/abzeichen/">Alle 14 Abzeichen + Quiz →</a></p>
     </div>
   </aside>
 </div>
 ${named.length ? `<section><h2 class="sec-h">Pferderassen in der Farbe ${esc(cd.name)} (${named.length})</h2>${breedGridDe(named)}</section>` : ""}
 ${also.length ? `<section><h2 class="sec-h">${named.length ? "Ebenfalls möglich bei" : "Möglich bei"}</h2><p class="muted" style="margin:-6px 0 12px;">Diese Rassen lassen nahezu alle Pferdefarben zu:</p>${breedGridDe(also)}</section>` : ""}
 ${faq.html}
-<section><h2 class="sec-h">Weitere Fellfarben</h2>${colourGridDe(c.id)}</section>`,
+<section><h2 class="sec-h">Alle ${COLOURS.length} Fellfarben</h2>${colourGridDe(c.id)}</section>`,
           ld: [cr.ld, faq.ld],
         })
       );

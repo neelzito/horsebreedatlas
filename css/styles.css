@@ -497,3 +497,76 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .hsize-plot i.now { background: #a7421d; }
 .hsize figcaption { margin-top: 12px; font-size: 12.5px; color: var(--ink-3); }
 @media (max-width: 640px) { .prose .timeline li { grid-template-columns: 1fr; } .hsize-col > strong { font-size: 13px; } .hsize-col > span { font-size: 11.5px; } }
+
+/* Coat Colours 2.0, Foal Genetics Studio & Face/Leg Markings */
+.colour-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 0 0 24px; }
+.tool-banner { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; background: var(--surface); text-decoration: none; color: var(--ink) !important; box-shadow: var(--shadow); transition: transform .12s, border-color .12s; }
+.tool-banner:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+.tool-banner .kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.tool-banner strong { font-family: var(--font-display); font-size: 20px; line-height: 1.25; }
+.tool-banner span:last-child { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+
+.colour-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.geno-pill { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--stage-bg); border: 1px solid var(--line); color: var(--ink-2); }
+
+.alert-warn { margin: 16px 0; padding: 13px 16px; border: 1px solid #d4a44a; border-left: 4px solid #b0731a; border-radius: 0 10px 10px 0; background: var(--surface); color: var(--ink); font-size: 14.5px; line-height: 1.55; }
+.alert-danger { margin: 14px 0 18px; padding: 14px 16px; border: 1px solid #dc2626; border-left: 4px solid #b91c1c; border-radius: 0 10px 10px 0; background: rgba(220, 38, 38, .08); color: var(--ink); font-size: 14.5px; line-height: 1.55; }
+
+.confused-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 10px 0 18px; }
+.confused-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink) !important; }
+.confused-item:hover { border-color: var(--accent); text-decoration: none; }
+.confused-item img { width: 74px; height: 65px; object-fit: contain; background: var(--stage-bg); border-radius: 8px; padding: 3px; flex: none; }
+.confused-item strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+.confused-item p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+
+/* Foal Coat Colour Genetics Studio */
+.studio-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.studio-tabs button { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 14.5px; font-weight: 650; cursor: pointer; }
+.studio-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.studio-presets { margin: 0 0 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.parent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin: 0 0 14px; }
+.parent-card { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.parent-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.parent-head h3 { margin: 0; font-family: var(--font-display); font-size: 20px; }
+.parent-preview { display: flex; align-items: center; gap: 14px; }
+.parent-preview img { width: 135px; height: auto; background: var(--stage-bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px; flex: none; }
+.parent-preset { display: block; width: 100%; margin-top: 4px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 13.5px; }
+.dna-toggle-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 16px; }
+.dna-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.dna-grid[hidden] { display: none; }
+.dna-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.dna-row select { padding: 4px 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.foal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.foal-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.foal-card.foal-lethal { border-color: #dc2626; background: rgba(220, 38, 38, .06); }
+.foal-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.foal-top img { width: 100px; height: 88px; object-fit: contain; background: var(--stage-bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px; flex: none; }
+.foal-pct { font-family: var(--font-display); font-size: 26px; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+.foal-lethal .foal-pct { color: #b91c1c; }
+.foal-name { font-weight: 700; font-size: 14.5px; margin: 3px 0 5px; line-height: 1.25; }
+.foal-bar { height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.foal-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.foal-lethal .foal-bar span { background: #dc2626; }
+
+.explorer-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.15fr); gap: 16px; align-items: start; }
+@media (max-width: 780px) { .explorer-grid { grid-template-columns: 1fr; } .parent-preview { flex-direction: column; align-items: flex-start; } }
+
+/* Face & Leg Markings Diagrams + Quiz */
+.mark-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; margin: 12px 0 22px; }
+.mark-card { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.mark-card h3 { font-family: var(--font-display); font-size: 18px; margin: 8px 0 4px; }
+.mark-short { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.mark-svg { display: block; width: 100%; max-height: 170px; background: var(--stage-bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px; color: var(--ink-3); }
+.mark-leg-svg { max-height: 195px; }
+
+.quiz-box { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; }
+.quiz-visual .mark-svg { max-height: 210px; }
+.quiz-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.quiz-opt { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-opt.is-right { border-color: #15803d; background: rgba(21, 128, 61, .14); color: var(--ink); }
+.quiz-opt.is-wrong { border-color: #dc2626; background: rgba(220, 38, 38, .12); color: var(--ink); }
+.quiz-next { margin-top: 12px; }
+@media (max-width: 640px) { .quiz-box { grid-template-columns: 1fr; } }
