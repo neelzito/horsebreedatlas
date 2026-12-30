@@ -17,6 +17,7 @@ const EXTRA_COUNTRIES = {
   criollo: ["AR", "UY", "BR"],
   barb: ["MA", "DZ", "TN"],
   ardennes: ["BE", "FR", "LU"],
+  pottok: ["FR", "ES"],
 };
 
 // Dedicated SEO landing pages for countries with 2+ breeds (primary or shared)
@@ -28,18 +29,18 @@ const ORIGIN_PAGES = [
     en: {
       name: "United Kingdom",
       adj: "British",
-      title: "British Horse & Pony Breeds: All 18 Breeds Drawn to Scale",
+      title: "British Horse & Pony Breeds: All Native & Heavy Breeds to Scale",
       h1: "British horse & pony breeds",
       lede: "From the 97 cm Shetland pony and hardy moorland natives to the Thoroughbred and towering Shire—every British and Scottish breed on this site, drawn to scale.",
-      intro: "No country has shaped the modern horse world across as many sizes as Great Britain. Rugged island and moorland climates produced nine distinct native mountain and moorland pony breeds (Shetland, Welsh, Exmoor, Dartmoor, New Forest, Fell, Dales, Highland), 17th-century racing created the global Thoroughbred, and heavy clay farmland gave rise to the Shire, Clydesdale and Suffolk Punch.",
+      intro: "No country has shaped the modern horse world across as many sizes as Great Britain. Rugged island and moorland climates produced native mountain and moorland pony breeds (Shetland, Welsh, Exmoor, Dartmoor, Eriskay, New Forest, Fell, Dales, Highland), 17th-century racing created the global Thoroughbred, and heavy clay farmland gave rise to the Shire, Clydesdale and Suffolk Punch.",
     },
     de: {
       name: "Großbritannien",
       adj: "Britische",
-      title: "Britische Pferde- & Ponyrassen: Alle 18 Rassen im Maßstab",
+      title: "Britische Pferde- & Ponyrassen: Alle Rassen im Maßstab",
       h1: "Britische Pferde- & Ponyrassen",
       lede: "Vom 97 cm kleinen Shetlandpony und robusten Moorponys bis zum Englischen Vollblut und riesigen Shire Horse – alle britischen Rassen maßstabsgetreu.",
-      intro: "Kaum ein Land hat so viele eigenständige Pferde- und Ponyrassen hervorgebracht wie Großbritannien: raue Inseln und Moore formten neun zähe Mountain-&-Moorland-Ponyrassen, die Rennbahn brachte das weltberühmte Englische Vollblut hervor, und schwere Ackerböden prägten Giganten wie Shire Horse, Clydesdale und Suffolk Punch.",
+      intro: "Kaum ein Land hat so viele eigenständige Pferde- und Ponyrassen hervorgebracht wie Großbritannien: raue Inseln und Moore formten zähe Mountain-&-Moorland-Ponyrassen (darunter Shetland, Welsh, Exmoor, Dartmoor und Eriskay), die Rennbahn brachte das Englische Vollblut hervor, und schwere Ackerböden prägten Giganten wie Shire Horse, Clydesdale und Suffolk Punch.",
     },
   },
   {
@@ -49,18 +50,18 @@ const ORIGIN_PAGES = [
     en: {
       name: "United States",
       adj: "American",
-      title: "American Horse Breeds: All 16 US Breeds Drawn to Scale",
+      title: "American Horse Breeds: All US Breeds Drawn to Scale",
       h1: "American horse breeds",
-      lede: "Quarter Horses, Mustangs, Appaloosas, Paint Horses, Morgans and smooth-gaited saddle breeds—every breed developed in the United States, compared to scale.",
-      intro: "Reintroduced by Spanish explorers in the 16th century and crossed with British, European and colonial stock, horses in the United States evolved into distinct working and gaited traditions: compact cattle-working Quarter Horses, colourful Paints and Appaloosas, feral Mustangs of the western range, and comfortable four-beat gaited breeds like the Tennessee Walking Horse, Missouri Fox Trotter and Rocky Mountain Horse.",
+      lede: "Quarter Horses, Mustangs, Nokotas, Marsh Tackies, Appaloosas, Paint Horses, Morgans and gaited breeds—every breed developed in the United States, compared to scale.",
+      intro: "Reintroduced by Spanish explorers in the 16th century and crossed with British, European and colonial stock, horses in the United States evolved into distinct working, colonial and gaited traditions: agile Quarter Horses, Paints and Appaloosas, western Mustangs and Nokotas, rare Colonial Spanish Marsh Tackies and Florida Crackers, and smooth four-beat gaited saddle breeds.",
     },
     de: {
       name: "USA",
       adj: "Amerikanische",
-      title: "Amerikanische Pferderassen: Alle 16 US-Rassen im Maßstab",
+      title: "Amerikanische Pferderassen: Alle US-Rassen im Maßstab",
       h1: "Amerikanische Pferderassen",
-      lede: "Quarter Horse, Mustang, Appaloosa, Paint Horse, Morgan und Gangpferde – alle Pferderassen aus den Vereinigten Staaten maßstabsgetreu verglichen.",
-      intro: "Nach der Wiedereinführung durch spanische Entdecker entstanden in Nordamerika eigenständige Arbeits- und Gangpferderassen: wendige Western- und Rinderpferde wie Quarter Horse, Paint Horse und Appaloosa, die verwilderten Mustangs des Westens sowie bequeme Gangpferde wie Tennessee Walking Horse, Missouri Fox Trotter und Rocky Mountain Horse.",
+      lede: "Quarter Horse, Mustang, Nokota, Marsh Tacky, Appaloosa, Paint Horse, Morgan und Gangpferde – alle US-Pferderassen maßstabsgetreu verglichen.",
+      intro: "Nach der Wiedereinführung durch spanische Entdecker entstanden in Nordamerika eigenständige Arbeits-, Kolonial- und Gangpferderassen: wendige Westernpferde wie Quarter Horse, Paint und Appaloosa, Präriepferde wie Mustang und Nokota, seltene kolonialspanische Marsh Tackies und Florida Cracker sowie bequeme Gangpferde.",
     },
   },
   {
@@ -301,18 +302,18 @@ const ORIGIN_PAGES = [
     en: {
       name: "Italy",
       adj: "Italian",
-      title: "Italian Horse Breeds: Bardigiano & Italian Heavy Draft to Scale",
+      title: "Italian Horse Breeds: Murgese, Maremmano, Bardigiano & Heavy Draft",
       h1: "Italian horse breeds",
-      lede: "The dark bay Bardigiano of the Apennines and the rapid-moving Italian Heavy Draft of Veneto—Italy's breeds drawn to scale.",
-      intro: "Italy's varied geography produced sturdy Apennine mountain horses like the bay Bardigiano alongside the energetic, flaxen-maned Italian Heavy Draft (Cavallo Agricolo Italiano da Tiro Pesante Rapido).",
+      lede: "From the jet-black Murgese of Puglia and Tuscan Maremmano of the Butteri to the Apennine Bardigiano and Italian Heavy Draft—drawn to scale.",
+      intro: "Italy's varied landscapes produced four distinct regional traditions: the baroque black Murgese of Puglia's limestone plateau, the sturdy Maremmano cattle horse of Tuscany, the mountain Bardigiano of the Apennines, and the energetic Italian Heavy Draft of Veneto.",
     },
     de: {
       name: "Italien",
       adj: "Italienische",
-      title: "Italienische Pferderassen: Bardigiano & Italienisches Kaltblut",
+      title: "Italienische Pferderassen: Murgese, Maremmano, Bardigiano & Kaltblut",
       h1: "Italienische Pferderassen",
-      lede: "Der dunkelbraune Bardigiano aus dem Apennin und das flotte Italienische Kaltblut aus Venetien – Italiens Rassen maßstabsgetreu.",
-      intro: "Italiens Landschaften brachten trittsichere Gebirgspferde wie den braunen Bardigiano im Apennin ebenso hervor wie das bewegungsstarke, meist fuchsfarbene Italienische Kaltblut.",
+      lede: "Vom schwarzen Murgese Apuliens und toskanischen Maremmano bis zum Bardigiano und Italienischen Kaltblut – Italiens Rassen maßstabsgetreu.",
+      intro: "Italiens Regionen prägten vier ganz eigene Pferderassen: den barocken schwarzen Murgese aus Apulien, den zähen Maremmano der toskanischen Butteri, den gebirgstauglichen Bardigiano aus dem Apennin und das bewegungsstarke Italienische Kaltblut.",
     },
   },
   {

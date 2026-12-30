@@ -108,6 +108,20 @@ const CONSERVATION_LIST = [
     en: "Rescued in 1937 by zoologist Ruy d'Andrade from a wild remnant of twelve animals in Portugal's Sorraia valley; the global purebred population remains only a few hundred horses.",
     de: "1937 vom Zoologen Ruy d’Andrade aus zwölf überlebenden Tieren im portugiesischen Sorraia-Tal gerettet; weltweit existieren heute nur wenige hundert reinrassige Pferde.",
   },
+  {
+    id: "marsh-tacky", tier: "critical",
+    authority: "The Livestock Conservancy (Critical) · Equus Survival Trust",
+    sourceUrl: "https://livestockconservancy.org/heritage-breeds/conservation-priority-list/",
+    en: "South Carolina's official state horse and a Colonial Spanish coastal survivor; roughly 400 Marsh Tackies remain worldwide, safeguarded by a closed studbook created in 2010.",
+    de: "Offizielles Staatspferd von South Carolina mit kolonialspanischen Wurzeln – weltweit existieren nur noch rund 400 Tiere, geschützt durch ein seit 2010 geschlossenes Stutbuch.",
+  },
+  {
+    id: "nokota", tier: "critical",
+    authority: "Nokota Horse Conservancy (Rare / Preservation)",
+    sourceUrl: "https://www.nokotahorse.org/",
+    en: "Preserved from feral bands trapped inside Theodore Roosevelt National Park in the 1940s; Leo and Frank Kuntz founded the Nokota Horse Conservancy in 1999 to protect remaining traditional bloodlines.",
+    de: "Erhalten aus halbwilden Herden, die in den 1940er-Jahren im Theodore-Roosevelt-Nationalpark eingeschlossen wurden; die Nokota Horse Conservancy schützt seit 1999 die ursprünglichen Linien.",
+  },
 
   // Threatened / At Risk
   {
@@ -166,6 +180,13 @@ const CONSERVATION_LIST = [
     en: "Ancient Swedish forest pony (Gotlandsruss) with a semi-wild Lojsta Moor herd on Gotland; small global population keeps it under conservation watch.",
     de: "Alte schwedische Waldponyrasse (Gotlandsruss) mit halbwilder Herde auf Gotland; weltweit kleiner Bestand unter Schutzbeobachtung.",
   },
+  {
+    id: "pottok", tier: "threatened",
+    authority: "Basque & French Native Breed Conservation (Endangered)",
+    sourceUrl: "https://www.ifce.fr/",
+    en: "Genetically distinct Pyrenean mountain pony of the Basque Country; habitat loss and crossbreeding reduced purebred herds, prompting dedicated Book A mountain reserves.",
+    de: "Genetisch eigenständiges Pyrenäen-Pony des Baskenlands; Lebensraumverlust und Kreuzungen dezimierten den reinrassigen Bestand, sodass spezielle Schutzreservate eingerichtet wurden.",
+  },
 
   // Watch / Endangered (German Tier III & Regional Heritage)
   {
@@ -202,6 +223,13 @@ const CONSERVATION_LIST = [
     sourceUrl: "https://livestockconservancy.org/",
     en: "Baroque court horse of the Spanish Riding School and Piber/Lipica state studs; fewer than ~10,000 purebred animals worldwide keep it under conservation monitoring.",
     de: "Barockpferd der Spanischen Hofreitschule und der Gestüte Lipica & Piber – mit weltweit unter rund 10.000 reinrassigen Tieren dauerhaft beobachtet.",
+  },
+  {
+    id: "nonius", tier: "watch",
+    authority: "Hungarian National Heritage Breed (~450 breeding mares)",
+    sourceUrl: "https://noniusz.hu/",
+    en: "Reduced to roughly 50 mares after WWII at Mezőhegyes State Stud; dedicated Hungarian preservation programs rebuilt the population to around 450 mares and 80 stallions today.",
+    de: "Nach dem Zweiten Weltkrieg am Staatsgestüt Mezőhegyes auf rund 50 Stuten geschrumpft; ungarische Erhaltungsprogramme stabilisierten den Bestand heute auf etwa 450 Zuchtstuten.",
   },
 ];
 

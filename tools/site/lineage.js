@@ -44,7 +44,7 @@ const LINEAGE_GROUPS = [
       short: "Iberisch & Barock",
       summary: "Iberische Reit- und Hofpferde (Andalusier/PRE, Lusitano) prägten europäische Barockrassen (Lipizzaner, Kladruber, Friese) und begründeten in Amerika Criollo, Paso Fino und Paso Peruano.",
     },
-    breeds: ["andalusian", "lusitano", "sorraia", "lipizzan", "kladruber", "friesian", "frederiksborger", "knabstrupper", "paso-fino", "peruvian-paso", "criollo", "mangalarga-marchador", "azteca", "kiger-mustang", "florida-cracker"],
+    breeds: ["andalusian", "lusitano", "sorraia", "lipizzan", "kladruber", "friesian", "frederiksborger", "knabstrupper", "murgese", "maremmano", "paso-fino", "peruvian-paso", "criollo", "mangalarga-marchador", "azteca", "kiger-mustang", "florida-cracker", "nokota", "marsh-tacky"],
   },
   {
     id: "thoroughbred",
@@ -89,7 +89,7 @@ const LINEAGE_GROUPS = [
       short: "Warmblüter",
       summary: "Eng vernetzte europäische Zuchtverbände, die regionale Landstuten mit Vollblut-, Trakehner- und Araberhengsten zu modernen Dressur-, Spring- und Vielseitigkeitspferden weiterentwickelten.",
     },
-    breeds: ["hanoverian", "holsteiner", "trakehner", "dutch-warmblood", "oldenburg", "westphalian", "bavarian-warmblood", "selle-francais", "belgian-warmblood", "irish-sport-horse", "swedish-warmblood", "danish-warmblood", "swiss-warmblood", "gelderland", "wielkopolski", "budyonny"],
+    breeds: ["hanoverian", "holsteiner", "trakehner", "dutch-warmblood", "oldenburg", "westphalian", "bavarian-warmblood", "selle-francais", "belgian-warmblood", "irish-sport-horse", "swedish-warmblood", "danish-warmblood", "swiss-warmblood", "gelderland", "wielkopolski", "budyonny", "nonius"],
   },
   {
     id: "draught",
@@ -104,7 +104,7 @@ const LINEAGE_GROUPS = [
       short: "Kaltblüter",
       summary: "Schwere Arbeits- und Zugpferde aus dem mittelalterlichen europäischen ‚Schweren Pferd‘ sowie flämisch-ardennischem Blut – weltweit geprägt durch Belgisches Kaltblut, Ardenner und Percheron.",
     },
-    breeds: ["shire", "clydesdale", "percheron", "belgian-draught", "suffolk-punch", "irish-draught", "ardennes", "breton", "boulonnais", "comtois", "noriker", "black-forest-horse", "rhenish-german-coldblood", "south-german-coldblood", "schleswig-coldblood", "american-cream-draft", "jutland", "italian-heavy-draft"],
+    breeds: ["shire", "clydesdale", "percheron", "belgian-draught", "suffolk-punch", "irish-draught", "ardennes", "breton", "boulonnais", "comtois", "freiberger", "noriker", "black-forest-horse", "rhenish-german-coldblood", "south-german-coldblood", "schleswig-coldblood", "american-cream-draft", "jutland", "italian-heavy-draft"],
   },
   {
     id: "nordic-steppe",
@@ -119,7 +119,7 @@ const LINEAGE_GROUPS = [
       short: "Nordisch & Steppe",
       summary: "Extrem wetterfeste, ursprüngliche Landrassen mit Wildpferdmerkmalen (Falbfarbe, dichtes Winterfell, Trittsicherheit) von der Mongolei und Sibirien über die Alpen bis Norwegen und Island.",
     },
-    breeds: ["mongolian", "yakutian", "icelandic", "fjord", "dole", "gotland-pony", "haflinger", "hucul", "konik", "dulmen-pony", "camargue", "merens", "bardigiano"],
+    breeds: ["mongolian", "yakutian", "icelandic", "fjord", "dole", "gotland-pony", "haflinger", "hucul", "konik", "dulmen-pony", "camargue", "merens", "pottok", "bardigiano"],
   },
   {
     id: "celtic-pony",
@@ -166,6 +166,12 @@ const BREED_PARENTS = {
   "waler": ["thoroughbred", "arabian", "cleveland-bay"],
   "kiger-mustang": ["andalusian", "sorraia", "mustang"],
   "florida-cracker": ["andalusian", "barb"],
+  "nokota": ["andalusian", "thoroughbred", "mustang"],
+  "marsh-tacky": ["andalusian", "barb"],
+  "murgese": ["andalusian", "barb", "arabian"],
+  "maremmano": ["andalusian", "barb", "thoroughbred"],
+  "nonius": ["thoroughbred", "arabian"],
+  "freiberger": ["hanoverian", "oldenburg", "swedish-warmblood"],
   "kathiawari": ["arabian", "marwari"],
   "newfoundland-pony": ["exmoor-pony", "dartmoor-pony", "new-forest-pony", "connemara"],
   "american-saddlebred": ["thoroughbred", "morgan", "standardbred", "canadian-horse"],

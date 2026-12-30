@@ -459,6 +459,16 @@
     "height": 667,
     "article": "Frederiksborger"
   },
+  "freiberger": {
+    "file": "File:Swiss national stud farm Avenches-IMG 8518 (cropped).jpg",
+    "artist": "Rama",
+    "license": "CC BY-SA 2.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Swiss_national_stud_farm_Avenches-IMG_8518_(cropped).jpg",
+    "width": 800,
+    "height": 601,
+    "article": "Freiberger"
+  },
   "french-trotter": {
     "file": "File:Sulky racing Vincennes DSC03735 cropped.JPG",
     "artist": "David Monniaux",
@@ -719,6 +729,26 @@
     "height": 572,
     "article": "Mangalarga Marchador"
   },
+  "maremmano": {
+    "file": "File:Marmemmano6 stehend Gang.jpg",
+    "artist": "BS Thurner Hof",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Marmemmano6_stehend_Gang.jpg",
+    "width": 800,
+    "height": 822,
+    "article": "Maremmano"
+  },
+  "marsh-tacky": {
+    "file": "File:Carolina Marsh Tacky.jpg",
+    "artist": "Anthony Surbeck",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carolina_Marsh_Tacky.jpg",
+    "width": 800,
+    "height": 971,
+    "article": "Carolina Marsh Tacky"
+  },
   "marwari": {
     "file": "File:Humayun, Marwari Stallion of Virendra Kankariya.jpg",
     "artist": "Virendra.kankariya",
@@ -769,6 +799,16 @@
     "height": 403,
     "article": "Morgan horse"
   },
+  "murgese": {
+    "file": "File:Murgese Donato.jpg",
+    "artist": "Thyl Engelhardt",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Murgese_Donato.jpg",
+    "width": 800,
+    "height": 637,
+    "article": "Murgese"
+  },
   "mustang": {
     "file": "File:Mustanggelding.jpg",
     "artist": "Ealdgyth",
@@ -798,6 +838,26 @@
     "width": 800,
     "height": 600,
     "article": "Newfoundland pony"
+  },
+  "nokota": {
+    "file": "File:Nokota Horses cropped.jpg",
+    "artist": "François Marchal, derivative work by Dana boomer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg",
+    "width": 500,
+    "height": 344,
+    "article": "Nokota horse"
+  },
+  "nonius": {
+    "file": "File:Noniusz mezohegyes.jpg",
+    "artist": "Tommy lieven at Hungarian Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Noniusz_mezohegyes.jpg",
+    "width": 330,
+    "height": 239,
+    "article": "Nonius horse"
   },
   "noriker": {
     "file": "File:Noriker horse in Salzburg (state) 3336.jpg",
@@ -868,6 +928,16 @@
     "width": 800,
     "height": 600,
     "article": "Pony of the Americas"
+  },
+  "pottok": {
+    "file": "File:Pootok arra Orbelaunen.JPG",
+    "artist": "Lankide Gorritxiki",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pootok_arra_Orbelaunen.JPG",
+    "width": 800,
+    "height": 600,
+    "article": "Pottok"
   },
   "quarter-horse": {
     "file": "File:Roan.jpg",
