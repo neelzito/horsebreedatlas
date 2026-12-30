@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, IMAGES,
     GAITED_IDS, breedDisciplineTags, breedContinent,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -67,6 +67,8 @@ module.exports = function buildDe(ctx) {
     "/genetics-health/": "/de/erbkrankheiten/",
     "/tack/": "/de/ausruestung/",
     "/vitals/": "/de/gesundheit-werte/",
+    "/glossary/": "/de/pferde-lexikon/",
+    "/disciplines/": "/de/reitsport/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -126,6 +128,8 @@ module.exports = function buildDe(ctx) {
       { id: "erbkrankheiten", name: "Gentests & Erbkrankheiten (6-Panel, WFFS)", url: "/de/erbkrankheiten/", aliases: ["gentest", "erbkrankheiten", "6-panel", "wffs", "pssm", "hypp", "olws", "genetics"] },
       { id: "ausruestung", name: "Sattel & Trense: Interaktives Ausrüstungs-Labor", url: "/de/ausruestung/", aliases: ["sattel", "trense", "ausruestung", "westernsattel", "gebiss", "kandare", "reitabzeichen", "tack"] },
       { id: "vitalwerte", name: "Pferde-Vitalwerte (PAT), BCS 1–9 & Heubedarf", url: "/de/gesundheit-werte/", aliases: ["vitalwerte", "pat", "puls", "atmung", "temperatur", "bcs", "henneke", "heubedarf", "futter", "vitals"] },
+      { id: "pferde-lexikon", name: `Pferde-Lexikon A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Begriffe)`, url: "/de/pferde-lexikon/", aliases: ["lexikon", "glossar", "fachbegriffe", "woerterbuch", "anfaenger", "glossary"] },
+      { id: "reitsport", name: "Reitsport-Disziplinen & passende Rassen (10 Sportarten)", url: "/de/reitsport/", aliases: ["reitsport", "disziplinen", "dressur", "springen", "vielseitigkeit", "distanzreiten", "western", "fahrsport", "working equitation", "disciplines"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -2327,11 +2331,170 @@ ${faq.html}
     );
   }
 
+  // --- Wave 10A German: /de/pferde-lexikon/ ---
+  {
+    const url = "/de/pferde-lexikon/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Pferde-Lexikon A–Z"]]);
+    const payload = {
+      cats: GLOSSARY.GLOSSARY_CATS.map((c) => ({ id: c.id, color: c.color, label: c.de })),
+      terms: GLOSSARY.GLOSSARY_TERMS.map((t) => ({ id: t.id, cat: t.cat, term: t.de.term, other: t.en.term, def: t.de.def, link: t.linkDe })),
+    };
+    const ogRel = "img/og/de/pferde-lexikon/pferde-lexikon.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: `Pferde-Lexikon (${GLOSSARY.GLOSSARY_TERMS.length} Begriffe)`,
+      lines: [["Anatomie, Gangarten, Farbgenetik, Sattelzeug & PAT", "fact"], ["Sofortsuche A–Z · Mit englischen Fachbegriffen", "small"]],
+      horses: ["arabian", "hanoverian", "icelandic", "friesian"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Welche Pferdebegriffe sollte man als Einsteiger zuerst kennen?", "Am wichtigsten sind Stockmaß & Anatomie (Widerrist, Hands, Fesselkopf, Sprunggelenk, Genick), die Grundgangarten (Schritt, Trab, Galopp), Geschlechtsbezeichnungen (Stute, Hengst, Wallach, Fohlen), Sattelzeug (Wassertrense, Vorderzwiesel, Sattelgurt) und Notfall-Vitalwerte (PAT, Kolik, Hufrehe)."],
+      ["Was unterscheidet Warmblut, Vollblut und Kaltblut?", "Die Begriffe beschreiben Körperbau und Temperament – nicht die Bluttemperatur: Vollblüter (Araber, Englisches Vollblut) sind schnelle, edle Dauerläufer; Kaltblüter (Shire, Percheron, Schwarzwälder) kräftige, gelassene Arbeitspferde; Warmblüter verbinden beide Welten für den Reitsport."],
+      ["Wo liegt die Grenze zwischen Pony und Großpferd?", "Im internationalen Turniersport (FEI/FN) gelten Pferde bis 148 cm Stockmaß (ohne Hufeisen) als Ponys. Einige Kleinpferderassen wie Islandpferd, Fjordpferd oder Falabella werden traditionell dennoch als Pferde bezeichnet."],
+    ], "Pferde-Fachbegriffe: häufige Fragen");
+
+    emitDe(
+      "de/pferde-lexikon/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: `Pferde-Lexikon A–Z: ${GLOSSARY.GLOSSARY_TERMS.length} wichtige Pferdebegriffe einfach erklärt | Pferderassen-Atlas`,
+        description: `Durchsuchbares Pferde-Lexikon mit ${GLOSSARY.GLOSSARY_TERMS.length} Fachbegriffen zu Anatomie, Gangarten, Farbgenetik, Ausrüstung, PAT-Werten und Reitsport samt Englisch-Übersetzung.`,
+        ogImage: `/${ogRel}`,
+        ogAlt: "Durchsuchbares Pferde-Lexikon A-Z mit 84 Fachbegriffen",
+        scripts: ["/js/glossary-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Pferde-Lexikon A–Z: ${GLOSSARY.GLOSSARY_TERMS.length} wichtige Begriffe einfach erklärt</h1>
+  <p class="lede">Verständliches Nachschlagewerk zu Anatomie, Gangarten, Farbgenetik, Sattelzeug, Vitalwerten und Reitsport – durchsuchbar auf Deutsch oder Englisch und direkt verknüpft mit unseren interaktiven Lernlaboren.</p>
+</header>
+
+<div id="glossary-studio"><noscript>
+  <section class="card">
+    <dl>${GLOSSARY.GLOSSARY_TERMS.map((t) => `<dt><strong>${esc(t.de.term)}</strong> <span class="muted">(${esc(t.en.term)})</span></dt><dd style="margin:0 0 10px;">${esc(t.de.def)}</dd>`).join("")}</dl>
+  </section>
+</noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Fachliche Quellen &amp; Regelwerke</h2>
+  <ul class="link-list">
+    ${GLOSSARY.GLOSSARY_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Weiter entdecken: <a href="/de/reitsport/">10 Reitsport-Disziplinen &amp; passende Rassen →</a> · <a href="/de/anatomie/">32 Körperteile (Anatomie-Labor)</a> · <a href="/de/gangarten/">Gangarten-Labor</a> · <a href="/de/ausruestung/">Sattel &amp; Trense Labor</a></p>
+${faq.html}
+<script>window.GLOSSARY_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "DefinedTermSet", name: "Pferderassen-Atlas Pferde-Lexikon", url: SITE + url },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // --- Wave 10B German: /de/reitsport/ ---
+  {
+    const url = "/de/reitsport/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Reitsport-Disziplinen"]]);
+    const payload = {
+      disciplines: DISCIPLINES.DISCIPLINES.map((d) => ({
+        id: d.id,
+        badge: d.badge,
+        color: d.color,
+        name: d.de.name,
+        short: d.de.short,
+        summary: d.de.summary,
+        lookFor: d.de.lookFor,
+        height: d.heightDe,
+        bodyUrl: d.bodyUrl,
+        bodyLabel: d.bodyLabel,
+        breeds: d.breeds.filter((id) => BY_ID[id]).map((id) => {
+          const b = BY_ID[id];
+          return { id: b.id, name: n(b), url: breedUrlDe(b), height: fmtDe.heightCmOnly(b), origin: BREED_META_DE[b.id].origin };
+        }),
+      })),
+    };
+    const ogRel = "img/og/de/reitsport/reitsport-disziplinen.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Reitsport-Disziplinen & Rassen",
+      lines: [["Dressur, Springen, Vielseitigkeit, Distanz & Western", "fact"], ["10 Disziplinen verknüpft mit unseren 119 Rassen", "small"]],
+      horses: ["holsteiner", "arabian", "quarter-horse", "icelandic"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Welche drei Reitsport-Disziplinen sind olympisch?", "Die drei olympischen Pferdesport-Disziplinen unter dem Dach der FEI sind Dressurreiten, Springreiten und Vielseitigkeit (Dressur, Geländeritt und Springen). Para-Dressur ist Teil der Paralympischen Spiele."],
+      ["Welche Pferderassen dominieren Dressur und Springen?", "Europäische Sportwarmblüter – allen voran KWPN, Hannoveraner, Holsteiner, Oldenburger, Westfale, Selle Français und Belgisches Warmblut – prägen den modernen Spitzensport, ergänzt durch Lusitanos in der Dressur und Irische Sportpferde in der Vielseitigkeit."],
+      ["Was ist der Unterschied zwischen Englisch- und Westernreiten?", "Im Englischreiten nutzt man einen leichteren Flach- oder Dressursattel mit beidhändiger elastischer Zügelverbindung. Westernreiten stammt aus der Rinderarbeit, nutzt einen tiefen Sattel mit Horn und führt ausgebildete Pferde meist einhändig am lockeren Zügel."],
+    ], "Reitsport-Disziplinen: häufige Fragen");
+
+    emitDe(
+      "de/reitsport/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Reitsport-Disziplinen & beste Pferderassen: 10 Sportarten im Überblick | Pferderassen-Atlas",
+        description: "10 große Reitsport-Disziplinen erklärt – Dressur, Springen, Vielseitigkeit, Distanzreiten, Western, Fahrsport, Working Equitation & Gangpferde mit Rassenvergleich.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Reitsport-Disziplinen und passende Pferderassen im Maßstab",
+        scripts: ["/js/disciplines-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Reitsport-Disziplinen &amp; passende Pferderassen</h1>
+  <p class="lede">Von olympischer Dressur, Springreiten und Vielseitigkeit über 160-km-Distanzritte, Westernreiten und Fahrsport bis zu Working Equitation und Gangpferden – 10 Disziplinen mit passenden Rassen im direkten Maßstab.</p>
+</header>
+
+<div id="disciplines-studio"><noscript><p class="card">Bitte aktiviere JavaScript für die interaktiven Disziplin-Tabs und Rassekarten.</p></noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Alle 10 Disziplinen auf einen Blick</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Disziplin</th><th>Verband</th><th>Typisches Stockmaß</th><th>Bekannte Rassen</th></tr></thead>
+      <tbody>
+        ${DISCIPLINES.DISCIPLINES.map((d) => `<tr>
+          <td><strong><a href="#${esc(d.id)}">${esc(d.de.name)}</a></strong></td>
+          <td>${esc(d.bodyLabel)}</td>
+          <td>${esc(d.heightDe)}</td>
+          <td>${d.breeds.slice(0, 4).filter((id) => BY_ID[id]).map((id) => `<a href="${breedUrlDe(BY_ID[id])}">${esc(n(BY_ID[id]))}</a>`).join(", ")}</td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Verbände &amp; Quellen</h2>
+  <ul class="link-list">
+    ${DISCIPLINES.DISCIPLINE_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Passende Tools: <a href="/de/rassenfinder/">Alle ${N} Rassen nach Disziplin &amp; Größe filtern →</a> · <a href="/de/pferde-lexikon/">Pferde-Lexikon A–Z</a> · <a href="/de/ausruestung/">Englisch- &amp; Western-Ausrüstung</a></p>
+${faq.html}
+<script>window.DISCIPLINES_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Reitsport-Disziplinen & Pferderassen-Übersicht", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
   // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
     { url: "/de/rassenfinder/", title: `Interaktiver Pferderassen-Finder (${N} Rassen)`, description: `Filtere alle ${N} Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus.` },
+    { url: "/de/reitsport/", title: "Reitsport-Disziplinen & passende Rassen (10 Sportarten)", description: "Dressur, Springen, Vielseitigkeit, Distanzreiten, Western, Fahrsport, Working Equitation, Rennsport, Gangpferde & Barock mit Rassenvergleich." },
+    { url: "/de/pferde-lexikon/", title: `Pferde-Lexikon A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Begriffe)`, description: "Durchsuchbares Nachschlagewerk zu Anatomie, Gangarten, Farbgenetik, Sattelzeug, Vitalwerten und Reitsport samt englischen Fachbegriffen." },
     { url: "/de/rechner/", title: "Praktische Pferde- & Reiter-Rechner (5 Tools)", description: "Hands-cm-Umrechner, Gewichtsrechner nach Carroll & Huntington, EU/US/UK-Deckengrößen, Pferdealter mit Zahnalter sowie Reiter-Pferd-Check." },
     { url: "/de/stammbaum/", title: `Stammbaum & Abstammungslinien (${N} Rassen)`, description: `Interaktiver Stammbaum aller ${N} Pferderassen in 8 Hauptlinien mit klickbaren Gründerrassen und Nachfahren.` },
     { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
@@ -2339,7 +2502,7 @@ ${faq.html}
     { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },
     { url: "/de/gesundheit-werte/", title: "Pferde-Vitalwerte (PAT), Henneke BCS (1–9) & Heubedarf", description: "Normale PAT-Werte, Schleimhäute & Darmgeräusche (AAEP), interaktiver Body Condition Score 1–9 sowie täglicher Heu- & Wasserrechner." },
     { url: "/de/erbkrankheiten/", title: "Pferde-Gentests & Erbkrankheiten (6-Panel & WFFS)", description: "UC-Davis-VGL-Leitfaden zu HYPP, PSSM1, GBED, HERDA, MH, MYHM, WFFS, CA, SCID, Friesen-Panel sowie OLWS, MCOA und CSNB." },
-    { url: "/de/bedrohte-rassen/", title: "Bedrohte & seltene Pferderassen (Rote Liste)", description: "22 gefährdete Kulturrassen nach GEH, RBST und Livestock Conservancy – vom Suffolk Punch und Shire bis zu Dülmener und Schwarzwälder." },
+    { url: "/de/bedrohte-rassen/", title: "Bedrohte & seltene Pferderassen (Rote Liste)", description: `${CONSERVATION.CONSERVATION_LIST.length} gefährdete Kulturrassen nach GEH, RBST und Livestock Conservancy – vom Suffolk Punch und Shire bis zu Dülmener und Schwarzwälder.` },
     { url: "/de/pferdeverwandte/", title: "Esel, Maultiere, Zebras & ausgestorbene Equiden", description: "Die Pferdefamilie Equidae im Größen- und Chromosomenvergleich (32–66) samt Tarpan, Quagga und Eiszeitpferden." },
     { url: "/de/einbetten/", title: "Größenvergleich-Widget & druckfreundliche Lernposter", description: "Kostenloses Embed-Widget für Blogs & Vereine sowie druckfertige Stall- und Lernblätter zu Anatomie, Abzeichen und Hands-Tabelle." },
   ];

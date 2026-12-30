@@ -809,6 +809,47 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .bcs-detail { padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid #15803d; border-radius: 0 12px 12px 0; background: var(--bg); }
 @media (max-width: 720px) { .bcs-bar { grid-template-columns: repeat(3, 1fr); } }
 
+/* Wave 10: Bilingual Equestrian Glossary & Disciplines Explorer */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.gl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+.gl-search-wrap { flex: 1 1 320px; }
+.gl-search-wrap input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; }
+.gl-search-wrap input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.f-chip { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .12s, border-color .12s, color .12s; }
+.f-chip:hover { border-color: var(--cc, var(--accent)); color: var(--cc, var(--accent)); }
+.f-chip.is-on { background: var(--cc, var(--accent)); border-color: var(--cc, var(--accent)); color: #fff; }
+.gl-alpha { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.gl-let { min-width: 28px; height: 28px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.gl-let:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.gl-let.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.gl-let:disabled { opacity: .35; cursor: default; }
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+.gl-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: flex; flex-direction: column; }
+.gl-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.gl-card-head h3 { margin: 0; font-family: var(--font-display); font-size: 18px; line-height: 1.2; }
+.gl-cat-pill { flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.gl-other { margin-top: 3px; font-size: 12.5px; }
+.gl-link { margin-top: auto; font-weight: 700; color: var(--accent); text-decoration: none; }
+.gl-link:hover { text-decoration: underline; }
+
+.disc-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.disc-tab { padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background .12s, border-color .12s, color .12s; }
+.disc-tab:hover { border-color: var(--dc); color: var(--dc); }
+.disc-tab.is-active { background: var(--dc); border-color: var(--dc); color: #fff; }
+.disc-hero { padding: 16px 18px; border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--bg); }
+.disc-hero-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 700; font-size: 14px; text-decoration: none !important; transition: opacity .14s; }
+.btn-primary:hover { opacity: .9; }
+.disc-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.disc-meta-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .disc-meta-grid { grid-template-columns: 1fr; } }
+.disc-breed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.disc-breed-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-decoration: none; color: inherit; transition: border-color .14s, transform .14s; }
+.disc-breed-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.disc-breed-card img { width: 136px; height: 96px; object-fit: contain; margin-bottom: 6px; }
+.disc-breed-info { display: flex; flex-direction: column; gap: 2px; }
+.disc-breed-info strong { font-size: 15px; color: var(--ink); }
+
 /* Print stylesheet: clean barn-aisle & classroom handouts (A4 / US Letter) */
 @media print {
   .topbar, .site-foot, .crumbs, .page-toc, .cta-row, .stage-actions, .atlas-toolbar, .studio-tabs, .gait-picker, .gait-controls, .skip, .nav-search { display: none !important; }

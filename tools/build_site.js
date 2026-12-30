@@ -35,6 +35,8 @@ const EQUIDS = require("./site/equids.js");
 const GENETICS_HEALTH = require("./site/genetics-health.js");
 const TACK = require("./site/tack.js");
 const VITALS = require("./site/vitals.js");
+const GLOSSARY = require("./site/glossary.js");
+const DISCIPLINES = require("./site/disciplines.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -1788,8 +1790,10 @@ function buildArticles() {
     { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
     { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
+    { url: "/disciplines/", title: "Equestrian disciplines & best horse breeds (10 sports)", description: "Explore Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited & Baroque riding—and compare top breeds to scale." },
+    { url: "/glossary/", title: `Equestrian glossary: ${GLOSSARY.GLOSSARY_TERMS.length} essential horse terms A–Z`, description: "Searchable bilingual A–Z horse dictionary covering anatomy, gaits, coat genetics, tack, vital signs and disciplines with German translations." },
     { url: "/vitals/", title: "Horse vital signs, Body Condition Score (1–9) & hay estimator", description: "Normal equine temperature, pulse, respiration, gums and gut sounds (AAEP), interactive Henneke BCS 1–9 selector and NRC daily forage/water calculator." },
-    { url: "/conservation/", title: "Endangered & rare heritage horse breeds watchlist", description: "22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency." },
+    { url: "/conservation/", title: "Endangered & rare heritage horse breeds watchlist", description: `${CONSERVATION.CONSERVATION_LIST.length} rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency.` },
     { url: "/equids/", title: "Donkeys, mules, zebras & extinct equids", description: "How domestic horses relate to donkeys, mules, hinnies, zebras, wild asses, the Tarpan and the Quagga—with shoulder height and chromosome charts." },
     { url: "/embed/", title: "Embeddable size widget & printable barn posters", description: "Free to-scale horse size comparison widget for blogs and clubs, plus one-click printable study sheets for equine anatomy, markings and hands charts." }
   );
@@ -3446,6 +3450,163 @@ ${faq.html}
       })
     );
   }
+
+  // --- 5. /glossary/ (Wave 10A: Bilingual Equestrian Glossary A-Z) ---
+  {
+    const url = "/glossary/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Equestrian glossary"]]);
+    const payload = {
+      cats: GLOSSARY.GLOSSARY_CATS.map((c) => ({ id: c.id, color: c.color, label: c.en })),
+      terms: GLOSSARY.GLOSSARY_TERMS.map((t) => ({ id: t.id, cat: t.cat, term: t.en.term, other: t.de.term, def: t.en.def, link: t.linkEn })),
+    };
+    const ogRel = "img/og/glossary/equestrian-glossary.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: `Equestrian Glossary (${GLOSSARY.GLOSSARY_TERMS.length} Terms)`,
+      lines: [["Anatomy, gaits, coat genetics, tack & horse health", "fact"], ["Instant A–Z search · English & German counterparts", "small"]],
+      horses: ["arabian", "hanoverian", "icelandic", "friesian"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["What are the most important horse terms for a complete beginner?", "Start with height and anatomy (withers, hands, fetlock, hock, poll), the four basic gaits (walk, trot, canter, gallop), sex terms (mare, stallion, gelding, foal), basic tack (snaffle bridle, pommel, cantle, girth) and core vital signs (TPR, colic, laminitis)."],
+      ["Why are horses measured in 'hands'?", "Historically, horse height was measured by stacking the breadth of an adult human hand from the ground to the withers. Today 1 hand is standardised at exactly 4 inches (10.16 cm), so 15.2 hh equals 62 inches or 157.5 cm."],
+      ["What is the difference between a warmblood, hotblood and coldblood?", "These terms describe breed type and temperament—not blood temperature. Hotbloods (Arabian, Thoroughbred) are lean speed/endurance athletes; coldbloods (Shire, Percheron, Belgian) are heavy calm draught breeds; warmbloods (Hanoverian, Dutch Warmblood) blend both for Olympic sport."],
+    ], "Equestrian terminology: common questions");
+
+    registerPage(
+      "glossary/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: `Equestrian Glossary: ${GLOSSARY.GLOSSARY_TERMS.length} Essential Horse Terms A–Z | Horse Breed Atlas`,
+        description: `Searchable A–Z horse dictionary of ${GLOSSARY.GLOSSARY_TERMS.length} equestrian terms covering anatomy, gaits, coat genetics, tack, vital signs and riding disciplines.`,
+        ogImage: `/${ogRel}`,
+        ogAlt: "Searchable bilingual A-Z equestrian glossary of horse terms",
+        scripts: ["/js/glossary-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Equestrian glossary: ${GLOSSARY.GLOSSARY_TERMS.length} essential horse terms A–Z</h1>
+  <p class="lede">Plain-language dictionary of anatomy, gaits, coat colour genetics, tack, veterinary vital signs and riding terminology—searchable in English or German, with direct links into our interactive labs.</p>
+</header>
+
+<div id="glossary-studio"><noscript>
+  <section class="card">
+    <dl>${GLOSSARY.GLOSSARY_TERMS.map((t) => `<dt><strong>${esc(t.en.term)}</strong> <span class="muted">(${esc(t.de.term)})</span></dt><dd style="margin:0 0 10px;">${esc(t.en.def)}</dd>`).join("")}</dl>
+  </section>
+</noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Terminology &amp; standards references</h2>
+  <ul class="link-list">
+    ${GLOSSARY.GLOSSARY_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Explore next: <a href="/disciplines/">10 equestrian disciplines &amp; matching breeds →</a> · <a href="/anatomy/">32-point anatomy lab</a> · <a href="/gaits/">Animated gaits lab</a> · <a href="/tack/">Saddle &amp; bridle lab</a></p>
+${faq.html}
+<script>window.GLOSSARY_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "DefinedTermSet", name: "Horse Breed Atlas Equestrian Glossary", url: SITE + url },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // --- 6. /disciplines/ (Wave 10B: Equestrian Disciplines & Breeds Matrix) ---
+  {
+    const url = "/disciplines/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Equestrian disciplines"]]);
+    const payload = {
+      disciplines: DISCIPLINES.DISCIPLINES.map((d) => ({
+        id: d.id,
+        badge: d.badge,
+        color: d.color,
+        name: d.en.name,
+        short: d.en.short,
+        summary: d.en.summary,
+        lookFor: d.en.lookFor,
+        height: d.heightEn,
+        bodyUrl: d.bodyUrl,
+        bodyLabel: d.bodyLabel,
+        breeds: d.breeds.filter((id) => BY_ID[id]).map((id) => {
+          const b = BY_ID[id];
+          return { id: b.id, name: b.name, url: b.url, height: fmt.height(b), origin: b.origin };
+        }),
+      })),
+    };
+    const ogRel = "img/og/disciplines/equestrian-disciplines.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Equestrian Disciplines & Breeds",
+      lines: [["Dressage, Jumping, Eventing, Endurance & Western", "fact"], ["10 riding sports mapped to our 119 breeds to scale", "small"]],
+      horses: ["holsteiner", "arabian", "quarter-horse", "icelandic"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["What are the three Olympic equestrian disciplines?", "The three Olympic equestrian sports governed by the FEI are Dressage, Show Jumping and Eventing (a three-phase triathlon of Dressage, Cross-Country and Jumping). Para-Dressage is held at the Paralympic Games."],
+      ["Which horse breeds are best for Dressage and Show Jumping?", "European sport warmbloods—such as the Dutch Warmblood (KWPN), Hanoverian, Holsteiner, Oldenburg, Selle Français, Belgian Warmblood and Westphalian—dominate modern Olympic arenas, alongside Lusitanos and Andalusians in dressage and Irish Sport Horses in eventing."],
+      ["What is the difference between English and Western riding?", "English disciplines (dressage, jumping, eventing) use a lightweight flat saddle and two-handed elastic rein contact. Western disciplines (reining, cutting, ranch trail) use a deep-seated horned saddle originally built for cattle work, typically ridden one-handed on a looser rein."],
+    ], "Equestrian disciplines: common questions");
+
+    registerPage(
+      "disciplines/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Equestrian Disciplines & Best Horse Breeds: 10 Riding Sports Explained | Horse Breed Atlas",
+        description: "Guide to 10 major equestrian disciplines—Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation & Gaited—with matching breeds to scale.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Equestrian disciplines and best matching horse breeds drawn to scale",
+        scripts: ["/js/disciplines-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Equestrian disciplines &amp; best horse breeds</h1>
+  <p class="lede">From Olympic Dressage, Show Jumping and Eventing to 160 km Endurance, Western Reining, Combined Driving and Working Equitation—explore 10 major riding sports and compare standout breeds to scale.</p>
+</header>
+
+<div id="disciplines-studio"><noscript><p class="card">Enable JavaScript to browse interactive discipline tabs and breed cards.</p></noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>All 10 disciplines at a glance</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Discipline</th><th>Governing body</th><th>Typical height</th><th>Standout breeds</th></tr></thead>
+      <tbody>
+        ${DISCIPLINES.DISCIPLINES.map((d) => `<tr>
+          <td><strong><a href="#${esc(d.id)}">${esc(d.en.name)}</a></strong></td>
+          <td>${esc(d.bodyLabel)}</td>
+          <td>${esc(d.heightEn)}</td>
+          <td>${d.breeds.slice(0, 4).filter((id) => BY_ID[id]).map((id) => `<a href="${BY_ID[id].url}">${esc(BY_ID[id].name)}</a>`).join(", ")}</td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Governing bodies &amp; primary sources</h2>
+  <ul class="link-list">
+    ${DISCIPLINES.DISCIPLINE_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Related tools: <a href="/finder/">Filter all ${N} breeds by discipline &amp; height →</a> · <a href="/glossary/">Equestrian glossary A–Z</a> · <a href="/tack/">English vs. Western tack lab</a></p>
+${faq.html}
+<script>window.DISCIPLINES_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Equestrian Disciplines & Breeds Explorer", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
 }
 
 buildHomePage();
@@ -3464,7 +3625,7 @@ buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, IMAGES,
   GAITED_IDS, breedDisciplineTags, breedContinent,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -3549,6 +3710,8 @@ const llmsLines = [
   `- [Interactive Horse Breed Finder (EN)](${SITE}/finder/) | [Pferderassen-Finder (DE)](${SITE}/de/rassenfinder/): Multi-filter matchmaker across all ${N} breeds by height, discipline, gaits, coat colour, continent and rarity.`,
   `- [Equine Genetic Health & DNA Panels (EN)](${SITE}/genetics-health/) | [Gentests & Erbkrankheiten (DE)](${SITE}/de/erbkrankheiten/): UC Davis VGL-sourced guide to the Stock Horse 6-panel, Warmblood WFFS, Arabian CA/SCID, Friesian panel and coat-linked traits.`,
   `- [Horse Vital Signs, Henneke BCS 1–9 & Forage Guide (EN)](${SITE}/vitals/) | [Vitalwerte, BCS & Heu-Rechner (DE)](${SITE}/de/gesundheit-werte/): AAEP normal TPR reference, interactive Henneke 1–9 Body Condition Score selector and NRC daily hay & water estimator.`,
+  `- [Equestrian Glossary A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Terms, EN)](${SITE}/glossary/) | [Pferde-Lexikon A–Z (DE)](${SITE}/de/pferde-lexikon/): Searchable bilingual dictionary of horse anatomy, gaits, coat genetics, tack, vital signs and riding terms.`,
+  `- [Equestrian Disciplines & Best Breeds (EN)](${SITE}/disciplines/) | [Reitsport-Disziplinen (DE)](${SITE}/de/reitsport/): 10 global riding sports (Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited, Baroque) mapped to matching breeds to scale.`,
   `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",
