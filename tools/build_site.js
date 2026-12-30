@@ -1807,6 +1807,7 @@ function buildArticles() {
     { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
     { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
+    { url: "/quiz/", title: `Guess the Horse Breed! Visual & Silhouette Quiz (${N} breeds)`, description: `Test your eye across 25 iconic classics or all ${N} horse breeds—with an optional Silhouette Challenge mode and instant height/origin clues.` },
     { url: "/start-here/", title: "Start Here: Complete beginner's 8-step horse roadmap", description: "Brand new to horses? Follow our structured 8-step path across size, anatomy, body language, gaits, coat colours, tack, vital signs, toxic plants and breeds." },
     { url: "/behaviour/", title: "Horse body language, behaviour & Horse Grimace Scale lab", description: "Illustrated 5-position ear decoder, 12 posture/tail/vocal signals, interactive Horse Grimace Scale (HGS) pain cues and barn safety quiz." },
     { url: "/care/", title: "Horse care, toxic plants (18 hazards) & first-time owner guide", description: "Interactive toxic-plant lookup for horses (yew, sycamore maple, ragwort, red maple, black walnut), annual farrier/vet calendar and beginner checklist." },
@@ -3853,6 +3854,58 @@ ${faq.html}`,
       })
     );
   }
+
+  // --- 10. /quiz/ (Wave 15: Guess the Horse Breed Visual & Silhouette Quiz) ---
+  {
+    const url = "/quiz/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Guess the breed quiz"]]);
+    const payload = {
+      breeds: BREEDS.map((b) => ({ id: b.id, name: b.name, group: b.group, height: fmt.height(b), origin: b.origin, url: b.url })),
+    };
+    const ogRel = "img/og/quiz/guess-the-horse-breed-quiz.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: `Guess the Horse Breed Quiz (${N})`,
+      lines: [["25 iconic classics or all 121 breeds in Master mode", "fact"], ["Includes Silhouette Challenge · Free visual horse trivia", "small"]],
+      horses: ["arabian", "friesian", "appaloosa", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["How do you identify a horse breed by sight?", "Look at four clues together: height and frame (tiny pony, lean desert horse, tall athletic warmblood or massive feathered draught), head profile (dished Arabian vs. Roman-nosed Kladruber/Shire), leg feathering, and signature breed colours (Friesian black, Fjord dun, Appaloosa spotted, Haflinger flaxen chestnut)."],
+      ["How many breeds are included in Master mode?", `Master mode draws randomly from all ${N} illustrated horse and pony breeds on Horse Breed Atlas—from the 76 cm Falabella to the towering Clydesdale and rare heritage breeds like the Japanese Kiso and Portuguese Garrano.`],
+    ], "Horse breed identification quiz: common questions");
+
+    registerPage(
+      "quiz/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: `Guess the Horse Breed Quiz: Visual & Silhouette Challenge (${N} Breeds) | Horse Breed Atlas`,
+        description: `Can you identify horse breeds by sight or silhouette? Play our free 10-round visual horse quiz across 25 iconic classics or all ${N} breeds.`,
+        ogImage: `/${ogRel}`,
+        ogAlt: "Guess the Horse Breed visual and silhouette recognition quiz",
+        scripts: ["/js/breed-quiz.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Guess the horse breed: visual &amp; silhouette quiz</h1>
+  <p class="lede">Put your eye to the test across 25 iconic classics or all ${N} illustrated breeds—toggle <strong>Silhouette challenge</strong> to identify horses purely by conformation and outline.</p>
+</header>
+
+<div id="breed-quiz-studio"><noscript><p class="card">Enable JavaScript to play the interactive horse breed recognition quiz.</p></noscript></div>
+
+<p class="inline-links" style="margin-top:16px;">Want more interactive quizzes? <a href="/anatomy/">32-point anatomy quiz →</a> · <a href="/tack/">Saddle &amp; bridle quiz</a> · <a href="/colours/markings/">Face &amp; leg markings quiz</a> · <a href="/behaviour/">Barn safety quiz</a></p>
+${faq.html}
+<script>window.BREED_QUIZ_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "Quiz", name: "Guess the Horse Breed Visual & Silhouette Quiz", url: SITE + url },
+          faq.ld,
+        ],
+      })
+    );
+  }
 }
 
 buildHomePage();
@@ -3961,6 +4014,7 @@ const llmsLines = [
   `- [Horse Care, Toxic Plants & First-Time Owner Guide (EN)](${SITE}/care/) | [Pferdehaltung & Giftpflanzen (DE)](${SITE}/de/pferdehaltung/): Interactive lookup of 18 poisonous pasture & hay plants (ASPCA / CliniTox Zurich), annual farrier/dental/vet calendar and beginner ownership checklist.`,
   `- [Horse Body Language, Behaviour & Pain Grimace Scale Lab (EN)](${SITE}/behaviour/) | [Pferdeverhalten & Körpersprache (DE)](${SITE}/de/pferdeverhalten/): Illustrated 5-position ear decoder, 12 posture/tail/vocal signals, interactive Horse Grimace Scale (Dalla Costa et al., 2014), Ridden Horse Pain Ethogram (Dyson et al., 2018) and safety quiz.`,
   `- [Start Here: Beginner's 8-Step Horse Roadmap (EN)](${SITE}/start-here/) | [Einstieg: Pferdewissen in 8 Schritten (DE)](${SITE}/de/einstieg/): Guided learning path for complete newcomers across size, anatomy, body language, gaits, coat colours, tack, care, toxic plants and all ${N} breeds.`,
+  `- [Guess the Horse Breed Visual & Silhouette Quiz (EN)](${SITE}/quiz/) | [Pferderassen-Quiz (DE)](${SITE}/de/rassen-quiz/): Interactive visual and silhouette recognition game across 25 iconic classics or all ${N} illustrated breeds.`,
   `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",

@@ -137,6 +137,8 @@ const NAMES_DE = {
   "maremmano": ["Maremmano", "m", null, ["Maremma-Pferd", "Cavallo Maremmano"]],
   "nonius": ["Nonius", "m", null, ["Nóniusz"]],
   "pottok": ["Pottok-Pony", "n", null, ["Pottok", "Pottoka", "Baskenpony"]],
+  "kiso": ["Kiso-Pferd", "n", null, ["Kiso", "Kiso-Pony", "Kiso Uma"]],
+  "garrano": ["Garrano", "m", null, ["Garrano-Pony", "Minho-Pony"]],
 };
 
 for (const b of BREEDS) {
@@ -1410,6 +1412,26 @@ const BREED_META_DE = {
     colours: "Rappe, Brauner, Dunkelbrauner, Fuchs und Schecke (kein Schimmel)",
     heightNote: "Gebirgs-Pottok 115–132 cm; Flachland-Typ 120–147 cm.",
     weightNote: "Flachland-Typ 300–350 kg; kleinere Gebirgsponys rund 200–250 kg.",
+  },
+  "kiso": {
+    origin: "Nagano & Gifu (Honshu), Japan",
+    aus: "aus Japan",
+    build: "Kompaktes, rumpftiefes japanisches Gebirgs-Kleinpferd",
+    uses: "Erhaltungszucht, Wanderreiten, traditionelle Shinto-Feste, Packpferd",
+    feathering: "Kräftige trockene Beine, dichte dunkle Mähne",
+    colours: "Heute rund 93 % Braune und Dunkelbraune; seltener Fuchs oder Falbe mit Aalstrich",
+    heightNote: "Durchschnittlich ca. 132 cm (Spanne ca. 124–142 cm).",
+    weightNote: "Kräftiger Körperbau mit rund 300–450 kg.",
+  },
+  "garrano": {
+    origin: "Minho & Peneda-Gerês, Portugal",
+    aus: "aus Nordportugal",
+    build: "Zähes, kompaktes keltisch-iberisches Gebirgspony",
+    uses: "Landschaftspflege & Brandschutzbeweidung, Wanderreiten, Fahren, Landwirtschaft",
+    feathering: "Üppige schwarze Mähne, kräftiger Schopf, trockene Beine",
+    colours: "Typisch Brauner und Dunkelbrauner mit schwarzem Langhaar",
+    heightNote: "Stuten im Schnitt rund 120 cm, Hengste ca. 125 cm.",
+    weightNote: "Stuten ca. 300 kg, Hengste rund 350 kg.",
   },
 };
 

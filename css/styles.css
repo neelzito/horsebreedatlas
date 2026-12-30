@@ -915,6 +915,18 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .hub-card strong { font-family: var(--font-display); font-size: 16.5px; color: var(--ink); margin-bottom: 4px; }
 .hub-card span.muted { font-size: 13px; line-height: 1.45; }
 
+/* Wave 15: Guess the Horse Breed Visual & Silhouette Quiz */
+.bq-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.bq-stats { display: flex; gap: 14px; font-variant-numeric: tabular-nums; }
+.bq-progress { margin: 12px 0 6px; text-align: center; font-weight: 650; }
+.bq-stage { display: flex; align-items: center; justify-content: center; padding: 18px 12px; margin: 8px 0 14px; border-radius: 14px; background: #fbf9f4; border: 1px solid var(--line); min-height: 290px; }
+.bq-img { max-width: 100%; max-height: 280px; width: auto; height: auto; object-fit: contain; transition: filter .22s ease; }
+.bq-img.is-sil { filter: brightness(0) saturate(0) contrast(1.4); }
+.bq-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .bq-opts { grid-template-columns: 1fr; } }
+.bq-rev-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.bq-finish { text-align: center; padding: 24px 12px; }
+
 /* Print stylesheet: clean barn-aisle & classroom handouts (A4 / US Letter) */
 @media print {
   .topbar, .site-foot, .crumbs, .page-toc, .cta-row, .stage-actions, .atlas-toolbar, .studio-tabs, .gait-picker, .gait-controls, .skip, .nav-search { display: none !important; }

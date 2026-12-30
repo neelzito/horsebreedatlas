@@ -122,6 +122,13 @@ const CONSERVATION_LIST = [
     en: "Preserved from feral bands trapped inside Theodore Roosevelt National Park in the 1940s; Leo and Frank Kuntz founded the Nokota Horse Conservancy in 1999 to protect remaining traditional bloodlines.",
     de: "Erhalten aus halbwilden Herden, die in den 1940er-Jahren im Theodore-Roosevelt-Nationalpark eingeschlossen wurden; die Nokota Horse Conservancy schützt seit 1999 die ursprünglichen Linien.",
   },
+  {
+    id: "kiso", tier: "critical",
+    authority: "FAO DAD-IS (Critically Endangered) · Kiso Pony Conservation Group",
+    sourceUrl: "https://www.fao.org/dad-is/en/",
+    en: "Honshu's sole native horse breed fell from 6,823 horses in 1899 to just 32 animals in 1976 after Meiji-era military crossbreeding; modern herds descend from a single shrine stallion's son (Daisan-Haruyama, 1951) and number roughly 150.",
+    de: "Das einzige heimische Pferd der japanischen Hauptinsel Honshu sank von 6.823 Tieren (1899) auf nur 32 Tiere im Jahr 1976; heutige Bestände (~150 Pferde) gehen auf einen einzigen Tempelhengst zurück.",
+  },
 
   // Threatened / At Risk
   {
@@ -186,6 +193,13 @@ const CONSERVATION_LIST = [
     sourceUrl: "https://www.ifce.fr/",
     en: "Genetically distinct Pyrenean mountain pony of the Basque Country; habitat loss and crossbreeding reduced purebred herds, prompting dedicated Book A mountain reserves.",
     de: "Genetisch eigenständiges Pyrenäen-Pony des Baskenlands; Lebensraumverlust und Kreuzungen dezimierten den reinrassigen Bestand, sodass spezielle Schutzreservate eingerichtet wurden.",
+  },
+  {
+    id: "garrano", tier: "threatened",
+    authority: "ACERG & DGAV Portugal (Endangered Native Breed)",
+    sourceUrl: "https://www.acerg.pt/",
+    en: "Ancient Celtic-type mountain pony of northern Portugal's Peneda-Gerês hills; safeguarded by ACERG and valued today for natural wildfire-prevention grazing.",
+    de: "Urtümliches keltisches Gebirgspony Nordportugals (Peneda-Gerês); durch die Zuchtvereinigung ACERG geschützt und heute wichtig für die Waldbrand-Beweidung.",
   },
 
   // Watch / Endangered (German Tier III & Regional Heritage)

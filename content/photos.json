@@ -489,6 +489,16 @@
     "height": 589,
     "article": "Friesian horse"
   },
+  "garrano": {
+    "file": "File:Garranos fight.jpg",
+    "artist": "Norberto Esteves",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garranos_fight.jpg",
+    "width": 800,
+    "height": 533,
+    "article": "Garrano"
+  },
   "gelderland": {
     "file": "File:Gelderländer trabend.jpg",
     "artist": "--Xocolatl 22:45, 28 February 2009 (UTC)",
@@ -668,6 +678,16 @@
     "width": 260,
     "height": 227,
     "article": "Kiger mustang"
+  },
+  "kiso": {
+    "file": "File:木曽駒 1.jpg",
+    "artist": "eiko",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8%E6%9B%BD%E9%A7%92_1.jpg",
+    "width": 500,
+    "height": 375,
+    "article": "Kiso Horse"
   },
   "kladruber": {
     "file": "File:Kladruber.jpg",

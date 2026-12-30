@@ -72,6 +72,7 @@ module.exports = function buildDe(ctx) {
     "/care/": "/de/pferdehaltung/",
     "/behaviour/": "/de/pferdeverhalten/",
     "/start-here/": "/de/einstieg/",
+    "/quiz/": "/de/rassen-quiz/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -136,6 +137,7 @@ module.exports = function buildDe(ctx) {
       { id: "pferdehaltung", name: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", url: "/de/pferdehaltung/", aliases: ["pferdehaltung", "giftpflanzen", "eibe", "jakobskreuzkraut", "bergahorn", "herbstzeitlose", "hufschmied", "impfung", "erstes pferd", "care", "toxic plants"] },
       { id: "pferdeverhalten", name: "Pferdeverhalten, Körpersprache & Schmerzgesicht (HGS)", url: "/de/pferdeverhalten/", aliases: ["verhalten", "koerpersprache", "ohren", "ohrenspiel", "flehmen", "schmerzgesicht", "grimace scale", "hgs", "schweif", "quiz", "behaviour"] },
       { id: "einstieg", name: "Einstieg: Pferdewissen für Anfänger in 8 Schritten", url: "/de/einstieg/", aliases: ["einstieg", "anfaenger", "start", "lernen", "roadmap", "neu bei pferden", "start here"] },
+      { id: "rassen-quiz", name: `Pferderassen-Quiz: Erkennst du alle ${N} Rassen?`, url: "/de/rassen-quiz/", aliases: ["quiz", "spiel", "rassen raten", "schattenriss", "wissenstest", "breed quiz"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -2734,11 +2736,64 @@ ${faq.html}`,
     );
   }
 
+  // --- Wave 15 German: /de/rassen-quiz/ ---
+  {
+    const url = "/de/rassen-quiz/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Pferderassen-Quiz"]]);
+    const payload = {
+      breeds: BREEDS.map((b) => ({ id: b.id, name: n(b), group: GROUP_DE[b.group].name, height: fmtDe.heightCmOnly(b), origin: BREED_META_DE[b.id].origin, url: breedUrlDe(b) })),
+    };
+    const ogRel = "img/og/de/rassen-quiz/pferderassen-quiz.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: `Pferderassen-Quiz (${N} Rassen)`,
+      lines: [["25 bekannte Klassiker oder alle 121 Rassen im Experten-Modus", "fact"], ["Inkl. Schattenriss-Modus · Kostenloses Bilder-Quiz", "small"]],
+      horses: ["arabian", "friesian", "appaloosa", "shire"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Woran erkennt man Pferderassen auf den ersten Blick?", "Achte auf vier Merkmale zusammen: Stockmaß und Rahmen (kleines Pony, edles Vollblut, großes Warmblut oder schweres Kaltblut), Kopfform (Hechtkopf beim Araber vs. Ramskopf bei Kladruber/Shire), Fesselbehang und typische Rassefarben (Friese schwarz, Fjordpferd falbe, Haflinger Lichtfuchs)."],
+      ["Wie viele Rassen stecken im Experten-Modus?", `Der Experten-Modus wählt zufällig aus allen ${N} illustrierten Pferde- und Ponyrassen auf dieser Website – vom 76 cm kleinen Falabella bis zum Shire Horse sowie seltenen Kulturrassen wie Kiso-Pferd und Garrano.`],
+    ], "Pferderassen-Quiz: häufige Fragen");
+
+    emitDe(
+      "de/rassen-quiz/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: `Pferderassen-Quiz: Erkennst du alle ${N} Rassen am Bild oder Schattenriss? | Pferderassen-Atlas`,
+        description: `Teste dein Pferdewissen im interaktiven Bilder- und Schattenriss-Quiz über 25 berühmte Klassiker oder alle ${N} Pferde- und Ponyrassen.`,
+        ogImage: `/${ogRel}`,
+        ogAlt: "Interaktives Pferderassen-Quiz im Bilder- und Schattenriss-Modus",
+        scripts: ["/js/breed-quiz.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Pferderassen-Quiz: Bilder- &amp; Schattenriss-Challenge</h1>
+  <p class="lede">Teste deinen Blick an 25 berühmten Klassikern oder allen ${N} illustrierten Pferde- und Ponyrassen – im <strong>Schattenriss-Modus</strong> zählt allein die Silhouette.</p>
+</header>
+
+<div id="breed-quiz-studio"><noscript><p class="card">Bitte aktiviere JavaScript für das interaktive Pferderassen-Quiz.</p></noscript></div>
+
+<p class="inline-links" style="margin-top:16px;">Noch mehr Quizze? <a href="/de/anatomie/">32 Körperteile &amp; Huf-Quiz →</a> · <a href="/de/ausruestung/">Sattel- &amp; Trensen-Quiz</a> · <a href="/de/fellfarben/abzeichen/">Abzeichen-Quiz</a> · <a href="/de/pferdeverhalten/">Stall-Sicherheitsquiz</a></p>
+${faq.html}
+<script>window.BREED_QUIZ_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "Quiz", name: "Pferderassen-Quiz: Bilder- & Schattenriss-Challenge", url: SITE + url },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
   // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
-    { url: "/de/einstieg/", title: "Einstieg: Pferdewissen für Anfänger in 8 Schritten", description: "Neu bei Pferden? Strukturierter 8-Schritte-Lernpfad durch Stockmaß, Anatomie, Körpersprache, Gangarten, Fellfarben, Sattelzeug, Haltung & 119 Rassen." },
+    { url: "/de/rassen-quiz/", title: `Pferderassen-Quiz: Bilder- & Schattenriss-Challenge (${N} Rassen)`, description: `Teste dein Auge an 25 bekannten Klassikern oder allen ${N} Pferderassen – inklusive Schattenriss-Modus und Bestwert-Zähler.` },
+    { url: "/de/einstieg/", title: "Einstieg: Pferdewissen für Anfänger in 8 Schritten", description: `Neu bei Pferden? Strukturierter 8-Schritte-Lernpfad durch Stockmaß, Anatomie, Körpersprache, Gangarten, Fellfarben, Sattelzeug, Haltung & ${N} Rassen.` },
     { url: "/de/rassenfinder/", title: `Interaktiver Pferderassen-Finder (${N} Rassen)`, description: `Filtere alle ${N} Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus.` },
     { url: "/de/pferdeverhalten/", title: "Pferdeverhalten, Körpersprache & Schmerzgesicht (HGS)", description: "5 illustrierte Ohrenstellungen, 12 Körper-, Schweif- & Lautsignale, interaktive Horse Grimace Scale (HGS) und Stall-Sicherheitsquiz." },
     { url: "/de/pferdehaltung/", title: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", description: "Interaktive Giftpflanzen-Suche für Pferde (Eibe, Bergahorn, Jakobskreuzkraut, Herbstzeitlose), Jahres-Pflegekalender und Checkliste fürs erste Pferd." },

@@ -119,7 +119,7 @@ const LINEAGE_GROUPS = [
       short: "Nordisch & Steppe",
       summary: "Extrem wetterfeste, ursprüngliche Landrassen mit Wildpferdmerkmalen (Falbfarbe, dichtes Winterfell, Trittsicherheit) von der Mongolei und Sibirien über die Alpen bis Norwegen und Island.",
     },
-    breeds: ["mongolian", "yakutian", "icelandic", "fjord", "dole", "gotland-pony", "haflinger", "hucul", "konik", "dulmen-pony", "camargue", "merens", "pottok", "bardigiano"],
+    breeds: ["mongolian", "yakutian", "kiso", "icelandic", "fjord", "dole", "gotland-pony", "haflinger", "hucul", "konik", "dulmen-pony", "camargue", "merens", "pottok", "garrano", "bardigiano"],
   },
   {
     id: "celtic-pony",
