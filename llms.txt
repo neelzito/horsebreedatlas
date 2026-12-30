@@ -80,4 +80,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (472 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (484 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)

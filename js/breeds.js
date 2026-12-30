@@ -928,6 +928,7 @@
       feathering: "Clean legs, silky mane",
       about: "A versatile riding pony developed from Timor and British ponies.",
       sources: [
+        ["Australian Pony Stud Book Society (APSB): official breed studbook", "https://apsb.asn.au/"],
         ["Wikipedia: Australian Pony (height, colours, history)", "https://en.wikipedia.org/wiki/Australian_Pony"],
         ["Wikipedia (German): Australisches Pony (build, character)", "https://de.wikipedia.org/wiki/Australisches_Pony"],
       ],
@@ -1135,6 +1136,8 @@
       feathering: "Winter coat up to 15 cm long, huge mane",
       about: "A Siberian horse that lives outdoors at minus 70 °C.",
       sources: [
+        ["Librado et al. (2015, PNAS / PubMed): Tracking the origins of Yakutian horses and Arctic adaptation", "https://pubmed.ncbi.nlm.nih.gov/26598656/"],
+        ["Oklahoma State University Breeds of Livestock: Yakut Horse", "https://breeds.okstate.edu/horses/yakut-horses"],
         ["Wikipedia: Yakutian horse (height, colours, history)", "https://en.wikipedia.org/wiki/Yakutian_horse"],
         ["Wikipedia (German): Jakuten-Pferd (gait, coat, history)", "https://de.wikipedia.org/wiki/Jakuten-Pferd"],
       ],
@@ -1157,6 +1160,8 @@
       feathering: "Very long mane and tail",
       about: "The tough steppe horse of the nomads, little changed for centuries.",
       sources: [
+        ["Oklahoma State University Breeds of Livestock: Mongolian Horse", "https://breeds.okstate.edu/horses/mongolian-horses"],
+        ["FAO DAD-IS: Domestic Animal Diversity Information System (Mongolia)", "https://www.fao.org/dad-is/en/"],
         ["Wikipedia: Mongolian horse (height, colours, history)", "https://en.wikipedia.org/wiki/Mongolian_horse"],
         ["Wikipedia (French): Mongol (cheval) (height, weight)", "https://fr.wikipedia.org/wiki/Mongol_(cheval)"],
       ],
@@ -1340,6 +1345,7 @@
       feathering: "Clean legs, natural or plaited mane",
       about: "A cross of Irish Draught and Thoroughbred that excels in eventing.",
       sources: [
+        ["Horse Sport Ireland (HSI): official Irish Sport Horse Studbook", "https://www.horsesportireland.ie/"],
         ["Wikipedia: Irish Sport Horse (height, colours, history)", "https://en.wikipedia.org/wiki/Irish_Sport_Horse"],
         ["Wikipedia (French): Irish Sport Horse (weight)", "https://fr.wikipedia.org/wiki/Irish_Sport_Horse"],
         ["Wikipedia (German): Irisches Sportpferd (character, cloning)", "https://de.wikipedia.org/wiki/Irisches_Sportpferd"],
@@ -1526,6 +1532,8 @@
       feathering: "Clean legs, fine coat",
       about: "A Russian cavalry horse with a golden shimmer in its chestnut coat.",
       sources: [
+        ["VNIIK (All-Russian Research Institute for Horse Breeding): official Budyonny studbook", "https://www.ruhorses.ru/"],
+        ["Oklahoma State University Breeds of Livestock: Budyonny Horse", "https://breeds.okstate.edu/horses/budyonny-horses"],
         ["Wikipedia: Budyonny horse (height, colours, history)", "https://en.wikipedia.org/wiki/Budyonny_horse"],
         ["Wikipedia (German): Budjonny (Pferd) (character, sport)", "https://de.wikipedia.org/wiki/Budjonny_(Pferd)"],
       ],
@@ -1641,6 +1649,7 @@
       feathering: "Long mane and tail, clean legs",
       about: "A gaited horse from the American South, known for its running walk.",
       sources: [
+        ["TWHBEA: Tennessee Walking Horse Breeders' & Exhibitors' Association", "https://twhbea.com/"],
         ["Wikipedia: Tennessee Walking Horse (height, colours, history)", "https://en.wikipedia.org/wiki/Tennessee_Walking_Horse"],
       ],
     },
@@ -1684,6 +1693,7 @@
       feathering: "Clean legs, natural mane",
       about: "A smooth-riding horse from the Ozark hills.",
       sources: [
+        ["MFTHBA: Missouri Fox Trotting Horse Breed Association", "https://mfthba.com/"],
         ["Wikipedia: Missouri Fox Trotter (height, colours, history)", "https://en.wikipedia.org/wiki/Missouri_Fox_Trotter"],
       ],
     },
@@ -1844,6 +1854,8 @@
       feathering: "Low-set tail, clean legs",
       about: "The North African horse behind many of the world's riding breeds.",
       sources: [
+        ["IFCE (Institut Français du Cheval et de l'Équitation): Barb studbook", "https://www.ifce.fr/"],
+        ["Oklahoma State University Breeds of Livestock: Barb Horse", "https://breeds.okstate.edu/horses/barb-horses"],
         ["Wikipedia: Barb horse (height, colours, history)", "https://en.wikipedia.org/wiki/Barb_horse"],
         ["Wikipedia (French): Barbe (cheval) (weight)", "https://fr.wikipedia.org/wiki/Barbe_(cheval)"],
         ["Wikipedia (German): Berber (Pferd) (height, history)", "https://de.wikipedia.org/wiki/Berber_(Pferd)"],
@@ -1891,6 +1903,8 @@
       feathering: "Inward-curving ears, fine coat",
       about: "An Indian war horse whose ear tips meet in the middle.",
       sources: [
+        ["Oklahoma State University Breeds of Livestock: Marwari Horse", "https://breeds.okstate.edu/horses/marwari-horses"],
+        ["FAO DAD-IS: Indian Indigenous Equine Registry (Marwari)", "https://www.fao.org/dad-is/en/"],
         ["Wikipedia: Marwari horse (height, colours, history)", "https://en.wikipedia.org/wiki/Marwari_horse"],
       ],
     },
@@ -1912,6 +1926,8 @@
       feathering: "Full mane and tail, clean legs",
       about: "Russia's most famous horse, usually dappled grey.",
       sources: [
+        ["VNIIK (All-Russian Research Institute for Horse Breeding): official Orlov Trotter studbook", "https://www.ruhorses.ru/"],
+        ["Oklahoma State University Breeds of Livestock: Orlov Trotter", "https://breeds.okstate.edu/horses/orlov-trotter-horses"],
         ["Wikipedia: Orlov Trotter (height, colours, history)", "https://en.wikipedia.org/wiki/Orlov_Trotter"],
         ["Wikipedia (French): Trotteur d'Orlov (height, weight)", "https://fr.wikipedia.org/wiki/Trotteur_d'Orlov"],
       ],
@@ -2487,6 +2503,8 @@
       feathering: "Clean legs, bi-coloured mane and tail",
       about: "One of Europe's rarest primitive horse breeds, rescued in 1937 in Portugal from a remnant herd of just twelve animals.",
       sources: [
+        ["DGAV (Direção-Geral de Alimentação e Veterinária): Portuguese native equine conservation", "https://www.dgav.pt/"],
+        ["Oklahoma State University Breeds of Livestock: Sorraia Horse", "https://breeds.okstate.edu/horses/sorraia-horses"],
         ["Wikipedia: Sorraia (height, origin, genetics, history)", "https://en.wikipedia.org/wiki/Sorraia"],
       ],
     },
@@ -2508,6 +2526,7 @@
       feathering: "Clean fine legs, high-carried flowing tail",
       about: "India's desert cousin of the Marwari, famed for inward-curving lyre ears and an effortless natural pacing gait.",
       sources: [
+        ["FAO DAD-IS: Indian Indigenous Equine Registry (Kathiawari)", "https://www.fao.org/dad-is/en/"],
         ["Wikipedia: Kathiawari horse (height, colours, history)", "https://en.wikipedia.org/wiki/Kathiawari_(horse)"],
       ],
     },
@@ -2529,6 +2548,8 @@
       feathering: "Clean strong legs, long flowing mane and tail",
       about: "The legendary golden-chestnut Cossack cavalry horse of the Don steppe and foundation parent of the Budyonny.",
       sources: [
+        ["VNIIK (All-Russian Research Institute for Horse Breeding): official Russian Don studbook", "https://www.ruhorses.ru/"],
+        ["Oklahoma State University Breeds of Livestock: Russian Don Horse", "https://breeds.okstate.edu/horses/russian-don-horses"],
         ["Wikipedia: Russian Don (height, colours, history)", "https://en.wikipedia.org/wiki/Russian_Don"],
       ],
     },
