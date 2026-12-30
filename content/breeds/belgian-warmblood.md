@@ -2,7 +2,7 @@ Belgium was the land of the heavy horse, and the authorities long wanted it to s
 
 ### Size
 
-Most stand **162–173 cm (16–17 hands)**. Published weights of **400–550 kg (880–1,210 lb)** look modest for such tall horses, so treat them as a guide only. The breed is fairly compact, with a deep chest, broad hips and powerful quarters.
+Most stand **162–173 cm (16–17 hands)**. The weights we found had no clear source, so we leave them out. The breed is fairly compact, with a deep chest, broad hips and powerful quarters.
 
 ### Colours
 

@@ -141,7 +141,11 @@ function addPair(a, b, curated) {
   PAIRS.push({ a: BY_ID[a], b: BY_ID[b], curated, url: `/compare/${a}-vs-${b}/` });
 }
 PAIRS_CURATED.forEach(([a, b]) => addPair(a, b, true));
+// Automatic matchups that are already published stay fixed, so a corrected height or weight never
+// removes a live page. Only breeds without any matchup get a new one; add it to the file once live.
+require("./site/pairs-published.json").forEach(([a, b]) => addPair(a, b, false));
 for (const b of BREEDS) {
+  if (PAIRS.some((p) => p.a === b || p.b === b)) continue;
   const [nb] = nearest(b, 1, (x) => x.group === b.group);
   if (nb) addPair(...[b.id, nb.id].sort(), false);
 }

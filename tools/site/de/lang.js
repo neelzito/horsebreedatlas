@@ -784,7 +784,7 @@ const BREED_META_DE = {
     feathering: "Trockene Beine, gepflegte Mähne",
     colours: "Braune, Füchse, Rappen und Schimmel",
     heightNote: "Französische Quellen nennen eine größere Spanne von 155–180 cm.",
-    weightNote: "Laut französischer Wikipedia; für ein Warmblut dieser Größe wirkt der Wert niedrig.",
+    weightNote: "",
   },
   "irish-sport-horse": {
     origin: "Irland",

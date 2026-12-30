@@ -576,6 +576,7 @@
       about: "A finer, leggier American version of the Shetland, bred partly from the Hackney.",
       sources: [
         ["Wikipedia: American Shetland Pony (height, colours, history)", "https://en.wikipedia.org/wiki/American_Shetland_Pony"],
+        ["Wikipedia (German): American Shetland Pony (history)", "https://de.wikipedia.org/wiki/American_Shetland_Pony"],
       ],
     },
     {
@@ -821,6 +822,7 @@
       sources: [
         ["Wikipedia: Pony of the Americas (height, colours, history)", "https://en.wikipedia.org/wiki/Pony_of_the_Americas"],
         ["Wikipedia (French): Poney des Amériques (weight)", "https://fr.wikipedia.org/wiki/Poney_des_Am%C3%A9riques"],
+        ["Wikipedia (German): Pony of the Americas (coat, character, history)", "https://de.wikipedia.org/wiki/Pony_of_the_Americas"],
       ],
     },
     {
@@ -886,6 +888,7 @@
       about: "A small carriage pony with an extravagant knee action.",
       sources: [
         ["Wikipedia: Hackney pony (height, colours, history)", "https://en.wikipedia.org/wiki/Hackney_pony"],
+        ["Wikipedia (German): Hackney-Pony (history, show types)", "https://de.wikipedia.org/wiki/Hackney-Pony"],
       ],
     },
     {
@@ -907,6 +910,7 @@
       about: "A versatile riding pony developed from Timor and British ponies.",
       sources: [
         ["Wikipedia: Australian Pony (height, colours, history)", "https://en.wikipedia.org/wiki/Australian_Pony"],
+        ["Wikipedia (German): Australisches Pony (build, character)", "https://de.wikipedia.org/wiki/Australisches_Pony"],
       ],
     },
     {
@@ -1151,6 +1155,7 @@
       sources: [
         ["Wikipedia: Bardigiano (height, colours, history)", "https://en.wikipedia.org/wiki/Bardigiano"],
         ["Wikipedia (French): Bardigiano (weight)", "https://fr.wikipedia.org/wiki/Bardigiano"],
+        ["Wikipedia (German): Bardigiano (build, history, numbers)", "https://de.wikipedia.org/wiki/Bardigiano"],
       ],
     },
     {
@@ -1238,6 +1243,7 @@
       about: "A southern German sport horse that grew out of the old Rottaler carriage horse.",
       sources: [
         ["Wikipedia: Bavarian Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Bavarian_Warmblood"],
+        ["Wikipedia (German): Bayerisches Warmblut (height, colours, history)", "https://de.wikipedia.org/wiki/Bayerisches_Warmblut"],
       ],
     },
     {
@@ -1271,9 +1277,9 @@
       country: "BE",
       height: [162, 173],
       draw: 168,
-      weight: [400, 550],
+      weight: null,
       heightNote: "About 16 to 17 hands; French sources give a wider 155–180 cm.",
-      weightNote: "From French Wikipedia; it looks light next to other warmbloods of this height.",
+      weightNote: "",
       colours: ["Bay", "Chestnut", "Black", "Grey"],
       build: "Big-framed show jumper",
       uses: "Show jumping, dressage, eventing",
@@ -1281,7 +1287,7 @@
       about: "A Belgian sport horse bred mainly for show jumping.",
       sources: [
         ["Wikipedia: Belgian Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Belgian_Warmblood"],
-        ["Wikipedia (French): BWP (cheval) (weight, build, history)", "https://fr.wikipedia.org/wiki/BWP_(cheval)"],
+        ["Wikipedia (French): BWP (cheval) (build, history)", "https://fr.wikipedia.org/wiki/BWP_(cheval)"],
         ["Wikipedia (German): Belgisches Warmblut (history)", "https://de.wikipedia.org/wiki/Belgisches_Warmblut"],
       ],
     },
@@ -1370,7 +1376,8 @@
       feathering: "Clean legs, short neat mane",
       about: "Switzerland's sport horse, with roots in a Benedictine monastery.",
       sources: [
-        ["Wikipedia: Swiss Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Swiss_Warmblood"],
+        ["Wikipedia: Swiss Warmblood (height, weight, colours, history)", "https://en.wikipedia.org/wiki/Swiss_Warmblood"],
+        ["Wikipedia (German): Schweizer Warmblut (history, testing)", "https://de.wikipedia.org/wiki/Schweizer_Warmblut"],
       ],
     },
     {
@@ -1460,6 +1467,7 @@
       sources: [
         ["Wikipedia: Wielkopolski (height, colours, history)", "https://en.wikipedia.org/wiki/Wielkopolski"],
         ["Wikipedia (French): Wielkopolski (weight)", "https://fr.wikipedia.org/wiki/Wielkopolski"],
+        ["Wikipedia (German): Wielkopolski (history, sport)", "https://de.wikipedia.org/wiki/Wielkopolski"],
       ],
     },
     {

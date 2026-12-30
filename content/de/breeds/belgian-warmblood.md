@@ -2,7 +2,7 @@ Belgien war das Land der schweren Pferde, und lange sollte es so bleiben. Nicht 
 
 ### Größe
 
-Die meisten messen **162–173 cm**. Die veröffentlichten **400–550 kg** wirken für so große Pferde niedrig und sind nur als Anhaltspunkt zu verstehen. Die Rasse ist recht kompakt, mit tiefer Brust, breiten Hüften und kräftiger Hinterhand.
+Die meisten messen **162–173 cm**. Die Gewichtsangaben, die wir fanden, waren nicht klar belegt, deshalb lassen wir sie weg. Die Rasse ist recht kompakt, mit tiefer Brust, breiten Hüften und kräftiger Hinterhand.
 
 ### Farben
 
