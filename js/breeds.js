@@ -863,7 +863,7 @@
       sources: [
         ["Wikipedia: Caspian horse (height, colours, history)", "https://en.wikipedia.org/wiki/Caspian_horse"],
         ["Livestock Conservancy: Caspian Horse (weight)", "https://livestockconservancy.org/persian-caspian-horse/"],
-        ["Wikipedia (German): Kaspisches Kleinpferd (height)", "https://de.wikipedia.org/wiki/Kaspisches_Kleinpferd"],
+        ["Wikipedia (German): Kaspisches Kleinpferd (height, history)", "https://de.wikipedia.org/wiki/Kaspisches_Kleinpferd"],
       ],
     },
     {
@@ -1278,7 +1278,8 @@
       about: "A Belgian sport horse bred mainly for show jumping.",
       sources: [
         ["Wikipedia: Belgian Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Belgian_Warmblood"],
-        ["Wikipedia (French): BWP (cheval) (weight)", "https://fr.wikipedia.org/wiki/BWP_(cheval)"],
+        ["Wikipedia (French): BWP (cheval) (weight, build, history)", "https://fr.wikipedia.org/wiki/BWP_(cheval)"],
+        ["Wikipedia (German): Belgisches Warmblut (history)", "https://de.wikipedia.org/wiki/Belgisches_Warmblut"],
       ],
     },
     {
@@ -1301,6 +1302,7 @@
       sources: [
         ["Wikipedia: Irish Sport Horse (height, colours, history)", "https://en.wikipedia.org/wiki/Irish_Sport_Horse"],
         ["Wikipedia (French): Irish Sport Horse (weight)", "https://fr.wikipedia.org/wiki/Irish_Sport_Horse"],
+        ["Wikipedia (German): Irisches Sportpferd (character, cloning)", "https://de.wikipedia.org/wiki/Irisches_Sportpferd"],
       ],
     },
     {
@@ -1322,6 +1324,7 @@
       about: "A former cavalry horse, now a successful dressage and jumping horse.",
       sources: [
         ["Wikipedia: Swedish Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Swedish_Warmblood"],
+        ["Wikipedia (German): Schwedisches Warmblut (build, character)", "https://de.wikipedia.org/wiki/Schwedisches_Warmblut"],
       ],
     },
     {
@@ -1343,6 +1346,7 @@
       about: "A young Danish sport horse with a strong record in dressage.",
       sources: [
         ["Wikipedia: Danish Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Danish_Warmblood"],
+        ["Wikipedia (German): Dänisches Warmblut (build, sport)", "https://de.wikipedia.org/wiki/D%C3%A4nisches_Warmblut"],
       ],
     },
     {
@@ -1540,6 +1544,7 @@
       sources: [
         ["Wikipedia: Kladruber (height, colours, history)", "https://en.wikipedia.org/wiki/Kladruber"],
         ["Wikipedia (French): Kladruber (weight)", "https://fr.wikipedia.org/wiki/Kladruber"],
+        ["Wikipedia (German): Kladruber (history)", "https://de.wikipedia.org/wiki/Kladruber"],
       ],
     },
     {
@@ -1756,6 +1761,7 @@
       sources: [
         ["Wikipedia: Mangalarga Marchador (height, colours, history)", "https://en.wikipedia.org/wiki/Mangalarga_Marchador"],
         ["Wikipedia (French): Mangalarga marchador (weight)", "https://fr.wikipedia.org/wiki/Mangalarga_marchador"],
+        ["Wikipedia (German): Mangalarga Marchador (history)", "https://de.wikipedia.org/wiki/Mangalarga_Marchador"],
       ],
     },
     {
@@ -1801,7 +1807,7 @@
       sources: [
         ["Wikipedia: Shagya Arabian (height, colours, history)", "https://en.wikipedia.org/wiki/Shagya_Arabian"],
         ["Wikipedia (French): Shagya (weight)", "https://fr.wikipedia.org/wiki/Shagya"],
-        ["Wikipedia (German): Shagya-Araber (colours)", "https://de.wikipedia.org/wiki/Shagya-Araber"],
+        ["Wikipedia (German): Shagya-Araber (colours, history)", "https://de.wikipedia.org/wiki/Shagya-Araber"],
       ],
     },
     {
@@ -1867,6 +1873,7 @@
       sources: [
         ["Wikipedia: French Trotter (height, colours, history)", "https://en.wikipedia.org/wiki/French_Trotter"],
         ["Wikipedia (French): Trotteur français (weight)", "https://fr.wikipedia.org/wiki/Trotteur_fran%C3%A7ais"],
+        ["Wikipedia (German): Trotteur Français (history)", "https://de.wikipedia.org/wiki/Trotteur_Fran%C3%A7ais"],
       ],
     },
     {
@@ -1934,6 +1941,7 @@
       sources: [
         ["Wikipedia: American Bashkir Curly (height, colours, history)", "https://en.wikipedia.org/wiki/American_Bashkir_Curly"],
         ["Wikipedia (French): Curly (cheval) (weight)", "https://fr.wikipedia.org/wiki/Curly_(cheval)"],
+        ["Wikipedia (German): American Bashkir Curly Horse (coat, history)", "https://de.wikipedia.org/wiki/American_Bashkir_Curly_Horse"],
       ],
     },
     {

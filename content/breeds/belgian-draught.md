@@ -2,7 +2,7 @@ The Belgian Draught—known in Europe as the *Cheval de trait belge* or **Braban
 
 ### Shorter than a Shire, just as massive
 
-Most Belgian Draughts stand **163–173 cm (16.0–17.0 hands)**—roughly 5 to 10 cm shorter on average than a tall [Shire](/breeds/shire/) or [Clydesdale](/breeds/clydesdale/)—yet weigh **700–900 kg on average** (mares ~700 kg, stallions ~900 kg), with mature stallions and pulling geldings frequently topping **1,000 kg (2,200 lb)**. One exceptional American Belgian gelding, *Brooklyn Supreme* (1928–1948), stood 19.2 hands (198 cm) and weighed 1,451 kg (3,200 lb). Its tremendous weight sits on comparatively short, thick legs, a massive arched crest and an extraordinarily deep, wide chest and hindquarters.
+Most Belgian Draughts stand **163–173 cm (16.0–17.0 hands)**—roughly 5 to 10 cm shorter on average than a tall [Shire](/breeds/shire/) or [Clydesdale](/breeds/clydesdale/)—yet weigh **700–900 kg on average** (mares ~700 kg, stallions ~900 kg), with mature stallions and pulling geldings frequently topping **1,000 kg (2,200 lb)**. One exceptional American Belgian stallion, *Brooklyn Supreme* (1928–1948), stood 19.2 hands (198 cm) and weighed 1,451 kg (3,200 lb). Its tremendous weight sits on comparatively short, thick legs, a massive arched crest and an extraordinarily deep, wide chest and hindquarters.
 
 ### European roan vs American blonde sorrel
 

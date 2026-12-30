@@ -12,7 +12,7 @@ module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOURS, breedsIn, mayAlso,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
-    shapeOf, renderSceneSvg, nearest, distance,
+    shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
     ogHorse, OG_JOBS, page, registerPage, write, today,
     handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml,
@@ -926,10 +926,10 @@ ${faq.html}
     h1: "Die 10 größten Pferderassen nach Stockmaß",
     description: `Die größten Pferderassen im Ranking nach Widerristhöhe – angeführt von ${n(byHeightDesc[0])} und ${n(byHeightDesc[1])} – maßstabsgetreu neben einem Menschen.`,
     lede: "Sortiert nach typischem Stockmaß am Widerrist: Vom fast zwei Meter aufragenden britischen Kaltblut bis zu den großen deutschen Sportwarmblütern.",
-    intro: `<p>Gemessen wird jedes Pferd am <strong>Widerrist</strong>, nicht am Scheitel. Bei einem 175 bis 180 cm großen Kaltblut liegt bereits die Schulter auf Kopfhöhe eines erwachsenen Menschen – Hals und Ohren ragen über zwei Meter hoch auf.</p>`,
+    intro: `<p>Gemessen wird jedes Pferd am <strong>Widerrist</strong>, nicht am Scheitel. Bei einem 175 bis 180 cm großen Kaltblut liegt bereits die Schulter auf Kopfhöhe eines erwachsenen Menschen – Hals und Ohren ragen über zwei Meter hoch auf. Das größte einzelne Pferd der Geschichte war ein Shire namens <a href="#sampson">Sampson</a>.</p>`,
     ranked: byHeightDesc,
     itemText: (b, i) => `${i === 0 ? "Die im Schnitt höchste Rasse unserer Übersicht. " : ""}${cap(name.der(b))} steht typischerweise bei ${b.draw} cm (${fmt.hands(b.draw)} hh; Spanne ${fmtDe.heightCmOnly(b)}) und reicht einem 175 cm großen Menschen ${bodyLandmarkDe(b.draw, 175)}. ${BREED_META_DE[b.id].build} ${BREED_META_DE[b.id].aus}.`,
-    outro: `<h2>Groß heißt nicht immer am schwersten</h2><p>Warmblüter wie <a href="${breedUrlDe(BY_ID["hanoverian"])}">Hannoveraner</a> und <a href="${breedUrlDe(BY_ID["holsteiner"])}">Holsteiner</a> erreichen zwar fast das Stockmaß mancher Kaltblüter, wiegen aber deutlich weniger. Das reine Gewichts-Ranking findest du unter <a href="/de/ratgeber/schwerste-pferderassen/">den schwersten Pferderassen</a>.</p>`,
+    outro: `${sampsonSectionHtml("de", "tallest")}<h2>Groß heißt nicht immer am schwersten</h2><p>Warmblüter wie <a href="${breedUrlDe(BY_ID["hanoverian"])}">Hannoveraner</a> und <a href="${breedUrlDe(BY_ID["holsteiner"])}">Holsteiner</a> erreichen zwar fast das Stockmaß mancher Kaltblüter, wiegen aber deutlich weniger. Das reine Gewichts-Ranking findest du unter <a href="/de/ratgeber/schwerste-pferderassen/">den schwersten Pferderassen</a>.</p>`,
   });
 
   const byHeightAsc = [...BREEDS].sort((a, b) => a.draw - b.draw || a.wEst - b.wEst);
@@ -951,9 +951,10 @@ ${faq.html}
     h1: "Die 10 schwersten Pferderassen nach Gewicht",
     description: `Die schwersten Pferderassen im Ranking nach Körpergewicht – angeführt von ${n(byWeightDesc[0])}, ${n(byWeightDesc[1])} und ${n(byWeightDesc[2])} mit bis über 1.000 kg.`,
     lede: "Sortiert nach dem durchschnittlichen Gewicht ausgewachsener Tiere: Die großen europäischen Kaltblutrassen rund um die Ein-Tonnen-Marke. Rassen ohne belegtes Gewicht fehlen.",
-    intro: `<p>Ein ausgewachsenes Kaltblut bringt locker das Zwölf- bis Vierzehnfache eines erwachsenen Menschen auf die Waage. Entscheidend für das Gewicht ist neben dem Stockmaß vor allem die Rumpftiefe, Brustbreite und Knochenstärke – weshalb kompakte Rassen wie das <a href="${breedUrlDe(BY_ID["belgian-draught"])}">Belgische Kaltblut</a> oder der <a href="${breedUrlDe(BY_ID["gypsy-vanner"])}">Tinker</a> deutlich schwerer sind als gleich hohe Reitpferde.</p>`,
+    intro: `<p>Ein ausgewachsenes Kaltblut bringt locker das Zwölf- bis Vierzehnfache eines erwachsenen Menschen auf die Waage. Entscheidend für das Gewicht ist neben dem Stockmaß vor allem die Rumpftiefe, Brustbreite und Knochenstärke – weshalb kompakte Rassen wie das <a href="${breedUrlDe(BY_ID["belgian-draught"])}">Belgische Kaltblut</a> oder der <a href="${breedUrlDe(BY_ID["gypsy-vanner"])}">Tinker</a> deutlich schwerer sind als gleich hohe Reitpferde. Das schwerste einzelne Pferd der Geschichte war <a href="#sampson">Sampson</a>.</p>`,
     ranked: byWeightDesc,
     itemText: (b) => `Gewicht: ${fmtDe.weight(b)} bei einem Stockmaß von ${fmtDe.height(b)}. ${BREED_META_DE[b.id].weightNote || BREED_META_DE[b.id].build + "."}`,
+    outro: sampsonSectionHtml("de", "heaviest"),
   });
 
   const blocksDe = {

@@ -306,6 +306,49 @@ function renderSceneSvg(horses, { human = 175, width = 780, height = 390, title 
   return `<figure class="scene"><svg class="sc-svg" viewBox="0 0 ${width} ${totalH}" role="img" aria-label="${esc(title || (de ? "Pferde maßstabsgetreu" : "Horses drawn to scale"))}">${grid}<line class="sc-ground" x1="${padL - 4}" x2="${width - padR + 4}" y1="${groundY}" y2="${groundY}"/>${body}${labels}</svg></figure>`;
 }
 
+// ---------- Record horse section (heaviest and tallest articles, EN + DE) ----------
+// Sampson: 219.7 cm by 1850, peak weight estimated at 3,360 lb (Guinness World Records, via Wikipedia)
+function sampsonSectionHtml(lang, kind) {
+  const de = lang === "de";
+  const shire = BY_ID["shire"];
+  const shireUrl = de ? `/de/rassen/${D.BREED_SLUG_DE["shire"] || "shire"}/` : shire.url;
+  const belgianUrl = de ? `/de/rassen/${D.BREED_SLUG_DE["belgian-draught"] || "belgian-draught"}/` : BY_ID["belgian-draught"].url;
+  const scene = renderSceneSvg(
+    [
+      { b: shire, hCm: 219.7, label: "Sampson", sub: de ? "219,7 cm" : "219.7 cm · 21.2½ hh", color: COLORS[0] },
+      { b: shire, hCm: shire.draw, label: de ? "Typisches Shire Horse" : "Typical Shire", sub: de ? `${shire.draw} cm` : `${shire.draw} cm · ${fmt.hands(shire.draw)} hh`, color: COLORS[1] },
+    ],
+    { human: 175, lang, title: de ? "Sampson neben einem typischen Shire Horse und einem Menschen, maßstabsgetreu" : "Sampson beside a typical Shire and a person, drawn to scale" }
+  );
+  const note = de
+    ? "Maßstabsgetreu neben einem 175 cm großen Erwachsenen. Für Sampson steht unsere Shire-Zeichnung, sie ist kein Porträt."
+    : "Drawn to scale beside a 175 cm (5′9″) adult. Sampson is shown with our Shire drawing, not a portrait of him.";
+  const heavy = kind === "heaviest";
+  const sources = (withBrooklyn) => `<p class="scene-note">${de ? "Quellen" : "Sources"}: <a href="https://en.wikipedia.org/wiki/Sampson_(horse)">Wikipedia: Sampson</a>${withBrooklyn ? `, <a href="https://en.wikipedia.org/wiki/Brooklyn_Supreme">Wikipedia: Brooklyn Supreme</a>` : ""}</p>`;
+  if (de) {
+    return `<h2 id="sampson">${heavy ? "Das schwerste Pferd aller Zeiten: Sampson" : "Das größte Pferd aller Zeiten: Sampson"}</h2>
+<p>Die Rangliste vergleicht ${heavy ? "Durchschnittsgewichte" : "typische Größen"} ganzer Rassen. Den Rekord für ein einzelnes Pferd hält <strong>Sampson</strong>, ein <a href="${shireUrl}">Shire</a>-Wallach, der 1846 in Toddington Mills in der englischen Grafschaft Bedfordshire geboren wurde. ${heavy
+      ? "Sein Höchstgewicht wurde auf <strong>1.524 kg</strong> geschätzt, gut die Hälfte mehr als bei einem typischen Shire Horse. 1850 maß er <strong>219,7 cm</strong> am Widerrist."
+      : "1850 maß er <strong>219,7 cm</strong> am Widerrist. Schon seine Schulter lag damit rund 45 cm über dem Scheitel eines 175 cm großen Menschen."}</p>
+${scene}<p class="scene-note">${note}</p>
+${heavy
+      ? `<p>Später wurde er passenderweise in „Mammoth“ umbenannt. Er gilt auch als <a href="/de/ratgeber/groesste-pferderassen/#sampson">größtes Pferd aller Zeiten</a>.</p>
+<p>Ein weiterer Riese war Brooklyn Supreme, ein <a href="${belgianUrl}">Belgischer Kaltbluthengst</a> aus den USA. Er wog 1.451 kg bei 198 cm Stockmaß. Schaulustige zahlten in den USA 10 Cent, um ihn zu sehen.</p>`
+      : `<p>Später wurde er passenderweise in „Mammoth“ umbenannt. Mit geschätzten 1.524 kg gilt er auch als <a href="/de/ratgeber/schwerste-pferderassen/#sampson">schwerstes Pferd aller Zeiten</a>.</p>`}
+${sources(heavy)}`;
+  }
+  return `<h2 id="sampson">${heavy ? "The heaviest horse ever recorded: Sampson" : "The tallest horse ever recorded: Sampson"}</h2>
+<p>The ranking compares ${heavy ? "average weights" : "typical heights"} for whole breeds. The record for a single horse belongs to <strong>Sampson</strong>, a <a href="${shireUrl}">Shire</a> gelding born in 1846 at Toddington Mills in Bedfordshire, England. ${heavy
+    ? "His peak weight was estimated at <strong>1,524 kg (3,360 lb)</strong>, over half as much again as a typical Shire. By 1850 he stood <strong>219.7 cm (21.2½ hands)</strong> at the withers."
+    : "By 1850 he stood <strong>219.7 cm (21.2½ hands)</strong> at the withers. His shoulder alone was about 45 cm (18 in) above the head of a 175 cm adult."}</p>
+${scene}<p class="scene-note">${note}</p>
+${heavy
+    ? `<p>He was later renamed Mammoth, which suited him. He is also the <a href="/articles/tallest-horse-breeds/#sampson">tallest horse on record</a>.</p>
+<p>Another giant was Brooklyn Supreme, a <a href="${belgianUrl}">Belgian</a> stallion in the United States. He weighed 1,451 kg (3,200 lb) and stood 198 cm (19.2 hands). Spectators paid 10 cents to see him.</p>`
+    : `<p>He was later renamed Mammoth, which suited him. At an estimated 1,524 kg (3,360 lb) he is also the <a href="/articles/heaviest-horse-breeds/#sampson">heaviest horse on record</a>.</p>`}
+${sources(heavy)}`;
+}
+
 // ---------- Dynamic article blocks (hands table, pony cutoff scene, measure diagram) ----------
 function handsTableHtml(lang = "en") {
   const de = lang === "de";
@@ -1412,10 +1455,10 @@ function buildArticles() {
     h1: "The 10 tallest horse breeds",
     description: `The tallest horse breeds ranked by height at the withers, led by the ${byHeightDesc[0].name} and ${byHeightDesc[1].name}, drawn to scale next to a human.`,
     lede: "Ranked by typical adult height at the withers in centimetres and hands—from giant British draught breeds down to Olympic German warmbloods.",
-    intro: `<p>Horse height is measured at the <strong>withers</strong> (top of the shoulder), not the head. On a 175–183 cm (17.1–18.0 hh) draught horse, the withers alone match the top of a standing adult’s head, while the poll and ears tower well above two metres.</p>`,
+    intro: `<p>Horse height is measured at the <strong>withers</strong> (top of the shoulder), not the head. On a 175–183 cm (17.1–18.0 hh) draught horse, the withers alone match the top of a standing adult’s head, while the poll and ears tower well above two metres. The tallest single horse on record was a Shire called <a href="#sampson">Sampson</a>.</p>`,
     ranked: byHeightDesc,
     itemText: (b, i) => `${i === 0 ? "The tallest breed on this site on average. " : ""}A mature ${b.name} stands ${fmt.height(b)} (drawn at ${b.draw} cm / ${fmt.hands(b.draw)} hh), placing its withers ${bodyLandmark(b.draw, 175)} on a 175 cm adult. ${b.build} from ${place(b.origin)}.`,
-    outro: `<h2>Tall vs heavy</h2><p>Warmbloods like the <a href="/breeds/hanoverian/">Hanoverian</a> and <a href="/breeds/holsteiner/">Holsteiner</a> stand nearly as tall at the shoulder as some draught breeds while weighing hundreds of kilograms less. Compare pure body mass in <a href="/articles/heaviest-horse-breeds/">the heaviest horse breeds</a>.</p>`,
+    outro: `${sampsonSectionHtml("en", "tallest")}<h2>Tall vs heavy</h2><p>Warmbloods like the <a href="/breeds/hanoverian/">Hanoverian</a> and <a href="/breeds/holsteiner/">Holsteiner</a> stand nearly as tall at the shoulder as some draught breeds while weighing hundreds of kilograms less. Compare pure body mass in <a href="/articles/heaviest-horse-breeds/">the heaviest horse breeds</a>.</p>`,
   });
 
   rankedArticle({
@@ -1436,9 +1479,10 @@ function buildArticles() {
     h1: "The 10 heaviest horse breeds",
     description: `The heaviest horse breeds ranked by average adult weight, led by the ${byWeightDesc[0].name}, ${byWeightDesc[1].name} and ${byWeightDesc[2].name} at around a tonne.`,
     lede: "Ranked by average adult weight: the one-tonne European draught breeds built to haul drays and plough heavy clay. Breeds without a sourced weight are left out.",
-    intro: `<p>A full-grown heavy draught horse weighs 11 to 14 times as much as an average human. Depth of body matters as much as height: compact breeds like the <a href="/breeds/ardennes/">Ardennes</a>, the <a href="/breeds/belgian-draught/">Belgian Draught</a> and the feathered <a href="/breeds/gypsy-vanner/">Gypsy Vanner</a> outweigh much taller light riding horses.</p>`,
+    intro: `<p>A full-grown heavy draught horse weighs 11 to 14 times as much as an average human. Depth of body matters as much as height: compact breeds like the <a href="/breeds/ardennes/">Ardennes</a>, the <a href="/breeds/belgian-draught/">Belgian Draught</a> and the feathered <a href="/breeds/gypsy-vanner/">Gypsy Vanner</a> outweigh much taller light riding horses. For the heaviest single horse ever recorded, see <a href="#sampson">Sampson</a>.</p>`,
     ranked: byWeightDesc,
     itemText: (b) => `Adult weight: ${fmt.weight(b)} at ${fmt.height(b)} tall. ${b.weightNote || b.build + "."}`,
+    outro: sampsonSectionHtml("en", "heaviest"),
   });
 
   const blocksEn = {
@@ -1679,7 +1723,7 @@ buildLegalNoticePage();
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOURS, breedsIn, mayAlso,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
-  shapeOf, renderSceneSvg, nearest, distance,
+  shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
   ogHorse, OG_JOBS, page, registerPage, write, today,
   handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml,
