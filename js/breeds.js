@@ -775,6 +775,7 @@
       about: "Germany's last herd of semi-wild ponies, mouse dun with a dark back stripe.",
       sources: [
         ["Wikipedia: Dülmener (height, colours, history)", "https://en.wikipedia.org/wiki/D%C3%BClmener"],
+        ["Wikipedia (German): Dülmener Pferd (height standard, history)", "https://de.wikipedia.org/wiki/D%C3%BClmener_Pferd"],
       ],
     },
     {
@@ -796,6 +797,7 @@
       about: "A small warmblood in pony size, bred for young competition riders.",
       sources: [
         ["Wikipedia: German Riding Pony (height, colours, history)", "https://en.wikipedia.org/wiki/German_Riding_Pony"],
+        ["Wikipedia (German): Deutsches Reitpony (history, sport)", "https://de.wikipedia.org/wiki/Deutsches_Reitpony"],
       ],
     },
     {
@@ -948,6 +950,7 @@
       sources: [
         ["Wikipedia: Hucul pony (height, colours, history)", "https://en.wikipedia.org/wiki/Hucul_pony"],
         ["Wikipedia (French): Huçul (height, weight)", "https://fr.wikipedia.org/wiki/Hu%C3%A7ul"],
+        ["Wikipedia (German): Huzule (colours, history)", "https://de.wikipedia.org/wiki/Huzule"],
       ],
     },
     {
@@ -1036,6 +1039,7 @@
       sources: [
         ["Wikipedia: Noriker (height, colours, history)", "https://en.wikipedia.org/wiki/Noriker"],
         ["Wikipedia (French): Noriker (weight)", "https://fr.wikipedia.org/wiki/Noriker"],
+        ["Wikipedia (German): Noriker (Pferd) (history, sire lines)", "https://de.wikipedia.org/wiki/Noriker_(Pferd)"],
       ],
     },
     {
@@ -1382,6 +1386,7 @@
       sources: [
         ["Wikipedia: Anglo-Arabian (height, colours, history)", "https://en.wikipedia.org/wiki/Anglo-Arabian"],
         ["Wikipedia (French): Anglo-arabe (weight)", "https://fr.wikipedia.org/wiki/Anglo-arabe"],
+        ["Wikipedia (German): Anglo-Araber (history)", "https://de.wikipedia.org/wiki/Anglo-Araber"],
       ],
     },
     {
@@ -1773,7 +1778,7 @@
       sources: [
         ["Wikipedia: Barb horse (height, colours, history)", "https://en.wikipedia.org/wiki/Barb_horse"],
         ["Wikipedia (French): Barbe (cheval) (weight)", "https://fr.wikipedia.org/wiki/Barbe_(cheval)"],
-        ["Wikipedia (German): Berber (Pferd) (height)", "https://de.wikipedia.org/wiki/Berber_(Pferd)"],
+        ["Wikipedia (German): Berber (Pferd) (height, history)", "https://de.wikipedia.org/wiki/Berber_(Pferd)"],
       ],
     },
     {
@@ -2101,7 +2106,7 @@
       about: "A compact, powerful draught horse from Brittany.",
       sources: [
         ["Wikipedia: Breton horse (height, colours, history)", "https://en.wikipedia.org/wiki/Breton_horse"],
-        ["Wikipedia (German): Bretone (height)", "https://de.wikipedia.org/wiki/Bretone"],
+        ["Wikipedia (German): Bretone (height, history)", "https://de.wikipedia.org/wiki/Bretone"],
       ],
     },
     {
@@ -2145,6 +2150,7 @@
       about: "A copper-brown mountain draught horse with a pale mane.",
       sources: [
         ["Wikipedia: Comtois (height, colours, history)", "https://en.wikipedia.org/wiki/Comtois"],
+        ["Wikipedia (German): Comtois (build, history)", "https://de.wikipedia.org/wiki/Comtois"],
       ],
     },
     {
