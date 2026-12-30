@@ -29,6 +29,8 @@ const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
 
 const WILD = require("./site/wild");
+const HERDS = require("./site/wild-herds");
+const LAND = require("./site/world-land.json");
 const PHOTOS_PATH = path.join(ROOT, "content/photos.json");
 const PHOTOS = fs.existsSync(PHOTOS_PATH) ? JSON.parse(fs.readFileSync(PHOTOS_PATH, "utf8")) : {};
 const PD_MARK = "https://creativecommons.org/publicdomain/mark/1.0/";
@@ -43,6 +45,9 @@ for (const dir of ["articles", "de/ratgeber", "wild-horses", "de/wildpferde"]) {
     const file = `${dir}/${s}/index.html`;
     if (fs.existsSync(path.join(ROOT, file))) OLD_ARTICLES[file] = fs.readFileSync(path.join(ROOT, file), "utf8");
   }
+}
+for (const file of ["wild-horses/index.html", "de/wildpferde/index.html"]) {
+  if (fs.existsSync(path.join(ROOT, file))) OLD_ARTICLES[file] = fs.readFileSync(path.join(ROOT, file), "utf8");
 }
 const MODIFIED_RE = /"dateModified":"(\d{4}-\d{2}-\d{2})"/;
 const BYLINE_DATE_RE = /(<p class="byline">\D*)\d{4}-\d{2}-\d{2}/;
@@ -561,7 +566,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]))}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", COLOURS.slice(0, 7).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]).concat([["/de/fellfarben/", "Alle 11 Fellfarben →"]]))}
-      ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -585,7 +590,7 @@ function siteFooter(de = false) {
     ${col("By category", GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]))}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", COLOURS.slice(0, 7).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]).concat([["/colours/", "All 11 coat colours →"]]))}
-    ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -781,6 +786,63 @@ function wildBlocks(w, lang, credit) {
     ogImage: "/" + out,
     blocks: { photo: fig(w.photos[0], true), photo2: fig(w.photos[1], false), scene: `${scene}<p class="scene-note">${note}</p>`, faq: faq.html },
   };
+}
+
+const herdPhoto = (h) => h.photo || (h.photoOf === "przewalski" ? WILD[0].photos[0] : h.photoOf && BY_ID[h.photoOf].photo);
+
+// Blocks for the wild horses overview: map, table, herd entries and FAQ
+function wildIndexBlocks(lang, credit) {
+  const de = lang === "de";
+  const t = (h, k) => (de && h[k + "De"]) || h[k];
+  const KIND = de ? { wild: "vielleicht echte Wildpferde", feral: "verwildert", managed: "frei im Schutzgebiet" } : { wild: "possibly truly wild", feral: "feral", managed: "free in a reserve" };
+  const px = (h) => [round((h.lon - LAND.lon0) * LAND.kx, 1), round((LAND.lat0 - h.lat) * LAND.ky, 1)];
+  const marks = HERDS.map((h, i) => {
+    const [x, y] = px(h);
+    const mx = round(x + (h.dx || 0), 1), my = round(y + (h.dy || 0), 1);
+    const lead = h.dx || h.dy ? `<path class="wm-lead" d="M${x} ${y}L${mx} ${my}"/><circle class="wm-dot" cx="${x}" cy="${y}" r="3.5"/>` : "";
+    return `${lead}<a href="#${h.id}" class="wm-mark wm-${h.kind}" aria-label="${i + 1}: ${esc(t(h, "name"))}, ${esc(t(h, "place"))}"><title>${esc(t(h, "name"))} · ${esc(t(h, "place"))}</title><circle cx="${mx}" cy="${my}" r="15"/><text x="${mx}" y="${my}" dy=".35em">${i + 1}</text></a>`;
+  }).join("");
+  const map = `<figure class="wild-map"><svg viewBox="0 0 ${LAND.width} ${LAND.height}" role="group" aria-label="${de ? "Weltkarte mit 12 Wildpferdherden" : "World map of 12 wild horse herds"}"><path class="wm-land" d="${LAND.path}"/>${marks}</svg>
+<figcaption>${Object.entries(KIND).map(([k, v]) => `<span><i class="wm-key wm-${k}"></i>${v}</span>`).join("")}<span>${de ? "Tippe auf eine Nummer, um zur Herde zu springen." : "Pick a number to jump to the herd."}</span></figcaption></figure>`;
+  const head = de ? ["Nr.", "Herde", "Ort", "Pferde", "Jahr", "Wie sie dorthin kamen"] : ["No.", "Herd", "Place", "Horses", "Year", "How they got there"];
+  const table = `<div class="table-scroll"><table class="data-table"><thead><tr>${head.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${HERDS.map((h, i) => `<tr><td class="no">${i + 1}</td><td><a href="#${h.id}">${esc(t(h, "name"))}</a></td><td>${esc(t(h, "place"))}</td><td>${esc(t(h, "count"))}</td><td>${esc(t(h, "year"))}</td><td>${esc(t(h, "how"))}</td></tr>`).join("")}</tbody></table></div>`;
+  const srcLabel = (s) => (de ? s.replace(/^Wikipedia:/, "Wikipedia (Englisch):").replace(" (German)", "").replace("(Japanese)", "(Japanisch)").replace("December", "Dezember").replace("February", "Februar").replace("May ", "Mai ").replace("2026 estimates", "Schätzung 2026").replace("March 2026 census", "Zählung März 2026") : s);
+  const herds = HERDS.map((h, i) => {
+    const p = herdPhoto(h);
+    const note = t(h, "photoNote");
+    const fig = p ? `<figure class="breed-photo"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc((de ? p.altDe : p.alt) || t(h, "name"))}" loading="lazy" decoding="async"><figcaption>${note ? esc(note) + " " : ""}${credit(p)}</figcaption></figure>` : "";
+    return `<section class="herd" id="${h.id}">${fig}<h3><span class="wm-key wm-num wm-${h.kind}">${i + 1}</span>${esc(t(h, "name"))}</h3>
+<p class="herd-facts"><strong>${esc(t(h, "place"))}</strong> · ${esc(t(h, "count"))} (${esc(t(h, "year"))}) · ${KIND[h.kind]}</p>
+${markdown(t(h, "text"))}
+<p class="src-note">${de ? "Quellen" : "Sources"}: ${h.sources.map(([l, u]) => `<a href="${esc(u)}" rel="noopener">${esc(srcLabel(l))}</a>`).join(", ")}</p></section>`;
+  }).join("\n");
+  const faq = faqBlock(
+    de
+      ? [
+          ["Gibt es noch echte Wildpferde?", "Vielleicht nur noch das Przewalski-Pferd. Alle anderen frei lebenden Pferde stammen von Hauspferden ab und gelten als verwildert. Auch beim Przewalski-Pferd ist sich die Forschung nicht ganz einig."],
+          ["Wo leben die meisten Wildpferde?", "In Australien. Dort wurden 2011 mindestens 400.000 verwilderte Pferde gezählt, die Brumbys. Im Westen der USA leben rund 61.500 Mustangs auf den Flächen der Behörde BLM."],
+          ["Gibt es in Deutschland Wildpferde?", "Im Merfelder Bruch bei Dülmen in Westfalen leben 300 bis 400 Dülmener frei in einem Schutzgebiet. Sie stammen von Hauspferden ab. In einigen Reservaten wie der Döberitzer Heide leben außerdem Przewalski-Pferde."],
+          ["Was ist der Unterschied zwischen wild und verwildert?", "Wildtiere haben Vorfahren, die nie von Menschen gehalten wurden. Verwilderte Tiere stammen von Haustieren ab, die entlaufen sind oder freigelassen wurden."],
+        ]
+      : [
+          ["Are there any truly wild horses left?", "Perhaps only Przewalski's horse. All other free-living horses descend from domestic horses, so they are feral. Scientists don't fully agree on Przewalski's horse either."],
+          ["Which country has the most wild horses?", "Australia. A 2011 survey found at least 400,000 feral horses there, known as brumbies. The western United States has about 61,500 Mustangs on Bureau of Land Management land."],
+          ["Are Mustangs wild horses?", "Strictly speaking they are feral. Their ancestors were domestic horses, first brought by the Spanish and later by other settlers. United States law calls them wild free-roaming horses and protects them."],
+          ["What is the difference between wild and feral?", "Wild animals have ancestors that people never kept. Feral animals descend from domestic ones that escaped or were set free."],
+        ],
+    de ? "Häufige Fragen zu Wildpferden" : "Wild horses: common questions"
+  );
+  const out = `img/og/wild/overview${de ? "-de" : ""}.png`;
+  const [prz, mus] = [WILD[0], BY_ID["mustang"]];
+  OG_JOBS.push({
+    out,
+    kind: "breed",
+    kicker: de ? "Karte mit 12 Herden" : "Map of 12 herds",
+    title: de ? "Wildpferde der Welt" : "Wild horses of the world",
+    lines: de ? [["Wo sie leben und wie viele es sind", "fact"], ["Wie sie in die Freiheit kamen", "fact"]] : [["Where they live and how many", "fact"], ["How each herd came to run free", "fact"]],
+    horses: [ogHorse({ id: prz.id, name: de ? prz.nameDe : prz.name, draw: prz.draw }, COLORS[0]), ogHorse(mus, COLORS[1])],
+  });
+  return { faq, ogImage: "/" + out, blocks: { map, table, herds, faq: faq.html } };
 }
 
 function breedCard(b) {
@@ -1563,10 +1625,38 @@ function buildArticles() {
   }
 
   // Wild horses: their own section, listed with the guides
+  {
+    const { meta, body: md } = frontMatter(fs.readFileSync(path.join(ROOT, "content/wild/index.md"), "utf8"));
+    const url = "/wild-horses/";
+    const cr = crumbs([["/", "Home"], [url, "Wild horses"]]);
+    const { blocks, faq, ogImage } = wildIndexBlocks("en", photoCredit);
+    const body = `${cr.html}
+<header class="page-head"><h1>${esc(meta.h1)}</h1><p class="lede">${esc(meta.lede)}</p><p class="byline">Updated ${today}</p></header>
+<article class="prose prose-wide">${markdown(md, blocks)}</article>`;
+    ARTICLES.push({ url, title: meta.h1, description: meta.description });
+    registerPage(
+      "wild-horses/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: `${meta.title} | Horse Breed Atlas`,
+        description: meta.description,
+        body,
+        ogImage,
+        ogAlt: "Przewalski's horse and a Mustang drawn to scale",
+        ld: [
+          cr.ld,
+          { "@type": "Article", headline: meta.h1, image: SITE + ogImage, dateModified: today, author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: "MILIVON" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
   for (const w of WILD) {
     const { meta, body: md } = frontMatter(fs.readFileSync(path.join(ROOT, `content/wild/${w.id}.md`), "utf8"));
     const url = `/wild-horses/${w.id}/`;
-    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, meta.h1]]);
+    const cr = crumbs([["/", "Home"], ["/wild-horses/", "Wild horses"], [url, meta.h1]]);
     const { blocks, faq, ogImage } = wildBlocks(w, "en", photoCredit);
     const body = `${cr.html}
 <header class="page-head"><h1>${esc(meta.h1)}</h1><p class="lede">${esc(meta.lede)}</p><p class="byline">Updated ${today}</p></header>
@@ -1712,7 +1802,7 @@ function buildPhotoCreditsPage() {
       const p = b.photo;
       const lic = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="license noopener" target="_blank">${esc(p.license)}</a>` : esc(p.license);
       return `<tr id="${b.id}"><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="${b.url}">${esc(b.name)}</a></td><td>${esc(p.artist)}</td><td>${lic}</td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`;
-    }).join("\n")}${WILD.flatMap((w) => w.photos.map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/${w.id}/">${esc(w.name)}</a> (wild horse)</td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`)).join("")}</tbody>
+    }).join("\n")}${WILD.flatMap((w) => w.photos.map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/${w.id}/">${esc(w.name)}</a> (wild horse)</td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`)).join("")}${HERDS.filter((h) => h.photo).map((h) => { const p = h.photo; return `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/#${h.id}">${esc(h.name)}</a></td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`; }).join("")}</tbody>
   </table></div>`;
 
   registerPage(
@@ -1797,7 +1887,7 @@ const urlPairs = buildDe({
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
   ogHorse, OG_JOBS, page, registerPage, write, today,
-  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, wildBlocks,
+  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, HERDS, wildBlocks, wildIndexBlocks,
 });
 
 // Render all OG charts (EN + DE breed, compare & site charts)

@@ -459,3 +459,22 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .art-card:hover { border-color: var(--accent); text-decoration: none; }
 .art-card h2 { font-family: var(--font-display); font-size: 20px; margin: 0 0 6px; line-height: 1.22; }
 .art-card p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+
+/* Wild horses overview: world map and herd entries */
+.wild-map { margin: 4px 0 22px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.wild-map svg { display: block; width: 100%; height: auto; }
+.wild-map figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 4px 0; font-size: 12.5px; color: var(--ink-3); }
+.wm-land { fill: var(--line); }
+.wm-lead { stroke: var(--ink-3); stroke-width: 1.5; fill: none; }
+.wm-dot { fill: var(--ink); }
+.wm-wild { --wm: #a7421d; } .wm-feral { --wm: #2a62a3; } .wm-managed { --wm: #2c7449; }
+.wm-mark circle { fill: var(--wm); stroke: var(--surface); stroke-width: 2; }
+.wm-mark text { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; }
+.wm-mark:hover circle, .wm-mark:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
+.wm-key { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: var(--wm); }
+.wm-num { width: 25px; height: 25px; margin-right: 9px; font: 700 13.5px/25px var(--font); color: #fff; text-align: center; }
+.herd { clear: both; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 16px; overflow: hidden; }
+.herd h3 { margin-top: 0; font-size: 19px; }
+.herd .herd-facts { margin: 0 0 8px; font-size: 14.5px; }
+@media (max-width: 640px) { .wild-map { padding: 6px; } .wm-mark circle { r: 20px; } .wm-mark text { font-size: 24px; } }
+.prose .data-table td.no { min-width: 0; width: 34px; }
