@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, IMAGES,
     GAITED_IDS, breedDisciplineTags, breedContinent,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -65,6 +65,7 @@ module.exports = function buildDe(ctx) {
     "/embed/": "/de/einbetten/",
     "/finder/": "/de/rassenfinder/",
     "/genetics-health/": "/de/erbkrankheiten/",
+    "/tack/": "/de/ausruestung/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -122,6 +123,7 @@ module.exports = function buildDe(ctx) {
       { id: "einbetten", name: "Größen-Widget & Druck-Poster", url: "/de/einbetten/", aliases: ["widget", "einbetten", "poster", "drucken", "embed"] },
       { id: "rassenfinder", name: "Pferderassen-Finder (104 Rassen)", url: "/de/rassenfinder/", aliases: ["rassenfinder", "finder", "welche rasse", "filter", "breed finder"] },
       { id: "erbkrankheiten", name: "Gentests & Erbkrankheiten (6-Panel, WFFS)", url: "/de/erbkrankheiten/", aliases: ["gentest", "erbkrankheiten", "6-panel", "wffs", "pssm", "hypp", "olws", "genetics"] },
+      { id: "ausruestung", name: "Sattel & Trense: Interaktives Ausrüstungs-Labor", url: "/de/ausruestung/", aliases: ["sattel", "trense", "ausruestung", "westernsattel", "gebiss", "kandare", "reitabzeichen", "tack"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -2170,6 +2172,86 @@ ${faq.html}
   }
 
   // ======================================================================
+  // 5e. Wave 6 German: /de/ausruestung/ (Sattel & Trense Labor)
+  // ======================================================================
+  {
+    const url = "/de/ausruestung/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Sattel & Trense"]]);
+    const tackPayload = {
+      sets: TACK.TACK_SETS.map((s) => ({
+        id: s.id,
+        name: s.de.name,
+        short: s.de.short,
+        color: s.id === "english" ? "#a7421d" : s.id === "western" ? "#8c5222" : "#2f6db5",
+        svg: TACK.renderTackSvg(s.id, "de"),
+        points: s.points.map((p) => ({ id: p.id, n: p.n, name: p.de.name, role: p.de.role, note: p.de.note })),
+      })),
+    };
+    const ogRel = "img/og/de/ausruestung/sattel-und-trense.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Sattel & Trense (Quiz)",
+      lines: [["Englischsattel · Westernsattel · Trense (31 Teile)", "fact"], ["Gebissarten · Passform · Reitabzeichen-Quiz", "small"]],
+      horses: ["quarter-horse", "hanoverian", "thoroughbred", "arabian"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Was ist der Hauptunterschied zwischen Englisch- und Westernsattel?", "Ein englischer Sattel ist leicht und eng am Pferd gebaut, um feine Sitz- und Schenkelhilfen in Dressur, Springen und Vielseitigkeit zu ermöglichen. Ein Westernsattel hat einen stabilen Baum mit Horn, großem Skirt und breiten Fendern für lange Ranch- und Wanderritte sowie Rinderarbeit."],
+      ["Wie fest dürfen Nasenriemen und Kehlriemen verschnallt werden?", "Nach FN-, FEI- und BHS-Tierschutzrichtlinien müssen zwischen Nasenrücken und Reithalfter stets zwei Finger aufrecht passen; beim Kehlriemen eine ganze Handbreit (vier Finger), damit Atmung und Kautätigkeit frei bleiben."],
+      ["Worin unterscheiden sich Wassertrense und Kandare?", "Eine Wassertrense wirkt direkt im Verhältnis 1:1 auf Zunge, Laden und Maulwinkel ohne Hebel. Eine Kandare vervielfacht die Zügelhilfe über seitliche Anzüge und Kinnkette und gehört nur in erfahrene Reiterhände."],
+    ], "Sattel, Trense & Gebisse: häufige Fragen");
+
+    emitDe(
+      "de/ausruestung/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Teile von Sattel & Trense: Interaktives Lernlabor & Reitabzeichen-Quiz | Pferderassen-Atlas",
+        description: "Teile von Englischsattel, Westernsattel und Trense interaktiv lernen: klickbare Grafiken, Gebissarten-Übersicht und Reitabzeichen-Quiz.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Teile von Englischsattel, Westernsattel und Trense interaktiv",
+        scripts: ["/js/tack-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Teile von Sattel &amp; Trense: Interaktives Lernlabor</h1>
+  <p class="lede">Wechsle zwischen Englischem Sattel (12 Teile), Westernsattel (10 Teile) und Englischer Trense (9 Teile), klicke jedes nummerierte Teil für Passform- und Tierschutzhintergründe an oder starte das Reitabzeichen-Quiz.</p>
+</header>
+
+<div id="tack-studio"><noscript><p class="card">Bitte aktiviere JavaScript für das interaktive Sattel- und Trensen-Lernlabor.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Gebissarten &amp; ihre Wirkungsweise</h2>
+  <div class="tier-grid" style="margin-top:10px;">
+    ${TACK.BIT_TYPES.map((bt) => `<article class="tier-card">
+      <span class="geno-pill">${esc(bt.de.mech)}</span>
+      <h3 style="margin:8px 0 6px;font-family:var(--font-display);font-size:18px;">${esc(bt.de.name)}</h3>
+      <p class="small muted" style="margin:0;">${esc(bt.de.text)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Quellen &amp; Ausbildungsrichtlinien</h2>
+  <ul class="link-list">
+    ${TACK.TACK_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Weiterlernen: <a href="/de/anatomie/">Körperteile des Pferdes (32 Anatomiepunkte &amp; Huf-Quiz) →</a> · <a href="/de/rechner/#tab=blanket">Pferdedecken-Größenrechner</a> · <a href="/de/einbetten/">Druckfreundliche Lernblätter</a></p>
+${faq.html}
+<script>window.TACK_DATA=${JSON.stringify(tackPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Interaktives Sattel- & Trensen-Lernlabor", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
@@ -2177,6 +2259,7 @@ ${faq.html}
     { url: "/de/rechner/", title: "Praktische Pferde- & Reiter-Rechner (5 Tools)", description: "Hands-cm-Umrechner, Gewichtsrechner nach Carroll & Huntington, EU/US/UK-Deckengrößen, Pferdealter mit Zahnalter sowie Reiter-Pferd-Check." },
     { url: "/de/stammbaum/", title: "Stammbaum & Abstammungslinien (104 Rassen)", description: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien mit klickbaren Gründerrassen und Nachfahren." },
     { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
+    { url: "/de/ausruestung/", title: "Teile von Sattel & Trense: Interaktives Lernlabor & Quiz", description: "Klickbare Grafiken für Englischsattel (12), Westernsattel (10) und Trense (9) samt Gebissarten und Reitabzeichen-Quiz." },
     { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },
     { url: "/de/erbkrankheiten/", title: "Pferde-Gentests & Erbkrankheiten (6-Panel & WFFS)", description: "UC-Davis-VGL-Leitfaden zu HYPP, PSSM1, GBED, HERDA, MH, MYHM, WFFS, CA, SCID, Friesen-Panel sowie OLWS, MCOA und CSNB." },
     { url: "/de/bedrohte-rassen/", title: "Bedrohte & seltene Pferderassen (Rote Liste)", description: "22 gefährdete Kulturrassen nach GEH, RBST und Livestock Conservancy – vom Suffolk Punch und Shire bis zu Dülmener und Schwarzwälder." },

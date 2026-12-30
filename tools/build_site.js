@@ -33,6 +33,7 @@ const LINEAGE = require("./site/lineage.js");
 const CONSERVATION = require("./site/conservation.js");
 const EQUIDS = require("./site/equids.js");
 const GENETICS_HEALTH = require("./site/genetics-health.js");
+const TACK = require("./site/tack.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -77,7 +78,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "conservation", "equids", "embed", "widget", "finder", "genetics-health", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "conservation", "equids", "embed", "widget", "finder", "genetics-health", "tack", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -589,7 +590,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", [...GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]), ["/de/herkunft/", "Weltkarte nach Herkunft →"]])}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
-      ${col("Ratgeber & Infos", [["/de/rassenfinder/", "Pferderassen-Finder (104 Rassen)"], ["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/erbkrankheiten/", "Gentests & Erbkrankheiten"], ["/de/bedrohte-rassen/", "Bedrohte Pferderassen"], ["/de/pferdeverwandte/", "Esel, Maultiere & Zebras"], ["/de/einbetten/", "Widget & Druck-Poster"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/rassenfinder/", "Pferderassen-Finder (104 Rassen)"], ["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/ausruestung/", "Sattel & Trense (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/erbkrankheiten/", "Gentests & Erbkrankheiten"], ["/de/bedrohte-rassen/", "Bedrohte Pferderassen"], ["/de/pferdeverwandte/", "Esel, Maultiere & Zebras"], ["/de/einbetten/", "Widget & Druck-Poster"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -613,7 +614,7 @@ function siteFooter(de = false) {
     ${col("By category", [...GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]), ["/origins/", "World Atlas by country →"]])}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
-    ${col("Guides & data", [["/finder/", "Horse breed finder (104 breeds)"], ["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/genetics-health/", "Equine genetic health panels"], ["/conservation/", "Endangered heritage breeds"], ["/equids/", "Donkeys, mules & zebras"], ["/embed/", "Embed widget & print posters"], ["/about/", "Editorial methodology & sources"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/finder/", "Horse breed finder (104 breeds)"], ["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/tack/", "Saddle & bridle parts (quiz)"], ["/gaits/", "Horse gaits lab (animated)"], ["/genetics-health/", "Equine genetic health panels"], ["/conservation/", "Endangered heritage breeds"], ["/equids/", "Donkeys, mules & zebras"], ["/embed/", "Embed widget & print posters"], ["/about/", "Editorial methodology & sources"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -1782,6 +1783,7 @@ function buildArticles() {
     { url: "/calculators/", title: "Practical rider calculators (5 interactive tools)", description: "Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match." },
     { url: "/lineage/", title: "Horse breed family tree & lineage explorer", description: "Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants." },
     { url: "/anatomy/", title: "Parts of a horse: interactive anatomy & hoof quiz", description: "32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz." },
+    { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
     { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
     { url: "/conservation/", title: "Endangered & rare heritage horse breeds watchlist", description: "22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency." },
@@ -3289,6 +3291,84 @@ ${faq.html}
       })
     );
   }
+
+  // --- 3. /tack/ (Wave 6: Interactive Tack, Saddle & Bridle Lab + Quiz) ---
+  {
+    const url = "/tack/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Saddle & bridle parts"]]);
+    const tackPayload = {
+      sets: TACK.TACK_SETS.map((s) => ({
+        id: s.id,
+        name: s.en.name,
+        short: s.en.short,
+        color: s.id === "english" ? "#a7421d" : s.id === "western" ? "#8c5222" : "#2f6db5",
+        svg: TACK.renderTackSvg(s.id, "en"),
+        points: s.points.map((p) => ({ id: p.id, n: p.n, name: p.en.name, role: p.en.role, note: p.en.note })),
+      })),
+    };
+    const ogRel = "img/og/tack/horse-saddle-bridle.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Parts of a Saddle & Bridle",
+      lines: [["English saddle · Western saddle · Snaffle bridle", "fact"], ["31 clickable parts · Bit types · Pony Club & BHS quiz", "small"]],
+      horses: ["quarter-horse", "hanoverian", "thoroughbred", "arabian"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["What is the main difference between an English saddle and a Western saddle?", "An English saddle is lightweight and close-contact to let the rider feel subtle seat and leg cues in dressage, jumping and eventing. A Western saddle is built on a heavier wooden or fibreglass tree with a horn, wide skirt and broad fenders to distribute weight over long ranch rides and support cattle roping."],
+      ["How tight should a horse's noseband and throatlatch be?", "International equestrian welfare standards (FEI, BHS, FN) specify fitting at least two upright fingers cleanly between the nasal bone and the noseband (cavesson), and four upright fingers (a hand's width) under the throatlatch so breathing and jaw relaxation are never restricted."],
+      ["How does a snaffle bit differ from a curb bit?", "A snaffle bit applies direct 1:1 rein pressure to the lips, tongue and bars without leverage. A curb bit (such as a Weymouth or Western shanked bit) uses shanks and a curb chain under the chin groove to multiply rein pressure on the poll, chin and mouth."],
+    ], "Horse tack, saddles & bridles: common questions");
+
+    registerPage(
+      "tack/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Parts of a Saddle & Bridle: Interactive English, Western & Bridle Lab | Horse Breed Atlas",
+        description: "Interactive parts of an English saddle, Western saddle and snaffle bridle with clickable diagrams, bit types guide and Pony Club / BHS exam quiz.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Interactive parts of an English saddle, Western saddle and snaffle bridle",
+        scripts: ["/js/tack-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Parts of a saddle &amp; bridle: interactive tack lab</h1>
+  <p class="lede">Switch between an English saddle (12 parts), a Western saddle (10 parts) and an English snaffle bridle (9 parts), click any numbered component to learn its fitting &amp; welfare role, or test yourself in Pony Club / BHS Exam Quiz mode.</p>
+</header>
+
+<div id="tack-studio"><noscript><p class="card">Enable JavaScript to use the interactive saddle and bridle study lab.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Bit families &amp; how they work</h2>
+  <div class="tier-grid" style="margin-top:10px;">
+    ${TACK.BIT_TYPES.map((bt) => `<article class="tier-card">
+      <span class="geno-pill">${esc(bt.en.mech)}</span>
+      <h3 style="margin:8px 0 6px;font-family:var(--font-display);font-size:18px;">${esc(bt.en.name)}</h3>
+      <p class="small muted" style="margin:0;">${esc(bt.en.text)}</p>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Equestrian welfare &amp; exam references</h2>
+  <ul class="link-list">
+    ${TACK.TACK_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Study next: <a href="/anatomy/">Parts of a horse (32-point anatomy &amp; hoof quiz) →</a> · <a href="/calculators/#tab=blanket">Horse blanket / rug size converter</a> · <a href="/embed/">Printable barn study sheets</a></p>
+${faq.html}
+<script>window.TACK_DATA=${JSON.stringify(tackPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Interactive Saddle & Bridle Study Lab", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
 }
 
 buildHomePage();
@@ -3307,7 +3387,7 @@ buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, IMAGES,
   GAITED_IDS, breedDisciplineTags, breedContinent,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -3385,6 +3465,7 @@ const llmsLines = [
   `- [Horse Coat Colour Calculator & Genetics Studio (EN)](${SITE}/colours/calculator/) | [Fohlenfarben-Rechner (DE)](${SITE}/de/fellfarben/farbrechner/): Predict Mendelian foal coat probabilities across 11 equine DNA loci with visual previews and OLWS/MCOA safety checks.`,
   `- [Horse Face & Leg Markings Guide + Quiz (EN)](${SITE}/colours/markings/) | [Kopf- & Beinabzeichen (DE)](${SITE}/de/fellfarben/abzeichen/): 14 illustrated identification markings with interactive quiz.`,
   `- [Interactive Equine Anatomy & Hoof Exam Lab (EN)](${SITE}/anatomy/) | [Pferde-Anatomie & Huf (DE)](${SITE}/de/anatomie/): 32 clickable anatomical points of the horse, internal hoof cross-section, and Pony Club / Reitabzeichen quiz mode.`,
+  `- [Interactive Saddle & Bridle Tack Lab (EN)](${SITE}/tack/) | [Sattel & Trense Labor (DE)](${SITE}/de/ausruestung/): 31 clickable parts across English saddle, Western saddle and snaffle bridle plus bit types and exam quiz.`,
   `- [Animated Horse Gaits & Footfall Lab (EN)](${SITE}/gaits/) | [Gangarten-Labor (DE)](${SITE}/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.`,
   `- [Practical Horse & Rider Calculators (EN)](${SITE}/calculators/) | [Pferde-Rechner (DE)](${SITE}/de/rechner/): 5 interactive tools — hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & dental aging guide, and rider size match.`,
   `- [Horse Breed Family Tree & Lineage Explorer (EN)](${SITE}/lineage/) | [Rassen-Stammbaum (DE)](${SITE}/de/stammbaum/): Interactive family tree connecting all ${N} horse breeds across 8 foundation lineages from DOM2 domestication.`,

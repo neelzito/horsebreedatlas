@@ -429,6 +429,7 @@
       feathering: "Clean-legged with full mane and tail",
       about: "A very small horse from Argentina with the proportions of a larger one.",
       sources: [
+        ["Falabella Miniature Horse Association (FMHA): official registry", "https://www.falabellafmha.com/"],
         ["Wikipedia: Falabella (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Falabella"],
       ],
     },
@@ -516,6 +517,7 @@
       feathering: "Clean-legged with very sparse mane and forelock and metallic coat sheen",
       about: "A slender horse from Turkmenistan, often with a metallic sheen to its coat.",
       sources: [
+        ["Akhal-Teke Association of Europe: breed standard & studbook info", "https://akhal-teke-europe.eu/"],
         ["Wikipedia: Akhal-Teke (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Akhal-Teke"],
       ],
     },
@@ -764,6 +766,7 @@
       feathering: "Clean legs, dense mane",
       about: "An old Swedish island pony that was once down to fourteen animals.",
       sources: [
+        ["Svenska Russavelsföreningen: Swedish Gotland Pony Association", "https://www.gotlandsruss.se/"],
         ["Wikipedia: Gotland Russ (height, colours, history)", "https://en.wikipedia.org/wiki/Gotland_Russ"],
         ["Wikipedia (French): Gotland (cheval) (weight)", "https://fr.wikipedia.org/wiki/Gotland_(cheval)"],
         ["Wikipedia (German): Gotland-Pony (history, character)", "https://de.wikipedia.org/wiki/Gotland-Pony"],
@@ -787,6 +790,7 @@
       feathering: "Thick dark mane, back stripe",
       about: "Germany's last herd of semi-wild ponies, mouse dun with a dark back stripe.",
       sources: [
+        ["Westfälisches Pferdestammbuch e.V.: Dülmen Pony studbook", "https://westfalenpferde.de/"],
         ["Wikipedia: Dülmener (height, colours, history)", "https://en.wikipedia.org/wiki/D%C3%BClmener"],
         ["Wikipedia (German): Dülmener Pferd (height standard, history)", "https://de.wikipedia.org/wiki/D%C3%BClmener_Pferd"],
       ],
@@ -809,6 +813,7 @@
       feathering: "Fine legs, short neat mane",
       about: "A small warmblood in pony size, bred for young competition riders.",
       sources: [
+        ["Hannoveraner Verband / German Equestrian Federation (FN): German Riding Pony", "https://www.hannoveraner.com/"],
         ["Wikipedia: German Riding Pony (height, colours, history)", "https://en.wikipedia.org/wiki/German_Riding_Pony"],
         ["Wikipedia (German): Deutsches Reitpony (history, sport)", "https://de.wikipedia.org/wiki/Deutsches_Reitpony"],
       ],
@@ -855,6 +860,7 @@
       feathering: "Thick mane and tail",
       about: "The wild-living ponies of Assateague, made famous by the children's book Misty.",
       sources: [
+        ["International Chincoteague Pony Association & Registry (ICPAR)", "https://www.chincoteagueponyassociation.com/"],
         ["Wikipedia: Chincoteague pony (height, colours, history)", "https://en.wikipedia.org/wiki/Chincoteague_pony"],
       ],
     },
@@ -899,6 +905,7 @@
       feathering: "Clean legs, high-carried tail",
       about: "A small carriage pony with an extravagant knee action.",
       sources: [
+        ["The Hackney Horse Society: official UK mother studbook", "https://hackney-horse.org.uk/"],
         ["Wikipedia: Hackney pony (height, colours, history)", "https://en.wikipedia.org/wiki/Hackney_pony"],
         ["Wikipedia (German): Hackney-Pony (history, show types)", "https://de.wikipedia.org/wiki/Hackney-Pony"],
       ],
@@ -965,6 +972,7 @@
       feathering: "Clean legs, thick mane",
       about: "A tough small horse from the Carpathians, used where tractors cannot go.",
       sources: [
+        ["Polski Związek Hodowców Koni (PZHK): Polish Hucul studbook", "https://www.pzhk.pl/"],
         ["Wikipedia: Hucul pony (height, colours, history)", "https://en.wikipedia.org/wiki/Hucul_pony"],
         ["Wikipedia (French): Huçul (height, weight)", "https://fr.wikipedia.org/wiki/Hu%C3%A7ul"],
         ["Wikipedia (German): Huzule (colours, history)", "https://de.wikipedia.org/wiki/Huzule"],
@@ -988,6 +996,7 @@
       feathering: "Thick mane, sturdy clean legs",
       about: "A mouse-dun Polish horse that grazes nature reserves across Europe.",
       sources: [
+        ["Polski Związek Hodowców Koni (PZHK): Konik Polski studbook", "https://www.pzhk.pl/"],
         ["Wikipedia: Konik (height, colours, history)", "https://en.wikipedia.org/wiki/Konik"],
         ["Wikipedia (German): Konik (character, nature reserves)", "https://de.wikipedia.org/wiki/Konik"],
         ["Wikipedia (French): Konik (weight)", "https://fr.wikipedia.org/wiki/Konik"],
@@ -1011,6 +1020,7 @@
       feathering: "Full mane and tail, very hard hooves",
       about: "The white-looking horse of the Rhône delta, ridden by cattle herders.",
       sources: [
+        ["IFCE (Institut Français du Cheval et de l'Équitation): Camargue studbook", "https://www.ifce.fr/"],
         ["Wikipedia: Camargue horse (height, colours, history)", "https://en.wikipedia.org/wiki/Camargue_horse"],
         ["Wikipedia (German): Camargue-Pferd (build, habitat, history, numbers)", "https://de.wikipedia.org/wiki/Camargue-Pferd"],
       ],
@@ -1033,6 +1043,7 @@
       feathering: "Light feathering, thick mane",
       about: "A black mountain horse from the French Pyrenees.",
       sources: [
+        ["IFCE (Institut Français du Cheval et de l'Équitation): Mérens studbook", "https://www.ifce.fr/"],
         ["Wikipedia: Mérens horse (height, colours, history)", "https://en.wikipedia.org/wiki/M%C3%A9rens_horse"],
       ],
     },
@@ -1054,6 +1065,7 @@
       feathering: "Little feathering, full wavy mane",
       about: "An Alpine draught horse, and one of the few that is bred with leopard spots.",
       sources: [
+        ["Pferdezucht Austria: official Austrian Noriker studbook umbrella", "https://www.pferdezucht-austria.at/"],
         ["Wikipedia: Noriker (height, colours, history)", "https://en.wikipedia.org/wiki/Noriker"],
         ["Wikipedia (French): Noriker (weight)", "https://fr.wikipedia.org/wiki/Noriker"],
         ["Wikipedia (German): Noriker (Pferd) (history, sire lines)", "https://de.wikipedia.org/wiki/Noriker_(Pferd)"],
@@ -1100,6 +1112,7 @@
       feathering: "Moderate feathering, heavy mane",
       about: "Norway's small draught horse, with a famously good trot.",
       sources: [
+        ["Norsk Hestesenter (Norwegian Horse Center): Dølahest national studbook", "https://www.nhest.no/"],
         ["Wikipedia: Dølehest (height, colours, history)", "https://en.wikipedia.org/wiki/D%C3%B8lehest"],
         ["Wikipedia (German): Dölepferd (history)", "https://de.wikipedia.org/wiki/D%C3%B6lepferd"],
       ],
@@ -1166,6 +1179,7 @@
       feathering: "Light feathering, thick mane",
       about: "A sturdy dark bay horse from the Apennines above Parma.",
       sources: [
+        ["ANAREAI: Italian Indigenous Equine Breeders Association (Bardigiano)", "https://www.anareai.it/"],
         ["Wikipedia: Bardigiano (height, colours, history)", "https://en.wikipedia.org/wiki/Bardigiano"],
         ["Wikipedia (French): Bardigiano (weight)", "https://fr.wikipedia.org/wiki/Bardigiano"],
         ["Wikipedia (German): Bardigiano (build, history, numbers)", "https://de.wikipedia.org/wiki/Bardigiano"],
@@ -1418,6 +1432,7 @@
       feathering: "Fine legs, silky mane",
       about: "A cross of Thoroughbred and Arabian, bred for speed with stamina.",
       sources: [
+        ["ANAA (Association Nationale Anglo-Arabe): French mother studbook", "https://www.anaa.fr/"],
         ["Wikipedia: Anglo-Arabian (height, colours, history)", "https://en.wikipedia.org/wiki/Anglo-Arabian"],
         ["Wikipedia (French): Anglo-arabe (weight)", "https://fr.wikipedia.org/wiki/Anglo-arabe"],
         ["Wikipedia (German): Anglo-Araber (history)", "https://de.wikipedia.org/wiki/Anglo-Araber"],
@@ -1441,6 +1456,7 @@
       feathering: "Clean legs, high-set tail",
       about: "A showy Dutch carriage horse and a founder of the Dutch Warmblood.",
       sources: [
+        ["KWPN (Royal Dutch Sport Horse): Gelder Horse breeding direction", "https://www.kwpn.nl/"],
         ["Wikipedia: Gelderlander (height, colours, history)", "https://en.wikipedia.org/wiki/Gelderlander"],
         ["Wikipedia (German): Gelderländer (build, movement, numbers)", "https://de.wikipedia.org/wiki/Gelderl%C3%A4nder"],
       ],
@@ -1486,6 +1502,7 @@
       feathering: "Clean legs, short neat mane",
       about: "A comfortable Polish riding horse with Trakehner blood.",
       sources: [
+        ["Polski Związek Hodowców Koni (PZHK): Wielkopolski studbook", "https://www.pzhk.pl/"],
         ["Wikipedia: Wielkopolski (height, colours, history)", "https://en.wikipedia.org/wiki/Wielkopolski"],
         ["Wikipedia (French): Wielkopolski (weight)", "https://fr.wikipedia.org/wiki/Wielkopolski"],
         ["Wikipedia (German): Wielkopolski (history, sport)", "https://de.wikipedia.org/wiki/Wielkopolski"],
@@ -1555,6 +1572,7 @@
       feathering: "Clean legs, silky mane",
       about: "The white horse of the Spanish Riding School in Vienna.",
       sources: [
+        ["Spanish Riding School & Piber Federal Stud: official Lipizzan stud", "https://www.srs.at/"],
         ["Wikipedia: Lipizzan (height, colours, history)", "https://en.wikipedia.org/wiki/Lipizzan"],
         ["Wikipedia (Spanish): Lipizzano (weight)", "https://es.wikipedia.org/wiki/Lipizzano"],
       ],
@@ -1779,6 +1797,7 @@
       feathering: "Strong clean legs, mane often clipped",
       about: "The tough cow horse of the Pampas.",
       sources: [
+        ["Asociación de Criadores de Caballos Criollos (ACCC): official Argentine studbook", "https://www.caballoscriollos.com/"],
         ["Wikipedia: Criollo horse (height, colours, history)", "https://en.wikipedia.org/wiki/Criollo_horse"],
         ["Wikipedia (French): Criollo (weight)", "https://fr.wikipedia.org/wiki/Criollo"],
       ],
@@ -1915,6 +1934,7 @@
       feathering: "Clean legs",
       about: "A French trotter that also races under saddle.",
       sources: [
+        ["SETF / LeTrot: official French Trotter studbook", "https://www.letrot.com/"],
         ["Wikipedia: French Trotter (height, colours, history)", "https://en.wikipedia.org/wiki/French_Trotter"],
         ["Wikipedia (French): Trotteur français (weight)", "https://fr.wikipedia.org/wiki/Trotteur_fran%C3%A7ais"],
         ["Wikipedia (German): Trotteur Français (history)", "https://de.wikipedia.org/wiki/Trotteur_Fran%C3%A7ais"],
@@ -1984,6 +2004,7 @@
       feathering: "Curled winter coat, curly mane",
       about: "A horse with a genuinely curly coat.",
       sources: [
+        ["American Bashkir Curly Horse Registry (ABCR): official registry", "https://abcregistry.org/"],
         ["Wikipedia: American Bashkir Curly (height, colours, history)", "https://en.wikipedia.org/wiki/American_Bashkir_Curly"],
         ["Wikipedia (French): Curly (cheval) (weight)", "https://fr.wikipedia.org/wiki/Curly_(cheval)"],
         ["Wikipedia (German): American Bashkir Curly Horse (coat, history)", "https://de.wikipedia.org/wiki/American_Bashkir_Curly_Horse"],
@@ -2007,6 +2028,7 @@
       feathering: "Flowing mane, clean legs",
       about: "Mexico's modern horse, half Iberian and half cow horse.",
       sources: [
+        ["American Azteca Horse International Association: breed standard", "https://www.americanazteca.com/"],
         ["Wikipedia: Azteca horse (height, colours, history)", "https://en.wikipedia.org/wiki/Azteca_horse"],
       ],
     },
@@ -2028,6 +2050,7 @@
       feathering: "Clean legs, full mane",
       about: "Denmark's oldest breed, once a gift for kings.",
       sources: [
+        ["Frederiksborg Hesteavlsforeningen (FHF): official Danish studbook", "https://www.fhf.dk/"],
         ["Wikipedia: Frederiksborger (height, colours, history)", "https://en.wikipedia.org/wiki/Frederiksborger"],
         ["Wikipedia (French): Frederiksborg (cheval) (height, weight)", "https://fr.wikipedia.org/wiki/Frederiksborg_(cheval)"],
         ["Wikipedia (German): Frederiksborger (history, colours)", "https://de.wikipedia.org/wiki/Frederiksborger"],
@@ -2140,6 +2163,7 @@
       feathering: "Heavy feathering, thick short legs",
       about: "One of the oldest draught breeds, short and massively built.",
       sources: [
+        ["Studbook du Cheval de Trait Ardennais (Belgium)", "https://chevaldetraitardennais.be/"],
         ["Wikipedia: Ardennais (height, colours, history)", "https://en.wikipedia.org/wiki/Ardennais"],
         ["Wikipedia (French): Ardennais (cheval) (weight)", "https://fr.wikipedia.org/wiki/Ardennais_(cheval)"],
         ["Wikipedia (German): Ardenner (Pferd) (height)", "https://de.wikipedia.org/wiki/Ardenner_(Pferd)"],
@@ -2163,6 +2187,7 @@
       feathering: "Little feathering, thick mane",
       about: "A compact, powerful draught horse from Brittany.",
       sources: [
+        ["France Génétique Cheval Breton: official Breton studbook", "https://www.france-genetique-breton.com/"],
         ["Wikipedia: Breton horse (height, colours, history)", "https://en.wikipedia.org/wiki/Breton_horse"],
         ["Wikipedia (German): Bretone (height, history)", "https://de.wikipedia.org/wiki/Bretone"],
       ],
@@ -2185,6 +2210,7 @@
       feathering: "No heavy feathering, silky coat",
       about: "A heavy horse with the elegance of an Arabian, usually grey.",
       sources: [
+        ["IFCE (Institut Français du Cheval et de l'Équitation): Boulonnais studbook", "https://www.ifce.fr/"],
         ["Wikipedia: Boulonnais horse (height, colours, history)", "https://en.wikipedia.org/wiki/Boulonnais_horse"],
         ["Wikipedia (French): Boulonnais (cheval) (weight)", "https://fr.wikipedia.org/wiki/Boulonnais_(cheval)"],
       ],
@@ -2207,6 +2233,7 @@
       feathering: "Slight feathering, pale mane",
       about: "A copper-brown mountain draught horse with a pale mane.",
       sources: [
+        ["IFCE (Institut Français du Cheval et de l'Équitation): Comtois studbook", "https://www.ifce.fr/"],
         ["Wikipedia: Comtois (height, colours, history)", "https://en.wikipedia.org/wiki/Comtois"],
         ["Wikipedia (German): Comtois (build, history)", "https://de.wikipedia.org/wiki/Comtois"],
       ],
@@ -2229,6 +2256,7 @@
       feathering: "Heavy feathering",
       about: "Germany's heaviest native horse, bred from Belgian stallions.",
       sources: [
+        ["Westfälisches Pferdestammbuch e.V.: Rhenish-Westphalian Coldblood studbook", "https://westfalenpferde.de/"],
         ["Wikipedia: Rhenish German Coldblood (height, colours, history)", "https://en.wikipedia.org/wiki/Rhenish_German_Coldblood"],
         ["Wikipedia (German): Rheinisch-Deutsches Kaltblut (weight, colours, history)", "https://de.wikipedia.org/wiki/Rheinisch-Deutsches_Kaltblut"],
       ],
@@ -2274,6 +2302,7 @@
       feathering: "Feathered lower legs",
       about: "A northern German draught horse closely related to the Danish Jutland.",
       sources: [
+        ["Verein Schleswiger Pferdezüchter e.V.: Schleswig Coldblood studbook", "https://www.schleswiger-kaltblut.de/"],
         ["Wikipedia: Schleswig Coldblood (height, colours, history)", "https://en.wikipedia.org/wiki/Schleswig_Coldblood"],
         ["Wikipedia (French): Trait du Schleswig (weight)", "https://fr.wikipedia.org/wiki/Trait_du_Schleswig"],
         ["Wikipedia (German): Schleswiger Kaltblut (colours, weight, history)", "https://de.wikipedia.org/wiki/Schleswiger_Kaltblut"],
@@ -2320,6 +2349,7 @@
       feathering: "Thick feathering",
       about: "Denmark's draught horse, famous for pulling beer in Copenhagen.",
       sources: [
+        ["Avlsforeningen Den Jydske Hest: Danish Jutland studbook", "https://denjydskehest.dk/"],
         ["Wikipedia: Jutland horse (height, colours, history)", "https://en.wikipedia.org/wiki/Jutland_horse"],
       ],
     },
@@ -2341,6 +2371,7 @@
       feathering: "Moderate feathering, pale mane",
       about: "A compact Italian draught horse built for strength and speed.",
       sources: [
+        ["ANACAITPR: Italian Heavy Draft National Breeders Association", "https://www.anacaitpr.it/"],
         ["Wikipedia: Italian Heavy Draft (height, colours, history)", "https://en.wikipedia.org/wiki/Italian_Heavy_Draft"],
         ["Wikipedia (German): Italienisches Kaltblut (history)", "https://de.wikipedia.org/wiki/Italienisches_Kaltblut"],
       ],

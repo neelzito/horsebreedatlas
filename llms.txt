@@ -8,6 +8,7 @@
 - [Horse Coat Colour Calculator & Genetics Studio (EN)](https://horsebreedatlas.com/colours/calculator/) | [Fohlenfarben-Rechner (DE)](https://horsebreedatlas.com/de/fellfarben/farbrechner/): Predict Mendelian foal coat probabilities across 11 equine DNA loci with visual previews and OLWS/MCOA safety checks.
 - [Horse Face & Leg Markings Guide + Quiz (EN)](https://horsebreedatlas.com/colours/markings/) | [Kopf- & Beinabzeichen (DE)](https://horsebreedatlas.com/de/fellfarben/abzeichen/): 14 illustrated identification markings with interactive quiz.
 - [Interactive Equine Anatomy & Hoof Exam Lab (EN)](https://horsebreedatlas.com/anatomy/) | [Pferde-Anatomie & Huf (DE)](https://horsebreedatlas.com/de/anatomie/): 32 clickable anatomical points of the horse, internal hoof cross-section, and Pony Club / Reitabzeichen quiz mode.
+- [Interactive Saddle & Bridle Tack Lab (EN)](https://horsebreedatlas.com/tack/) | [Sattel & Trense Labor (DE)](https://horsebreedatlas.com/de/ausruestung/): 31 clickable parts across English saddle, Western saddle and snaffle bridle plus bit types and exam quiz.
 - [Animated Horse Gaits & Footfall Lab (EN)](https://horsebreedatlas.com/gaits/) | [Gangarten-Labor (DE)](https://horsebreedatlas.com/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.
 - [Practical Horse & Rider Calculators (EN)](https://horsebreedatlas.com/calculators/) | [Pferde-Rechner (DE)](https://horsebreedatlas.com/de/rechner/): 5 interactive tools — hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & dental aging guide, and rider size match.
 - [Horse Breed Family Tree & Lineage Explorer (EN)](https://horsebreedatlas.com/lineage/) | [Rassen-Stammbaum (DE)](https://horsebreedatlas.com/de/stammbaum/): Interactive family tree connecting all 104 horse breeds across 8 foundation lineages from DOM2 domestication.
@@ -52,6 +53,7 @@
 - [Practical rider calculators (5 interactive tools)](https://horsebreedatlas.com/calculators/): Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match.
 - [Horse breed family tree & lineage explorer](https://horsebreedatlas.com/lineage/): Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants.
 - [Parts of a horse: interactive anatomy & hoof quiz](https://horsebreedatlas.com/anatomy/): 32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz.
+- [Parts of a saddle & bridle: interactive tack lab & quiz](https://horsebreedatlas.com/tack/): Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz.
 - [Horse gaits lab: animated footfall & beat visualizer](https://horsebreedatlas.com/gaits/): Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio.
 - [Equine genetic health & DNA panels guide](https://horsebreedatlas.com/genetics-health/): UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes.
 - [Endangered & rare heritage horse breeds watchlist](https://horsebreedatlas.com/conservation/): 22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency.
@@ -66,4 +68,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (428 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (430 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
