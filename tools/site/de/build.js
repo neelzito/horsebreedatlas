@@ -365,7 +365,10 @@ module.exports = function buildDe(ctx) {
       <h2>Neu in der Pferdewelt? Starte mit dem 8-Schritte-Leitfaden</h2>
       <p class="small muted" style="margin:0;">Stockmaß &amp; Hands, 32 Körperteile, Körpersprache, Gangarten, Fellfarben, Sattelzeug, PAT-Werte und Giftpflanzen Schritt für Schritt – mit abhakbarer Checkliste.</p>
     </div>
-    <a class="btn-primary" href="/de/einstieg/">Hier starten (8 Schritte) →</a>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a class="btn-primary" href="/de/einstieg/">Hier starten (8 Schritte) →</a>
+      <a class="btn-ghost" href="/de/rassen-quiz/">Rassen-Quiz (${N}) →</a>
+    </div>
   </div>
   <div class="card-head"><h2>Die interaktive Pferde-Enzyklopädie entdecken</h2><a class="btn-ghost" href="/de/ratgeber/">Alle Ratgeber &amp; Rankings →</a></div>
   <div class="hub-grid">
@@ -2446,7 +2449,7 @@ ${faq.html}
       kind: "site",
       kicker: "",
       title: "Reitsport-Disziplinen & Rassen",
-      lines: [["Dressur, Springen, Vielseitigkeit, Distanz & Western", "fact"], ["10 Disziplinen verknüpft mit unseren 119 Rassen", "small"]],
+      lines: [["Dressur, Springen, Vielseitigkeit, Distanz & Western", "fact"], [`10 Disziplinen verknüpft mit unseren ${N} Rassen`, "small"]],
       horses: ["holsteiner", "arabian", "quarter-horse", "icelandic"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
     });
     const faq = faqBlock([
@@ -2694,7 +2697,7 @@ ${faq.html}
         url,
         current: "/de/ratgeber/",
         title: "Einstieg für Anfänger: Pferdewissen in 8 interaktiven Schritten | Pferderassen-Atlas",
-        description: "Neu in der Pferdewelt? Unser interaktiver 8-Schritte-Leitfaden erklärt Größe, Anatomie, Körpersprache, Gangarten, Fellfarben, Ausrüstung, Haltung & 119 Rassen.",
+        description: `Neu in der Pferdewelt? Unser interaktiver 8-Schritte-Leitfaden erklärt Größe, Anatomie, Körpersprache, Gangarten, Fellfarben, Ausrüstung, Haltung & ${N} Rassen.`,
         ogImage: `/${ogRel}`,
         ogAlt: "Einstieg für Anfänger: Pferdewissen in 8 interaktiven Schritten",
         scripts: ["/js/start-here.js"],
@@ -2749,7 +2752,7 @@ ${faq.html}`,
       kind: "site",
       kicker: "",
       title: `Pferderassen-Quiz (${N} Rassen)`,
-      lines: [["25 bekannte Klassiker oder alle 121 Rassen im Experten-Modus", "fact"], ["Inkl. Schattenriss-Modus · Kostenloses Bilder-Quiz", "small"]],
+      lines: [[`25 bekannte Klassiker oder alle ${N} Rassen im Experten-Modus`, "fact"], ["Inkl. Schattenriss-Modus · Kostenloses Bilder-Quiz", "small"]],
       horses: ["arabian", "friesian", "appaloosa", "shire"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
     });
     const faq = faqBlock([

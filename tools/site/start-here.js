@@ -170,6 +170,7 @@ const ROADMAP_STEPS = [
       summary: "Filter all breeds by height, purpose and coat colour, explore where breeds evolved on our interactive World Atlas, inspect the breed family tree and meet Przewalski's wild horse.",
       links: [
         ["Interactive breed finder →", "/finder/"],
+        ["Guess the Horse Breed quiz", "/quiz/"],
         ["World horse breed atlas", "/origins/"],
         ["Breed family tree & lineage", "/lineage/"],
         ["Domestication history & wild horses", "/articles/history-of-the-horse/"],
@@ -180,6 +181,7 @@ const ROADMAP_STEPS = [
       summary: "Filtere alle Rassen nach Stockmaß, Disziplin und Farbe, erkunde unsere interaktive Weltkarte, den Stammbaum aller Rassen sowie Wildpferde und Domestizierung.",
       links: [
         ["Interaktiver Pferderassen-Finder →", "/de/rassenfinder/"],
+        ["Pferderassen-Quiz spielen", "/de/rassen-quiz/"],
         ["Weltkarte der Pferderassen", "/de/herkunft/"],
         ["Stammbaum & Abstammungslinien", "/de/stammbaum/"],
         ["Geschichte der Domestizierung", "/de/ratgeber/geschichte-des-pferdes/"],

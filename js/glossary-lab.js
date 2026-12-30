@@ -76,7 +76,7 @@
           return `<article class="gl-card" id="term-${esc(t.id)}">
             <div class="gl-card-head">
               <h3>${esc(t.term)}</h3>
-              <span class="gl-cat-pill" style="color:${c.color};border-color:${c.color}33;background:${c.color}12;">${esc(c.label)}</span>
+              <span class="gl-cat-pill" style="color:#fff;border-color:${c.color};background:${c.color};">${esc(c.label)}</span>
             </div>
             <div class="gl-other small muted">${DE ? "Englisch:" : "German:"} <strong>${esc(t.other)}</strong></div>
             <p class="small" style="margin:6px 0 8px;line-height:1.55;">${esc(t.def)}</p>

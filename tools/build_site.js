@@ -1051,7 +1051,10 @@ function buildHomePage() {
       <h2>New to horses? Follow our 8-step Beginner's Roadmap</h2>
       <p class="small muted" style="margin:0;">Learn hands &amp; size, 32 body parts, safe body language, gaits, coat colours, tack, vital signs and toxic plants in order—with a saveable checklist.</p>
     </div>
-    <a class="btn-primary" href="/start-here/">Start Here (8-step guide) →</a>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a class="btn-primary" href="/start-here/">Start Here (8-step guide) →</a>
+      <a class="btn-ghost" href="/quiz/">Play Breed Quiz (${N}) →</a>
+    </div>
   </div>
   <div class="card-head"><h2>Explore the interactive horse encyclopedia</h2><a class="btn-ghost" href="/articles/">All guides &amp; rankings →</a></div>
   <div class="hub-grid">
@@ -3565,7 +3568,7 @@ ${faq.html}
       kind: "site",
       kicker: "",
       title: "Equestrian Disciplines & Breeds",
-      lines: [["Dressage, Jumping, Eventing, Endurance & Western", "fact"], ["10 riding sports mapped to our 119 breeds to scale", "small"]],
+      lines: [["Dressage, Jumping, Eventing, Endurance & Western", "fact"], [`10 riding sports mapped to our ${N} breeds to scale`, "small"]],
       horses: ["holsteiner", "arabian", "quarter-horse", "icelandic"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
     });
     const faq = faqBlock([
@@ -3798,7 +3801,7 @@ ${faq.html}
       kind: "site",
       kicker: "",
       title: "Start Here: Horse Beginner Roadmap",
-      lines: [["8 interactive steps from zero to confident horse knowledge", "fact"], ["Size · Anatomy · Body language · Gaits · Care · 119 breeds", "small"]],
+      lines: [["8 interactive steps from zero to confident horse knowledge", "fact"], [`Size · Anatomy · Body language · Gaits · Care · ${N} breeds`, "small"]],
       horses: ["shetland-pony", "arabian", "quarter-horse", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
     });
     const faq = faqBlock([
@@ -3813,7 +3816,7 @@ ${faq.html}
         url,
         current: "/articles/",
         title: "Start Here: Complete Beginner's 8-Step Horse Guide & Roadmap | Horse Breed Atlas",
-        description: "New to horses? Follow our interactive 8-step beginner roadmap covering size & hands, anatomy, body language, gaits, coat colours, tack, care and 119 breeds.",
+        description: `New to horses? Follow our interactive 8-step beginner roadmap covering size & hands, anatomy, body language, gaits, coat colours, tack, care and ${N} breeds.`,
         ogImage: `/${ogRel}`,
         ogAlt: "Start Here: Complete Beginner's 8-Step Horse Roadmap",
         scripts: ["/js/start-here.js"],
@@ -3868,7 +3871,7 @@ ${faq.html}`,
       kind: "site",
       kicker: "",
       title: `Guess the Horse Breed Quiz (${N})`,
-      lines: [["25 iconic classics or all 121 breeds in Master mode", "fact"], ["Includes Silhouette Challenge · Free visual horse trivia", "small"]],
+      lines: [[`25 iconic classics or all ${N} breeds in Master mode`, "fact"], ["Includes Silhouette Challenge · Free visual horse trivia", "small"]],
       horses: ["arabian", "friesian", "appaloosa", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
     });
     const faq = faqBlock([
