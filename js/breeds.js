@@ -991,6 +991,7 @@
       about: "The white-looking horse of the Rhône delta, ridden by cattle herders.",
       sources: [
         ["Wikipedia: Camargue horse (height, colours, history)", "https://en.wikipedia.org/wiki/Camargue_horse"],
+        ["Wikipedia (German): Camargue-Pferd (build, habitat, history, numbers)", "https://de.wikipedia.org/wiki/Camargue-Pferd"],
       ],
     },
     {
