@@ -1,7 +1,7 @@
 ---
 title: How to Measure a Horse's Height at the Withers & Estimate Weight
 h1: How to measure a horse's height and weight
-description: Step-by-step guide to measuring a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
+description: How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 lede: Why every horse is measured at the withers rather than the head, how to use a measuring stick accurately, and the standard veterinary tape formula for body weight.
 ---
 Whether you are checking a studbook standard, fitting a rug, calculating a dewormer dose or comparing breeds in our [size comparison tool](/), equine measurements rely on three fixed anatomical landmarks.

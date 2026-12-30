@@ -9,7 +9,13 @@ AGENTS.md
 CLAUDE.md
 docs/
 
-# iCloud sync-conflict duplicates (e.g. "index 2.html")
+# iCloud sync-conflict duplicates (e.g. "index 2.html", "slug 2/")
+* [0-9]
 * [0-9].*
+* [0-9][0-9]
 * [0-9][0-9].*
 img/test/
+
+# Raw unoptimized PNGs (live pages serve img/*/web/*.webp)
+img/horses/*.png
+img/colours/*.png

@@ -1,0 +1,40 @@
+# Horse Breed Atlas
+
+> Bilingual (English and German) to-scale visual reference comparing 104 horse and pony breeds plus 1 wild horse (Przewalski's horse), along with 11 illustrated coat colours, head-to-head comparisons, wild herds of the world and the history of horse domestication. Every horse illustration is scaled by height at the withers from recorded studbook, equine extension and reference sources.
+
+## Interactive Tools
+- [Horse Breed Size Comparison Tool (EN)](https://horsebreedatlas.com/): Compare up to 8 horse breeds or Przewalski's horse side by side, drawn to scale next to a configurable human (90–210 cm), with heights in hands (hh) and cm, weights, and PNG export.
+- [Pferderassen-Größenvergleich (DE)](https://horsebreedatlas.com/de/): German version of the interactive to-scale comparison tool.
+
+## Core Reference Hubs
+- [All 104 Horse Breeds by Size](https://horsebreedatlas.com/breeds/) | [German directory](https://horsebreedatlas.com/de/rassen/)
+- [Head-to-Head Breed Comparisons](https://horsebreedatlas.com/compare/) | [German comparisons](https://horsebreedatlas.com/de/vergleich/)
+- [Horse Coat Colours (11 Illustrated Coats)](https://horsebreedatlas.com/colours/) | [German coat colours](https://horsebreedatlas.com/de/fellfarben/)
+- [Wild Horses of the World (Interactive Map)](https://horsebreedatlas.com/wild-horses/) | [German wild horses](https://horsebreedatlas.com/de/wildpferde/)
+- [Przewalski's Horse](https://horsebreedatlas.com/wild-horses/przewalskis-horse/) | [Przewalski-Pferd (DE)](https://horsebreedatlas.com/de/wildpferde/przewalski-pferd/)
+- [Photo Credits](https://horsebreedatlas.com/photo-credits/) | [Legal Notice & Privacy](https://horsebreedatlas.com/legal-notice/)
+
+## Coat Colours
+- [Bay](https://horsebreedatlas.com/colours/bay/): A reddish-brown or brown body with black points: the mane, tail, ear edges and lower legs.
+- [Chestnut](https://horsebreedatlas.com/colours/chestnut/): A reddish to brown coat, with a mane and tail of the same colour or lighter.
+- [Black](https://horsebreedatlas.com/colours/black/): The whole coat is black, with dark eyes and black skin.
+- [Grey](https://horsebreedatlas.com/colours/grey/): White hairs gradually replace the coloured ones as the horse ages, usually over dark skin.
+- [Palomino](https://horsebreedatlas.com/colours/palomino/): A gold coat with a white mane and tail.
+- [Buckskin](https://horsebreedatlas.com/colours/buckskin/): A tan or golden body with a black mane, tail and lower legs.
+- [Dun](https://horsebreedatlas.com/colours/dun/): A lightened body colour with darker points and a dark stripe down the middle of the back.
+- [Roan](https://horsebreedatlas.com/colours/roan/): An even mixture of coloured and white hairs on the body, while head and legs usually stay darker.
+- [Cremello](https://horsebreedatlas.com/colours/cremello/): A very pale cream coat with pink skin and blue eyes.
+- [Pinto](https://horsebreedatlas.com/colours/pinto/): Large patches of white combined with any other colour.
+- [Leopard spotted](https://horsebreedatlas.com/colours/leopard-spotted/): Dark spots on a white coat, one of a family of patterns that also includes scattered white hairs.
+
+## Guides & Rankings (English)
+- [The 10 tallest horse breeds](https://horsebreedatlas.com/articles/tallest-horse-breeds/): The tallest horse breeds ranked by height at the withers, led by the Clydesdale and Shire, drawn to scale next to a human.
+- [The 10 smallest horse and pony breeds](https://horsebreedatlas.com/articles/smallest-horse-breeds/): The smallest horse and pony breeds ranked by height at the withers, from the Falabella (63–86 cm) and Shetland pony up to sturdy mountain horses.
+- [The 10 heaviest horse breeds](https://horsebreedatlas.com/articles/heaviest-horse-breeds/): The heaviest horse breeds ranked by average adult weight, led by the Rhenish German Coldblood, Shire and Suffolk Punch at around a tonne.
+- [Where horses come from and how they were tamed](https://horsebreedatlas.com/articles/history-of-the-horse/): The history of the horse with map and timeline: from fox-sized Eohippus in North America to the steppe where people first bred the horses we ride today.
+- [Horse height in hands (hh) to cm, inches and feet](https://horsebreedatlas.com/articles/horse-hands-to-cm-chart/): How horse height in hands (hh) works—why 15.2 hh is 62 inches (157 cm), not 15.2×4—plus a full conversion table from 6 to 19 hands with breed examples.
+- [Horse vs pony: the 14.2-hand rule and its exceptions](https://horsebreedatlas.com/articles/horse-vs-pony-size/): What separates a horse from a pony? How the 14.2-hand (148 cm) height cutoff works, physical differences in bone and build, and breeds that break the rule.
+- [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
+
+## Complete Index
+- [XML Sitemap (354 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)

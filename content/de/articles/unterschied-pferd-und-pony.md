@@ -2,7 +2,7 @@
 en: horse-vs-pony-size
 title: Unterschied zwischen Pferd und Pony: 148-cm-Grenze & Ausnahmen
 h1: Unterschied zwischen Pferd und Pony: die 148-cm-Regel
-description: Was unterscheidet ein Pony von einem Großpferd? Wie die offizielle 148-cm-Grenze funktioniert, Unterschiede im Körperbau und bekannte Rassen, die als Pferde gelten.
+description: Unterschied zwischen Pferd und Pony: die offizielle 148-cm-Grenze, Unterschiede im Körperbau und kleine Rassen, die trotzdem als Pferde gelten.
 lede: Ein Pony ist kein junges Pferd – das heißt Fohlen. Im Turniersport liegt die Grenze exakt bei 148 cm Stockmaß, doch berühmte Rassen wie Islandpferd, Fjordpferd und Falabella brechen diese Regel.
 ---
 Ein weitverbreiteter Irrtum außerhalb des Reitsports lautet, ein Pony sei ein Pferdejunges. Ein junges Pferd bis zum ersten Lebensjahr heißt **Fohlen**; ein **Pony** ist dagegen ein ausgewachsenes Pferd kleiner Statur mit eigenständigem Körperbau.

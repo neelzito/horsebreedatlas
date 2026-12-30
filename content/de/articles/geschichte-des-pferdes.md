@@ -2,7 +2,7 @@
 en: history-of-the-horse
 title: Geschichte des Pferdes: Herkunft und Domestizierung
 h1: Woher das Pferd kommt und wie es gezähmt wurde
-description: Die Geschichte des Pferdes mit Karte und Zeittafel: vom fuchsgroßen Urpferd Eohippus in Nordamerika bis zur Steppe, aus der alle heutigen Hauspferde stammen.
+description: Die Geschichte des Pferdes mit Karte und Zeittafel: vom fuchsgroßen Eohippus in Nordamerika bis zur Steppe der ersten Hauspferde.
 lede: Pferde entstanden in Nordamerika, starben dort aus und wurden in den Steppen Europas und Asiens gezähmt. Alle Rassen auf dieser Seite gehen auf diese Steppe zurück.
 ---
 {{map}}

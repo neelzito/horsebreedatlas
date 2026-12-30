@@ -146,6 +146,34 @@ def render(job):
             y += size * (1.55 if style == "fact" else 1.85)
         draw_scene(im, d, job["horses"], 565, 1148, 66, GROUND)
         d.text((left, 562), "horsebreedatlas.com", font=font("demi", 22), fill=INK2)
+    elif job["kind"] == "colour":
+        left, col_w = 60, 480
+        y = 66
+        d.text((left, y), job["kicker"].upper(), font=font("demi", 19), fill=ACCENT)
+        y += 38
+        f, lines = wrap(d, job["title"], "serif", 62, col_w)
+        lh = f.size * 1.12
+        for l in lines:
+            d.text((left, y), l, font=f, fill=INK)
+            y += lh
+        y += 20
+        for text, style in job["lines"]:
+            kind, size, col = STYLES[style]
+            ff, wlines = wrap(d, text, kind, size, col_w, max_lines=4, min_size=18)
+            for wl in wlines:
+                d.text((left, y), wl, font=ff, fill=col)
+                y += ff.size * 1.45
+            y += 10
+        src = horse_img(job["img"])
+        box_x0, box_x1, box_top, box_bot = 570, 1144, 66, GROUND
+        k = min((box_x1 - box_x0) / src.width, (box_bot - box_top) / src.height)
+        pw, ph = max(1, round(src.width * k)), max(1, round(src.height * k))
+        pic = src.resize((pw, ph), Image.LANCZOS)
+        px = round(box_x0 + ((box_x1 - box_x0) - pw) / 2)
+        py = round(box_bot - ph)
+        im.alpha_composite(pic, (px, py))
+        d.line([box_x0 - 10, box_bot + 1, box_x1 + 10, box_bot + 1], fill=LINE, width=2)
+        d.text((left, 562), "horsebreedatlas.com", font=font("demi", 22), fill=INK2)
     else:
         f = fit(d, job["title"], "serif", 60, W - 128, 44)
         if text_w(d, job["title"], f) <= W - 128:
@@ -209,8 +237,10 @@ def main():
     new_manifest, done = {}, 0
     for job in jobs:
         key = hashlib.sha1((VERSION + json.dumps(job, sort_keys=True)).encode()).hexdigest()[:16]
-        for g in job["horses"]:
+        for g in job.get("horses", []):
             key += file_hash(g["img"])
+        if job.get("img"):
+            key += file_hash(job["img"])
         new_manifest[job["out"]] = key
         if manifest.get(job["out"]) == key and os.path.exists(os.path.join(ROOT, job["out"])):
             continue

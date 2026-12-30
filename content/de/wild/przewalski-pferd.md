@@ -2,7 +2,7 @@
 en: przewalskis-horse
 title: Przewalski-Pferd: Größe, Geschichte und heutige Wildbestände
 h1: Przewalski-Pferd
-description: Das Przewalski-Pferd (Tachi) maßstabsgetreu: Stockmaß, Gewicht, Unterschiede zum Hauspferd, die Rettung vor dem Aussterben und wo heute wieder Herden leben.
+description: Das Przewalski-Pferd (Tachi) maßstabsgetreu: Stockmaß, Gewicht, Unterschiede zum Hauspferd, Rettung vor dem Aussterben und heutige Herden.
 lede: Der Tachi aus der Mongolei ist ein Wildpferd und keine Rasse. In den 1960er Jahren verschwand er aus der Natur, überlebte in Zoos und zieht heute wieder durch die Steppe.
 ---
 {{photo}}

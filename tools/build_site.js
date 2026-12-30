@@ -91,6 +91,14 @@ function clipDesc(s, max = 155) {
   return (sp > 90 ? cut.slice(0, sp) : cut).replace(/[,;:\-–—]+$/, "") + "…";
 }
 
+function fitDesc(candidates, max = 155) {
+  for (const s of candidates) {
+    const clean = String(s).replace(/\s+/g, " ").trim();
+    if (clean.length <= max) return clean;
+  }
+  return clipDesc(candidates[candidates.length - 1], max);
+}
+
 const GROUP_ORDER = ["Ponies & miniature", "Cob & mountain", "Light & riding", "Warmblood", "Draught"];
 const GROUP_BLURBS = {
   "Ponies & miniature": "True native mountain and moorland ponies under 14.2 hands (148 cm), plus riding and show ponies from around the world and miniature horses such as the Falabella.",
@@ -1193,7 +1201,7 @@ function breedHumanText(b) {
   const shape = shapeOf(b);
   const pollCm = Math.round(shape.maxY * b.draw);
   const ratio = b.draw / 175;
-  s.push(`Standing beside a 175 cm (5 ft 9 in) adult, a ${b.name} at its typical height of ${b.draw} cm (${fmt.hands(b.draw)} hands / ${fmt.feetIn(b.draw)}) reaches ${pct(ratio)} of the person’s height at the withers — ${bodyLandmark(b.draw, 175)}.`);
+  s.push(`Standing beside a 175 cm (5 ft 9 in) adult, ${aName(b)} at its typical height of ${b.draw} cm (${fmt.hands(b.draw)} hands / ${fmt.feetIn(b.draw)}) reaches ${pct(ratio)} of the person’s height at the withers — ${bodyLandmark(b.draw, 175)}.`);
   s.push(`Because a horse’s neck and head rise well above the shoulder blades, its poll and ears sit closer to ${pollCm} cm (${fmt.feetIn(pollCm)}) off the ground in a natural standing posture, making the animal feel noticeably larger in person than its withers measurement alone suggests.`);
   s.push(`Next to a 130 cm (4 ft 3 in) child, the withers stand ${bodyLandmark(b.draw, 130)}.`);
   if (b.weight) {
@@ -1223,7 +1231,7 @@ function buildBreedPage(b) {
       { b, hCm: b.draw, label: b.name, sub: `${b.draw} cm · ${fmt.hands(b.draw)} hh${wTag(b)}`, color: "#a7421d" },
       { b: ref, hCm: ref.draw, label: `${ref.name} (ref.)`, sub: `${ref.draw} cm · ${fmt.hands(ref.draw)} hh`, color: "#8c857a" },
     ],
-    { human: 175, title: `${b.name} drawn to scale next to a 175 cm person and a ${ref.name}` }
+    { human: 175, title: `${b.name} drawn to scale next to a 175 cm person and ${aName(ref)}` }
   );
 
   const hp = horseOrPonyClass(b);
@@ -1392,7 +1400,11 @@ function buildBreedPage(b) {
       url,
       current: "/breeds/",
       title: `${b.name} Size, Height in Hands & Weight: vs Human | Horse Breed Atlas`,
-      description: `How big is ${aName(b)}? ${fmt.height(b)} at the withers${b.weight ? `, ${fmt.weightShort(b)}` : ""}. See it drawn to scale next to a human, with coat colours, history and sources.`,
+      description: fitDesc([
+        `How big is ${aName(b)}? ${fmt.height(b)}${b.weight ? `, ${fmt.weightShort(b)}` : ""}. Drawn to scale beside a human, with coat colours, history and sources.`,
+        `How big is ${aName(b)}? ${fmt.height(b)}${b.weight ? `, ${fmt.weightShort(b)}` : ""}. Drawn to scale with coat colours, history and sources.`,
+        `${b.name} size: ${fmt.height(b)}${b.weight ? `, ${fmt.weightShort(b)}` : ""}. Drawn to scale next to a human with coat colours and sources.`,
+      ]),
       body,
       ld: [cr.ld, faq.ld, photoLd(b)].filter(Boolean),
       ogImage: og,
@@ -1557,8 +1569,8 @@ ${autoPairs.length ? `<section class="card"><h2>More close-neighbour matchups</h
 // ======================================================================
 // 5. English Ranked & Practical Articles (/articles/ & /articles/<slug>/)
 // ======================================================================
+const ARTICLES = [];
 function buildArticles() {
-  const ARTICLES = [];
 
   function rankedArticle({ slug: s, title, h1, description, lede, intro, ranked, count = 10, itemText, outro = "" }) {
     const url = `/articles/${s}/`;
@@ -1782,7 +1794,7 @@ function buildColoursPages() {
       url: idxUrl,
       current: idxUrl,
       title: `Horse Coat Colours with Pictures: ${COLOURS.length} Coats Explained | Horse Breed Atlas`,
-      description: `Horse coat colours illustrated on the same horse so colour is the only difference: bay, chestnut, black, grey, palomino, buckskin, dun, roan, cremello, pinto and leopard spotted.`,
+      description: `All ${COLOURS.length} horse coat colours illustrated on one horse: bay, chestnut, black, grey, palomino, buckskin, dun, roan, cremello, pinto and spotted.`,
       body: `${crIdx.html}
 <header class="page-head">
   <h1>Horse coat colours</h1>
@@ -1810,6 +1822,19 @@ ${idxFaq.html}`,
       ],
     ], `${c.name} horses: quick answers`);
 
+    const ogRel = `img/og/colours/${c.id}.png`;
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "colour",
+      kicker: "Horse coat colour",
+      title: `${c.name} horses`,
+      lines: [
+        [c.text, "fact"],
+        [`${named.length + also.length} breeds on Horse Breed Atlas`, "small"],
+      ],
+      img: `img/colours/web/${c.id}.webp`,
+    });
+
     registerPage(
       `colours/${c.id}/index.html`,
       url,
@@ -1817,7 +1842,13 @@ ${idxFaq.html}`,
         url,
         current: "/colours/",
         title: `${c.name} Horse: Coat Colour, Identification & Breeds | Horse Breed Atlas`,
-        description: `What is ${article(c.name)} ${c.name.toLowerCase()} horse? ${c.text} How to tell it apart and which horse breeds come in ${c.name.toLowerCase()}.`,
+        description: fitDesc([
+          `${c.name} horses: ${c.text} How to recognise it and which horse breeds come in ${c.name.toLowerCase()}.`,
+          `${c.name} horses: ${c.text} Identification tips and breeds.`,
+          `What is ${article(c.name)} ${c.name.toLowerCase()} horse? Identification tips, markings and horse breeds that come in ${c.name.toLowerCase()}.`,
+        ]),
+        ogImage: `/${ogRel}`,
+        ogAlt: `${c.name} horse coat colour illustration`,
         body: `${cr.html}
 <header class="page-head">
   <h1>${esc(c.name)} horses</h1>
@@ -1943,7 +1974,7 @@ const urlPairs = buildDe({
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
-  ogHorse, OG_JOBS, page, registerPage, write, today,
+  ogHorse, OG_JOBS, page, registerPage, write, today, fitDesc,
   handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, WILD_HORSES, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
 });
 
@@ -2004,5 +2035,34 @@ ${sitemapUrls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}
 `
 );
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+
+const llmsLines = [
+  "# Horse Breed Atlas",
+  "",
+  `> Bilingual (English and German) to-scale visual reference comparing ${N} horse and pony breeds plus ${WILD_HORSES.length} wild horse (Przewalski's horse), along with ${COLOURS.length} illustrated coat colours, head-to-head comparisons, wild herds of the world and the history of horse domestication. Every horse illustration is scaled by height at the withers from recorded studbook, equine extension and reference sources.`,
+  "",
+  "## Interactive Tools",
+  `- [Horse Breed Size Comparison Tool (EN)](${SITE}/): Compare up to 8 horse breeds or Przewalski's horse side by side, drawn to scale next to a configurable human (90–210 cm), with heights in hands (hh) and cm, weights, and PNG export.`,
+  `- [Pferderassen-Größenvergleich (DE)](${SITE}/de/): German version of the interactive to-scale comparison tool.`,
+  "",
+  "## Core Reference Hubs",
+  `- [All ${N} Horse Breeds by Size](${SITE}/breeds/) | [German directory](${SITE}/de/rassen/)`,
+  `- [Head-to-Head Breed Comparisons](${SITE}/compare/) | [German comparisons](${SITE}/de/vergleich/)`,
+  `- [Horse Coat Colours (${COLOURS.length} Illustrated Coats)](${SITE}/colours/) | [German coat colours](${SITE}/de/fellfarben/)`,
+  `- [Wild Horses of the World (Interactive Map)](${SITE}/wild-horses/) | [German wild horses](${SITE}/de/wildpferde/)`,
+  `- [Przewalski's Horse](${SITE}/wild-horses/przewalskis-horse/) | [Przewalski-Pferd (DE)](${SITE}/de/wildpferde/przewalski-pferd/)`,
+  `- [Photo Credits](${SITE}/photo-credits/) | [Legal Notice & Privacy](${SITE}/legal-notice/)`,
+  "",
+  "## Coat Colours",
+  ...COLOURS.map((c) => `- [${c.name}](${SITE}/colours/${c.id}/): ${c.text}`),
+  "",
+  "## Guides & Rankings (English)",
+  ...ARTICLES.filter((a) => !a.url.startsWith("/wild-horses/")).map((a) => `- [${a.title}](${SITE}${a.url}): ${a.description}`),
+  "",
+  "## Complete Index",
+  `- [XML Sitemap (${sitemapUrls.length} indexed EN & DE URLs)](${SITE}/sitemap.xml)`,
+  "",
+];
+write("llms.txt", llmsLines.join("\n"));
 
 console.log(`Built ${PAGES.length} pages (${sitemapUrls.length} indexed in sitemap.xml)`);

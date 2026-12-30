@@ -1,7 +1,7 @@
 ---
 title: Przewalski's Horse: Size, History and Where It Lives Today
 h1: Przewalski's horse
-description: Przewalski's horse (takhi) drawn to scale: height, weight, how it differs from domestic horses, how it was saved from extinction and where wild herds live today.
+description: Przewalski's horse (takhi) drawn to scale: height, weight, how it differs from domestic horses, how it was saved and where wild herds live.
 lede: The takhi of Mongolia is a wild horse, not a breed. It vanished from the wild in the 1960s, survived in zoos, and now roams the steppe again.
 ---
 {{photo}}

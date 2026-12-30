@@ -14,7 +14,7 @@ module.exports = function buildDe(ctx) {
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
-    ogHorse, OG_JOBS, page, registerPage, write, today,
+    ogHorse, OG_JOBS, page, registerPage, write, today, fitDesc,
     handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, WILD_HORSES, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
   } = ctx;
 
@@ -623,7 +623,11 @@ ${letters.map((l) => `<section id="az-${l}" class="az-sec"><h3 class="sec-h" sty
         url,
         current: "/de/rassen/",
         title: `${n(b)} Größe, Stockmaß & Gewicht: Vergleich zum Menschen | Pferderassen-Atlas`,
-        description: `Wie groß ist ${name.ein(b)}? Stockmaß ${fmtDe.height(b)}${b.weight ? `, Gewicht ${fmtDe.weight(b)}` : ""}. Maßstabsgetreu neben einem Menschen mit Fellfarben, Geschichte und Quellen.`,
+        description: fitDesc([
+          `Wie groß ist ${name.ein(b)}? ${fmtDe.height(b)}${b.weight ? `, ${fmtDe.weight(b)}` : ""}. Maßstabsgetreu neben einem Menschen mit Farben, Geschichte und Quellen.`,
+          `Wie groß ist ${name.ein(b)}? ${fmtDe.height(b)}${b.weight ? `, ${fmtDe.weight(b)}` : ""}. Maßstabsgetreu mit Fellfarben, Geschichte und Quellen.`,
+          `${n(b)}: ${fmtDe.height(b)}${b.weight ? `, ${fmtDe.weight(b)}` : ""}. Maßstabsgetreu neben einem Menschen mit Fellfarben und Quellen.`,
+        ]),
         body,
         ld: [cr.ld, faq.ld, photoLdDe(b)].filter(Boolean),
         ogImage: og,
@@ -746,7 +750,11 @@ ${faq.html}`;
         url,
         current: "/de/vergleich/",
         title: `${n(A)} vs. ${n(B)}: Welche Rasse ist größer? (Maßstabsgrafik)`,
-        description: `${n(A)} vs. ${n(B)} im Direktvergleich: Stockmaß (${A.draw} cm vs. ${B.draw} cm), Gewicht, Fellfarben und Einsatz maßstabsgetreu neben einem Menschen.`,
+        description: fitDesc([
+          `${n(A)} vs. ${n(B)} im Vergleich: Stockmaß (${A.draw} vs. ${B.draw} cm), Gewicht, Fellfarben und Einsatz maßstabsgetreu neben einem Menschen.`,
+          `${n(A)} vs. ${n(B)}: Stockmaß (${A.draw} vs. ${B.draw} cm), Gewicht und Fellfarben maßstabsgetreu im Vergleich.`,
+          `${n(A)} vs. ${n(B)}: Größenvergleich (${A.draw} vs. ${B.draw} cm), Gewicht und Merkmale maßstabsgetreu.`,
+        ]),
         body,
         ld: [cr.ld, faq.ld, photoLdDe(A), photoLdDe(B)].filter(Boolean),
         ogImage: og,
@@ -804,7 +812,7 @@ ${autoPairs.length ? `<section class="card"><h2>Weitere Nachbarvergleiche nach G
         url: idxUrl,
         current: idxUrl,
         title: `Fellfarben beim Pferd mit Bildern: ${COLOURS.length} Farben erklärt | Pferderassen-Atlas`,
-        description: `Alle wichtigen Pferde-Fellfarben am selben Pferd gezeichnet: Brauner, Fuchs, Rappe, Schimmel, Palomino, Buckskin, Falbe, Roan, Cremello, Schecke und Tigerschecke.`,
+        description: `Alle ${COLOURS.length} Pferdefarben am selben Pferd gezeichnet: Brauner, Fuchs, Rappe, Schimmel, Palomino, Buckskin, Falbe, Roan, Cremello und Schecken.`,
         body: `${crIdx.html}
 <header class="page-head">
   <h1>Fellfarben der Pferde</h1>
@@ -833,6 +841,19 @@ ${idxFaq.html}`,
         ],
       ], `${cd.name}: wichtige Fragen`);
 
+      const ogRel = `img/og/de/colours/${c.id}.png`;
+      OG_JOBS.push({
+        out: ogRel,
+        kind: "colour",
+        kicker: "Fellfarbe beim Pferd",
+        title: cd.name,
+        lines: [
+          [cd.text, "fact"],
+          [`${named.length + also.length} Rassen im Pferderassen-Atlas`, "small"],
+        ],
+        img: `img/colours/web/${c.id}.webp`,
+      });
+
       emitDe(
         `de/fellfarben/${cd.slug}/index.html`,
         url,
@@ -840,7 +861,13 @@ ${idxFaq.html}`,
           url,
           current: "/de/fellfarben/",
           title: `${cd.name} beim Pferd: Fellfarbe, Merkmale & Rassen | Pferderassen-Atlas`,
-          description: `Was zeichnet die Pferdefarbe ${cd.name} aus? ${cd.text} Erkennungsmerkmale und Pferderassen in dieser Farbe.`,
+          description: fitDesc([
+            `${cd.name} beim Pferd: ${cd.text} Erkennungsmerkmale und typische Rassen.`,
+            `${cd.name}: ${cd.text} Merkmale und passende Pferderassen.`,
+            `Fellfarbe ${cd.name} beim Pferd: Erkennungsmerkmale, Abgrenzung und typische Pferderassen.`,
+          ]),
+          ogImage: `/${ogRel}`,
+          ogAlt: `Pferdefarbe ${cd.name} als Illustration`,
           body: `${cr.html}
 <header class="page-head">
   <h1>${esc(cd.name)} (Pferdefarbe)</h1>
@@ -952,7 +979,10 @@ ${faq.html}
     slug: "schwerste-pferderassen",
     title: "Die 10 schwersten Pferderassen: Kaltblüter im Ranking",
     h1: "Die 10 schwersten Pferderassen nach Gewicht",
-    description: `Die schwersten Pferderassen im Ranking nach Körpergewicht – angeführt von ${n(byWeightDesc[0])}, ${n(byWeightDesc[1])} und ${n(byWeightDesc[2])} mit bis über 1.000 kg.`,
+    description: fitDesc([
+      `Die schwersten Pferderassen nach Gewicht – angeführt von ${n(byWeightDesc[0])}, ${n(byWeightDesc[1])} und ${n(byWeightDesc[2])} mit bis zu 1.000 kg.`,
+      `Die 10 schwersten Pferderassen nach Körpergewicht im Ranking – vom Kaltblut um eine Tonne bis zu schweren Zugpferden.`,
+    ]),
     lede: "Sortiert nach dem durchschnittlichen Gewicht ausgewachsener Tiere: Die großen europäischen Kaltblutrassen rund um die Ein-Tonnen-Marke. Rassen ohne belegtes Gewicht fehlen.",
     intro: `<p>Ein ausgewachsenes Kaltblut bringt locker das Zwölf- bis Vierzehnfache eines erwachsenen Menschen auf die Waage. Entscheidend für das Gewicht ist neben dem Stockmaß vor allem die Rumpftiefe, Brustbreite und Knochenstärke – weshalb kompakte Rassen wie das <a href="${breedUrlDe(BY_ID["belgian-draught"])}">Belgische Kaltblut</a> oder der <a href="${breedUrlDe(BY_ID["gypsy-vanner"])}">Tinker</a> deutlich schwerer sind als gleich hohe Reitpferde. Das schwerste einzelne Pferd der Geschichte war <a href="#sampson">Sampson</a>.</p>`,
     ranked: byWeightDesc,
