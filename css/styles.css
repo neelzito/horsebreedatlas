@@ -793,6 +793,22 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .gen-card { margin-bottom: 0; }
 .gen-card[hidden] { display: none; }
 
+/* Wave 8: Vital Signs, Henneke BCS 1-9 & Forage Estimator */
+.vital-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.vital-card { padding: 14px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; }
+.vital-card h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 17.5px; }
+.vital-val { font-size: 16px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.vital-alert { margin-top: auto; padding: 6px 9px; border-radius: 8px; background: rgba(185, 28, 28, .09); border: 1px solid rgba(185, 28, 28, .25); font-size: 12px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.bcs-bar { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin: 12px 0 14px; }
+.bcs-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font: inherit; transition: border-color .12s, background .12s; }
+.bcs-btn strong { font-family: var(--font-display); font-size: 20px; line-height: 1; color: var(--bc); }
+.bcs-btn span { font-size: 10.5px; color: var(--ink-3); font-weight: 600; overflow: hidden; text-overflow: ellipsis; max-width: 100%; white-space: nowrap; }
+.bcs-btn:hover { border-color: var(--bc); }
+.bcs-btn.is-active { background: var(--bc); border-color: var(--bc); color: #fff; }
+.bcs-btn.is-active strong, .bcs-btn.is-active span { color: #fff; }
+.bcs-detail { padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid #15803d; border-radius: 0 12px 12px 0; background: var(--bg); }
+@media (max-width: 720px) { .bcs-bar { grid-template-columns: repeat(3, 1fr); } }
+
 /* Print stylesheet: clean barn-aisle & classroom handouts (A4 / US Letter) */
 @media print {
   .topbar, .site-foot, .crumbs, .page-toc, .cta-row, .stage-actions, .atlas-toolbar, .studio-tabs, .gait-picker, .gait-controls, .skip, .nav-search { display: none !important; }

@@ -14,6 +14,7 @@
 - [Horse Breed Family Tree & Lineage Explorer (EN)](https://horsebreedatlas.com/lineage/) | [Rassen-Stammbaum (DE)](https://horsebreedatlas.com/de/stammbaum/): Interactive family tree connecting all 112 horse breeds across 8 foundation lineages from DOM2 domestication.
 - [Interactive Horse Breed Finder (EN)](https://horsebreedatlas.com/finder/) | [Pferderassen-Finder (DE)](https://horsebreedatlas.com/de/rassenfinder/): Multi-filter matchmaker across all 112 breeds by height, discipline, gaits, coat colour, continent and rarity.
 - [Equine Genetic Health & DNA Panels (EN)](https://horsebreedatlas.com/genetics-health/) | [Gentests & Erbkrankheiten (DE)](https://horsebreedatlas.com/de/erbkrankheiten/): UC Davis VGL-sourced guide to the Stock Horse 6-panel, Warmblood WFFS, Arabian CA/SCID, Friesian panel and coat-linked traits.
+- [Horse Vital Signs, Henneke BCS 1–9 & Forage Guide (EN)](https://horsebreedatlas.com/vitals/) | [Vitalwerte, BCS & Heu-Rechner (DE)](https://horsebreedatlas.com/de/gesundheit-werte/): AAEP normal TPR reference, interactive Henneke 1–9 Body Condition Score selector and NRC daily hay & water estimator.
 - [Embeddable Size Comparison Widget & Printable Posters (EN)](https://horsebreedatlas.com/embed/) | [Widget & Druck-Poster (DE)](https://horsebreedatlas.com/de/einbetten/): Free iframe embed builder and print-ready study sheets.
 
 ## Core Reference Hubs
@@ -56,6 +57,7 @@
 - [Parts of a saddle & bridle: interactive tack lab & quiz](https://horsebreedatlas.com/tack/): Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz.
 - [Horse gaits lab: animated footfall & beat visualizer](https://horsebreedatlas.com/gaits/): Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio.
 - [Equine genetic health & DNA panels guide](https://horsebreedatlas.com/genetics-health/): UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes.
+- [Horse vital signs, Body Condition Score (1–9) & hay estimator](https://horsebreedatlas.com/vitals/): Normal equine temperature, pulse, respiration, gums and gut sounds (AAEP), interactive Henneke BCS 1–9 selector and NRC daily forage/water calculator.
 - [Endangered & rare heritage horse breeds watchlist](https://horsebreedatlas.com/conservation/): 22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency.
 - [Donkeys, mules, zebras & extinct equids](https://horsebreedatlas.com/equids/): How domestic horses relate to donkeys, mules, hinnies, zebras, wild asses, the Tarpan and the Quagga—with shoulder height and chromosome charts.
 - [Embeddable size widget & printable barn posters](https://horsebreedatlas.com/embed/): Free to-scale horse size comparison widget for blogs and clubs, plus one-click printable study sheets for equine anatomy, markings and hands charts.
@@ -68,4 +70,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (446 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (448 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)

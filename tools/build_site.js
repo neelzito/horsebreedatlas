@@ -34,6 +34,7 @@ const CONSERVATION = require("./site/conservation.js");
 const EQUIDS = require("./site/equids.js");
 const GENETICS_HEALTH = require("./site/genetics-health.js");
 const TACK = require("./site/tack.js");
+const VITALS = require("./site/vitals.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -78,7 +79,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "conservation", "equids", "embed", "widget", "finder", "genetics-health", "tack", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "conservation", "equids", "embed", "widget", "finder", "genetics-health", "tack", "vitals", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -1787,6 +1788,7 @@ function buildArticles() {
     { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
     { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
+    { url: "/vitals/", title: "Horse vital signs, Body Condition Score (1–9) & hay estimator", description: "Normal equine temperature, pulse, respiration, gums and gut sounds (AAEP), interactive Henneke BCS 1–9 selector and NRC daily forage/water calculator." },
     { url: "/conservation/", title: "Endangered & rare heritage horse breeds watchlist", description: "22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency." },
     { url: "/equids/", title: "Donkeys, mules, zebras & extinct equids", description: "How domestic horses relate to donkeys, mules, hinnies, zebras, wild asses, the Tarpan and the Quagga—with shoulder height and chromosome charts." },
     { url: "/embed/", title: "Embeddable size widget & printable barn posters", description: "Free to-scale horse size comparison widget for blogs and clubs, plus one-click printable study sheets for equine anatomy, markings and hands charts." }
@@ -3370,6 +3372,80 @@ ${faq.html}
       })
     );
   }
+
+  // --- 4. /vitals/ (Wave 8: Vital Signs, Henneke BCS 1-9 & Daily Forage Estimator) ---
+  {
+    const url = "/vitals/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Horse vital signs & BCS"]]);
+    const payload = {
+      scores: VITALS.HENNEKE_SCORES.map((s) => ({ n: s.n, band: s.band, color: s.color, short: s.en.short, label: s.en.label, desc: s.en.desc })),
+    };
+    const ogRel = "img/og/vitals/horse-vital-signs-bcs.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horse Vital Signs & BCS (1–9)",
+      lines: [["Normal TPR, gums & gut sounds (AAEP reference)", "fact"], ["Interactive Henneke 1–9 selector · NRC hay & water", "small"]],
+      horses: ["quarter-horse", "arabian", "hanoverian", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["What are normal TPR (temperature, pulse, respiration) values for an adult horse?", "According to the AAEP, a healthy resting adult horse typically has a rectal temperature of 37.2–38.3 °C (99.0–101.0 °F), a resting heart rate of 28–44 beats per minute, and a resting respiratory rate of 8–16 breaths per minute."],
+      ["What is the ideal Henneke Body Condition Score for a horse?", "On the 1–9 Henneke scale (1983), scores of 5 (Moderate) to 6 (Moderately Fleshy) are considered ideal for most riding horses. Scores of 7–9 indicate overweight or obesity with elevated risk of laminitis and metabolic disease, while scores of 1–3 indicate underweight."],
+      ["How much hay and water does a horse need per day?", "Under National Research Council (NRC, 2007) guidelines, healthy adult horses require a minimum of ~1.5% of their body weight in forage dry matter daily (roughly 8.5–10 kg of hay for a 500 kg horse) and typically drink 25–45 litres (6–12 US gallons) of fresh water per day—more in hot weather or heavy exercise."],
+    ], "Horse vital signs & nutrition: common questions");
+
+    registerPage(
+      "vitals/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Normal Horse Vital Signs (TPR), Henneke Body Condition Score (1–9) & Hay Guide | Horse Breed Atlas",
+        description: "Normal horse vital signs (temperature, pulse, respiration, gums, gut sounds), interactive Henneke Body Condition Score (1–9) and daily hay/water guide.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Normal horse vital signs, Henneke Body Condition Score 1-9 and daily hay guide",
+        scripts: ["/js/vitals-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Horse vital signs, Body Condition Score (1–9) &amp; daily forage</h1>
+  <p class="lede">Bookmark-ready barn reference for normal adult horse vital signs (AAEP), an interactive Henneke Body Condition Score (1–9) explorer, and an NRC daily hay &amp; water estimator—print cleanly with Ctrl+P / ⌘P for your tack room.</p>
+</header>
+
+<aside class="alert-warn"><strong>Not veterinary advice:</strong> Every horse has its own healthy baseline—record your horse's normal resting TPR on calm days and contact a qualified equine veterinarian immediately whenever you suspect colic, fever, choking or laminitis.</aside>
+
+<section class="card">
+  <h2>Normal adult horse vital signs (at rest)</h2>
+  <div class="vital-grid">
+    ${VITALS.VITAL_SIGNS.map((v) => `<article class="vital-card">
+      <h3>${esc(v.en.name)}</h3>
+      <div class="vital-val">${esc(v.valueEn)}</div>
+      <p class="small muted" style="margin:6px 0 8px;">${esc(v.en.how)}</p>
+      <div class="vital-alert">⚠ ${esc(v.alertEn)}</div>
+    </article>`).join("")}
+  </div>
+</section>
+
+<div id="vitals-studio"><noscript><p class="card">Enable JavaScript to use the interactive Henneke BCS (1–9) selector and daily hay/water estimator.</p></noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Primary veterinary &amp; nutrition references</h2>
+  <ul class="link-list">
+    ${VITALS.VITAL_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Related tools: <a href="/calculators/#tab=weight">Estimate horse weight (Carroll &amp; Huntington) →</a> · <a href="/anatomy/">32-point equine anatomy &amp; hoof lab</a> · <a href="/genetics-health/">Equine genetic health panels</a></p>
+${faq.html}
+<script>window.VITALS_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Equine Vital Signs, BCS 1-9 & Forage Reference", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
 }
 
 buildHomePage();
@@ -3388,7 +3464,7 @@ buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, IMAGES,
   GAITED_IDS, breedDisciplineTags, breedContinent,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -3472,6 +3548,7 @@ const llmsLines = [
   `- [Horse Breed Family Tree & Lineage Explorer (EN)](${SITE}/lineage/) | [Rassen-Stammbaum (DE)](${SITE}/de/stammbaum/): Interactive family tree connecting all ${N} horse breeds across 8 foundation lineages from DOM2 domestication.`,
   `- [Interactive Horse Breed Finder (EN)](${SITE}/finder/) | [Pferderassen-Finder (DE)](${SITE}/de/rassenfinder/): Multi-filter matchmaker across all ${N} breeds by height, discipline, gaits, coat colour, continent and rarity.`,
   `- [Equine Genetic Health & DNA Panels (EN)](${SITE}/genetics-health/) | [Gentests & Erbkrankheiten (DE)](${SITE}/de/erbkrankheiten/): UC Davis VGL-sourced guide to the Stock Horse 6-panel, Warmblood WFFS, Arabian CA/SCID, Friesian panel and coat-linked traits.`,
+  `- [Horse Vital Signs, Henneke BCS 1–9 & Forage Guide (EN)](${SITE}/vitals/) | [Vitalwerte, BCS & Heu-Rechner (DE)](${SITE}/de/gesundheit-werte/): AAEP normal TPR reference, interactive Henneke 1–9 Body Condition Score selector and NRC daily hay & water estimator.`,
   `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",

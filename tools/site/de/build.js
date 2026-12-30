@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, IMAGES,
     GAITED_IDS, breedDisciplineTags, breedContinent,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -66,6 +66,7 @@ module.exports = function buildDe(ctx) {
     "/finder/": "/de/rassenfinder/",
     "/genetics-health/": "/de/erbkrankheiten/",
     "/tack/": "/de/ausruestung/",
+    "/vitals/": "/de/gesundheit-werte/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -124,6 +125,7 @@ module.exports = function buildDe(ctx) {
       { id: "rassenfinder", name: `Pferderassen-Finder (${N} Rassen)`, url: "/de/rassenfinder/", aliases: ["rassenfinder", "finder", "welche rasse", "filter", "breed finder"] },
       { id: "erbkrankheiten", name: "Gentests & Erbkrankheiten (6-Panel, WFFS)", url: "/de/erbkrankheiten/", aliases: ["gentest", "erbkrankheiten", "6-panel", "wffs", "pssm", "hypp", "olws", "genetics"] },
       { id: "ausruestung", name: "Sattel & Trense: Interaktives Ausrüstungs-Labor", url: "/de/ausruestung/", aliases: ["sattel", "trense", "ausruestung", "westernsattel", "gebiss", "kandare", "reitabzeichen", "tack"] },
+      { id: "vitalwerte", name: "Pferde-Vitalwerte (PAT), BCS 1–9 & Heubedarf", url: "/de/gesundheit-werte/", aliases: ["vitalwerte", "pat", "puls", "atmung", "temperatur", "bcs", "henneke", "heubedarf", "futter", "vitals"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -2251,6 +2253,80 @@ ${faq.html}
     );
   }
 
+  // --- Wave 8 German: /de/gesundheit-werte/ ---
+  {
+    const url = "/de/gesundheit-werte/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Vitalwerte & BCS"]]);
+    const payload = {
+      scores: VITALS.HENNEKE_SCORES.map((s) => ({ n: s.n, band: s.band, color: s.color, short: s.de.short, label: s.de.label, desc: s.de.desc })),
+    };
+    const ogRel = "img/og/de/gesundheit-werte/pferde-vitalwerte-bcs.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferde-Vitalwerte & BCS (1–9)",
+      lines: [["Normale PAT-Werte, Schleimhäute & Darmgeräusche", "fact"], ["Interaktiver Henneke-BCS · NRC Heu- & Wasserbedarf", "small"]],
+      horses: ["quarter-horse", "arabian", "hanoverian", "shire"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Wie lauten die normalen PAT-Werte (Puls, Atmung, Temperatur) beim Pferd?", "Beim gesunden ausgewachsenen Pferd in Ruhe liegen die Richtwerte (AAEP) bei 37,2–38,3 °C Körpertemperatur, 28–44 Pulsschlägen pro Minute und 8–16 Atemzügen pro Minute."],
+      ["Welcher Henneke Body Condition Score gilt beim Pferd als ideal?", "Auf der neunstufigen Henneke-Skala (1983) gelten Werte zwischen 5 (Normal/Ideal) und 6 (mäßig fleischig) für die meisten Reitpferde als ideal. Werte von 7–9 zeigen Übergewicht mit erhöhtem Hufrehe- und EMS-Risiko, Werte von 1–3 Untergewicht."],
+      ["Wie viel Heu und Wasser braucht ein Pferd pro Tag?", "Nach NRC (2007) benötigen gesunde ausgewachsene Pferde mindestens 1,5 % ihres Körpergewichts als Raufutter-Trockenmasse (etwa 8,5–10 kg Heu bei einem 500-kg-Pferd) sowie rund 25–45 Liter frisches Wasser – bei Hitze oder schwerer Arbeit deutlich mehr."],
+    ], "Pferde-Vitalwerte & Fütterung: häufige Fragen");
+
+    emitDe(
+      "de/gesundheit-werte/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Pferde-Vitalwerte (PAT), Henneke Body Condition Score (1–9) & Heubedarf | Pferderassen-Atlas",
+        description: "Normale Pferde-Vitalwerte (Temperatur, Puls, Atmung, Schleimhäute, Darm), interaktiver Henneke Body Condition Score (1–9) und Heu-/Wasser-Richtwerte.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Normale Pferde-Vitalwerte (PAT), Henneke BCS 1-9 und Heubedarf",
+        scripts: ["/js/vitals-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Pferde-Vitalwerte (PAT), Body Condition Score (1–9) &amp; Heubedarf</h1>
+  <p class="lede">Stalltaugliche Übersicht normaler Vitalparameter ausgewachsener Pferde (AAEP), interaktiver Henneke Body Condition Score (1–9) und NRC-Richtwertrechner für täglichen Heu- und Wasserbedarf – per Strg+P / ⌘P sauber für die Sattelkammer druckbar.</p>
+</header>
+
+<aside class="alert-warn"><strong>Keine tierärztliche Beratung:</strong> Jedes Pferd hat eigene individuelle Ruhewerte – notiere die normalen PAT-Werte deines Pferdes an ruhigen Tagen und rufe bei Verdacht auf Kolik, Fieber, Schlundverstopfung oder Hufrehe sofort eine Tierärztin oder einen Tierarzt.</aside>
+
+<section class="card">
+  <h2>Normale Vitalwerte ausgewachsener Pferde (in Ruhe)</h2>
+  <div class="vital-grid">
+    ${VITALS.VITAL_SIGNS.map((v) => `<article class="vital-card">
+      <h3>${esc(v.de.name)}</h3>
+      <div class="vital-val">${esc(v.valueDe)}</div>
+      <p class="small muted" style="margin:6px 0 8px;">${esc(v.de.how)}</p>
+      <div class="vital-alert">⚠ ${esc(v.alertDe)}</div>
+    </article>`).join("")}
+  </div>
+</section>
+
+<div id="vitals-studio"><noscript><p class="card">Bitte aktiviere JavaScript für den interaktiven Henneke-BCS (1–9) und Heu-/Wasser-Rechner.</p></noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Wissenschaftliche &amp; veterinärmedizinische Quellen</h2>
+  <ul class="link-list">
+    ${VITALS.VITAL_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Passende Tools: <a href="/de/rechner/#tab=weight">Pferdegewicht berechnen (Carroll &amp; Huntington) →</a> · <a href="/de/anatomie/">32 Körperteile &amp; Huf-Anatomie</a> · <a href="/de/erbkrankheiten/">Pferde-Gentests &amp; Erbkrankheiten</a></p>
+${faq.html}
+<script>window.VITALS_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Pferde-Vitalwerte, BCS 1-9 & Raufutter-Referenz", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
   // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
@@ -2261,6 +2337,7 @@ ${faq.html}
     { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
     { url: "/de/ausruestung/", title: "Teile von Sattel & Trense: Interaktives Lernlabor & Quiz", description: "Klickbare Grafiken für Englischsattel (12), Westernsattel (10) und Trense (9) samt Gebissarten und Reitabzeichen-Quiz." },
     { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },
+    { url: "/de/gesundheit-werte/", title: "Pferde-Vitalwerte (PAT), Henneke BCS (1–9) & Heubedarf", description: "Normale PAT-Werte, Schleimhäute & Darmgeräusche (AAEP), interaktiver Body Condition Score 1–9 sowie täglicher Heu- & Wasserrechner." },
     { url: "/de/erbkrankheiten/", title: "Pferde-Gentests & Erbkrankheiten (6-Panel & WFFS)", description: "UC-Davis-VGL-Leitfaden zu HYPP, PSSM1, GBED, HERDA, MH, MYHM, WFFS, CA, SCID, Friesen-Panel sowie OLWS, MCOA und CSNB." },
     { url: "/de/bedrohte-rassen/", title: "Bedrohte & seltene Pferderassen (Rote Liste)", description: "22 gefährdete Kulturrassen nach GEH, RBST und Livestock Conservancy – vom Suffolk Punch und Shire bis zu Dülmener und Schwarzwälder." },
     { url: "/de/pferdeverwandte/", title: "Esel, Maultiere, Zebras & ausgestorbene Equiden", description: "Die Pferdefamilie Equidae im Größen- und Chromosomenvergleich (32–66) samt Tarpan, Quagga und Eiszeitpferden." },
