@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, BEHAVIOUR, IMAGES,
     GAITED_IDS, breedDisciplineTags, breedContinent,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -70,6 +70,7 @@ module.exports = function buildDe(ctx) {
     "/glossary/": "/de/pferde-lexikon/",
     "/disciplines/": "/de/reitsport/",
     "/care/": "/de/pferdehaltung/",
+    "/behaviour/": "/de/pferdeverhalten/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -132,6 +133,7 @@ module.exports = function buildDe(ctx) {
       { id: "pferde-lexikon", name: `Pferde-Lexikon A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Begriffe)`, url: "/de/pferde-lexikon/", aliases: ["lexikon", "glossar", "fachbegriffe", "woerterbuch", "anfaenger", "glossary"] },
       { id: "reitsport", name: "Reitsport-Disziplinen & passende Rassen (10 Sportarten)", url: "/de/reitsport/", aliases: ["reitsport", "disziplinen", "dressur", "springen", "vielseitigkeit", "distanzreiten", "western", "fahrsport", "working equitation", "disciplines"] },
       { id: "pferdehaltung", name: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", url: "/de/pferdehaltung/", aliases: ["pferdehaltung", "giftpflanzen", "eibe", "jakobskreuzkraut", "bergahorn", "herbstzeitlose", "hufschmied", "impfung", "erstes pferd", "care", "toxic plants"] },
+      { id: "pferdeverhalten", name: "Pferdeverhalten, Körpersprache & Schmerzgesicht (HGS)", url: "/de/pferdeverhalten/", aliases: ["verhalten", "koerpersprache", "ohren", "ohrenspiel", "flehmen", "schmerzgesicht", "grimace scale", "hgs", "schweif", "quiz", "behaviour"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -2583,11 +2585,78 @@ ${faq.html}
     );
   }
 
+  // --- Wave 12 German: /de/pferdeverhalten/ ---
+  {
+    const url = "/de/pferdeverhalten/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Körpersprache & Verhalten"]]);
+    const payload = {
+      moods: BEHAVIOUR.MOOD_ZONES.map((m) => ({ id: m.id, color: m.color, label: m.de })),
+      ears: BEHAVIOUR.EAR_SIGNALS.map((e) => ({ id: e.id, mood: e.mood, earAngle: e.earAngle, earShape: e.earShape, name: e.de.name, summary: e.de.summary, detail: e.de.detail })),
+      signals: BEHAVIOUR.BODY_SIGNALS.map((s) => ({ id: s.id, part: s.partDe, mood: s.mood, name: s.de.name, meaning: s.de.meaning, detail: s.de.detail })),
+      hgs: BEHAVIOUR.HGS_UNITS.map((u) => ({ id: u.id, name: u.de.name, s0: u.de.s0, s1: u.de.s1, s2: u.de.s2 })),
+      quiz: BEHAVIOUR.BEHAVIOUR_QUIZ.map((q) => ({ q: q.qDe, opts: q.optsDe, ans: q.ans, exp: q.expDe })),
+    };
+    const ogRel = "img/og/de/pferdeverhalten/pferdeverhalten-koerpersprache.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferdeverhalten & Körpersprache",
+      lines: [["Ohrensprache, Schweif, Mimik & Sicherheits-Quiz", "fact"], ["Horse Grimace Scale (HGS) & Schmerz-Ethogramm", "small"]],
+      horses: ["arabian", "andalusian", "quarter-horse", "icelandic"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Was bedeutet es, wenn ein Pferd die Ohren flach anlegt?", "Eng ins Genick angelegte Ohren sind ein klares Warnsignal (‚Abstand halten!‘) vor Beißen oder Treten – häufig auch ein Zeichen akuter Schmerzen wie Sattelzwang, Magengeschwüre oder Kolik."],
+      ["Was ist die Horse Grimace Scale (HGS)?", "Die von Dalla Costa et al. (2014) in PLoS ONE validierte Schmerzskala bewertet 6 mimische Einheiten (steif zurückgelegte Ohren, zusammengekniffene Augen, Sorgenfalte über dem Auge, angespannte Kaumuskulatur, straffes Maul/Kinn, gespannte Nüstern) von 0 bis 2."],
+      ["Warum rollen Pferde manchmal die Oberlippe hoch (Flehmen)?", "Beim Flehmen leitet das Pferd interessante Duftstoffe ins Jacobsonsche Organ am Gaumen, um sie genau zu analysieren – es ist weder Lachen noch Drohverhalten."],
+    ], "Pferdeverhalten & Körpersprache: häufige Fragen");
+
+    emitDe(
+      "de/pferdeverhalten/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Pferdeverhalten, Körpersprache, Ohrenspiel & Schmerzgesicht (HGS) | Pferderassen-Atlas",
+        description: "Pferde sicher lesen lernen: 5 illustrierte Ohrenstellungen, 12 Körper-, Schweif- & Lautsignale, interaktive Horse Grimace Scale (HGS) und Stall-Quiz.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Pferdeverhalten, Ohrensprache und Horse Grimace Scale Lernlabor",
+        scripts: ["/js/behaviour-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Pferdeverhalten, Körpersprache &amp; Schmerzerkennung</h1>
+  <p class="lede">Pferde sicher verstehen, bevor man in den Stall oder Sattel steigt: 5 illustrierte Ohrenstellungen, 12 Körper-, Schweif- und Lautsignale, die wissenschaftliche Horse Grimace Scale (Dalla Costa et al., 2014) und ein Praxis-Quiz.</p>
+</header>
+
+<aside class="alert-warn"><strong>Sicherheits- &amp; Tierarzt-Hinweis:</strong> Betrachte immer das ganze Pferd – Ohren, Augen, Maul, Schweif und Situation gemeinsam. Das HGS-Modul ist ein reines Lernwerkzeug und ersetzt keine tierärztliche Diagnose.</aside>
+
+<div id="behaviour-studio"><noscript><p class="card">Bitte aktiviere JavaScript für das interaktive Ohrenspiel-, HGS- und Sicherheits-Quiz-Labor.</p></noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Wissenschaftliche Verhaltens- &amp; Tierschutz-Quellen</h2>
+  <ul class="link-list">
+    ${BEHAVIOUR.BEHAVIOUR_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Passende Ratgeber: <a href="/de/pferdehaltung/">Pferdehaltung, Giftpflanzen &amp; Erstbesitzer-Guide →</a> · <a href="/de/gesundheit-werte/">Normale Vitalwerte (PAT) &amp; BCS 1–9</a> · <a href="/de/pferde-lexikon/">Pferde-Lexikon A–Z</a></p>
+${faq.html}
+<script>window.BEHAVIOUR_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Pferdeverhalten & Horse Grimace Scale Labor", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
   // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
     { url: "/de/rassenfinder/", title: `Interaktiver Pferderassen-Finder (${N} Rassen)`, description: `Filtere alle ${N} Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus.` },
+    { url: "/de/pferdeverhalten/", title: "Pferdeverhalten, Körpersprache & Schmerzgesicht (HGS)", description: "5 illustrierte Ohrenstellungen, 12 Körper-, Schweif- & Lautsignale, interaktive Horse Grimace Scale (HGS) und Stall-Sicherheitsquiz." },
     { url: "/de/pferdehaltung/", title: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", description: "Interaktive Giftpflanzen-Suche für Pferde (Eibe, Bergahorn, Jakobskreuzkraut, Herbstzeitlose), Jahres-Pflegekalender und Checkliste fürs erste Pferd." },
     { url: "/de/reitsport/", title: "Reitsport-Disziplinen & passende Rassen (10 Sportarten)", description: "Dressur, Springen, Vielseitigkeit, Distanzreiten, Western, Fahrsport, Working Equitation, Rennsport, Gangpferde & Barock mit Rassenvergleich." },
     { url: "/de/pferde-lexikon/", title: `Pferde-Lexikon A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Begriffe)`, description: "Durchsuchbares Nachschlagewerk zu Anatomie, Gangarten, Farbgenetik, Sattelzeug, Vitalwerten und Reitsport samt englischen Fachbegriffen." },

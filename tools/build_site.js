@@ -38,6 +38,7 @@ const VITALS = require("./site/vitals.js");
 const GLOSSARY = require("./site/glossary.js");
 const DISCIPLINES = require("./site/disciplines.js");
 const CARE = require("./site/care.js");
+const BEHAVIOUR = require("./site/behaviour.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -1791,6 +1792,7 @@ function buildArticles() {
     { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
     { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
+    { url: "/behaviour/", title: "Horse body language, behaviour & Horse Grimace Scale lab", description: "Illustrated 5-position ear decoder, 12 posture/tail/vocal signals, interactive Horse Grimace Scale (HGS) pain cues and barn safety quiz." },
     { url: "/care/", title: "Horse care, toxic plants (18 hazards) & first-time owner guide", description: "Interactive toxic-plant lookup for horses (yew, sycamore maple, ragwort, red maple, black walnut), annual farrier/vet calendar and beginner checklist." },
     { url: "/disciplines/", title: "Equestrian disciplines & best horse breeds (10 sports)", description: "Explore Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited & Baroque riding—and compare top breeds to scale." },
     { url: "/glossary/", title: `Equestrian glossary: ${GLOSSARY.GLOSSARY_TERMS.length} essential horse terms A–Z`, description: "Searchable bilingual A–Z horse dictionary covering anatomy, gaits, coat genetics, tack, vital signs and disciplines with German translations." },
@@ -3702,6 +3704,72 @@ ${faq.html}
       })
     );
   }
+
+  // --- 8. /behaviour/ (Wave 12: Equine Body Language, Behaviour & Pain Grimace Scale Lab) ---
+  {
+    const url = "/behaviour/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Horse body language & behaviour"]]);
+    const payload = {
+      moods: BEHAVIOUR.MOOD_ZONES.map((m) => ({ id: m.id, color: m.color, label: m.en })),
+      ears: BEHAVIOUR.EAR_SIGNALS.map((e) => ({ id: e.id, mood: e.mood, earAngle: e.earAngle, earShape: e.earShape, name: e.en.name, summary: e.en.summary, detail: e.en.detail })),
+      signals: BEHAVIOUR.BODY_SIGNALS.map((s) => ({ id: s.id, part: s.part, mood: s.mood, name: s.en.name, meaning: s.en.meaning, detail: s.en.detail })),
+      hgs: BEHAVIOUR.HGS_UNITS.map((u) => ({ id: u.id, name: u.en.name, s0: u.en.s0, s1: u.en.s1, s2: u.en.s2 })),
+      quiz: BEHAVIOUR.BEHAVIOUR_QUIZ.map((q) => ({ q: q.qEn, opts: q.optsEn, ans: q.ans, exp: q.expEn })),
+    };
+    const ogRel = "img/og/behaviour/horse-body-language.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horse Body Language & Behaviour",
+      lines: [["Ear positions, posture, vocal cues & safety quiz", "fact"], ["Horse Grimace Scale (HGS) & Ridden Pain Ethogram", "small"]],
+      horses: ["arabian", "andalusian", "quarter-horse", "icelandic"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["What does it mean when a horse pins its ears flat against its neck?", "Flattened ears pressed tight into the mane line are a clear high-level warning signal meaning 'back off'—often preceding a bite or kick, or reflecting acute pain such as saddle/girth pinching, gastric ulcers or colic."],
+      ["What is the Horse Grimace Scale (HGS)?", "Developed and validated by Dalla Costa et al. (2014) in PLoS ONE, the Horse Grimace Scale evaluates 6 facial action units (stiffly backward ears, orbital tightening, tension above the eye, strained chewing muscles, tight mouth/chin, strained nostrils) on a 0–2 scale to recognise equine pain objectively."],
+      ["Why do horses curl their upper lip (Flehmen response)?", "The Flehmen response draws interesting scents or pheromones into the vomeronasal organ above the palate so the horse can analyse them closely. It is completely normal and is neither smiling nor aggression."],
+    ], "Horse body language & behaviour: common questions");
+
+    registerPage(
+      "behaviour/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Horse Body Language, Ear Positions & Horse Grimace Scale (HGS) Lab | Horse Breed Atlas",
+        description: "Learn to read horse body language safely: 5 illustrated ear positions, 12 posture/tail/vocal signals, interactive Horse Grimace Scale (HGS) and safety quiz.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Interactive equine body language decoder, ear positions and Horse Grimace Scale lab",
+        scripts: ["/js/behaviour-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Horse body language, behaviour &amp; pain recognition lab</h1>
+  <p class="lede">Learn to read a horse safely before stepping into the paddock or saddle: 5 illustrated ear positions, 12 posture, tail and vocal cues, an interactive Horse Grimace Scale (Dalla Costa et al., 2014) explorer, and a 6-scenario barn safety quiz.</p>
+</header>
+
+<aside class="alert-warn"><strong>Safety &amp; veterinary note:</strong> Always read the whole horse—ears, eye tension, posture and environment together. The Horse Grimace Scale module below is an educational guide and never replaces a hands-on veterinary examination.</aside>
+
+<div id="behaviour-studio"><noscript><p class="card">Enable JavaScript to use the interactive ear decoder, Horse Grimace Scale simulator and barn safety quiz.</p></noscript></div>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Peer-reviewed behaviour &amp; welfare science</h2>
+  <ul class="link-list">
+    ${BEHAVIOUR.BEHAVIOUR_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Related hubs: <a href="/care/">Horse care, toxic plants &amp; first-time owner guide →</a> · <a href="/vitals/">Normal horse vital signs (TPR) &amp; BCS 1–9</a> · <a href="/glossary/">Equestrian glossary A–Z</a></p>
+${faq.html}
+<script>window.BEHAVIOUR_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Equine Body Language & Horse Grimace Scale Lab", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
 }
 
 buildHomePage();
@@ -3720,7 +3788,7 @@ buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, BEHAVIOUR, IMAGES,
   GAITED_IDS, breedDisciplineTags, breedContinent,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -3808,6 +3876,7 @@ const llmsLines = [
   `- [Equestrian Glossary A–Z (${GLOSSARY.GLOSSARY_TERMS.length} Terms, EN)](${SITE}/glossary/) | [Pferde-Lexikon A–Z (DE)](${SITE}/de/pferde-lexikon/): Searchable bilingual dictionary of horse anatomy, gaits, coat genetics, tack, vital signs and riding terms.`,
   `- [Equestrian Disciplines & Best Breeds (EN)](${SITE}/disciplines/) | [Reitsport-Disziplinen (DE)](${SITE}/de/reitsport/): 10 global riding sports (Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited, Baroque) mapped to matching breeds to scale.`,
   `- [Horse Care, Toxic Plants & First-Time Owner Guide (EN)](${SITE}/care/) | [Pferdehaltung & Giftpflanzen (DE)](${SITE}/de/pferdehaltung/): Interactive lookup of 18 poisonous pasture & hay plants (ASPCA / CliniTox Zurich), annual farrier/dental/vet calendar and beginner ownership checklist.`,
+  `- [Horse Body Language, Behaviour & Pain Grimace Scale Lab (EN)](${SITE}/behaviour/) | [Pferdeverhalten & Körpersprache (DE)](${SITE}/de/pferdeverhalten/): Illustrated 5-position ear decoder, 12 posture/tail/vocal signals, interactive Horse Grimace Scale (Dalla Costa et al., 2014), Ridden Horse Pain Ethogram (Dyson et al., 2018) and safety quiz.`,
   `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",
