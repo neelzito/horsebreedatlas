@@ -32,6 +32,7 @@ const CALCULATORS = require("./site/calculators.js");
 const LINEAGE = require("./site/lineage.js");
 const CONSERVATION = require("./site/conservation.js");
 const EQUIDS = require("./site/equids.js");
+const GENETICS_HEALTH = require("./site/genetics-health.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -76,7 +77,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "conservation", "equids", "embed", "widget", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "conservation", "equids", "embed", "widget", "finder", "genetics-health", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -588,7 +589,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", [...GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]), ["/de/herkunft/", "Weltkarte nach Herkunft →"]])}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
-      ${col("Ratgeber & Infos", [["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/bedrohte-rassen/", "Bedrohte Pferderassen"], ["/de/pferdeverwandte/", "Esel, Maultiere & Zebras"], ["/de/einbetten/", "Widget & Druck-Poster"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/rassenfinder/", "Pferderassen-Finder (104 Rassen)"], ["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/erbkrankheiten/", "Gentests & Erbkrankheiten"], ["/de/bedrohte-rassen/", "Bedrohte Pferderassen"], ["/de/pferdeverwandte/", "Esel, Maultiere & Zebras"], ["/de/einbetten/", "Widget & Druck-Poster"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -612,7 +613,7 @@ function siteFooter(de = false) {
     ${col("By category", [...GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]), ["/origins/", "World Atlas by country →"]])}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
-    ${col("Guides & data", [["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/conservation/", "Endangered heritage breeds"], ["/equids/", "Donkeys, mules & zebras"], ["/embed/", "Embed widget & print posters"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/about/", "Editorial methodology & sources"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/finder/", "Horse breed finder (104 breeds)"], ["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/genetics-health/", "Equine genetic health panels"], ["/conservation/", "Endangered heritage breeds"], ["/equids/", "Donkeys, mules & zebras"], ["/embed/", "Embed widget & print posters"], ["/about/", "Editorial methodology & sources"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -1777,10 +1778,12 @@ function buildArticles() {
   // /articles/ index
   // Add interactive labs, calculators & encyclopedic hubs to the Guides index cards
   ARTICLES.unshift(
+    { url: "/finder/", title: "Interactive horse breed finder (104 breeds)", description: "Filter all 104 horse and pony breeds by height, riding discipline, smooth 4-beat gaits, coat colour, continent and conservation status." },
     { url: "/calculators/", title: "Practical rider calculators (5 interactive tools)", description: "Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match." },
     { url: "/lineage/", title: "Horse breed family tree & lineage explorer", description: "Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants." },
     { url: "/anatomy/", title: "Parts of a horse: interactive anatomy & hoof quiz", description: "32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
+    { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
     { url: "/conservation/", title: "Endangered & rare heritage horse breeds watchlist", description: "22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency." },
     { url: "/equids/", title: "Donkeys, mules, zebras & extinct equids", description: "How domestic horses relate to donkeys, mules, hinnies, zebras, wild asses, the Tarpan and the Quagga—with shoulder height and chromosome charts." },
     { url: "/embed/", title: "Embeddable size widget & printable barn posters", description: "Free to-scale horse size comparison widget for blogs and clubs, plus one-click printable study sheets for equine anatomy, markings and hands charts." }
@@ -3078,6 +3081,216 @@ ${faq.html}`,
   }
 }
 
+// ======================================================================
+// 11. Wave 5: Interactive Breed Finder (/finder/) & Equine Genetic Health Panels (/genetics-health/)
+// ======================================================================
+const GAITED_IDS = new Set(GAITS.filter((g) => g.group === "gaited").flatMap((g) => g.breeds));
+const ISO_CONTINENT = {
+  GB: "Europe", IE: "Europe", DE: "Europe", FR: "Europe", NL: "Europe", BE: "Europe", ES: "Europe", PT: "Europe",
+  AT: "Europe", CH: "Europe", IT: "Europe", PL: "Europe", SE: "Europe", NO: "Europe", DK: "Europe", IS: "Europe",
+  CZ: "Europe", SI: "Europe", HU: "Europe", RU: "Europe",
+  US: "North America", CA: "North America", MX: "North America",
+  AR: "South America", BR: "South America", PE: "South America",
+  AU: "Oceania",
+  TM: "Asia", MN: "Asia", IR: "Asia", IN: "Asia",
+};
+function breedDisciplineTags(b) {
+  const tags = new Set();
+  const u = (b.uses || "").toLowerCase();
+  if (b.group === "Warmblood" || /dressage|jumping|eventing|sport|classical|school/.test(u)) tags.add("sport");
+  if (/western|ranch|cattle|stock|rodeo|reining|rodeo|cow/.test(u)) tags.add("western");
+  if (/trail|endurance|trekking|pleasure|leisure|riding|all-round/.test(u)) tags.add("trail");
+  if (GAITED_IDS.has(b.id) || /gaited|tölt|paso|marcha|rack|fox trot/.test(u)) tags.add("gaited");
+  if (/driv|harness|carriage|coach|trot/.test(u)) tags.add("driving");
+  if (b.group === "Draught" || /draught|draft|farm|forestry|logging|pull|heavy/.test(u)) tags.add("draught");
+  if (b.group === "Ponies & miniature" || /children|family|youth|pony club/.test(u)) tags.add("pony");
+  return [...tags];
+}
+function breedContinent(b) {
+  const iso = b.country;
+  if (iso && ISO_CONTINENT[iso]) return ISO_CONTINENT[iso];
+  const o = (b.origin || "").toLowerCase();
+  if (/america|caribbean|puerto|colombia|united states/.test(o)) return "North America";
+  if (/south america|argentin|uruguay|brazil/.test(o)) return "South America";
+  if (/middle east|arabia|asia|steppe|iran/.test(o)) return "Asia";
+  if (/maghreb|africa|morocco/.test(o)) return "Africa";
+  return "Europe";
+}
+
+function buildWave5Pages() {
+  // --- 1. /finder/ ---
+  {
+    const url = "/finder/";
+    const cr = crumbs([["/", "Home"], ["/breeds/", "Breeds"], [url, "Breed finder"]]);
+    const colourMap = {};
+    for (const c of COLOURS) {
+      const ids = new Set([...breedsIn(c, BREEDS).map((x) => x.id), ...mayAlso(c, BREEDS).map((x) => x.id)]);
+      for (const id of ids) {
+        if (!colourMap[id]) colourMap[id] = [];
+        colourMap[id].push(c.id);
+      }
+    }
+    const payload = {
+      colours: COLOURS.map((c) => ({ id: c.id, name: c.name })),
+      breeds: BREEDS.map((b) => ({
+        id: b.id,
+        name: b.name,
+        url: b.url,
+        draw: b.draw,
+        height: fmt.height(b),
+        weight: fmt.weightShort(b),
+        origin: b.origin,
+        continent: breedContinent(b),
+        tags: breedDisciplineTags(b),
+        gaited: GAITED_IDS.has(b.id),
+        colours: colourMap[b.id] || [],
+        rareTier: CONSERVATION.CONSERVATION_BY_ID[b.id] ? CONSERVATION.CONSERVATION_BY_ID[b.id].tier : null,
+        primary: (b.sources || []).some((s) => s[1] && !s[1].includes("wikipedia.org")),
+      })),
+    };
+    const ogRel = "img/og/finder/horse-breed-finder.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horse Breed Finder",
+      lines: [[`Filter all ${N} breeds by height, gait & discipline`, "fact"], ["Coat colour · Continent · Conservation status", "small"]],
+      horses: ["welsh-pony", "icelandic", "quarter-horse", "hanoverian"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["How does the horse breed finder match breeds?", "Every filter pulls directly from our verified 104-breed dataset: recorded withers heights, documented uses, DMRT3 gaited-breed classifications, coat-colour genetics, country of origin and RBST/TLC/GEH conservation listings."],
+      ["Can I compare my matching breeds side by side?", "Yes—whenever two or more breeds match your filters, click 'Compare top matches to scale' to open them immediately inside our interactive height comparison tool next to a human silhouette."],
+    ], "Horse breed finder: common questions");
+
+    registerPage(
+      "finder/index.html",
+      url,
+      page({
+        url,
+        current: "/breeds/",
+        title: "Interactive Horse Breed Finder: Filter All 104 Breeds by Size, Gait & Style | Horse Breed Atlas",
+        description: "Filter all 104 horse and pony breeds by height, discipline, smooth 4-beat gaits, coat colour, continent and rarity—then compare top matches to scale.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Interactive horse breed finder across 104 breeds",
+        scripts: ["/js/breed-finder.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Interactive horse breed finder</h1>
+  <p class="lede">Narrow down all ${N} horse and pony breeds by withers height, riding purpose, smooth 4-beat gaits, coat colour, continent of origin or rare-breed conservation status—then compare your shortlist to scale.</p>
+</header>
+
+<div id="finder-studio"><noscript><p class="card">Enable JavaScript to use the interactive horse breed finder, or <a href="/breeds/">browse all ${N} breeds A–Z</a>.</p></noscript></div>
+
+<p class="inline-links" style="margin-top:20px;">Helpful tools: <a href="/calculators/#tab=rider">Rider-to-horse size &amp; weight match →</a> · <a href="/gaits/">Animated horse gaits lab</a> · <a href="/lineage/">Breed family tree</a></p>
+${faq.html}
+<script>window.FINDER_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Interactive Horse Breed Finder", url: SITE + url, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // --- 2. /genetics-health/ ---
+  {
+    const url = "/genetics-health/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Equine genetic health panels"]]);
+    const groups = GENETICS_HEALTH.PANEL_GROUPS;
+    const conds = GENETICS_HEALTH.GENETIC_CONDITIONS;
+    const gById = Object.fromEntries(groups.map((g) => [g.id, g]));
+    const ogRel = "img/og/genetics/equine-genetic-panels.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Equine Genetic Health Panels",
+      lines: [["Stock Horse 6-Panel · Warmblood WFFS · Arabian CA/SCID", "fact"], ["Friesian Panel · Coat-linked OLWS, MCOA & CSNB", "small"]],
+      horses: ["quarter-horse", "hanoverian", "arabian", "friesian"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["What is included in the Quarter Horse 6-panel genetic test?", "The current UC Davis VGL and AQHA 6-panel screens for HYPP (SCN4A), PSSM1 (GYS1), GBED (GBE1), HERDA (PPIB), MH (RYR1) and MYHM/IMM (MYH1). Many breeders also add Frame Overo / OLWS (EDNRB) for spotted stock horses."],
+      ["Can a healthy carrier of a recessive gene like WFFS or GBED still be bred safely?", "For strictly recessive disorders (such as WFFS, GBED, HERDA, CA, SCID and Friesian Dwarfism), a heterozygous carrier (N/Mutation) is clinically healthy. Mating a carrier exclusively to an N/N (tested clear) partner produces zero affected foals, while preserving valuable genetic diversity across the breed."],
+      ["Does this guide replace veterinary genetic counselling?", "No. Horse Breed Atlas summarises published equine genetics literature and UC Davis VGL test descriptions for general education only. Always order accredited lab DNA tests and consult an equine veterinarian before making breeding or clinical decisions."],
+    ], "Equine genetic panels: common questions");
+
+    registerPage(
+      "genetics-health/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Equine Genetic Health Panels: 6-Panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), WFFS & More | Horse Breed Atlas",
+        description: "Guide to equine genetic health panels: Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian & coat genes.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Equine genetic health panels guide — 6-panel, WFFS, CA, SCID and coat-linked traits",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Equine genetic health &amp; DNA panels</h1>
+  <p class="lede">A clear, research-backed guide to the 12 major testable hereditary conditions screened by breed registries and university laboratories (such as UC Davis VGL)—from the Stock Horse 6-panel and Warmblood WFFS to coat-linked Lethal White Overo.</p>
+</header>
+
+<aside class="alert-warn"><strong>Educational reference only:</strong> Summaries below reflect published equine genetics research and laboratory test definitions. Always use accredited DNA testing (e.g. UC Davis VGL, Animal Genetics, Generatio) and consult an equine veterinarian before making breeding or care decisions.</aside>
+
+<section class="card">
+  <div class="atlas-toolbar" style="margin-bottom:0;">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Filter by breed panel</span>
+      <div class="presets" id="gen-filters">
+        <button type="button" data-gf="all" aria-pressed="true">All panels (${conds.length})</button>
+        ${groups.map((g) => `<button type="button" data-gf="${g.id}" aria-pressed="false">${esc(g.en)} (${conds.filter((c) => c.group === g.id).length})</button>`).join("")}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gen-grid" id="gen-grid">
+  ${conds.map((c) => {
+    const g = gById[c.group];
+    const links = c.breeds.filter((id) => BY_ID[id]).map((id) => `<a href="${BY_ID[id].url}">${esc(BY_ID[id].name)}</a>`).join(" · ");
+    return `<article class="gen-card card" data-group="${c.group}">
+      <div class="colour-card-top">
+        <span class="anat-badge" style="background:${g.color};">${esc(c.code)}</span>
+        <span class="geno-pill">${esc(c.gene)}</span>
+      </div>
+      <h2 style="margin:8px 0 4px;font-size:19px;">${esc(c.en.name)}</h2>
+      <p class="small" style="margin:0 0 8px;font-weight:650;color:var(--ink-2);">${esc(c.modeEn)}</p>
+      <p class="small muted" style="margin:0 0 8px;">${esc(c.en.summary)}</p>
+      <p class="small" style="margin:0 0 10px;line-height:1.45;"><strong>Breeding note:</strong> ${esc(c.en.breeding)}</p>
+      <p class="small muted" style="margin:0;border-top:1px solid var(--line);padding-top:8px;"><strong>Key breeds:</strong> ${links}</p>
+    </article>`;
+  }).join("")}
+</div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Understanding DNA test genotypes</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Lab code</th><th>Meaning</th><th>Recessive disorder (e.g. WFFS, GBED, HERDA)</th><th>Dominant disorder (e.g. HYPP, PSSM1, MH)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>N/N</strong></td><td>Clear (homozygous normal)</td><td>Healthy; cannot pass the mutation to foals</td><td>Clear; cannot pass the mutation to foals</td></tr>
+      <tr><td><strong>N/Mutation</strong></td><td>Carrier / Heterozygous</td><td>Clinically healthy; 50% chance to pass allele — breed only to N/N</td><td>May express symptoms; 50% chance to pass allele</td></tr>
+      <tr><td><strong>Mut/Mut</strong></td><td>Homozygous affected</td><td>Affected (often fatal in WFFS, GBED, SCID, OLWS)</td><td>Affected (often severe); 100% pass rate to foals</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Primary genetics laboratories &amp; peer-reviewed sources</h2>
+  <ul class="link-list">
+    ${GENETICS_HEALTH.GENETICS_HEALTH_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Try our interactive genetics tool: <a href="/colours/calculator/">Foal coat colour &amp; OLWS/MCOA/CSNB predictor →</a> · <a href="/colours/">18 illustrated horse coat colours</a> · <a href="/about/">Editorial methodology</a></p>
+${faq.html}
+<script>(function(){var b=document.querySelectorAll('#gen-filters button'),c=document.querySelectorAll('#gen-grid .gen-card');b.forEach(function(btn){btn.addEventListener('click',function(){var f=btn.dataset.gf;b.forEach(function(x){x.setAttribute('aria-pressed',String(x===btn));});c.forEach(function(card){card.hidden=f!=='all'&&card.dataset.group!==f;});});});})();</script>`,
+        ld: [cr.ld, faq.ld],
+      })
+    );
+  }
+}
+
 buildHomePage();
 buildBreedsIndex();
 for (const b of BREEDS) buildBreedPage(b);
@@ -3088,12 +3301,14 @@ buildOriginsPages();
 buildAnatomyAndGaitsPages();
 buildWave3Pages();
 buildWave4Pages();
+buildWave5Pages();
 buildPhotoCreditsPage();
 buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, IMAGES,
+  GAITED_IDS, breedDisciplineTags, breedContinent,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -3173,6 +3388,8 @@ const llmsLines = [
   `- [Animated Horse Gaits & Footfall Lab (EN)](${SITE}/gaits/) | [Gangarten-Labor (DE)](${SITE}/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.`,
   `- [Practical Horse & Rider Calculators (EN)](${SITE}/calculators/) | [Pferde-Rechner (DE)](${SITE}/de/rechner/): 5 interactive tools — hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & dental aging guide, and rider size match.`,
   `- [Horse Breed Family Tree & Lineage Explorer (EN)](${SITE}/lineage/) | [Rassen-Stammbaum (DE)](${SITE}/de/stammbaum/): Interactive family tree connecting all ${N} horse breeds across 8 foundation lineages from DOM2 domestication.`,
+  `- [Interactive Horse Breed Finder (EN)](${SITE}/finder/) | [Pferderassen-Finder (DE)](${SITE}/de/rassenfinder/): Multi-filter matchmaker across all ${N} breeds by height, discipline, gaits, coat colour, continent and rarity.`,
+  `- [Equine Genetic Health & DNA Panels (EN)](${SITE}/genetics-health/) | [Gentests & Erbkrankheiten (DE)](${SITE}/de/erbkrankheiten/): UC Davis VGL-sourced guide to the Stock Horse 6-panel, Warmblood WFFS, Arabian CA/SCID, Friesian panel and coat-linked traits.`,
   `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",

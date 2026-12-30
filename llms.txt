@@ -11,6 +11,8 @@
 - [Animated Horse Gaits & Footfall Lab (EN)](https://horsebreedatlas.com/gaits/) | [Gangarten-Labor (DE)](https://horsebreedatlas.com/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.
 - [Practical Horse & Rider Calculators (EN)](https://horsebreedatlas.com/calculators/) | [Pferde-Rechner (DE)](https://horsebreedatlas.com/de/rechner/): 5 interactive tools — hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & dental aging guide, and rider size match.
 - [Horse Breed Family Tree & Lineage Explorer (EN)](https://horsebreedatlas.com/lineage/) | [Rassen-Stammbaum (DE)](https://horsebreedatlas.com/de/stammbaum/): Interactive family tree connecting all 104 horse breeds across 8 foundation lineages from DOM2 domestication.
+- [Interactive Horse Breed Finder (EN)](https://horsebreedatlas.com/finder/) | [Pferderassen-Finder (DE)](https://horsebreedatlas.com/de/rassenfinder/): Multi-filter matchmaker across all 104 breeds by height, discipline, gaits, coat colour, continent and rarity.
+- [Equine Genetic Health & DNA Panels (EN)](https://horsebreedatlas.com/genetics-health/) | [Gentests & Erbkrankheiten (DE)](https://horsebreedatlas.com/de/erbkrankheiten/): UC Davis VGL-sourced guide to the Stock Horse 6-panel, Warmblood WFFS, Arabian CA/SCID, Friesian panel and coat-linked traits.
 - [Embeddable Size Comparison Widget & Printable Posters (EN)](https://horsebreedatlas.com/embed/) | [Widget & Druck-Poster (DE)](https://horsebreedatlas.com/de/einbetten/): Free iframe embed builder and print-ready study sheets.
 
 ## Core Reference Hubs
@@ -46,10 +48,12 @@
 - [Dominant white](https://horsebreedatlas.com/colours/dominant-white/): Born pure snow-white from day one with rosy pink skin underneath—and typically dark brown eyes.
 
 ## Guides & Rankings (English)
+- [Interactive horse breed finder (104 breeds)](https://horsebreedatlas.com/finder/): Filter all 104 horse and pony breeds by height, riding discipline, smooth 4-beat gaits, coat colour, continent and conservation status.
 - [Practical rider calculators (5 interactive tools)](https://horsebreedatlas.com/calculators/): Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match.
 - [Horse breed family tree & lineage explorer](https://horsebreedatlas.com/lineage/): Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants.
 - [Parts of a horse: interactive anatomy & hoof quiz](https://horsebreedatlas.com/anatomy/): 32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz.
 - [Horse gaits lab: animated footfall & beat visualizer](https://horsebreedatlas.com/gaits/): Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio.
+- [Equine genetic health & DNA panels guide](https://horsebreedatlas.com/genetics-health/): UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes.
 - [Endangered & rare heritage horse breeds watchlist](https://horsebreedatlas.com/conservation/): 22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency.
 - [Donkeys, mules, zebras & extinct equids](https://horsebreedatlas.com/equids/): How domestic horses relate to donkeys, mules, hinnies, zebras, wild asses, the Tarpan and the Quagga—with shoulder height and chromosome charts.
 - [Embeddable size widget & printable barn posters](https://horsebreedatlas.com/embed/): Free to-scale horse size comparison widget for blogs and clubs, plus one-click printable study sheets for equine anatomy, markings and hands charts.
@@ -62,4 +66,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (424 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (428 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)

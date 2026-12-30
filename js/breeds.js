@@ -831,6 +831,7 @@
       feathering: "Mottled skin, striped hooves",
       about: "A spotted American pony bred as a western mount for children.",
       sources: [
+        ["Pony of the Americas Club (POAC): official breed registry", "https://www.poac.org/"],
         ["Wikipedia: Pony of the Americas (height, colours, history)", "https://en.wikipedia.org/wiki/Pony_of_the_Americas"],
         ["Wikipedia (French): Poney des Amériques (weight)", "https://fr.wikipedia.org/wiki/Poney_des_Am%C3%A9riques"],
         ["Wikipedia (German): Pony of the Americas (coat, character, history)", "https://de.wikipedia.org/wiki/Pony_of_the_Americas"],
@@ -1076,6 +1077,7 @@
       feathering: "Clean legs without feathering",
       about: "A compact dark chestnut with a silver mane, bred for work in the forest.",
       sources: [
+        ["Pferdezuchtverband Baden-Württemberg: Black Forest Horse studbook", "https://pzvbw.de/"],
         ["Wikipedia: Black Forest Horse (height, colours, history)", "https://en.wikipedia.org/wiki/Black_Forest_Horse"],
         ["Wikipedia (German): Schwarzwälder Kaltblut (history, numbers, character)", "https://de.wikipedia.org/wiki/Schwarzw%C3%A4lder_Kaltblut"],
       ],
@@ -1254,6 +1256,7 @@
       feathering: "Clean legs, short neat mane",
       about: "A southern German sport horse that grew out of the old Rottaler carriage horse.",
       sources: [
+        ["Landesverband Bayerischer Pferdezüchter e.V.: official studbook", "https://www.bayerns-pferde.de/"],
         ["Wikipedia: Bavarian Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Bavarian_Warmblood"],
         ["Wikipedia (German): Bayerisches Warmblut (height, colours, history)", "https://de.wikipedia.org/wiki/Bayerisches_Warmblut"],
       ],
@@ -1392,6 +1395,7 @@
       feathering: "Clean legs, short neat mane",
       about: "Switzerland's sport horse, with roots in a Benedictine monastery.",
       sources: [
+        ["Zuchtverband CH-Sportpferde (ZVCH): Swiss Warmblood studbook", "https://www.swisshorse.ch/"],
         ["Wikipedia: Swiss Warmblood (height, weight, colours, history)", "https://en.wikipedia.org/wiki/Swiss_Warmblood"],
         ["Wikipedia (German): Schweizer Warmblut (history, testing)", "https://de.wikipedia.org/wiki/Schweizer_Warmblut"],
       ],
@@ -1459,6 +1463,7 @@
       feathering: "Clean legs",
       about: "A Danish riding horse famous for its leopard-spotted coat.",
       sources: [
+        ["Knabstrupperforeningen for Danmark: official Danish studbook", "https://knabstrupper.dk/"],
         ["Wikipedia: Knabstrupper (height, colours, history)", "https://en.wikipedia.org/wiki/Knabstrupper"],
         ["Wikipedia (German): Knabstrupper (types, history, night blindness, numbers)", "https://de.wikipedia.org/wiki/Knabstrupper"],
       ],
@@ -1572,6 +1577,7 @@
       feathering: "Full wavy mane, clean legs",
       about: "The grey and black carriage horse of the Habsburg court.",
       sources: [
+        ["National Stud Kladruby nad Labem: official Kladruber studbook", "https://www.nhkladruby.cz/"],
         ["Wikipedia: Kladruber (height, colours, history)", "https://en.wikipedia.org/wiki/Kladruber"],
         ["Wikipedia (French): Kladruber (weight)", "https://fr.wikipedia.org/wiki/Kladruber"],
         ["Wikipedia (German): Kladruber (history)", "https://de.wikipedia.org/wiki/Kladruber"],
@@ -1750,6 +1756,7 @@
       feathering: "Hard hooves, natural mane",
       about: "The free-roaming horse of the American West.",
       sources: [
+        ["Bureau of Land Management (BLM): Wild Horse and Burro Program", "https://www.blm.gov/programs/wild-horse-and-burro"],
         ["Wikipedia: Mustang (height, colours, history)", "https://en.wikipedia.org/wiki/Mustang"],
         ["Wikipedia (French): Mustang (cheval) (weight)", "https://fr.wikipedia.org/wiki/Mustang_(cheval)"],
       ],
@@ -1794,6 +1801,7 @@
       feathering: "Clean legs, silky mane",
       about: "Brazil's national horse, which ambles instead of trotting.",
       sources: [
+        ["ABCCMM: Brazilian Mangalarga Marchador Breeders Association", "https://www.abccmm.org.br/"],
         ["Wikipedia: Mangalarga Marchador (height, colours, history)", "https://en.wikipedia.org/wiki/Mangalarga_Marchador"],
         ["Wikipedia (French): Mangalarga marchador (weight)", "https://fr.wikipedia.org/wiki/Mangalarga_marchador"],
         ["Wikipedia (German): Mangalarga Marchador (history)", "https://de.wikipedia.org/wiki/Mangalarga_Marchador"],
@@ -1840,6 +1848,7 @@
       feathering: "Clean legs, high tail",
       about: "A larger Arabian type bred for the cavalry of Austria-Hungary.",
       sources: [
+        ["Internationale Shagya-Araber Gesellschaft (ISG): official studbook", "https://www.isg-shagya-araber.de/"],
         ["Wikipedia: Shagya Arabian (height, colours, history)", "https://en.wikipedia.org/wiki/Shagya_Arabian"],
         ["Wikipedia (French): Shagya (weight)", "https://fr.wikipedia.org/wiki/Shagya"],
         ["Wikipedia (German): Shagya-Araber (colours, history)", "https://de.wikipedia.org/wiki/Shagya-Araber"],
@@ -2242,6 +2251,7 @@
       feathering: "Light feathering, wavy mane",
       about: "Germany's most common draught horse, seen in Bavarian parades.",
       sources: [
+        ["Landesverband Bayerischer Pferdezüchter e.V.: South German Coldblood studbook", "https://www.bayerns-pferde.de/"],
         ["Wikipedia: South German Coldblood (height, colours, history)", "https://en.wikipedia.org/wiki/South_German_Coldblood"],
         ["zooplus Magazin: Süddeutsches Kaltblut (height, weight; in German)", "https://www.zooplus.de/magazin/pferd/pferderassen/sueddeutsches-kaltblut"],
       ],
@@ -2287,6 +2297,7 @@
       feathering: "Light feathering, white mane",
       about: "America's own draught breed, with a pale golden coat and amber eyes.",
       sources: [
+        ["American Cream Draft Horse Association (ACDHA): official registry", "https://www.acdha.org/"],
         ["Wikipedia: American Cream Draft (height, colours, history)", "https://en.wikipedia.org/wiki/American_Cream_Draft"],
         ["Wikipedia (German): American Cream Draft Horse (character, foals)", "https://de.wikipedia.org/wiki/American_Cream_Draft_Horse"],
       ],

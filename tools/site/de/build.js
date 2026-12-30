@@ -11,7 +11,8 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, IMAGES,
+    GAITED_IDS, breedDisciplineTags, breedContinent,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -62,6 +63,8 @@ module.exports = function buildDe(ctx) {
     "/conservation/": "/de/bedrohte-rassen/",
     "/equids/": "/de/pferdeverwandte/",
     "/embed/": "/de/einbetten/",
+    "/finder/": "/de/rassenfinder/",
+    "/genetics-health/": "/de/erbkrankheiten/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -117,6 +120,8 @@ module.exports = function buildDe(ctx) {
       { id: "bedrohte-rassen", name: "Bedrohte Pferderassen (Rote Liste)", url: "/de/bedrohte-rassen/", aliases: ["bedrohte rassen", "rote liste", "geh", "rbst", "selten", "endangered"] },
       { id: "pferdeverwandte", name: "Esel, Maultiere, Zebras & Equiden", url: "/de/pferdeverwandte/", aliases: ["esel", "maultier", "maulesel", "zebra", "tarpan", "quagga", "wildesel", "equiden", "donkey", "mule"] },
       { id: "einbetten", name: "Größen-Widget & Druck-Poster", url: "/de/einbetten/", aliases: ["widget", "einbetten", "poster", "drucken", "embed"] },
+      { id: "rassenfinder", name: "Pferderassen-Finder (104 Rassen)", url: "/de/rassenfinder/", aliases: ["rassenfinder", "finder", "welche rasse", "filter", "breed finder"] },
+      { id: "erbkrankheiten", name: "Gentests & Erbkrankheiten (6-Panel, WFFS)", url: "/de/erbkrankheiten/", aliases: ["gentest", "erbkrankheiten", "6-panel", "wffs", "pssm", "hypp", "olws", "genetics"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -1992,13 +1997,188 @@ ${faq.html}`,
   }
 
   // ======================================================================
+  // 5d. Wave 5 German: /de/rassenfinder/ & /de/erbkrankheiten/
+  // ======================================================================
+  {
+    const url = "/de/rassenfinder/";
+    const cr = crumbs([["/de/", "Start"], ["/de/rassen/", "Rassen"], [url, "Rassenfinder"]]);
+    const colourMap = {};
+    for (const c of COLOURS) {
+      const ids = new Set([...breedsIn(c, BREEDS).map((x) => x.id), ...mayAlso(c, BREEDS).map((x) => x.id)]);
+      for (const id of ids) {
+        if (!colourMap[id]) colourMap[id] = [];
+        colourMap[id].push(c.id);
+      }
+    }
+    const payload = {
+      colours: COLOURS.map((c) => ({ id: c.id, name: COLOURS_DE[c.id].name })),
+      breeds: BREEDS.map((b) => ({
+        id: b.id,
+        name: n(b),
+        url: breedUrlDe(b),
+        draw: b.draw,
+        height: fmtDe.height(b),
+        weight: b.weight ? fmtDe.weight(b) : "",
+        origin: BREED_META_DE[b.id].origin,
+        continent: breedContinent(b),
+        tags: breedDisciplineTags(b),
+        gaited: GAITED_IDS.has(b.id),
+        colours: colourMap[b.id] || [],
+        rareTier: CONSERVATION.CONSERVATION_BY_ID[b.id] ? CONSERVATION.CONSERVATION_BY_ID[b.id].tier : null,
+        primary: (b.sources || []).some((s) => s[1] && !s[1].includes("wikipedia.org")),
+      })),
+    };
+    const ogRel = "img/og/de/rassenfinder/pferderassen-finder.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferderassen-Finder",
+      lines: [[`Alle ${N} Rassen nach Größe, Gangart & Einsatz filtern`, "fact"], ["Fellfarbe · Kontinent · Rote Liste", "small"]],
+      horses: ["welsh-pony", "icelandic", "quarter-horse", "hanoverian"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Nach welchen Kriterien filtert der Pferderassen-Finder?", "Alle Filter greifen direkt auf unsere geprüften Daten zu allen 104 Rassen zu: Stockmaß, Einsatzzweck, Gangpferde-Merkmale (DMRT3), 18 Fellfarben, Herkunftskontinent und Gefährdungsstatus (GEH, RBST, TLC)."],
+      ["Kann ich meine Treffer direkt maßstabsgetreu vergleichen?", "Ja – ab zwei passenden Rassen öffnet der Button ‚Top-Treffer im Größentool vergleichen‘ deine Auswahl sofort nebeneinander neben einem Menschen."],
+    ], "Pferderassen-Finder: häufige Fragen");
+
+    emitDe(
+      "de/rassenfinder/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/rassen/",
+        title: "Pferderassen-Finder: Alle 104 Rassen nach Größe, Gangart & Reitweise filtern | Pferderassen-Atlas",
+        description: "Finde aus 104 Pferde- und Ponyrassen die passende Rasse nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Seltenheit – plus Größenvergleich.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Interaktiver Pferderassen-Finder für alle 104 Rassen",
+        scripts: ["/js/breed-finder.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Interaktiver Pferderassen-Finder</h1>
+  <p class="lede">Filtere alle ${N} Pferde- und Ponyrassen nach Stockmaß, Reitweise, weichem Viertakt (Gangpferd), Fellfarbe, Kontinent oder Schutzstatus – und vergleiche deine Favoriten direkt im Maßstab.</p>
+</header>
+
+<div id="finder-studio"><noscript><p class="card">Bitte aktiviere JavaScript für den interaktiven Rassenfinder oder <a href="/de/rassen/">entdecke alle ${N} Rassen von A–Z</a>.</p></noscript></div>
+
+<p class="inline-links" style="margin-top:20px;">Nützliche Tools: <a href="/de/rechner/#tab=rider">Reiter-Pferd-Gewichts- &amp; Größencheck →</a> · <a href="/de/gangarten/">Animiertes Gangarten-Labor</a> · <a href="/de/stammbaum/">Rassen-Stammbaum</a></p>
+${faq.html}
+<script>window.FINDER_DATA=${JSON.stringify(payload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Interaktiver Pferderassen-Finder", url: SITE + url, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  {
+    const url = "/de/erbkrankheiten/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Gentests & Erbkrankheiten"]]);
+    const groups = GENETICS_HEALTH.PANEL_GROUPS;
+    const conds = GENETICS_HEALTH.GENETIC_CONDITIONS;
+    const gById = Object.fromEntries(groups.map((g) => [g.id, g]));
+    const ogRel = "img/og/de/erbkrankheiten/pferde-gentests.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferde-Gentests & Erbkrankheiten",
+      lines: [["6-Panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM) · WFFS", "fact"], ["Araber CA/SCID · Friesen-Panel · OLWS, MCOA & CSNB", "small"]],
+      horses: ["quarter-horse", "hanoverian", "arabian", "friesian"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Was umfasst der 6-Panel-Gentest bei Quarter Horses?", "Das aktuelle 6-Panel (UC Davis VGL / AQHA) prüft auf HYPP (SCN4A), PSSM1 (GYS1), GBED (GBE1), HERDA (PPIB), MH (RYR1) und MYHM/IMM (MYH1). Bei gescheckten Westernpferden wird häufig zusätzlich auf Frame Overo / OLWS (EDNRB) getestet."],
+      ["Darf man mit einem gesunden Träger von WFFS oder GBED züchten?", "Bei rein rezessiven Erbkrankheiten (WFFS, GBED, HERDA, CA, SCID, Friesen-Zwergwuchs) sind einfache Träger (N/Mutation) klinisch kerngesund. Wird ein Träger ausschließlich mit einem N/N-getesteten Partner verpaart, entstehen keine erkrankten Fohlen, während die genetische Vielfalt der Rasse erhalten bleibt."],
+      ["Ersetzt diese Übersicht eine tierärztliche Zuchtberatung?", "Nein. Alle Inhalte fassen veröffentlichte genetische Fachliteratur und Laborbeschreibungen zur allgemeinen Information zusammen und ersetzen niemals einen akkreditierten DNA-Test oder tierärztliche Beratung."],
+    ], "Pferde-Gentests: häufige Fragen");
+
+    emitDe(
+      "de/erbkrankheiten/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Pferde-Gentests & Erbkrankheiten: 6-Panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM) & WFFS | Pferderassen-Atlas",
+        description: "Leitfaden zu Pferde-Gentests: 6-Panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblut-WFFS, Araber CA/SCID, Friesen-Panel sowie OLWS, MCOA und CSNB.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Pferde-Gentests und Erbkrankheiten im Überblick",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Pferde-Gentests &amp; Erbkrankheiten</h1>
+  <p class="lede">Ein verständlicher, fachlich belegter Überblick über die 12 wichtigsten genetisch testbaren Erbkrankheiten bei Pferden (auf Basis von UC Davis VGL und Fachstudien) – vom Western-6-Panel über Warmblut-WFFS bis zu fellfarben-gekoppelten Genen.</p>
+</header>
+
+<aside class="alert-warn"><strong>Nur zur allgemeinen Information:</strong> Diese Übersicht fasst wissenschaftliche Fachliteratur und Labor-Testprofile zusammen. Für Zucht- oder Gesundheitsentscheidungen bitte stets akkreditierte DNA-Labore und eine Tierärztin oder einen Tierarzt hinzuziehen.</aside>
+
+<section class="card">
+  <div class="atlas-toolbar" style="margin-bottom:0;">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Nach Rasse-Panel filtern</span>
+      <div class="presets" id="gen-filters">
+        <button type="button" data-gf="all" aria-pressed="true">Alle Panels (${conds.length})</button>
+        ${groups.map((g) => `<button type="button" data-gf="${g.id}" aria-pressed="false">${esc(g.de)} (${conds.filter((c) => c.group === g.id).length})</button>`).join("")}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gen-grid" id="gen-grid">
+  ${conds.map((c) => {
+    const g = gById[c.group];
+    const links = c.breeds.filter((id) => BY_ID[id]).map((id) => `<a href="${breedUrlDe(BY_ID[id])}">${esc(n(BY_ID[id]))}</a>`).join(" · ");
+    return `<article class="gen-card card" data-group="${c.group}">
+      <div class="colour-card-top">
+        <span class="anat-badge" style="background:${g.color};">${esc(c.code)}</span>
+        <span class="geno-pill">${esc(c.gene)}</span>
+      </div>
+      <h2 style="margin:8px 0 4px;font-size:19px;">${esc(c.de.name)}</h2>
+      <p class="small" style="margin:0 0 8px;font-weight:650;color:var(--ink-2);">${esc(c.modeDe)}</p>
+      <p class="small muted" style="margin:0 0 8px;">${esc(c.de.summary)}</p>
+      <p class="small" style="margin:0 0 10px;line-height:1.45;"><strong>Zuchthinweis:</strong> ${esc(c.de.breeding)}</p>
+      <p class="small muted" style="margin:0;border-top:1px solid var(--line);padding-top:8px;"><strong>Wichtige Rassen:</strong> ${links}</p>
+    </article>`;
+  }).join("")}
+</div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Testergebnisse richtig lesen (N/N, Träger, Betroffen)</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Laborbefund</th><th>Bedeutung</th><th>Rezessiver Erbgang (z. B. WFFS, GBED, HERDA)</th><th>Dominanter Erbgang (z. B. HYPP, PSSM1, MH)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>N/N</strong></td><td>Frei (reinerbig normal)</td><td>Gesund; vererbt die Mutation nicht weiter</td><td>Frei; vererbt die Mutation nicht weiter</td></tr>
+      <tr><td><strong>N/Mutation</strong></td><td>Träger (mischerbig)</td><td>Klinisch gesund; 50 % Weitergabe – nur mit N/N verpaaren</td><td>Kann Symptome zeigen; 50 % Weitergabe</td></tr>
+      <tr><td><strong>Mut/Mut</strong></td><td>Reinerbig betroffen</td><td>Erkrankt (bei WFFS, GBED, SCID, OLWS tödlich)</td><td>Erkrankt (oft schwer); 100 % Weitergabe</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <h2>Primärquellen &amp; Genetiklabore</h2>
+  <ul class="link-list">
+    ${GENETICS_HEALTH.GENETICS_HEALTH_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Passendes Genetik-Tool: <a href="/de/fellfarben/farbrechner/">Fohlenfarben-Rechner mit OLWS/MCOA/CSNB-Check →</a> · <a href="/de/fellfarben/">Alle 18 Pferde-Fellfarben</a> · <a href="/de/ueber-uns/">Methodik &amp; Quellen</a></p>
+${faq.html}
+<script>(function(){var b=document.querySelectorAll('#gen-filters button'),c=document.querySelectorAll('#gen-grid .gen-card');b.forEach(function(btn){btn.addEventListener('click',function(){var f=btn.dataset.gf;b.forEach(function(x){x.setAttribute('aria-pressed',String(x===btn));});c.forEach(function(card){card.hidden=f!=='all'&&card.dataset.group!==f;});});});})();</script>`,
+        ld: [cr.ld, faq.ld],
+      })
+    );
+  }
+
+  // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
+    { url: "/de/rassenfinder/", title: "Interaktiver Pferderassen-Finder (104 Rassen)", description: "Filtere alle 104 Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus." },
     { url: "/de/rechner/", title: "Praktische Pferde- & Reiter-Rechner (5 Tools)", description: "Hands-cm-Umrechner, Gewichtsrechner nach Carroll & Huntington, EU/US/UK-Deckengrößen, Pferdealter mit Zahnalter sowie Reiter-Pferd-Check." },
     { url: "/de/stammbaum/", title: "Stammbaum & Abstammungslinien (104 Rassen)", description: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien mit klickbaren Gründerrassen und Nachfahren." },
     { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
     { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },
+    { url: "/de/erbkrankheiten/", title: "Pferde-Gentests & Erbkrankheiten (6-Panel & WFFS)", description: "UC-Davis-VGL-Leitfaden zu HYPP, PSSM1, GBED, HERDA, MH, MYHM, WFFS, CA, SCID, Friesen-Panel sowie OLWS, MCOA und CSNB." },
     { url: "/de/bedrohte-rassen/", title: "Bedrohte & seltene Pferderassen (Rote Liste)", description: "22 gefährdete Kulturrassen nach GEH, RBST und Livestock Conservancy – vom Suffolk Punch und Shire bis zu Dülmener und Schwarzwälder." },
     { url: "/de/pferdeverwandte/", title: "Esel, Maultiere, Zebras & ausgestorbene Equiden", description: "Die Pferdefamilie Equidae im Größen- und Chromosomenvergleich (32–66) samt Tarpan, Quagga und Eiszeitpferden." },
     { url: "/de/einbetten/", title: "Größenvergleich-Widget & druckfreundliche Lernposter", description: "Kostenloses Embed-Widget für Blogs & Vereine sowie druckfertige Stall- und Lernblätter zu Anatomie, Abzeichen und Hands-Tabelle." },
