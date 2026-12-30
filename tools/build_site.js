@@ -28,6 +28,8 @@ const { FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg } = require("./site/marking
 const ORIGINS = require("./site/origins.js");
 const ANATOMY = require("./site/anatomy.js");
 const { GAITS } = require("./site/gaits.js");
+const CALCULATORS = require("./site/calculators.js");
+const LINEAGE = require("./site/lineage.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -72,7 +74,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -584,7 +586,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", [...GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]), ["/de/herkunft/", "Weltkarte nach Herkunft →"]])}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
-      ${col("Ratgeber & Infos", [["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -608,7 +610,7 @@ function siteFooter(de = false) {
     ${col("By category", [...GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]), ["/origins/", "World Atlas by country →"]])}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
-    ${col("Guides & data", [["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/about/", "Editorial methodology & sources"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -1762,8 +1764,10 @@ function buildArticles() {
   }
 
   // /articles/ index
-  // Add interactive Anatomy & Gaits labs to the Guides index cards
+  // Add interactive labs & calculators to the Guides index cards
   ARTICLES.unshift(
+    { url: "/calculators/", title: "Practical rider calculators (5 interactive tools)", description: "Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match." },
+    { url: "/lineage/", title: "Horse breed family tree & lineage explorer", description: "Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants." },
     { url: "/anatomy/", title: "Parts of a horse: interactive anatomy & hoof quiz", description: "32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." }
   );
@@ -2594,6 +2598,222 @@ ${faq.html}
   }
 }
 
+// ======================================================================
+// 9. Wave 3: Rider Calculators (/calculators/), Breed Lineage Tree (/lineage/) & Editorial Methodology (/about/)
+// ======================================================================
+function buildWave3Pages() {
+  // --- 1. /calculators/ ---
+  {
+    const url = "/calculators/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Rider calculators"]]);
+    const calcPayload = {
+      rugSizes: CALCULATORS.RUG_SIZES,
+      breeds: BREEDS.map((b) => ({
+        id: b.id,
+        name: b.name,
+        url: b.url,
+        draw: b.draw,
+        hMin: b.height[0] || b.draw,
+        hMax: b.height[1] || b.draw,
+        wMin: b.weight ? b.weight[0] : null,
+        wMax: b.weight ? b.weight[1] : null,
+        withersRatio: IMAGES[b.id] ? IMAGES[b.id][1] : 0.78,
+      })),
+    };
+    const ogRel = "img/og/calculators/horse-calculators.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horse Rider Calculators",
+      lines: [["Hands ↔ cm · Weight · Blanket sizes", "fact"], ["Horse age & teeth · Rider size match", "fact"]],
+      horses: ["shetland-pony", "quarter-horse", "hanoverian", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["How accurate is the Carroll & Huntington horse weight formula?", "In Carroll & Huntington's 1988 study (Equine Veterinary Journal), multiplying heart girth squared by body length and dividing by 11,877 (metric) or 330 (imperial) estimated adult horse body weight within roughly ±5% of a livestock scale—far more accurate than visual guessing, though heavy draught and pregnant mares can vary more."],
+      ["How do US, UK and European horse blanket sizes differ?", "US (inches) and UK/AU (feet and inches) rugs are measured horizontally from the centre of the chest along the side to the edge of the tail. European (EU) rugs are measured along the topline from the withers to the base of the tail in centimetres."],
+      ["What is the 15–20% rider weight guideline?", "Equine biomechanics studies (Powell et al., 2008; Dyson et al., 2020) found that carrying up to 15% of a horse's healthy body weight (rider plus saddle and tack) produced minimal strain, 15–20% required good horse fitness and saddle fit, and loads above 20% were linked to gait asymmetry and behavioural signs of discomfort."],
+    ], "Horse calculators: common questions");
+
+    registerPage(
+      "calculators/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Horse Calculators: Hands to cm, Weight, Blanket Size, Age & Rider Match | Horse Breed Atlas",
+        description: "Five free horse calculators: hands to cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket sizes, horse age & teeth, and rider ratio.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Horse rider calculators — hands converter, weight estimator, blanket sizes and rider match",
+        scripts: ["/js/calculators.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Practical horse &amp; rider calculators</h1>
+  <p class="lede">Five evidence-based equestrian tools in one place: convert hands to centimetres, estimate horse weight without a scale, convert US/UK/EU blanket sizes, check horse age &amp; dental milestones, and visualise rider-to-horse size ratios.</p>
+</header>
+
+<div id="calc-studio"><noscript><p class="card">Enable JavaScript to use the interactive horse calculators.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Primary scientific sources &amp; formulas</h2>
+  <ul class="link-list">
+    ${CALCULATORS.CALC_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Explore more: <a href="/">Interactive horse size comparison tool →</a> · <a href="/anatomy/">Equine anatomy &amp; hoof lab</a> · <a href="/lineage/">Horse breed family tree</a></p>
+${faq.html}
+<script>window.CALC_DATA=${JSON.stringify(calcPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Horse & Rider Calculators Suite", url: SITE + url, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // --- 2. /lineage/ ---
+  {
+    const url = "/lineage/";
+    const cr = crumbs([["/", "Home"], ["/breeds/", "Breeds"], [url, "Breed family tree"]]);
+    // Verify all 104 breeds are mapped cleanly
+    const mapped = new Set(LINEAGE.LINEAGE_GROUPS.flatMap((g) => g.breeds));
+    for (const b of BREEDS) {
+      if (!mapped.has(b.id)) throw new Error(`Breed missing from tools/site/lineage.js: ${b.id}`);
+    }
+    const linPayload = {
+      groups: LINEAGE.LINEAGE_GROUPS.map((g) => ({
+        id: g.id, color: g.color, name: g.en.name, short: g.en.short, summary: g.en.summary, breeds: g.breeds,
+      })),
+      parents: LINEAGE.BREED_PARENTS,
+      breeds: BREEDS.map((b) => ({
+        id: b.id, name: b.name, url: b.url, height: fmt.height(b), origin: b.origin,
+      })),
+    };
+    const ogRel = "img/og/lineage/horse-breed-lineage.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horse Breed Family Tree",
+      lines: [[`All ${N} breeds across 8 foundation lineages`, "fact"], ["Arabian · Iberian · Thoroughbred · Warmblood · Draught · Pony", "small"]],
+      horses: ["arabian", "andalusian", "thoroughbred", "hanoverian", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["Do all modern domestic horse breeds share a single origin?", "Ancient DNA research published in Nature (Librado et al., 2021) shows that all modern domestic horse breeds descend from the DOM2 lineage that expanded rapidly from the Pontic-Caspian steppe (near the lower Volga and Don rivers) starting around 2200 BC. Przewalski's horse belongs to a separate sister branch linked to the earlier Botai horses."],
+      ["Which horse breeds influenced the most other breeds?", "Among the 104 breeds in Horse Breed Atlas, the Thoroughbred, Arabian, Andalusian (PRE) and Trakehner appear most frequently as documented foundation parents—shaping modern sport warmbloods, American stock and gaited breeds, and European baroque horses."],
+      ["Is a breed family tree strictly biological or historical?", "Modern horse breeds are closed or semi-closed populations created by human selection and crossbreeding—so their relationships form an interconnected network rather than a strict branching evolutionary tree. Our explorer separates archaeogenetic foundation clusters (Petersen et al., 2013) from documented studbook crosses."],
+    ], "Horse breed lineages: common questions");
+
+    registerPage(
+      "lineage/index.html",
+      url,
+      page({
+        url,
+        current: "/breeds/",
+        title: "Horse Breed Family Tree: How All 104 Breeds Are Related | Horse Breed Atlas",
+        description: "Interactive family tree connecting all 104 horse breeds across 8 lineages—from Arabian, Iberian and Thoroughbred foundations to warmbloods and ponies.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Horse breed family tree connecting all 104 breeds across 8 foundation lineages",
+        scripts: ["/js/lineage-tree.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Horse breed family tree &amp; lineage explorer</h1>
+  <p class="lede">Trace how all ${N} horse and pony breeds descend from the Pontic-Caspian steppe (DOM2, ~2200 BC) across 8 foundation clusters—and click any breed to inspect its documented parent breeds and descendants.</p>
+</header>
+
+<div id="lineage-studio"><noscript><p class="card">Enable JavaScript to use the interactive breed family tree explorer.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Genetic &amp; studbook references</h2>
+  <ul class="link-list">
+    ${LINEAGE.LINEAGE_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Read the full backstory: <a href="/articles/history-of-the-horse/">Where horses come from and how they were tamed →</a> · <a href="/origins/">World Horse Breed Atlas</a> · <a href="/wild-horses/przewalskis-horse/">Przewalski's horse</a></p>
+${faq.html}
+<script>window.LINEAGE_DATA=${JSON.stringify(linPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Horse Breed Family Tree Explorer", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // --- 3. /about/ ---
+  {
+    const url = "/about/";
+    const cr = crumbs([["/", "Home"], [url, "Editorial methodology"]]);
+    const primaryCount = BREEDS.filter((b) => (b.sources || []).some((s) => s[1] && !s[1].includes("wikipedia.org"))).length;
+    const wikiOnlyCount = N - primaryCount;
+    const weightCount = BREEDS.filter((b) => b.weight).length;
+    const photoCount = BREEDS.filter((b) => b.photo).length;
+
+    registerPage(
+      "about/index.html",
+      url,
+      page({
+        url,
+        current: "",
+        title: "Editorial Standards, Methodology & Sources | Horse Breed Atlas",
+        description: "How Horse Breed Atlas verifies breed measurements, genetics and biomechanics using studbooks, peer-reviewed DOIs, transparent source tiers and corrections.",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Editorial standards &amp; data methodology</h1>
+  <p class="lede">Horse Breed Atlas is an independent visual equine reference by MILIVON. Every number, coat-genetics rule, gait sequence and historical claim is tied to a recorded source—and where reliable figures do not exist, we say so plainly instead of guessing.</p>
+</header>
+
+<section class="facts" aria-label="Live dataset transparency">
+  <div class="fact"><span class="fact-k">Documented breeds</span><span class="fact-v">${N} breeds + 1 wild horse</span><span class="fact-sub">100% with recorded citations</span></div>
+  <div class="fact"><span class="fact-k">Primary studbook / registry links</span><span class="fact-v">${primaryCount} of ${N} breeds (${Math.round((primaryCount / N) * 100)}%)</span><span class="fact-sub">${wikiOnlyCount} currently cross-referenced via Wikipedia</span></div>
+  <div class="fact"><span class="fact-k">Verified breed weights</span><span class="fact-v">${weightCount} of ${N} breeds</span><span class="fact-sub">${N - weightCount} intentionally left blank where unsourced</span></div>
+  <div class="fact"><span class="fact-k">Licensed breed photographs</span><span class="fact-v">${photoCount} Wikimedia Commons photos</span><span class="fact-sub">Full attribution in Photo Credits</span></div>
+</section>
+
+<article class="card prose prose-wide">
+  <h2>Our 3-tier source hierarchy</h2>
+  <p>We prioritise primary scientific and breed-authority sources over secondary summaries, and we disclose every source right on the page where a figure appears:</p>
+  <div class="tier-grid">
+    <div class="tier-card">
+      <span class="anat-badge" style="background:#15803d;">Tier 1 · Primary authority</span>
+      <h3>Studbooks, registries &amp; peer-reviewed DOIs</h3>
+      <p>Official breed societies (e.g. Shire Horse Society, AQHA, ANCCE, FEIF, KWPN, APSL, SWB), international equestrian bodies (FEI, USEF, FN), university genetics labs (UC Davis VGL), government wildlife agencies (BLM, NPS, Parks Canada) and peer-reviewed journals (<em>Nature</em>, <em>Science</em>, <em>PLoS ONE</em>, <em>Equine Veterinary Journal</em>).</p>
+    </div>
+    <div class="tier-card">
+      <span class="anat-badge" style="background:#2f6db5;">Tier 2 · Academic &amp; extension</span>
+      <h3>University extension &amp; reference databases</h3>
+      <p>Published equine extension tables (Equi-Analytical typical body weights, Extension Horses, Oklahoma State Breeds of Livestock), UN FAO DAD-IS livestock records, and standard equine reference encyclopedias.</p>
+    </div>
+    <div class="tier-card">
+      <span class="anat-badge" style="background:#b0731a;">Tier 3 · Cross-checked secondary</span>
+      <h3>Multi-language Wikipedia (flagged &amp; actively upgraded)</h3>
+      <p>Used for rarer regional breeds where official English/German studbook PDFs are not publicly online. Whenever sources disagree on a height or weight range, we note the discrepancy explicitly, and we continuously upgrade breeds to Tier 1 studbooks.</p>
+    </div>
+  </div>
+
+  <h2>How our scale drawings work</h2>
+  <ul>
+    <li><strong>Measured at the withers:</strong> Every horse silhouette is calibrated to its exact pixel withers coordinate (the bony ridge between the shoulder blades), matching how horses are measured worldwide in centimetres and hands (1 hand = 4 inches = 10.16 cm).</li>
+    <li><strong>Consistent ground line:</strong> In both the interactive comparison tool and static comparison charts, every horse and human silhouette shares one ground plane and uniform cm-per-pixel scale.</li>
+    <li><strong>AI-generated illustrations disclosed:</strong> Our side-profile scale silhouettes and 18 coat-colour diagrams are custom AI-generated and/or colour-derived studio illustrations created for visual clarity and consistent pose. Real breed photographs come from Wikimedia Commons under free licences (<a href="/photo-credits/">Photo credits</a>).</li>
+  </ul>
+
+  <h2>Non-veterinary &amp; safety policy</h2>
+  <p>Horse Breed Atlas is an educational reference resource. Our coat-genetics alerts (such as Lethal White Overo, MCOA and CSNB), weight estimator, rider-to-horse ratio check and dental aging guide summarise published veterinary research for general learning only. They are <strong>never</strong> a substitute for a qualified equine veterinarian, certified saddle fitter, farrier or breeding laboratory DNA test.</p>
+
+  <h2>Submit a correction or primary studbook</h2>
+  <p>Spot an outdated studbook standard, a broken citation or a breed whose official registry we should add? Email <a href="mailto:support@milivon.com">support@milivon.com</a> with the breed name and a link to the official breed society or published paper. Verified corrections are updated across both the English and German editions.</p>
+</article>`,
+        ld: [cr.ld, { "@type": "AboutPage", name: "Editorial Standards & Data Methodology", url: SITE + url }],
+      })
+    );
+  }
+}
+
 buildHomePage();
 buildBreedsIndex();
 for (const b of BREEDS) buildBreedPage(b);
@@ -2602,12 +2822,13 @@ buildArticles();
 buildColoursPages();
 buildOriginsPages();
 buildAnatomyAndGaitsPages();
+buildWave3Pages();
 buildPhotoCreditsPage();
 buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, IMAGES,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -2685,6 +2906,8 @@ const llmsLines = [
   `- [Horse Face & Leg Markings Guide + Quiz (EN)](${SITE}/colours/markings/) | [Kopf- & Beinabzeichen (DE)](${SITE}/de/fellfarben/abzeichen/): 14 illustrated identification markings with interactive quiz.`,
   `- [Interactive Equine Anatomy & Hoof Exam Lab (EN)](${SITE}/anatomy/) | [Pferde-Anatomie & Huf (DE)](${SITE}/de/anatomie/): 32 clickable anatomical points of the horse, internal hoof cross-section, and Pony Club / Reitabzeichen quiz mode.`,
   `- [Animated Horse Gaits & Footfall Lab (EN)](${SITE}/gaits/) | [Gangarten-Labor (DE)](${SITE}/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.`,
+  `- [Practical Horse & Rider Calculators (EN)](${SITE}/calculators/) | [Pferde-Rechner (DE)](${SITE}/de/rechner/): 5 interactive tools — hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & dental aging guide, and rider size match.`,
+  `- [Horse Breed Family Tree & Lineage Explorer (EN)](${SITE}/lineage/) | [Rassen-Stammbaum (DE)](${SITE}/de/stammbaum/): Interactive family tree connecting all ${N} horse breeds across 8 foundation lineages from DOM2 domestication.`,
   "",
   "## Core Reference Hubs",
   `- [All ${N} Horse Breeds by Size](${SITE}/breeds/) | [German directory](${SITE}/de/rassen/)`,
@@ -2693,6 +2916,7 @@ const llmsLines = [
   `- [Horse Coat Colours (${COLOURS.length} Illustrated Coats)](${SITE}/colours/) | [German coat colours](${SITE}/de/fellfarben/)`,
   `- [Wild Horses of the World (Interactive Map)](${SITE}/wild-horses/) | [German wild horses](${SITE}/de/wildpferde/)`,
   `- [Przewalski's Horse](${SITE}/wild-horses/przewalskis-horse/) | [Przewalski-Pferd (DE)](${SITE}/de/wildpferde/przewalski-pferd/)`,
+  `- [Editorial Standards & Methodology](${SITE}/about/) | [Methodik & Quellen (DE)](${SITE}/de/ueber-uns/)`,
   `- [Photo Credits](${SITE}/photo-credits/) | [Legal Notice & Privacy](${SITE}/legal-notice/)`,
   "",
   "## Coat Colours",

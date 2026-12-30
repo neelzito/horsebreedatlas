@@ -697,3 +697,65 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .tl-playhead { position: absolute; top: 0; bottom: 0; width: 2.5px; background: #0b1c32; pointer-events: none; z-index: 3; left: calc(var(--tl-offset) + (100% - var(--tl-offset)) * var(--p, 0)); }
 [data-theme="dark"] .tl-playhead { background: #ffcf77; }
 @media (max-width: 720px) { .gait-visual-grid { grid-template-columns: 1fr; } .tl-wrap { --tl-offset: 105px; } .tl-row { grid-template-columns: 95px 1fr; } }
+
+/* Wave 3A: Practical Rider Calculators Suite */
+.calc-grid { display: grid; grid-template-columns: minmax(300px, 1.15fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+.calc-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.calc-head-row h2 { margin: 0; }
+.calc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0; align-items: end; }
+.calc-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.calc-field input, .calc-field select { padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 650; }
+.calc-field input:focus, .calc-field select:focus { border-color: var(--accent); outline: none; }
+.calc-slider-lbl { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+.calc-slider-lbl input[type="range"] { width: 100%; accent-color: var(--accent); }
+.calc-result-box { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.calc-big { font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); font-weight: 700; color: var(--accent); line-height: 1.15; margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
+.calc-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.calc-sub-grid > div { padding: 9px 11px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.calc-sub-grid span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); font-weight: 650; }
+.calc-sub-grid strong { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.calc-badge { margin-top: 12px; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 650; line-height: 1.4; }
+.calc-badge.is-horse, .calc-badge.is-good { background: rgba(21, 128, 61, .12); border: 1px solid rgba(21, 128, 61, .35); color: var(--ink); }
+.calc-badge.is-pony, .calc-badge.is-mid { background: rgba(180, 115, 26, .14); border: 1px solid rgba(180, 115, 26, .42); color: var(--ink); }
+.calc-badge.is-warn { background: rgba(220, 38, 38, .12); border: 1px solid rgba(220, 38, 38, .4); color: var(--ink); }
+.calc-diagram { margin: 14px 0 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--stage-bg); }
+.calc-diagram svg, .rider-svg { display: block; width: 100%; height: auto; color: var(--ink-3); }
+.rider-svg { background: var(--stage-bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px; margin-top: 6px; }
+.ratio-meter { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 8px; }
+.ratio-meter span { display: block; height: 100%; border-radius: 999px; transition: width .2s; }
+.ratio-meter span.is-good { background: #15803d; }
+.ratio-meter span.is-mid { background: #b0731a; }
+.ratio-meter span.is-warn { background: #dc2626; }
+.calc-dental-box { padding: 13px 15px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.is-hl-row td { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+@media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; } }
+
+/* Wave 3B: Interactive Horse Breed Family Tree & Lineage Explorer */
+.lineage-grid { display: grid; grid-template-columns: minmax(340px, 1.45fr) minmax(270px, 1fr); gap: 18px; align-items: start; }
+.lineage-tree-box { background: var(--stage-bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.lineage-svg { display: block; width: 100%; height: auto; color: var(--ink-2); }
+.lin-node { cursor: pointer; transition: opacity .15s; }
+.lin-node.is-dim { opacity: 0.35; }
+.lin-node:hover rect { filter: brightness(1.06); }
+.lin-inspector { margin-bottom: 0; background: var(--bg); }
+.lin-insp-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.lin-insp-img { width: 112px; height: 84px; object-fit: contain; object-position: center bottom; background: var(--stage-bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px; flex: none; }
+.lin-rel-sec { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.lin-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.lin-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .12s, background .12s; }
+.lin-chip img { width: 32px; height: 22px; object-fit: contain; object-position: center bottom; }
+.lin-chip:hover { border-color: var(--accent); }
+.lin-chip.is-active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.lin-search-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.lin-search-bar input { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); min-width: 220px; }
+.lin-clusters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.lin-cluster-card { margin-bottom: 0; padding: 15px; background: var(--bg); box-shadow: none; }
+.lin-cluster-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.lin-cluster-head h3 { font-family: var(--font-display); font-size: 18px; }
+@media (max-width: 900px) { .lineage-grid { grid-template-columns: 1fr; } }
+
+/* Wave 3C: Editorial Standards & Source Tiers (/about/) */
+.tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+.tier-card { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.tier-card h3 { margin: 8px 0 6px; font-size: 16.5px; }
+.tier-card p { margin: 0; font-size: 13.5px; line-height: 1.5; }

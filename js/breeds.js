@@ -50,6 +50,7 @@
       feathering: "Clean-legged with fine, silky hair",
       about: "A light riding horse, known for its dished face, arched neck and high tail carriage.",
       sources: [
+        ["Arabian Horse Association: official breed registry", "https://www.arabianhorses.org/"],
         ["Wikipedia: Arabian horse (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Arabian_horse"],
       ],
     },
@@ -161,6 +162,7 @@
       feathering: "Clean-legged with thick, flowing mane and tail",
       about: "A compact Spanish horse with an arched neck and a long, thick mane.",
       sources: [
+        ["ANCCE: Purebred Spanish Horse (PRE) official studbook", "https://www.ancce.es/"],
         ["Wikipedia: Andalusian horse (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Andalusian_horse"],
       ],
     },
@@ -270,6 +272,7 @@
       feathering: "Clean-legged; mane and tail are often sparse",
       about: "An American horse known for its spotted coat.",
       sources: [
+        ["Appaloosa Horse Club (ApHC): official breed registry", "https://www.appaloosa.com/"],
         ["Wikipedia: Appaloosa (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Appaloosa"],
       ],
     },
@@ -336,6 +339,7 @@
       feathering: "Thick double winter coat and full mane/tail",
       about: "A small, stocky horse with a thick mane and tail.",
       sources: [
+        ["FEIF: International Federation of Icelandic Horse Associations", "https://www.feif.org/"],
         ["Wikipedia: Icelandic horse (height, weight, colours, gaits)", "https://en.wikipedia.org/wiki/Icelandic_horse"],
       ],
     },
@@ -357,6 +361,7 @@
       feathering: "Coarse hair with slight fetlock feathering and upright two-tone mane",
       about: "A small, strong Norwegian horse with a two-tone mane, often trimmed to stand upright.",
       sources: [
+        ["Norwegian Fjord Horse Registry (NFHR): breed standard", "https://www.nfhr.com/"],
         ["Wikipedia: Fjord horse (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Fjord_horse"],
       ],
     },
@@ -445,6 +450,7 @@
       feathering: "Abundant, silky white feathering on lower legs",
       about: "A tall Scottish draught horse with feathered legs.",
       sources: [
+        ["The Clydesdale Horse Society: official breed society", "https://clydesdalehorsesociety.com/"],
         ["Wikipedia: Clydesdale horse (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Clydesdale_horse"],
       ],
     },
@@ -488,6 +494,7 @@
       feathering: "Moderate feathering (heavier in European Brabant than American Belgian)",
       about: "A very broad, heavy Belgian draught horse.",
       sources: [
+        ["Belgian Draft Horse Corporation of America: official registry", "https://www.belgiancorp.com/"],
         ["Wikipedia: Belgian Draught (height, weight, colours, origin)", "https://en.wikipedia.org/wiki/Belgian_Draught"],
       ],
     },
@@ -666,6 +673,7 @@
       feathering: "Clean-legged, natural mane and tail",
       about: "A sure-footed riding pony that still roams the New Forest in southern England.",
       sources: [
+        ["New Forest Pony Breeding and Cattle Society: official studbook", "https://www.newforestpony.com/"],
         ["Wikipedia: New Forest pony (height, colours, history)", "https://en.wikipedia.org/wiki/New_Forest_pony"],
         ["Wikipedia (French): New Forest (cheval) (height, weight)", "https://fr.wikipedia.org/wiki/New_Forest_(cheval)"],
       ],
@@ -710,6 +718,7 @@
       feathering: "Straight, silky, abundant feathering",
       about: "A powerful pony that once carried lead across the Pennines.",
       sources: [
+        ["The Dales Pony Society: official breed society", "https://www.dalespony.org/"],
         ["Wikipedia: Dales Pony (height, colours, history)", "https://en.wikipedia.org/wiki/Dales_Pony"],
         ["Wikipedia (French): Dales (weight)", "https://fr.wikipedia.org/wiki/Dales"],
       ],
@@ -732,6 +741,7 @@
       feathering: "Soft, silky feathering and natural mane",
       about: "One of the largest British native ponies, often dun with a dark back stripe.",
       sources: [
+        ["The Highland Pony Society: official breed society & studbook", "https://www.highlandponysociety.com/"],
         ["Wikipedia: Highland pony (height, colours, history)", "https://en.wikipedia.org/wiki/Highland_pony"],
         ["Wikipedia (French): Highland (cheval) (weight)", "https://fr.wikipedia.org/wiki/Highland_(cheval)"],
       ],
@@ -1222,6 +1232,7 @@
       feathering: "Clean legs, short neat mane",
       about: "A German warmblood closely related to the Hanoverian.",
       sources: [
+        ["Westfälisches Pferdestammbuch e.V.: official Westphalian studbook", "https://westfalenpferde.de/"],
         ["Wikipedia: Westphalian horse (height, colours, history)", "https://en.wikipedia.org/wiki/Westphalian_horse"],
       ],
     },
@@ -1265,6 +1276,7 @@
       feathering: "Clean legs, short neat mane",
       about: "France's leading sport horse, bred above all for jumping.",
       sources: [
+        ["Stud-Book Selle Français: official French studbook", "https://www.sellefrancais.fr/"],
         ["Wikipedia: Selle Français (height, colours, history)", "https://en.wikipedia.org/wiki/Selle_Fran%C3%A7ais"],
         ["Wikipedia (French): Selle français (weight)", "https://fr.wikipedia.org/wiki/Selle_fran%C3%A7ais"],
       ],
@@ -1287,6 +1299,7 @@
       feathering: "Clean legs, short neat mane",
       about: "A Belgian sport horse bred mainly for show jumping.",
       sources: [
+        ["Belgian Warmblood (BWP): official studbook", "https://www.belgian-warmblood.com/"],
         ["Wikipedia: Belgian Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Belgian_Warmblood"],
         ["Wikipedia (French): BWP (cheval) (build, history)", "https://fr.wikipedia.org/wiki/BWP_(cheval)"],
         ["Wikipedia (German): Belgisches Warmblut (history)", "https://de.wikipedia.org/wiki/Belgisches_Warmblut"],
@@ -1333,6 +1346,7 @@
       feathering: "Clean legs, short neat mane",
       about: "A former cavalry horse, now a successful dressage and jumping horse.",
       sources: [
+        ["Swedish Warmblood Association (SWB): official studbook", "https://swb.org/"],
         ["Wikipedia: Swedish Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Swedish_Warmblood"],
         ["Wikipedia (German): Schwedisches Warmblut (build, character)", "https://de.wikipedia.org/wiki/Schwedisches_Warmblut"],
       ],
@@ -1355,6 +1369,7 @@
       feathering: "Clean legs, short neat mane",
       about: "A young Danish sport horse with a strong record in dressage.",
       sources: [
+        ["Danish Warmblood Society (Dansk Varmblod): official studbook", "https://varmblod.dk/"],
         ["Wikipedia: Danish Warmblood (height, colours, history)", "https://en.wikipedia.org/wiki/Danish_Warmblood"],
         ["Wikipedia (German): Dänisches Warmblut (build, sport)", "https://de.wikipedia.org/wiki/D%C3%A4nisches_Warmblut"],
       ],
@@ -1511,6 +1526,7 @@
       feathering: "Clean legs, thick silky mane",
       about: "Portugal's baroque horse, bred for courage and collection.",
       sources: [
+        ["APSL: Portuguese Lusitano Breeders Association & Studbook", "https://www.cavalo-lusitano.com/"],
         ["Wikipedia: Lusitano (height, colours, history)", "https://en.wikipedia.org/wiki/Lusitano"],
         ["Wikipedia (French): Lusitanien (cheval) (weight)", "https://fr.wikipedia.org/wiki/Lusitanien_(cheval)"],
         ["Wikipedia (German): Lusitano (height)", "https://de.wikipedia.org/wiki/Lusitano"],
@@ -1579,6 +1595,7 @@
       feathering: "Fine legs, high tail",
       about: "The high-stepping show horse of Kentucky.",
       sources: [
+        ["American Saddlebred Horse and Breeders Association (ASHBA)", "https://www.saddlebred.com/"],
         ["Wikipedia: American Saddlebred (height, colours, history)", "https://en.wikipedia.org/wiki/American_Saddlebred"],
       ],
     },
@@ -1621,6 +1638,7 @@
       feathering: "Clean, strong legs",
       about: "The world's best-known harness racing horse.",
       sources: [
+        ["United States Trotting Association (USTA): Standardbred registry", "https://www.ustrotting.com/"],
         ["Wikipedia: Standardbred (height, colours, history)", "https://en.wikipedia.org/wiki/Standardbred"],
       ],
     },
@@ -1663,6 +1681,7 @@
       feathering: "Flaxen mane and tail, clean legs",
       about: "A Kentucky horse with a chocolate coat and a pale mane.",
       sources: [
+        ["Rocky Mountain Horse Association (RMHA): official registry", "https://www.rmhorse.com/"],
         ["Wikipedia: Rocky Mountain Horse (height, colours, history)", "https://en.wikipedia.org/wiki/Rocky_Mountain_Horse"],
         ["Wikipedia (French): Rocky Mountain Horse (weight)", "https://fr.wikipedia.org/wiki/Rocky_Mountain_Horse"],
       ],
@@ -1685,6 +1704,7 @@
       feathering: "Long full mane, clean legs",
       about: "A smooth-gaited horse from the Caribbean and Colombia.",
       sources: [
+        ["Paso Fino Horse Association (PFHA): official breed registry", "https://pfha.org/"],
         ["Wikipedia: Paso Fino (height, colours, history)", "https://en.wikipedia.org/wiki/Paso_Fino"],
         ["Wikipedia (French): Paso Fino (weight)", "https://fr.wikipedia.org/wiki/Paso_Fino"],
       ],
@@ -1707,6 +1727,7 @@
       feathering: "Fine abundant mane, clean legs",
       about: "Peru's national horse, with a gait like a swimmer's stroke.",
       sources: [
+        ["North American Peruvian Horse Association (NAPHA)", "https://www.napha.net/"],
         ["Wikipedia: Peruvian Paso (height, colours, history)", "https://en.wikipedia.org/wiki/Peruvian_Paso"],
         ["Wikipedia (French): Paso péruvien (height, weight)", "https://fr.wikipedia.org/wiki/Paso_p%C3%A9ruvien"],
       ],
@@ -1931,6 +1952,7 @@
       feathering: "Clean, short strong legs",
       about: "England's oldest horse breed, and always bay.",
       sources: [
+        ["The Cleveland Bay Horse Society: official breed society", "https://www.clevelandbay.com/"],
         ["Wikipedia: Cleveland Bay (height, colours, history)", "https://en.wikipedia.org/wiki/Cleveland_Bay"],
         ["Wikipedia (French): Cleveland Bay (weight)", "https://fr.wikipedia.org/wiki/Cleveland_Bay"],
       ],
@@ -2020,6 +2042,7 @@
       feathering: "Clean legs, natural mane",
       about: "The tough all-rounder of the Australian outback.",
       sources: [
+        ["The Australian Stock Horse Society (ASHS): official studbook", "https://www.ashs.com.au/"],
         ["Wikipedia: Australian Stock Horse (height, colours, history)", "https://en.wikipedia.org/wiki/Australian_Stock_Horse"],
       ],
     },
@@ -2041,6 +2064,7 @@
       feathering: "Thick wavy mane and tail",
       about: "Canada's national horse, descended from the horses of Louis XIV.",
       sources: [
+        ["Canadian Horse Breeders Association (CHBA): official registry", "https://www.lechevalcanadien.ca/"],
         ["Wikipedia: Canadian horse (height, colours, history)", "https://en.wikipedia.org/wiki/Canadian_horse"],
       ],
     },
@@ -2062,6 +2086,7 @@
       feathering: "Little or no feathering",
       about: "England's always-chestnut heavy horse, bred for clay soil.",
       sources: [
+        ["The Suffolk Horse Society: official breed society", "https://suffolkhorsesociety.org.uk/"],
         ["Wikipedia: Suffolk Punch (height, colours, history)", "https://en.wikipedia.org/wiki/Suffolk_Punch"],
       ],
     },
@@ -2083,6 +2108,7 @@
       feathering: "Clean legs with little hair",
       about: "Ireland's national horse, half farm worker and half hunter.",
       sources: [
+        ["Irish Draught Horse Society (GB): breed standard & studbook", "https://idhsgb.org.uk/"],
         ["Wikipedia: Irish Draught (height, colours, history)", "https://en.wikipedia.org/wiki/Irish_Draught"],
         ["Wikipedia (Italian): Cavallo Irlandese da tiro (weight)", "https://it.wikipedia.org/wiki/Cavallo_Irlandese_da_tiro"],
       ],

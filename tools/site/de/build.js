@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, IMAGES,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -56,6 +56,9 @@ module.exports = function buildDe(ctx) {
     "/articles/": "/de/ratgeber/",
     "/anatomy/": "/de/anatomie/",
     "/gaits/": "/de/gangarten/",
+    "/calculators/": "/de/rechner/",
+    "/lineage/": "/de/stammbaum/",
+    "/about/": "/de/ueber-uns/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -105,6 +108,9 @@ module.exports = function buildDe(ctx) {
       { id: "weltkarte", name: "Weltkarte der Pferderassen", url: "/de/herkunft/", aliases: ["weltkarte", "herkunft", "laender", "atlas", "world map"] },
       { id: "anatomie", name: "Pferde-Anatomie & Huf (Quiz)", url: "/de/anatomie/", aliases: ["anatomie", "koerperteile", "widerrist", "huf", "reitabzeichen", "anatomy"] },
       { id: "gangarten", name: "Gangarten-Labor (animiert)", url: "/de/gangarten/", aliases: ["gangarten", "schritt", "trab", "galopp", "toelt", "pass", "gaits"] },
+      { id: "rechner", name: "Pferde-Rechner (Hands, Gewicht, Decken, Alter)", url: "/de/rechner/", aliases: ["rechner", "gewichtsrechner", "deckengroesse", "pferdealter", "hands", "reitergewicht", "calculator"] },
+      { id: "stammbaum", name: "Stammbaum aller 104 Pferderassen", url: "/de/stammbaum/", aliases: ["stammbaum", "abstammung", "linien", "family tree", "lineage"] },
+      { id: "ueber-uns", name: "Methodik & Quellen (Über uns)", url: "/de/ueber-uns/", aliases: ["methodik", "quellen", "ueber uns", "about"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -1548,9 +1554,217 @@ ${faq.html}
   }
 
   // ======================================================================
+  // 5b. Wave 3 German: /de/rechner/, /de/stammbaum/ & /de/ueber-uns/
+  // ======================================================================
+  {
+    const url = "/de/rechner/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Pferde-Rechner"]]);
+    const calcPayload = {
+      rugSizes: CALCULATORS.RUG_SIZES,
+      breeds: BREEDS.map((b) => ({
+        id: b.id,
+        name: n(b),
+        url: breedUrlDe(b),
+        draw: b.draw,
+        hMin: b.height[0] || b.draw,
+        hMax: b.height[1] || b.draw,
+        wMin: b.weight ? b.weight[0] : null,
+        wMax: b.weight ? b.weight[1] : null,
+        withersRatio: IMAGES[b.id] ? IMAGES[b.id][1] : 0.78,
+      })),
+    };
+    const ogRel = "img/og/de/rechner/pferde-rechner.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferde- & Reiter-Rechner",
+      lines: [["Hands ↔ cm · Gewicht · Deckengrößen", "fact"], ["Pferdealter & Zähne · Reiter-Pferd-Check", "fact"]],
+      horses: ["shetland-pony", "quarter-horse", "hanoverian", "shire"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Wie genau ist die Gewichtsformel nach Carroll & Huntington (1988)?", "In der Studie von Carroll & Huntington (Equine Veterinary Journal, 1988) lag die Formel Brustumfang² × Körperlänge ÷ 11.877 bei ausgewachsenen Pferden typischerweise innerhalb von ±5 % der geeichten Viehwaage – deutlich präziser als reines Schätzen, bei sehr schweren Kaltblütern oder tragenden Stuten kann die Abweichung etwas größer ausfallen."],
+      ["Wie unterscheiden sich EU-, US- und UK-Pferdedeckengrößen?", "Europäische Deckengrößen (z. B. 145 cm) messen die Rückenlänge vom Widerrist bis zum Schweifansatz. US- (Zoll) und UK/AU-Größen (Fuß-Zoll) messen dagegen seitlich von der Brustmitte bis zur Hinterhand."],
+      ["Woher stammt die 15–20-%-Regel beim Reitergewicht?", "Biomechanische Studien (u. a. Powell et al. 2008; Dyson et al. 2020) zeigen, dass bis 15 % des gesunden Pferdegewichts (Reiter inkl. Sattelzeug) gut toleriert werden, 15–20 % stark von Trainingszustand und Sattelpassform abhängen und über 20 % häufiger mit Gangunreinheiten und Unbehagen einhergehen."],
+    ], "Pferde-Rechner: häufige Fragen");
+
+    emitDe(
+      "de/rechner/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Pferde-Rechner: Hands in cm, Gewicht, Deckengröße, Alter & Reitergewicht | Pferderassen-Atlas",
+        description: "Fünf Pferde-Rechner: Hands-cm-Umrechner, Gewichtsrechner, EU/US/UK-Deckengrößen, Pferdealter mit Zahnalter sowie Reiter-Pferd-Gewichtsverhältnis.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Pferde-Rechner für Hands, Gewicht, Deckengröße, Alter und Reitergewicht",
+        scripts: ["/js/calculators.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Praktische Pferde- &amp; Reiter-Rechner</h1>
+  <p class="lede">Fünf wissenschaftlich fundierte Werkzeuge an einem Ort: Hands in cm umrechnen, Pferdegewicht ohne Waage berechnen, EU/US/UK-Deckengrößen finden, Pferdealter samt Zahnalter prüfen und das Reiter-Pferd-Verhältnis maßstabsgetreu visualisieren.</p>
+</header>
+
+<div id="calc-studio"><noscript><p class="card">Bitte aktiviere JavaScript, um die interaktiven Pferde-Rechner zu nutzen.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Wissenschaftliche Quellen &amp; Formeln</h2>
+  <ul class="link-list">
+    ${CALCULATORS.CALC_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Weiter entdecken: <a href="/de/">Interaktiver Pferderassen-Größenvergleich →</a> · <a href="/de/anatomie/">Pferde-Anatomie &amp; Huf-Labor</a> · <a href="/de/stammbaum/">Stammbaum der 104 Pferderassen</a></p>
+${faq.html}
+<script>window.CALC_DATA=${JSON.stringify(calcPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Pferde- & Reiter-Rechner", url: SITE + url, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  {
+    const url = "/de/stammbaum/";
+    const cr = crumbs([["/de/", "Start"], ["/de/rassen/", "Rassen"], [url, "Stammbaum"]]);
+    const linPayload = {
+      groups: LINEAGE.LINEAGE_GROUPS.map((g) => ({
+        id: g.id, color: g.color, name: g.de.name, short: g.de.short, summary: g.de.summary, breeds: g.breeds,
+      })),
+      parents: LINEAGE.BREED_PARENTS,
+      breeds: BREEDS.map((b) => ({
+        id: b.id, name: n(b), url: breedUrlDe(b), height: fmtDe.height(b), origin: BREED_META_DE[b.id].origin,
+      })),
+    };
+    const ogRel = "img/og/de/stammbaum/pferderassen-stammbaum.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferderassen-Stammbaum",
+      lines: [[`Alle ${N} Rassen in 8 Hauptlinien`, "fact"], ["Araber · Iberer · Vollblut · Warmblut · Kaltblut · Ponys", "small"]],
+      horses: ["arabian", "andalusian", "thoroughbred", "hanoverian", "shire"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Haben alle modernen Hauspferderassen denselben Ursprung?", "Alte-DNA-Studien in Nature (Librado et al., 2021) zeigen, dass sämtliche modernen Hauspferderassen aus der sogenannten DOM2-Linie stammen, die sich ab etwa 2200 v. Chr. aus der Pontisch-Kaspischen Steppe (Wolga-Don-Gebiet) ausbreitete. Das Przewalski-Pferd gehört zu einer eigenständigen Schwesterlinie."],
+      ["Welche Pferderassen haben die meisten anderen Rassen mitgeprägt?", "Unter den 104 Rassen im Pferderassen-Atlas erscheinen das Englische Vollblut, der Araber, der Andalusier (PRE) und der Trakehner am häufigsten als dokumentierte Gründerrassen – für Sportwarmblüter, amerikanische Reit- und Gangpferde sowie europäische Barockrassen."],
+      ["Ist ein Rassen-Stammbaum rein biologisch oder historisch?", "Pferderassen entstehen durch gezielte menschliche Zuchtwahl und regelmäßige Einkreuzungen – ihre Beziehungen bilden daher ein vernetztes Geflecht statt eines starren Arten-Stammbaums. Unser Explorer verbindet genetische Cluster (Petersen et al., 2013) mit dokumentierten Stutbuch-Kreuzungen."],
+    ], "Stammbaum der Pferderassen: häufige Fragen");
+
+    emitDe(
+      "de/stammbaum/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/rassen/",
+        title: "Stammbaum der Pferderassen: Wie alle 104 Rassen verwandt sind | Pferderassen-Atlas",
+        description: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien: von Araber, Iberer und Vollblut über Sportwarmblüter und Kaltblüter bis zu Urponys.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien",
+        scripts: ["/js/lineage-tree.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Stammbaum &amp; Abstammungslinien der Pferderassen</h1>
+  <p class="lede">Entdecke, wie alle ${N} Pferde- und Ponyrassen aus der Pontisch-Kaspischen Steppe (DOM2, ca. 2200 v. Chr.) in 8 Hauptlinien zusammenhängen – und klicke jede beliebige Rasse an, um ihre dokumentierten Vorfahren und Nachfahren zu erkunden.</p>
+</header>
+
+<div id="lineage-studio"><noscript><p class="card">Bitte aktiviere JavaScript, um den interaktiven Rassen-Stammbaum zu nutzen.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Genetische &amp; züchterische Quellen</h2>
+  <ul class="link-list">
+    ${LINEAGE.LINEAGE_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Hintergrund lesen: <a href="/de/ratgeber/geschichte-des-pferdes/">Woher das Pferd kommt und wie es gezähmt wurde →</a> · <a href="/de/herkunft/">Weltkarte der Pferderassen</a> · <a href="/de/wildpferde/przewalski-pferd/">Przewalski-Pferd</a></p>
+${faq.html}
+<script>window.LINEAGE_DATA=${JSON.stringify(linPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Stammbaum der Pferderassen", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  {
+    const url = "/de/ueber-uns/";
+    const cr = crumbs([["/de/", "Start"], [url, "Methodik & Quellen"]]);
+    const primaryCount = BREEDS.filter((b) => (b.sources || []).some((s) => s[1] && !s[1].includes("wikipedia.org"))).length;
+    const wikiOnlyCount = N - primaryCount;
+    const weightCount = BREEDS.filter((b) => b.weight).length;
+    const photoCount = BREEDS.filter((b) => b.photo).length;
+
+    emitDe(
+      "de/ueber-uns/index.html",
+      url,
+      pageDe({
+        url,
+        current: "",
+        title: "Methodik, Quellenstandards & Korrekturen | Pferderassen-Atlas",
+        description: "Wie Pferderassen-Atlas Maße, Genetik und Biomechanik über Zuchtverbände, Fachstudien und transparente Quellenstufen prüft – plus Korrekturhinweise.",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Redaktionelle Methodik &amp; Quellenstandards</h1>
+  <p class="lede">Pferderassen-Atlas ist ein unabhängiges visuelles Nachschlagewerk von MILIVON. Jede Maßangabe, Farbgenetik-Regel, Gangart und historische Aussage ist mit einer konkreten Quelle verknüpft – und wo belastbare Zahlen fehlen, sagen wir es offen, statt zu schätzen.</p>
+</header>
+
+<section class="facts" aria-label="Aktuelle Datenbasis">
+  <div class="fact"><span class="fact-k">Dokumentierte Rassen</span><span class="fact-v">${N} Rassen + 1 Wildpferd</span><span class="fact-sub">100 % mit belegten Quellen</span></div>
+  <div class="fact"><span class="fact-k">Zuchtverbände &amp; Primärquellen</span><span class="fact-v">${primaryCount} von ${N} Rassen (${Math.round((primaryCount / N) * 100)} %)</span><span class="fact-sub">${wikiOnlyCount} derzeit über Wikipedia gegengeprüft</span></div>
+  <div class="fact"><span class="fact-k">Belegte Rassegewichte</span><span class="fact-v">${weightCount} von ${N} Rassen</span><span class="fact-sub">${N - weightCount} bewusst ohne unbelegte Schätzung</span></div>
+  <div class="fact"><span class="fact-k">Frei lizenzierte Rassefotos</span><span class="fact-v">${photoCount} Wikimedia-Commons-Fotos</span><span class="fact-sub">Vollständig nachgewiesen unter Bildnachweise</span></div>
+</section>
+
+<article class="card prose prose-wide">
+  <h2>Unser 3-Stufen-Quellenmodell</h2>
+  <p>Wir ziehen Primärquellen und Fachliteratur jederzeit sekundären Übersichten vor und weisen jede Quelle direkt auf der jeweiligen Seite aus:</p>
+  <div class="tier-grid">
+    <div class="tier-card">
+      <span class="anat-badge" style="background:#15803d;">Stufe 1 · Primärquelle</span>
+      <h3>Zuchtverbände, Stutbücher &amp; Fachstudien</h3>
+      <p>Offizielle Zuchtverbände (z. B. Shire Horse Society, AQHA, ANCCE, FEIF, KWPN, APSL, Westfälisches Pferdestammbuch), Sportverbände (FEI, USEF, FN), Genetiklabore (UC Davis VGL), Nationalparkbehörden und begutachtete Fachzeitschriften (<em>Nature</em>, <em>Science</em>, <em>PLoS ONE</em>, <em>Equine Veterinary Journal</em>).</p>
+    </div>
+    <div class="tier-card">
+      <span class="anat-badge" style="background:#2f6db5;">Stufe 2 · Wissenschaft &amp; Datenbanken</span>
+      <h3>Universitäten &amp; Fachdatenbanken</h3>
+      <p>Veröffentlichte Referenztabellen von Universitäten und Laboren (Equi-Analytical, Extension Horses, Oklahoma State Breeds of Livestock), UN-FAO-DAD-IS-Zuchtdaten sowie Standard-Enzyklopädien.</p>
+    </div>
+    <div class="tier-card">
+      <span class="anat-badge" style="background:#b0731a;">Stufe 3 · Gegengeprüfte Sekundärquelle</span>
+      <h3>Mehrsprachige Wikipedia (offen gekennzeichnet)</h3>
+      <p>Wird bei selteneren Regionalrassen genutzt, deren offizielle Zuchtstandards nicht frei zugänglich online stehen. Widersprechen sich Quellen, weisen wir darauf hin – und rüsten schrittweise auf Stufe-1-Stutbücher um.</p>
+    </div>
+  </div>
+
+  <h2>Wie unsere Maßstabsgrafiken entstehen</h2>
+  <ul>
+    <li><strong>Messung am Widerrist:</strong> Jede Pferdesilhouette ist exakt auf ihren pixelgenauen Widerristpunkt kalibriert – identisch zur weltweiten Stockmaß-Messung in cm und Hands (1 Hand = 4 Zoll = 10,16 cm).</li>
+    <li><strong>Einheitliche Grundlinie:</strong> Im Vergleichstool und auf allen Vergleichsgrafiken teilen sich Mensch und Pferde eine gemeinsame Standlinie und einen einheitlichen Pixel-pro-cm-Maßstab.</li>
+    <li><strong>Transparenz bei Illustrationen:</strong> Unsere Maßstabs- und Fellfarben-Illustrationen sind KI-generierte bzw. farbabgeleitete Studio-Grafiken für eine konsistente Seitenansicht. Echte Rassefotos stammen von Wikimedia Commons unter freien Lizenzen (<a href="/de/bildnachweise/">Bildnachweise</a>).</li>
+  </ul>
+
+  <h2>Kein Ersatz für tierärztliche Beratung</h2>
+  <p>Pferderassen-Atlas dient der allgemeinen Information und Bildung. Unsere Hinweise zu Erbkrankheiten (OLWS, MCOA, CSNB), der Gewichtsrechner, der Reiter-Pferd-Check und das Zahnalter fassen veröffentlichte Forschung zusammen und ersetzen <strong>niemals</strong> Tierarzt, Sattler, Hufschmied oder einen DNA-Gentest im Labor.</p>
+
+  <h2>Korrektur oder Zuchtverband melden</h2>
+  <p>Ein Zuchtstandard hat sich geändert oder du kennst eine offizielle Primärquelle für eine Rasse? Schreib uns an <a href="mailto:support@milivon.com">support@milivon.com</a> mit dem Rassenamen und einem Link zur Quelle. Geprüfte Korrekturen übernehmen wir in der deutschen und englischen Ausgabe.</p>
+</article>`,
+        ld: [cr.ld, { "@type": "AboutPage", name: "Redaktionelle Methodik & Quellenstandards", url: SITE + url }],
+      })
+    );
+  }
+
+  // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
+    { url: "/de/rechner/", title: "Praktische Pferde- & Reiter-Rechner (5 Tools)", description: "Hands-cm-Umrechner, Gewichtsrechner nach Carroll & Huntington, EU/US/UK-Deckengrößen, Pferdealter mit Zahnalter sowie Reiter-Pferd-Check." },
+    { url: "/de/stammbaum/", title: "Stammbaum & Abstammungslinien (104 Rassen)", description: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien mit klickbaren Gründerrassen und Nachfahren." },
     { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
     { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },
   ];

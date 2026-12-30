@@ -9,6 +9,8 @@
 - [Horse Face & Leg Markings Guide + Quiz (EN)](https://horsebreedatlas.com/colours/markings/) | [Kopf- & Beinabzeichen (DE)](https://horsebreedatlas.com/de/fellfarben/abzeichen/): 14 illustrated identification markings with interactive quiz.
 - [Interactive Equine Anatomy & Hoof Exam Lab (EN)](https://horsebreedatlas.com/anatomy/) | [Pferde-Anatomie & Huf (DE)](https://horsebreedatlas.com/de/anatomie/): 32 clickable anatomical points of the horse, internal hoof cross-section, and Pony Club / Reitabzeichen quiz mode.
 - [Animated Horse Gaits & Footfall Lab (EN)](https://horsebreedatlas.com/gaits/) | [Gangarten-Labor (DE)](https://horsebreedatlas.com/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.
+- [Practical Horse & Rider Calculators (EN)](https://horsebreedatlas.com/calculators/) | [Pferde-Rechner (DE)](https://horsebreedatlas.com/de/rechner/): 5 interactive tools — hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & dental aging guide, and rider size match.
+- [Horse Breed Family Tree & Lineage Explorer (EN)](https://horsebreedatlas.com/lineage/) | [Rassen-Stammbaum (DE)](https://horsebreedatlas.com/de/stammbaum/): Interactive family tree connecting all 104 horse breeds across 8 foundation lineages from DOM2 domestication.
 
 ## Core Reference Hubs
 - [All 104 Horse Breeds by Size](https://horsebreedatlas.com/breeds/) | [German directory](https://horsebreedatlas.com/de/rassen/)
@@ -17,6 +19,7 @@
 - [Horse Coat Colours (18 Illustrated Coats)](https://horsebreedatlas.com/colours/) | [German coat colours](https://horsebreedatlas.com/de/fellfarben/)
 - [Wild Horses of the World (Interactive Map)](https://horsebreedatlas.com/wild-horses/) | [German wild horses](https://horsebreedatlas.com/de/wildpferde/)
 - [Przewalski's Horse](https://horsebreedatlas.com/wild-horses/przewalskis-horse/) | [Przewalski-Pferd (DE)](https://horsebreedatlas.com/de/wildpferde/przewalski-pferd/)
+- [Editorial Standards & Methodology](https://horsebreedatlas.com/about/) | [Methodik & Quellen (DE)](https://horsebreedatlas.com/de/ueber-uns/)
 - [Photo Credits](https://horsebreedatlas.com/photo-credits/) | [Legal Notice & Privacy](https://horsebreedatlas.com/legal-notice/)
 
 ## Coat Colours
@@ -40,6 +43,8 @@
 - [Dominant white](https://horsebreedatlas.com/colours/dominant-white/): Born pure snow-white from day one with rosy pink skin underneath—and typically dark brown eyes.
 
 ## Guides & Rankings (English)
+- [Practical rider calculators (5 interactive tools)](https://horsebreedatlas.com/calculators/): Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match.
+- [Horse breed family tree & lineage explorer](https://horsebreedatlas.com/lineage/): Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants.
 - [Parts of a horse: interactive anatomy & hoof quiz](https://horsebreedatlas.com/anatomy/): 32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz.
 - [Horse gaits lab: animated footfall & beat visualizer](https://horsebreedatlas.com/gaits/): Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio.
 - [The 10 tallest horse breeds](https://horsebreedatlas.com/articles/tallest-horse-breeds/): The tallest horse breeds ranked by height at the withers, led by the Clydesdale and Shire, drawn to scale next to a human.
@@ -51,4 +56,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (412 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (418 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
