@@ -627,3 +627,73 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .country-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .country-card strong { font-family: var(--font-display); font-size: 17.5px; }
 .country-card p { margin: 0; line-height: 1.45; }
+
+/* Wave 2A: Interactive Equine Anatomy & Hoof Lab */
+.anat-grid { display: grid; grid-template-columns: minmax(320px, 1.45fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+.anat-stage, .hoof-stage { background: var(--stage-bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.anat-svg, .hoof-svg { display: block; width: 100%; height: auto; color: var(--ink-3); }
+.anat-pin, .hoof-pin { cursor: pointer; transition: opacity .15s; }
+.anat-pin.is-dim { opacity: 0.16; pointer-events: none; }
+.anat-pin:hover .pin-dot, .anat-pin.is-active .pin-dot { stroke: #0b1c32; stroke-width: 3; }
+.anat-pin.is-active .pin-halo { opacity: 0.28; }
+.anat-pin.is-quiz-hide-num .pin-num { opacity: 0; }
+.anat-pin.is-right .pin-dot { fill: #15803d !important; }
+.anat-pin.is-wrong .pin-dot { fill: #dc2626 !important; }
+.hoof-pin.is-active circle { fill: #a7421d; stroke: #ffcf77; stroke-width: 2.5; }
+
+.anat-info { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.anat-info h3 { margin: 8px 0 6px; font-family: var(--font-display); font-size: 22px; }
+.anat-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.anat-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; }
+.anat-role { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+.anat-nav-row { display: flex; gap: 8px; margin-top: 14px; }
+
+.hoof-grid { display: grid; grid-template-columns: minmax(280px, 1.15fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+.hoof-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.hoof-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.hoof-pill span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #0b1c32; color: #fff; font-size: 11px; }
+.hoof-pill.is-active { border-color: var(--accent); color: var(--ink); }
+.hoof-pill.is-active span { background: var(--accent); }
+
+.anat-glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.anat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.anat-list button { width: 100%; text-align: left; padding: 7px 9px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.anat-list button:hover, .anat-list button.is-active { background: var(--bg); border-color: var(--line); }
+.anat-list button strong { font-size: 13.5px; }
+.anat-list button span { font-size: 12px; color: var(--ink-3); line-height: 1.35; }
+@media (max-width: 820px) { .anat-grid, .hoof-grid { grid-template-columns: 1fr; } }
+
+/* Wave 2B: Animated Horse Gaits & Footfall Lab */
+.gait-picker { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.gait-group-row { display: flex; flex-direction: column; gap: 6px; }
+.gait-group-row .presets button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.gait-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.gait-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gait-controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.gait-speed { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); font-weight: 600; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.gait-speed input { width: 82px; }
+
+.gait-visual-grid { display: grid; grid-template-columns: minmax(280px, 1.35fr) minmax(220px, 1fr); gap: 16px; align-items: stretch; margin-bottom: 16px; }
+.gait-anim-box { background: var(--stage-bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: center; color: var(--ink-3); }
+.gait-anim-box svg { width: 100%; max-width: 440px; height: auto; display: block; }
+.hoof-pad-box { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.hoof-pad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hoof-pad { padding: 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); text-align: center; transition: background .08s, border-color .08s, color .08s; }
+.hoof-pad strong { display: block; font-size: 18px; font-family: var(--font-display); }
+.hoof-pad span { font-size: 11.5px; color: var(--ink-3); }
+.hoof-pad.is-down { background: var(--c); border-color: var(--c); color: #fff; }
+.hoof-pad.is-down span { color: rgba(255,255,255,.88); }
+.air-badge { text-align: center; padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
+.air-badge.is-air { background: #a7421d; border-color: #a7421d; color: #fff; }
+
+.timeline-box { padding-top: 12px; border-top: 1px solid var(--line); }
+.tl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.tl-wrap { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 4px 0; --tl-offset: 140px; }
+.tl-row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 10px; }
+.tl-lbl { font-size: 12.5px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+.tl-lbl i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.tl-track { position: relative; height: 14px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.tl-bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; opacity: 0.88; }
+.tl-playhead { position: absolute; top: 0; bottom: 0; width: 2.5px; background: #0b1c32; pointer-events: none; z-index: 3; left: calc(var(--tl-offset) + (100% - var(--tl-offset)) * var(--p, 0)); }
+[data-theme="dark"] .tl-playhead { background: #ffcf77; }
+@media (max-width: 720px) { .gait-visual-grid { grid-template-columns: 1fr; } .tl-wrap { --tl-offset: 105px; } .tl-row { grid-template-columns: 95px 1fr; } }

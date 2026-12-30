@@ -26,6 +26,8 @@ const IMAGES = global.window.HORSE_IMAGES || {};
 const { COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso } = require("../js/colours.js");
 const { FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg } = require("./site/markings.js");
 const ORIGINS = require("./site/origins.js");
+const ANATOMY = require("./site/anatomy.js");
+const { GAITS } = require("./site/gaits.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -70,7 +72,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -582,7 +584,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", [...GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]), ["/de/herkunft/", "Weltkarte nach Herkunft →"]])}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
-      ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -606,7 +608,7 @@ function siteFooter(de = false) {
     ${col("By category", [...GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]), ["/origins/", "World Atlas by country →"]])}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
-    ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -1760,6 +1762,12 @@ function buildArticles() {
   }
 
   // /articles/ index
+  // Add interactive Anatomy & Gaits labs to the Guides index cards
+  ARTICLES.unshift(
+    { url: "/anatomy/", title: "Parts of a horse: interactive anatomy & hoof quiz", description: "32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz." },
+    { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." }
+  );
+
   const url = "/articles/";
   const cr = crumbs([["/", "Home"], [url, "Guides"]]);
   const body = `${cr.html}
@@ -2382,6 +2390,210 @@ ${faq.html}
   }
 }
 
+// ======================================================================
+// 6c. Interactive Equine Anatomy & Hoof Lab (/anatomy/) + Gaits Lab (/gaits/)
+// ======================================================================
+function buildAnatomyAndGaitsPages() {
+  // --- 1. /anatomy/ ---
+  {
+    const url = "/anatomy/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Horse anatomy"]]);
+    const regColors = Object.fromEntries(ANATOMY.ANATOMY_REGIONS.map((r) => [r.id, r.color]));
+    const anatSvg = `<svg id="anatomy-svg" class="anat-svg" viewBox="0 0 720 634" role="img" aria-label="Interactive diagram of 32 external anatomical points of the horse">
+      <image href="/img/colours/web/bay.webp" x="0" y="0" width="720" height="634" />
+      ${ANATOMY.ANATOMY_POINTS.map((p) => `<g class="anat-pin" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}. ${esc(p.en.name)}">
+        <circle class="pin-halo" cx="${p.x}" cy="${p.y}" r="18" fill="${regColors[p.r]}" opacity="0"/>
+        <circle class="pin-dot" cx="${p.x}" cy="${p.y}" r="12.5" fill="${regColors[p.r]}" stroke="#fffbf3" stroke-width="2.2"/>
+        <text class="pin-num" x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#fffbf3" font-size="11.5" font-weight="700">${p.n}</text>
+      </g>`).join("")}
+    </svg>`;
+
+    const anatPayload = {
+      regions: ANATOMY.ANATOMY_REGIONS.map((r) => ({ id: r.id, color: r.color, label: r.en })),
+      points: ANATOMY.ANATOMY_POINTS.map((p) => ({ id: p.id, n: p.n, r: p.r, latin: p.latin, name: p.en.name, role: p.en.role, note: p.en.note })),
+      hoof: ANATOMY.HOOF_PARTS.map((h) => ({ id: h.id, n: h.n, name: h.en.name, text: h.en.text })),
+    };
+
+    const ogRel = "img/og/anatomy/horse-anatomy.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "colour",
+      kicker: "Interactive study lab & quiz",
+      title: "Parts of a Horse",
+      lines: [
+        ["32 clickable anatomical landmarks + internal hoof cross-section diagram.", "fact"],
+        ["Pony Club & BHS interactive exam quiz", "small"],
+      ],
+      img: "img/colours/web/bay.webp",
+    });
+
+    const faq = faqBlock([
+      ["Why is a horse measured at the withers instead of the head?", "The withers are formed by the fixed thoracic vertebral spines between the shoulder blades, so their height never changes when a horse raises or lowers its head and neck."],
+      ["Which horse joints match human joints?", "A horse's 'knee' (carpus) is anatomically equivalent to the human wrist, its hock (tarsus) matches the human ankle and heel, its fetlock matches the middle knuckle, and its single hoof is equivalent to the fingernail of the middle finger."],
+      ["Does a horse have muscles in its lower legs?", "No. Below the knee (carpus) and hock (tarsus), a horse's lower legs contain only bone, ligaments and long tendons driven by muscles higher up in the forearm and gaskin—keeping the lower limbs light for speed."],
+    ], "Equine anatomy: common questions");
+
+    registerPage(
+      "anatomy/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Parts of a Horse: Interactive Anatomy Diagram, Hoof & Exam Quiz | Horse Breed Atlas",
+        description: "Learn all 32 external points of the horse and internal hoof anatomy with interactive diagrams and a Pony Club / BHS exam quiz.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Parts of a horse — interactive equine anatomy diagram",
+        scripts: ["/js/anatomy-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Parts of a horse: interactive anatomy lab</h1>
+  <p class="lede">Click any of the 32 numbered landmarks on the horse to explore its anatomy and equestrian role, inspect the internal hoof cross-section below, or switch to Exam Quiz mode for Pony Club &amp; BHS practice.</p>
+</header>
+
+<section class="card">
+  <div class="atlas-toolbar">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Study mode</span>
+      <div class="presets">
+        <button type="button" data-anat-mode="explore" aria-pressed="true">Explore diagram</button>
+        <button type="button" data-anat-mode="pinpoint" aria-pressed="false">Quiz: click on the horse</button>
+        <button type="button" data-anat-mode="mc" aria-pressed="false">Quiz: multiple choice</button>
+      </div>
+    </div>
+    <div class="atlas-ctl-group">
+      <span class="control-label">Body region</span>
+      <div class="presets">
+        <button type="button" data-anat-region="" aria-pressed="true">All (32)</button>
+        ${ANATOMY.ANATOMY_REGIONS.map((r) => `<button type="button" data-anat-region="${r.id}" aria-pressed="false">${esc(r.en)}</button>`).join("")}
+      </div>
+    </div>
+  </div>
+
+  <div class="anat-grid">
+    <div class="anat-stage">${anatSvg}</div>
+    <div id="anatomy-card" class="anat-info" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="card" style="margin-top:18px;">
+  <div class="card-head">
+    <h2>Inside the horse hoof (interactive cross-section)</h2>
+    <span class="muted small">Click any numbered structure to inspect</span>
+  </div>
+  <div class="hoof-grid">
+    <div class="hoof-stage">${ANATOMY.renderHoofSvg("en")}</div>
+    <div>
+      <div id="hoof-card" class="anat-info" aria-live="polite"></div>
+      <div class="hoof-pills">
+        ${ANATOMY.HOOF_PARTS.map((h) => `<button type="button" class="hoof-pill" data-hoof-jump="${h.id}"><span>${h.n}</span>${esc(h.en.name)}</button>`).join("")}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="az-sec">
+  <h2 class="sec-h">Complete 32-point anatomical glossary</h2>
+  <div class="anat-glossary">
+    ${ANATOMY.ANATOMY_REGIONS.map((r) => `<div class="card">
+      <h3 style="margin-top:0;color:${r.color};">${esc(r.en)}</h3>
+      <ul class="anat-list">
+        ${ANATOMY.ANATOMY_POINTS.filter((p) => p.r === r.id).map((p) => `<li><button type="button" data-anat-jump="${p.id}"><strong>${p.n}. ${esc(p.en.name)}</strong><span>${esc(p.en.role)}</span></button></li>`).join("")}
+      </ul>
+    </div>`).join("")}
+  </div>
+</section>
+
+<p class="inline-links">Next: <a href="/gaits/">Animated horse gaits &amp; footfall lab →</a> · <a href="/articles/how-to-measure-a-horse/">How to measure a horse at the withers</a> · <a href="/colours/markings/">Horse face &amp; leg markings</a></p>
+${faq.html}
+<script>window.ANATOMY_DATA=${JSON.stringify(anatPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Interactive Equine Anatomy Lab", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // --- 2. /gaits/ ---
+  {
+    const url = "/gaits/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Horse gaits"]]);
+    const gaitsPayload = {
+      gaits: GAITS.map((g) => ({
+        id: g.id,
+        group: g.group,
+        beats: g.beats,
+        cycleMs: g.cycleMs,
+        suspension: g.suspension,
+        speedKmh: g.speedKmh,
+        speedMph: g.speedMph,
+        stance: g.stance,
+        name: g.en.name,
+        subtitle: g.en.subtitle,
+        pattern: g.en.pattern,
+        feel: g.en.feel,
+        mechanics: g.en.mechanics,
+        breedLinks: g.breeds.filter((id) => BY_ID[id]).map((id) => ({ name: BY_ID[id].name, url: BY_ID[id].url, height: `${BY_ID[id].draw} cm · ${fmt.hands(BY_ID[id].draw)} hh` })),
+      })),
+    };
+
+    const ogRel = "img/og/gaits/horse-gaits.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horse Gaits & Footfall Lab",
+      lines: [["Walk, trot, canter, gallop + 6 gaited specialties", "fact"], ["Animated leg kinematics, beat timeline & audio", "fact"]],
+      horses: ["icelandic", "tennessee-walking-horse", "paso-fino", "thoroughbred"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+
+    const faq = faqBlock([
+      ["What are the four natural gaits of a horse?", "Virtually every horse naturally performs four gaits: the 4-beat walk, the 2-beat diagonal trot, the 3-beat asymmetrical canter (lope), and the 4-beat high-speed gallop."],
+      ["Why are gaited breeds like the Icelandic horse or Paso Fino so smooth to ride?", "Gaited breeds perform intermediate-speed 4-beat gaits—such as tölt, running walk, fox trot and paso fino—where at least one hoof stays on the ground at every instant. Eliminating the airborne suspension phase eliminates the vertical bounce of a standard trot."],
+      ["What is the DMRT3 'gait keeper' gene?", "In 2012 researchers published in Nature (Andersson et al., 2012) that a single mutation in the DMRT3 gene alters spinal cord neuron circuits that coordinate limb movement, enabling alternative ambling and pacing gaits in Icelandic horses, Standardbreds, Tennessee Walking Horses and Paso Finos."],
+    ], "Horse gaits: common questions");
+
+    registerPage(
+      "gaits/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Horse Gaits Explained: Animated Footfall Lab (Walk, Trot, Canter, Tölt & More) | Horse Breed Atlas",
+        description: "Animated horse gaits visualizer with Hildebrand footfall diagrams and hoofbeat audio for walk, trot, canter, gallop, tölt, pace, fox trot and paso fino.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Horse gaits and footfall animated biomechanics lab",
+        scripts: ["/js/gaits-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Horse gaits &amp; footfall lab</h1>
+  <p class="lede">Watch all 4 natural gaits and 6 famous gaited-breed specialties in slow motion, follow live 4-hoof ground contact on the Hildebrand stride timeline, and toggle optional hoofbeat rhythm audio.</p>
+</header>
+
+<div id="gaits-studio"><noscript><p class="card">Enable JavaScript to use the interactive animated horse gaits lab.</p></noscript></div>
+
+<section class="card" style="margin-top:20px;">
+  <h2>All 10 horse gaits at a glance</h2>
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Gait</th><th>Beats</th><th>Suspension?</th><th>Typical speed</th><th>Footfall sequence</th></tr></thead><tbody>
+    ${GAITS.map((g) => `<tr><td class="breed">${esc(g.en.name)}</td><td>${g.beats}-beat</td><td>${g.suspension ? "Yes" : "No (smooth)"}</td><td>${esc(g.speedKmh)} (${esc(g.speedMph)})</td><td>${esc(g.en.pattern)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="small muted" style="margin:10px 0 0;">Sources: Hildebrand, M. (1965), <em>Symmetrical gaits of horses</em>, Science (<a href="https://doi.org/10.1126/science.150.3697.701" rel="noopener" target="_blank">DOI: 10.1126/science.150.3697.701</a>) · Andersson et al. (2012), <em>Mutations in DMRT3 affect locomotion in horses</em>, Nature (<a href="https://doi.org/10.1038/nature11399" rel="noopener" target="_blank">DOI: 10.1038/nature11399</a>).</p>
+</section>
+
+<p class="inline-links">Explore more: <a href="/anatomy/">Interactive equine anatomy &amp; hoof lab →</a> · <a href="/breeds/icelandic/">Icelandic horse</a> · <a href="/breeds/tennessee-walking-horse/">Tennessee Walking Horse</a> · <a href="/breeds/paso-fino/">Paso Fino</a></p>
+${faq.html}
+<script>window.GAITS_DATA=${JSON.stringify(gaitsPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Animated Horse Gaits & Footfall Lab", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+}
+
 buildHomePage();
 buildBreedsIndex();
 for (const b of BREEDS) buildBreedPage(b);
@@ -2389,12 +2601,13 @@ buildComparisons();
 buildArticles();
 buildColoursPages();
 buildOriginsPages();
+buildAnatomyAndGaitsPages();
 buildPhotoCreditsPage();
 buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -2470,6 +2683,8 @@ const llmsLines = [
   `- [Pferderassen-Größenvergleich (DE)](${SITE}/de/): German version of the interactive to-scale comparison tool.`,
   `- [Horse Coat Colour Calculator & Genetics Studio (EN)](${SITE}/colours/calculator/) | [Fohlenfarben-Rechner (DE)](${SITE}/de/fellfarben/farbrechner/): Predict Mendelian foal coat probabilities across 11 equine DNA loci with visual previews and OLWS/MCOA safety checks.`,
   `- [Horse Face & Leg Markings Guide + Quiz (EN)](${SITE}/colours/markings/) | [Kopf- & Beinabzeichen (DE)](${SITE}/de/fellfarben/abzeichen/): 14 illustrated identification markings with interactive quiz.`,
+  `- [Interactive Equine Anatomy & Hoof Exam Lab (EN)](${SITE}/anatomy/) | [Pferde-Anatomie & Huf (DE)](${SITE}/de/anatomie/): 32 clickable anatomical points of the horse, internal hoof cross-section, and Pony Club / Reitabzeichen quiz mode.`,
+  `- [Animated Horse Gaits & Footfall Lab (EN)](${SITE}/gaits/) | [Gangarten-Labor (DE)](${SITE}/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.`,
   "",
   "## Core Reference Hubs",
   `- [All ${N} Horse Breeds by Size](${SITE}/breeds/) | [German directory](${SITE}/de/rassen/)`,

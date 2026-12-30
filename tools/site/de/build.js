@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -54,6 +54,8 @@ module.exports = function buildDe(ctx) {
     "/colours/calculator/": "/de/fellfarben/farbrechner/",
     "/colours/markings/": "/de/fellfarben/abzeichen/",
     "/articles/": "/de/ratgeber/",
+    "/anatomy/": "/de/anatomie/",
+    "/gaits/": "/de/gangarten/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -101,6 +103,8 @@ module.exports = function buildDe(ctx) {
       { id: "farbrechner", name: "Fohlenfarben-Rechner (Genetik)", url: "/de/fellfarben/farbrechner/", aliases: ["farbrechner", "fohlenfarbe", "genetik", "coat calculator"] },
       { id: "abzeichen", name: "Kopf- & Beinabzeichen", url: "/de/fellfarben/abzeichen/", aliases: ["abzeichen", "blesse", "stern", "schnippe", "socke", "markings"] },
       { id: "weltkarte", name: "Weltkarte der Pferderassen", url: "/de/herkunft/", aliases: ["weltkarte", "herkunft", "laender", "atlas", "world map"] },
+      { id: "anatomie", name: "Pferde-Anatomie & Huf (Quiz)", url: "/de/anatomie/", aliases: ["anatomie", "koerperteile", "widerrist", "huf", "reitabzeichen", "anatomy"] },
+      { id: "gangarten", name: "Gangarten-Labor (animiert)", url: "/de/gangarten/", aliases: ["gangarten", "schritt", "trab", "galopp", "toelt", "pass", "gaits"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -1341,9 +1345,215 @@ ${faq.html}
   }
 
   // ======================================================================
+  // 5c. German Interactive Anatomy (/de/anatomie/) & Gaits Lab (/de/gangarten/)
+  // ======================================================================
+  {
+    const url = "/de/anatomie/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Anatomie"]]);
+    const regColors = Object.fromEntries(ANATOMY.ANATOMY_REGIONS.map((r) => [r.id, r.color]));
+    const anatSvg = `<svg id="anatomy-svg" class="anat-svg" viewBox="0 0 720 634" role="img" aria-label="Interaktive Anatomie-Zeichnung mit 32 Körperteilen des Pferdes">
+      <image href="/img/colours/web/bay.webp" x="0" y="0" width="720" height="634" />
+      ${ANATOMY.ANATOMY_POINTS.map((p) => `<g class="anat-pin" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}. ${esc(p.de.name)}">
+        <circle class="pin-halo" cx="${p.x}" cy="${p.y}" r="18" fill="${regColors[p.r]}" opacity="0"/>
+        <circle class="pin-dot" cx="${p.x}" cy="${p.y}" r="12.5" fill="${regColors[p.r]}" stroke="#fffbf3" stroke-width="2.2"/>
+        <text class="pin-num" x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#fffbf3" font-size="11.5" font-weight="700">${p.n}</text>
+      </g>`).join("")}
+    </svg>`;
+
+    const anatPayload = {
+      regions: ANATOMY.ANATOMY_REGIONS.map((r) => ({ id: r.id, color: r.color, label: r.de })),
+      points: ANATOMY.ANATOMY_POINTS.map((p) => ({ id: p.id, n: p.n, r: p.r, latin: p.latin, name: p.de.name, role: p.de.role, note: p.de.note })),
+      hoof: ANATOMY.HOOF_PARTS.map((h) => ({ id: h.id, n: h.n, name: h.de.name, text: h.de.text })),
+    };
+
+    const ogRel = "img/og/de/anatomy/pferde-anatomie.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "colour",
+      kicker: "Interaktives Lernlabor & Quiz",
+      title: "Anatomie des Pferdes",
+      lines: [
+        ["32 klickbare Körperteile + Huf-Querschnitt für Reitabzeichen & Pferdeführerschein.", "fact"],
+        ["Interaktiver Prüfungs-Modus", "small"],
+      ],
+      img: "img/colours/web/bay.webp",
+    });
+
+    const faq = faqBlock([
+      ["Warum wird das Stockmaß am Widerrist und nicht am Kopf gemessen?", "Der Widerrist wird von den festen Dornfortsätzen der Brustwirbel gebildet – seine Höhe bleibt konstant, egal ob das Pferd den Kopf hebt oder senkt."],
+      ["Welche Gelenke des Pferdes entsprechen menschlichen Gelenken?", "Das Vorderfußwurzelgelenk (Karpalgelenk) entspricht dem menschlichen Handgelenk, das Sprunggelenk dem Knöchel mit Ferse, der Fesselkopf dem Fingerknöchel und der Huf dem Nagel des Mittelfingers."],
+      ["Haben Pferde Muskeln in den Unterbeinen?", "Nein. Unterhalb von Karpal- und Sprunggelenk bestehen Pferdebeine nur aus Knochen, Bändern und langen Sehnen – das hält die Beine leicht und ermöglicht hohe Geschwindigkeiten."],
+    ], "Anatomie des Pferdes: häufige Fragen");
+
+    emitDe(
+      "de/anatomie/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Körperteile des Pferdes: Interaktive Anatomie, Huf & Reitabzeichen-Quiz | Pferderassen-Atlas",
+        description: "Lerne alle 32 Körperteile des Pferdes und den inneren Aufbau des Hufs mit interaktiven Zeichnungen und Quiz fürs Reitabzeichen.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Anatomie des Pferdes – interaktive Körperteile und Huf-Querschnitt",
+        scripts: ["/js/anatomy-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Körperteile des Pferdes: Interaktive Anatomie</h1>
+  <p class="lede">Klicke jeden der 32 nummerierten Punkte am Pferd an, entdecke den Huf-Querschnitt oder wechsle in den Quiz-Modus zur Vorbereitung auf Reitabzeichen und Pferdeführerschein.</p>
+</header>
+
+<section class="card">
+  <div class="atlas-toolbar">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Lernmodus</span>
+      <div class="presets">
+        <button type="button" data-anat-mode="explore" aria-pressed="true">Entdecken</button>
+        <button type="button" data-anat-mode="pinpoint" aria-pressed="false">Quiz: Am Pferd zeigen</button>
+        <button type="button" data-anat-mode="mc" aria-pressed="false">Quiz: Multiple Choice</button>
+      </div>
+    </div>
+    <div class="atlas-ctl-group">
+      <span class="control-label">Körperregion</span>
+      <div class="presets">
+        <button type="button" data-anat-region="" aria-pressed="true">Alle (32)</button>
+        ${ANATOMY.ANATOMY_REGIONS.map((r) => `<button type="button" data-anat-region="${r.id}" aria-pressed="false">${esc(r.de)}</button>`).join("")}
+      </div>
+    </div>
+  </div>
+
+  <div class="anat-grid">
+    <div class="anat-stage">${anatSvg}</div>
+    <div id="anatomy-card" class="anat-info" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="card" style="margin-top:18px;">
+  <div class="card-head">
+    <h2>Aufbau des Pferdehufs (interaktiver Querschnitt)</h2>
+    <span class="muted small">Klicke eine Nummer zum Erkunden</span>
+  </div>
+  <div class="hoof-grid">
+    <div class="hoof-stage">${ANATOMY.renderHoofSvg("de")}</div>
+    <div>
+      <div id="hoof-card" class="anat-info" aria-live="polite"></div>
+      <div class="hoof-pills">
+        ${ANATOMY.HOOF_PARTS.map((h) => `<button type="button" class="hoof-pill" data-hoof-jump="${h.id}"><span>${h.n}</span>${esc(h.de.name)}</button>`).join("")}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="az-sec">
+  <h2 class="sec-h">Alle 32 Körperteile im Überblick</h2>
+  <div class="anat-glossary">
+    ${ANATOMY.ANATOMY_REGIONS.map((r) => `<div class="card">
+      <h3 style="margin-top:0;color:${r.color};">${esc(r.de)}</h3>
+      <ul class="anat-list">
+        ${ANATOMY.ANATOMY_POINTS.filter((p) => p.r === r.id).map((p) => `<li><button type="button" data-anat-jump="${p.id}"><strong>${p.n}. ${esc(p.de.name)}</strong><span>${esc(p.de.role)}</span></button></li>`).join("")}
+      </ul>
+    </div>`).join("")}
+  </div>
+</section>
+
+<p class="inline-links">Weiter: <a href="/de/gangarten/">Animiertes Gangarten-Labor →</a> · <a href="/de/ratgeber/pferd-messen-stockmass-gewicht/">Stockmaß &amp; Gewicht messen</a> · <a href="/de/fellfarben/abzeichen/">Kopf- &amp; Beinabzeichen</a></p>
+${faq.html}
+<script>window.ANATOMY_DATA=${JSON.stringify(anatPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Interaktive Pferde-Anatomie", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  {
+    const url = "/de/gangarten/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Gangarten"]]);
+    const gaitsPayload = {
+      gaits: GAITS.map((g) => ({
+        id: g.id,
+        group: g.group,
+        beats: g.beats,
+        cycleMs: g.cycleMs,
+        suspension: g.suspension,
+        speedKmh: g.speedKmh,
+        speedMph: g.speedMph,
+        stance: g.stance,
+        name: g.de.name,
+        subtitle: g.de.subtitle,
+        pattern: g.de.pattern,
+        feel: g.de.feel,
+        mechanics: g.de.mechanics,
+        breedLinks: g.breeds.filter((id) => BY_ID[id]).map((id) => ({ name: n(BY_ID[id]), url: breedUrlDe(BY_ID[id]), height: `${BY_ID[id].draw} cm · ${fmt.hands(BY_ID[id].draw)} hh` })),
+      })),
+    };
+
+    const ogRel = "img/og/de/gaits/gangarten.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Gangarten der Pferde",
+      lines: [["Schritt, Trab, Galopp + Tölt, Pass & 4 weitere Spezialgänge", "fact"], ["Animierte Fußfolge, Takt-Zeitleiste & Hufschlag-Ton", "fact"]],
+      horses: ["icelandic", "tennessee-walking-horse", "paso-fino", "thoroughbred"].map((id, i) => ({
+        ...ogHorse(BY_ID[id], COLORS[i], false),
+        name: n(BY_ID[id]),
+      })),
+    });
+
+    const faq = faqBlock([
+      ["Welches sind die natürlichen Grundgangarten beim Pferd?", "Fast jedes Pferd beherrscht von Natur aus Schritt (Viertakt), Trab (diagonaler Zweitakt), Galopp (Dreitakt) und Renngalopp (aufgelöster Viertakt)."],
+      ["Warum sind Tölt, Running Walk und Paso Fino so bequem zu sitzen?", "Bei diesen Spezialgangarten im Viertakt bleibt in jedem Moment mindestens ein Huf am Boden – es gibt keine Schwebephase und damit kein Auf-und-Ab-Stoßen wie im Trab."],
+      ["Was ist das DMRT3-‚Gangpferde-Gen‘?", "2012 zeigten Forscher in Nature (Andersson et al.), dass eine Mutation im DMRT3-Gen die Nervenverschaltung im Rückenmark verändert und Spezialgangarten wie Tölt, Pass, Foxtrot und Paso Fino ermöglicht."],
+    ], "Gangarten beim Pferd: häufige Fragen");
+
+    emitDe(
+      "de/gangarten/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Gangarten der Pferde: Animiertes Fußungs-Labor (Schritt, Trab, Galopp, Tölt & Pass) | Pferderassen-Atlas",
+        description: "Interaktives Gangarten-Labor mit Animation, Fußungsdiagramm und Hufschlag-Ton für Schritt, Trab, Galopp, Renngalopp, Tölt, Rennpass, Foxtrot und Paso Fino.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Animiertes Gangarten-Labor für Pferde",
+        scripts: ["/js/gaits-lab.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Gangarten der Pferde: Animiertes Fußungs-Labor</h1>
+  <p class="lede">Sieh dir alle 4 Grundgangarten und 6 berühmte Gangpferde-Spezialgangarten in Zeitlupe an, verfolge den Bodenkontakt im Fußungsdiagramm und schalte optional den Hufschlag-Rhythmus ein.</p>
+</header>
+
+<div id="gaits-studio"><noscript><p class="card">Bitte aktiviere JavaScript für das animierte Gangarten-Labor.</p></noscript></div>
+
+<section class="card" style="margin-top:20px;">
+  <h2>Alle 10 Gangarten im Vergleich</h2>
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Gangart</th><th>Takt</th><th>Schwebephase?</th><th>Typisches Tempo</th><th>Fußfolge</th></tr></thead><tbody>
+    ${GAITS.map((g) => `<tr><td class="breed">${esc(g.de.name)}</td><td>${g.beats}-Takt</td><td>${g.suspension ? "Ja" : "Nein (weich)"}</td><td>${esc(g.speedKmh)}</td><td>${esc(g.de.pattern)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="small muted" style="margin:10px 0 0;">Quellen: Hildebrand, M. (1965), <em>Symmetrical gaits of horses</em>, Science (<a href="https://doi.org/10.1126/science.150.3697.701" rel="noopener" target="_blank">DOI: 10.1126/science.150.3697.701</a>) · Andersson et al. (2012), <em>Mutations in DMRT3 affect locomotion in horses</em>, Nature (<a href="https://doi.org/10.1038/nature11399" rel="noopener" target="_blank">DOI: 10.1038/nature11399</a>).</p>
+</section>
+
+<p class="inline-links">Weiter entdecken: <a href="/de/anatomie/">Interaktive Pferde-Anatomie &amp; Huf-Quiz →</a> · <a href="/de/rassen/islandpferd/">Islandpferd</a> · <a href="/de/rassen/tennessee-walking-horse/">Tennessee Walking Horse</a> · <a href="/de/rassen/paso-fino/">Paso Fino</a></p>
+${faq.html}
+<script>window.GAITS_DATA=${JSON.stringify(gaitsPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [
+          cr.ld,
+          { "@type": "WebApplication", name: "Animiertes Gangarten-Labor", url: SITE + url, applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
+  // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
-  const DE_ARTICLES = [];
+  const DE_ARTICLES = [
+    { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
+    { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },
+  ];
 
   function rankedArticleDe({ slug: s, title, h1, description, lede, intro, ranked, count = 10, itemText, outro = "" }) {
     const url = `/de/ratgeber/${s}/`;

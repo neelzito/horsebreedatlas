@@ -7,6 +7,8 @@
 - [Pferderassen-Größenvergleich (DE)](https://horsebreedatlas.com/de/): German version of the interactive to-scale comparison tool.
 - [Horse Coat Colour Calculator & Genetics Studio (EN)](https://horsebreedatlas.com/colours/calculator/) | [Fohlenfarben-Rechner (DE)](https://horsebreedatlas.com/de/fellfarben/farbrechner/): Predict Mendelian foal coat probabilities across 11 equine DNA loci with visual previews and OLWS/MCOA safety checks.
 - [Horse Face & Leg Markings Guide + Quiz (EN)](https://horsebreedatlas.com/colours/markings/) | [Kopf- & Beinabzeichen (DE)](https://horsebreedatlas.com/de/fellfarben/abzeichen/): 14 illustrated identification markings with interactive quiz.
+- [Interactive Equine Anatomy & Hoof Exam Lab (EN)](https://horsebreedatlas.com/anatomy/) | [Pferde-Anatomie & Huf (DE)](https://horsebreedatlas.com/de/anatomie/): 32 clickable anatomical points of the horse, internal hoof cross-section, and Pony Club / Reitabzeichen quiz mode.
+- [Animated Horse Gaits & Footfall Lab (EN)](https://horsebreedatlas.com/gaits/) | [Gangarten-Labor (DE)](https://horsebreedatlas.com/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.
 
 ## Core Reference Hubs
 - [All 104 Horse Breeds by Size](https://horsebreedatlas.com/breeds/) | [German directory](https://horsebreedatlas.com/de/rassen/)
@@ -38,6 +40,8 @@
 - [Dominant white](https://horsebreedatlas.com/colours/dominant-white/): Born pure snow-white from day one with rosy pink skin underneath—and typically dark brown eyes.
 
 ## Guides & Rankings (English)
+- [Parts of a horse: interactive anatomy & hoof quiz](https://horsebreedatlas.com/anatomy/): 32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz.
+- [Horse gaits lab: animated footfall & beat visualizer](https://horsebreedatlas.com/gaits/): Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio.
 - [The 10 tallest horse breeds](https://horsebreedatlas.com/articles/tallest-horse-breeds/): The tallest horse breeds ranked by height at the withers, led by the Clydesdale and Shire, drawn to scale next to a human.
 - [The 10 smallest horse and pony breeds](https://horsebreedatlas.com/articles/smallest-horse-breeds/): The smallest horse and pony breeds ranked by height at the withers, from the Falabella (63–86 cm) and Shetland pony up to sturdy mountain horses.
 - [The 10 heaviest horse breeds](https://horsebreedatlas.com/articles/heaviest-horse-breeds/): The heaviest horse breeds ranked by average adult weight, led by the Rhenish German Coldblood, Shire and Suffolk Punch at around a tonne.
@@ -47,4 +51,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (408 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (412 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
