@@ -49,12 +49,15 @@
 <url><loc>https://horsebreedatlas.com/breeds/danish-warmblood/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/dartmoor-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/dole/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/don-horse/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/dulmen-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/dutch-warmblood/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/eriskay-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/exmoor-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/falabella/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/fell-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/fjord/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/florida-cracker/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/frederiksborger/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/french-trotter/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/friesian/</loc></url>
@@ -74,6 +77,8 @@
 <url><loc>https://horsebreedatlas.com/breeds/irish-sport-horse/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/italian-heavy-draft/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/jutland/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/kathiawari/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/kiger-mustang/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/kladruber/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/knabstrupper/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/konik/</loc></url>
@@ -87,6 +92,7 @@
 <url><loc>https://horsebreedatlas.com/breeds/morgan/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/mustang/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/new-forest-pony/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/newfoundland-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/noriker/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/oldenburg/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/orlov-trotter/</loc></url>
@@ -102,6 +108,7 @@
 <url><loc>https://horsebreedatlas.com/breeds/shagya-arabian/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/shetland-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/shire/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/sorraia/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/south-german-coldblood/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/standardbred/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/suffolk-punch/</loc></url>
@@ -110,6 +117,7 @@
 <url><loc>https://horsebreedatlas.com/breeds/tennessee-walking-horse/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/thoroughbred/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/trakehner/</loc></url>
+<url><loc>https://horsebreedatlas.com/breeds/waler/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/welsh-cob/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/welsh-pony-b/</loc></url>
 <url><loc>https://horsebreedatlas.com/breeds/welsh-pony/</loc></url>
@@ -274,12 +282,15 @@
 <url><loc>https://horsebreedatlas.com/de/rassen/dartmoor-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/deutsches-reitpony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/doelepferd/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/don-pferd/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/duelmener/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/englisches-vollblut/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/eriskay-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/exmoor-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/falabella/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/fell-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/fjordpferd/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/florida-cracker-horse/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/franzoesischer-traber/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/frederiksborger/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/friese/</loc></url>
@@ -299,6 +310,8 @@
 <url><loc>https://horsebreedatlas.com/de/rassen/jakutisches-pferd/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/juetlaender/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/kaspisches-kleinpferd/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/kathiawari/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/kiger-mustang/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/kladruber/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/knabstrupper/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/konik/</loc></url>
@@ -312,6 +325,7 @@
 <url><loc>https://horsebreedatlas.com/de/rassen/mongolisches-pferd/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/morgan-horse/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/mustang/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/neufundland-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/new-forest-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/noriker/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/oldenburger/</loc></url>
@@ -330,11 +344,13 @@
 <url><loc>https://horsebreedatlas.com/de/rassen/shagya-araber/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/shetlandpony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/shire-horse/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/sorraia/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/sueddeutsches-kaltblut/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/suffolk-punch/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/tennessee-walking-horse/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/tinker/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/trakehner/</loc></url>
+<url><loc>https://horsebreedatlas.com/de/rassen/waler/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/welsh-cob-sektion-d/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/welsh-mountain-pony/</loc></url>
 <url><loc>https://horsebreedatlas.com/de/rassen/welsh-pony-sektion-b/</loc></url>

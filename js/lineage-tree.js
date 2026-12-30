@@ -60,7 +60,7 @@
     }).join("");
 
     // Also draw key cross-influence dotted arcs between major foundation groups (Oriental -> Thoroughbred -> Warmblood; Iberian -> Thoroughbred/Gaited)
-    return `<svg viewBox="0 0 860 392" class="lineage-svg" role="img" aria-label="${DE ? "Stammbaum der 104 Pferderassen in 8 Hauptlinien" : "Family tree of all 104 horse breeds across 8 foundation lineages"}">
+    return `<svg viewBox="0 0 860 392" class="lineage-svg" role="img" aria-label="${DE ? `Stammbaum der ${breeds.length} Pferderassen in 8 Hauptlinien` : `Family tree of all ${breeds.length} horse breeds across 8 foundation lineages`}">
       <!-- Ancestral Equus trunk -->
       <path d="M22,235 L95,235" stroke="currentColor" stroke-width="3" opacity="0.45"/>
       <text x="24" y="224" font-size="11.5" font-weight="700" fill="currentColor" opacity="0.7">${DE ? "Urpferd (Equus)" : "Wild Equus"}</text>
@@ -120,7 +120,7 @@
         <span class="control-label">${DE ? `Mitgeprägte Nachfahren-Rassen (${children.length})` : `Breeds influenced by ${b.name} (${children.length})`}</span>
         ${children.length
           ? `<div class="lin-chip-row">${children.map(chip).join("")}</div>`
-          : `<p class="small muted" style="margin:4px 0 0;">${DE ? "Keine dokumentierte direkte Gründerrolle für andere Rassen in den 104 Atlas-Rassen." : "No direct documented foundation role for other breeds among the 104 atlas profiles."}</p>`}
+          : `<p class="small muted" style="margin:4px 0 0;">${DE ? `Keine dokumentierte direkte Gründerrolle für andere Rassen in den ${breeds.length} Atlas-Rassen.` : `No direct documented foundation role for other breeds among the ${breeds.length} atlas profiles.`}</p>`}
       </div>
 
       <div class="cta-row" style="margin-top:14px;">
@@ -168,7 +168,7 @@
 
       <div class="card" style="margin-top:16px;">
         <div class="lin-search-bar">
-          <h2 style="margin:0;">${DE ? "Alle 104 Pferderassen nach Abstammungslinie" : "All 104 horse breeds by foundation lineage"}</h2>
+          <h2 style="margin:0;">${DE ? `Alle ${breeds.length} Pferderassen nach Abstammungslinie` : `All ${breeds.length} horse breeds by foundation lineage`}</h2>
           <input type="search" id="lin-search" placeholder="${DE ? "Rasse oder Herkunft filtern…" : "Filter breeds or origin…"}" value="${esc(searchQ)}">
         </div>
         <p class="muted small" style="margin:6px 0 14px;">${DE ? "Klicke eine beliebige Rasse an, um oben ihre dokumentierten Vorfahren und Nachfahren zu erkunden." : "Click any breed below to inspect its documented parent breeds and descendants in the lineage panel above."}</p>

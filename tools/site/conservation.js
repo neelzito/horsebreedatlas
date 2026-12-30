@@ -80,6 +80,34 @@ const CONSERVATION_LIST = [
     en: "Germany's famous Merfelder Bruch herd numbers only a few hundred animals alongside small private breeding groups, placing it in GEH's highest endangerment category.",
     de: "Deutschlands bekannte Herde im Merfelder Bruch umfasst samt Privatzucht nur wenige hundert Tiere – höchste Gefährdungsstufe (Kategorie I) der GEH.",
   },
+  {
+    id: "eriskay-pony", tier: "critical",
+    authority: "RBST (Priority — Critical)",
+    sourceUrl: "https://www.rbst.org.uk/",
+    en: "The last surviving Hebridean native pony of Scotland, reduced to roughly 20 animals in the 1970s. Dedicated island societies rebuilt the population to a few hundred, yet it remains critically rare on the RBST Watchlist.",
+    de: "Das letzte ursprüngliche Inselpony der schottischen Hebriden sank in den 1970er-Jahren auf rund 20 Tiere. Trotz engagierter Rettung bleibt es auf der britischen RBST-Liste extrem gefährdet.",
+  },
+  {
+    id: "florida-cracker", tier: "critical",
+    authority: "The Livestock Conservancy (Critical)",
+    sourceUrl: "https://livestockconservancy.org/",
+    en: "Descended from 16th-century Spanish horses brought to Florida; nearly wiped out after 1930s cattle shifts until private families and the State of Florida established preservation herds.",
+    de: "Nachfahren spanischer Pferde des 16. Jahrhunderts in Florida; im 20. Jahrhundert fast verdrängt und heute durch Familien- und Staats-Erhaltungsherden vor dem Aussterben bewahrt.",
+  },
+  {
+    id: "newfoundland-pony", tier: "critical",
+    authority: "The Livestock Conservancy (Critical) · Heritage Animal of NL",
+    sourceUrl: "https://livestockconservancy.org/",
+    en: "Once thousands worked across Newfoundland's fishing villages; mechanisation and meat exports cut numbers to fewer than 100 in the 1980s before provincial heritage protection in 1997 helped stabilize the breed.",
+    de: "Einst tausendfach auf Neufundland im Einsatz, schrumpfte der Bestand in den 1980er-Jahren auf unter 100 Tiere; seit 1997 als geschütztes Kulturerbe Neufundlands anerkannt.",
+  },
+  {
+    id: "sorraia", tier: "critical",
+    authority: "Portuguese Heritage Conservation (Rare)",
+    sourceUrl: "https://en.wikipedia.org/wiki/Sorraia",
+    en: "Rescued in 1937 by zoologist Ruy d'Andrade from a wild remnant of twelve animals in Portugal's Sorraia valley; the global purebred population remains only a few hundred horses.",
+    de: "1937 vom Zoologen Ruy d’Andrade aus zwölf überlebenden Tieren im portugiesischen Sorraia-Tal gerettet; weltweit existieren heute nur wenige hundert reinrassige Pferde.",
+  },
 
   // Threatened / At Risk
   {

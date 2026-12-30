@@ -116,12 +116,12 @@ module.exports = function buildDe(ctx) {
       { id: "anatomie", name: "Pferde-Anatomie & Huf (Quiz)", url: "/de/anatomie/", aliases: ["anatomie", "koerperteile", "widerrist", "huf", "reitabzeichen", "anatomy"] },
       { id: "gangarten", name: "Gangarten-Labor (animiert)", url: "/de/gangarten/", aliases: ["gangarten", "schritt", "trab", "galopp", "toelt", "pass", "gaits"] },
       { id: "rechner", name: "Pferde-Rechner (Hands, Gewicht, Decken, Alter)", url: "/de/rechner/", aliases: ["rechner", "gewichtsrechner", "deckengroesse", "pferdealter", "hands", "reitergewicht", "calculator"] },
-      { id: "stammbaum", name: "Stammbaum aller 104 Pferderassen", url: "/de/stammbaum/", aliases: ["stammbaum", "abstammung", "linien", "family tree", "lineage"] },
+      { id: "stammbaum", name: `Stammbaum aller ${N} Pferderassen`, url: "/de/stammbaum/", aliases: ["stammbaum", "abstammung", "linien", "family tree", "lineage"] },
       { id: "ueber-uns", name: "Methodik & Quellen (Über uns)", url: "/de/ueber-uns/", aliases: ["methodik", "quellen", "ueber uns", "about"] },
       { id: "bedrohte-rassen", name: "Bedrohte Pferderassen (Rote Liste)", url: "/de/bedrohte-rassen/", aliases: ["bedrohte rassen", "rote liste", "geh", "rbst", "selten", "endangered"] },
       { id: "pferdeverwandte", name: "Esel, Maultiere, Zebras & Equiden", url: "/de/pferdeverwandte/", aliases: ["esel", "maultier", "maulesel", "zebra", "tarpan", "quagga", "wildesel", "equiden", "donkey", "mule"] },
       { id: "einbetten", name: "Größen-Widget & Druck-Poster", url: "/de/einbetten/", aliases: ["widget", "einbetten", "poster", "drucken", "embed"] },
-      { id: "rassenfinder", name: "Pferderassen-Finder (104 Rassen)", url: "/de/rassenfinder/", aliases: ["rassenfinder", "finder", "welche rasse", "filter", "breed finder"] },
+      { id: "rassenfinder", name: `Pferderassen-Finder (${N} Rassen)`, url: "/de/rassenfinder/", aliases: ["rassenfinder", "finder", "welche rasse", "filter", "breed finder"] },
       { id: "erbkrankheiten", name: "Gentests & Erbkrankheiten (6-Panel, WFFS)", url: "/de/erbkrankheiten/", aliases: ["gentest", "erbkrankheiten", "6-panel", "wffs", "pssm", "hypp", "olws", "genetics"] },
       { id: "ausruestung", name: "Sattel & Trense: Interaktives Ausrüstungs-Labor", url: "/de/ausruestung/", aliases: ["sattel", "trense", "ausruestung", "westernsattel", "gebiss", "kandare", "reitabzeichen", "tack"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
@@ -1637,7 +1637,7 @@ ${faq.html}
   </ul>
 </section>
 
-<p class="inline-links">Weiter entdecken: <a href="/de/">Interaktiver Pferderassen-Größenvergleich →</a> · <a href="/de/anatomie/">Pferde-Anatomie &amp; Huf-Labor</a> · <a href="/de/stammbaum/">Stammbaum der 104 Pferderassen</a></p>
+<p class="inline-links">Weiter entdecken: <a href="/de/">Interaktiver Pferderassen-Größenvergleich →</a> · <a href="/de/anatomie/">Pferde-Anatomie &amp; Huf-Labor</a> · <a href="/de/stammbaum/">Stammbaum der ${N} Pferderassen</a></p>
 ${faq.html}
 <script>window.CALC_DATA=${JSON.stringify(calcPayload).replace(/</g, "\\u003c")};</script>`,
         ld: [
@@ -1672,7 +1672,7 @@ ${faq.html}
     });
     const faq = faqBlock([
       ["Haben alle modernen Hauspferderassen denselben Ursprung?", "Alte-DNA-Studien in Nature (Librado et al., 2021) zeigen, dass sämtliche modernen Hauspferderassen aus der sogenannten DOM2-Linie stammen, die sich ab etwa 2200 v. Chr. aus der Pontisch-Kaspischen Steppe (Wolga-Don-Gebiet) ausbreitete. Das Przewalski-Pferd gehört zu einer eigenständigen Schwesterlinie."],
-      ["Welche Pferderassen haben die meisten anderen Rassen mitgeprägt?", "Unter den 104 Rassen im Pferderassen-Atlas erscheinen das Englische Vollblut, der Araber, der Andalusier (PRE) und der Trakehner am häufigsten als dokumentierte Gründerrassen – für Sportwarmblüter, amerikanische Reit- und Gangpferde sowie europäische Barockrassen."],
+      ["Welche Pferderassen haben die meisten anderen Rassen mitgeprägt?", `Unter den ${N} Rassen im Pferderassen-Atlas erscheinen das Englische Vollblut, der Araber, der Andalusier (PRE) und der Trakehner am häufigsten als dokumentierte Gründerrassen – für Sportwarmblüter, amerikanische Reit- und Gangpferde sowie europäische Barockrassen.`],
       ["Ist ein Rassen-Stammbaum rein biologisch oder historisch?", "Pferderassen entstehen durch gezielte menschliche Zuchtwahl und regelmäßige Einkreuzungen – ihre Beziehungen bilden daher ein vernetztes Geflecht statt eines starren Arten-Stammbaums. Unser Explorer verbindet genetische Cluster (Petersen et al., 2013) mit dokumentierten Stutbuch-Kreuzungen."],
     ], "Stammbaum der Pferderassen: häufige Fragen");
 
@@ -1682,10 +1682,10 @@ ${faq.html}
       pageDe({
         url,
         current: "/de/rassen/",
-        title: "Stammbaum der Pferderassen: Wie alle 104 Rassen verwandt sind | Pferderassen-Atlas",
-        description: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien: von Araber, Iberer und Vollblut über Sportwarmblüter und Kaltblüter bis zu Urponys.",
+        title: `Stammbaum der Pferderassen: Wie alle ${N} Rassen verwandt sind | Pferderassen-Atlas`,
+        description: `Interaktiver Stammbaum aller ${N} Pferderassen in 8 Hauptlinien: von Araber, Iberer und Vollblut über Sportwarmblüter und Kaltblüter bis zu Urponys.`,
         ogImage: `/${ogRel}`,
-        ogAlt: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien",
+        ogAlt: `Interaktiver Stammbaum aller ${N} Pferderassen in 8 Hauptlinien`,
         scripts: ["/js/lineage-tree.js"],
         body: `${cr.html}
 <header class="page-head">
@@ -1964,7 +1964,7 @@ ${faq.html}`,
       { title: "Hands (hh) in cm Umrechnungstabelle", url: "/de/ratgeber/stockmass-hand-in-cm-tabelle/", desc: "Kompakte Wandtabelle von 8.0 hh (81 cm) bis 20.0 hh (203 cm) inklusive 148-cm-Ponygrenze." },
       { title: "Kopf- & Beinabzeichen beim Pferd (14 Grafiken)", url: "/de/fellfarben/abzeichen/", desc: "Stern, Strich, Blesse, Schnippe, Laterne, Krone, Fessel, Socke und Stiefel auf einen Blick." },
       { title: "18 illustrierte Pferde-Fellfarben & Genetik", url: "/de/fellfarben/", desc: "Visuelle Übersicht nach Farbfamilien samt Genotyp-Kürzeln (MC1R, ASIP, Cream, Dun, Silver, Grey)." },
-      { title: "Stammbaum aller 104 Pferderassen", url: "/de/stammbaum/", desc: "Grafische Übersicht aller 8 historischen Hauptlinien seit der DOM2-Domestikation." },
+      { title: `Stammbaum aller ${N} Pferderassen`, url: "/de/stammbaum/", desc: "Grafische Übersicht aller 8 historischen Hauptlinien seit der DOM2-Domestikation." },
     ];
 
     emitDe(
@@ -2040,7 +2040,7 @@ ${faq.html}`,
       horses: ["welsh-pony", "icelandic", "quarter-horse", "hanoverian"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
     });
     const faq = faqBlock([
-      ["Nach welchen Kriterien filtert der Pferderassen-Finder?", "Alle Filter greifen direkt auf unsere geprüften Daten zu allen 104 Rassen zu: Stockmaß, Einsatzzweck, Gangpferde-Merkmale (DMRT3), 18 Fellfarben, Herkunftskontinent und Gefährdungsstatus (GEH, RBST, TLC)."],
+      ["Nach welchen Kriterien filtert der Pferderassen-Finder?", `Alle Filter greifen direkt auf unsere geprüften Daten zu allen ${N} Rassen zu: Stockmaß, Einsatzzweck, Gangpferde-Merkmale (DMRT3), 18 Fellfarben, Herkunftskontinent und Gefährdungsstatus (GEH, RBST, TLC).`],
       ["Kann ich meine Treffer direkt maßstabsgetreu vergleichen?", "Ja – ab zwei passenden Rassen öffnet der Button ‚Top-Treffer im Größentool vergleichen‘ deine Auswahl sofort nebeneinander neben einem Menschen."],
     ], "Pferderassen-Finder: häufige Fragen");
 
@@ -2050,10 +2050,10 @@ ${faq.html}`,
       pageDe({
         url,
         current: "/de/rassen/",
-        title: "Pferderassen-Finder: Alle 104 Rassen nach Größe, Gangart & Reitweise filtern | Pferderassen-Atlas",
-        description: "Finde aus 104 Pferde- und Ponyrassen die passende Rasse nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Seltenheit – plus Größenvergleich.",
+        title: `Pferderassen-Finder: Alle ${N} Rassen nach Größe, Gangart & Reitweise filtern | Pferderassen-Atlas`,
+        description: `Finde aus ${N} Pferde- und Ponyrassen die passende Rasse nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Seltenheit – plus Größenvergleich.`,
         ogImage: `/${ogRel}`,
-        ogAlt: "Interaktiver Pferderassen-Finder für alle 104 Rassen",
+        ogAlt: `Interaktiver Pferderassen-Finder für alle ${N} Rassen`,
         scripts: ["/js/breed-finder.js"],
         body: `${cr.html}
 <header class="page-head">
@@ -2255,9 +2255,9 @@ ${faq.html}
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
-    { url: "/de/rassenfinder/", title: "Interaktiver Pferderassen-Finder (104 Rassen)", description: "Filtere alle 104 Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus." },
+    { url: "/de/rassenfinder/", title: `Interaktiver Pferderassen-Finder (${N} Rassen)`, description: `Filtere alle ${N} Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus.` },
     { url: "/de/rechner/", title: "Praktische Pferde- & Reiter-Rechner (5 Tools)", description: "Hands-cm-Umrechner, Gewichtsrechner nach Carroll & Huntington, EU/US/UK-Deckengrößen, Pferdealter mit Zahnalter sowie Reiter-Pferd-Check." },
-    { url: "/de/stammbaum/", title: "Stammbaum & Abstammungslinien (104 Rassen)", description: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien mit klickbaren Gründerrassen und Nachfahren." },
+    { url: "/de/stammbaum/", title: `Stammbaum & Abstammungslinien (${N} Rassen)`, description: `Interaktiver Stammbaum aller ${N} Pferderassen in 8 Hauptlinien mit klickbaren Gründerrassen und Nachfahren.` },
     { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
     { url: "/de/ausruestung/", title: "Teile von Sattel & Trense: Interaktives Lernlabor & Quiz", description: "Klickbare Grafiken für Englischsattel (12), Westernsattel (10) und Trense (9) samt Gebissarten und Reitabzeichen-Quiz." },
     { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },

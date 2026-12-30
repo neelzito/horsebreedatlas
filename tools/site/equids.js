@@ -24,12 +24,12 @@ const EQUID_SPECIES = [
     color: "#a7421d",
     en: {
       name: "Domestic Horse",
-      role: "The 104+ breeds on Horse Breed Atlas—from 76 cm Falabellas to 180+ cm Shires.",
+      role: "All 112+ breeds on Horse Breed Atlas—from 76 cm Falabellas to 180+ cm Shires.",
       note: "All modern breeds descend from the DOM2 Pontic-Caspian steppe lineage (~2200 BC). Carries 64 diploid chromosomes (32 pairs), allowing fertile crosses with Przewalski's horse.",
     },
     de: {
       name: "Hauspferd",
-      role: "Alle 104 Rassen im Pferderassen-Atlas – vom 76 cm kleinen Falabella bis zum 180 cm großen Shire Horse.",
+      role: "Alle 112 Rassen im Pferderassen-Atlas – vom 76 cm kleinen Falabella bis zum 180 cm großen Shire Horse.",
       note: "Sämtliche modernen Rassen stammen aus der DOM2-Linie der Pontisch-Kaspischen Steppe (ca. 2200 v. Chr.) und besitzen 64 Chromosomen (32 Paare).",
     },
   },

@@ -590,7 +590,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", [...GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]), ["/de/herkunft/", "Weltkarte nach Herkunft →"]])}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
-      ${col("Ratgeber & Infos", [["/de/rassenfinder/", "Pferderassen-Finder (104 Rassen)"], ["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/ausruestung/", "Sattel & Trense (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/erbkrankheiten/", "Gentests & Erbkrankheiten"], ["/de/bedrohte-rassen/", "Bedrohte Pferderassen"], ["/de/pferdeverwandte/", "Esel, Maultiere & Zebras"], ["/de/einbetten/", "Widget & Druck-Poster"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/rassenfinder/", `Pferderassen-Finder (${N} Rassen)`], ["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", `Rassen-Stammbaum (${N} Rassen)`], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/ausruestung/", "Sattel & Trense (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/erbkrankheiten/", "Gentests & Erbkrankheiten"], ["/de/bedrohte-rassen/", "Bedrohte Pferderassen"], ["/de/pferdeverwandte/", "Esel, Maultiere & Zebras"], ["/de/einbetten/", "Widget & Druck-Poster"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -614,7 +614,7 @@ function siteFooter(de = false) {
     ${col("By category", [...GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]), ["/origins/", "World Atlas by country →"]])}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
-    ${col("Guides & data", [["/finder/", "Horse breed finder (104 breeds)"], ["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/tack/", "Saddle & bridle parts (quiz)"], ["/gaits/", "Horse gaits lab (animated)"], ["/genetics-health/", "Equine genetic health panels"], ["/conservation/", "Endangered heritage breeds"], ["/equids/", "Donkeys, mules & zebras"], ["/embed/", "Embed widget & print posters"], ["/about/", "Editorial methodology & sources"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/finder/", `Horse breed finder (${N} breeds)`], ["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", `Breed family tree (${N} breeds)`], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/tack/", "Saddle & bridle parts (quiz)"], ["/gaits/", "Horse gaits lab (animated)"], ["/genetics-health/", "Equine genetic health panels"], ["/conservation/", "Endangered heritage breeds"], ["/equids/", "Donkeys, mules & zebras"], ["/embed/", "Embed widget & print posters"], ["/about/", "Editorial methodology & sources"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -1189,7 +1189,8 @@ function breedSizeIntro(b) {
   const tallerThan = BREEDS.filter((x) => x !== b && x.draw < b.draw).length;
   const heavierThan = BREEDS.filter((x) => x !== b && x.weight && b.weight && x.wAvg < b.wAvg).length;
 
-  s.push(`The ${b.name} is ${article(b.build)} ${b.build.toLowerCase()} originating in ${place(b.origin)}, grouped here under ${b.group.toLowerCase()} breeds.`);
+  const buildLc = b.build.charAt(0).toLowerCase() + b.build.slice(1);
+  s.push(`The ${b.name} is ${article(b.build)} ${buildLc} originating in ${place(b.origin)}, grouped here under ${b.group.toLowerCase()} breeds.`);
   if (b.height[0] === null) {
     s.push(`Under its breed standard it measures ${fmt.height(b)} — ${fmt.heightImperial(b)} — at the withers${b.weight ? `, with a typical adult weight of ${fmt.weight(b)}` : ""}.`);
   } else if (b.height[0] === b.height[1]) {
@@ -1295,7 +1296,7 @@ function buildBreedPage(b) {
 
   const photoHtml = b.photo
     ? `<figure class="breed-photo">
-    <img src="${b.photo.src}" width="${b.photo.width}" height="${b.photo.height}" alt="${esc(`${b.name} — ${b.build.toLowerCase()}`)}" loading="eager" decoding="async">
+    <img src="${b.photo.src}" width="${b.photo.width}" height="${b.photo.height}" alt="${esc(`${b.name} — ${b.build.charAt(0).toLowerCase() + b.build.slice(1)}`)}" loading="eager" decoding="async">
     <figcaption>${photoCredit(b.photo)}</figcaption>
   </figure>`
     : "";
@@ -1317,7 +1318,7 @@ function buildBreedPage(b) {
   const body = `${cr.html}
 <header class="page-head">
   <h1>${esc(b.name)} size compared to a human</h1>
-  <p class="lede">${esc(b.name)}: ${esc(b.build.toLowerCase())} from ${esc(place(b.origin))}.${b.aliases && b.aliases.length ? ` Also known as ${esc(list(b.aliases))}.` : ""} Height in hands and cm, weight, coat colours and history, drawn to scale.</p>
+  <p class="lede">${esc(b.name)}: ${esc(b.build.charAt(0).toLowerCase() + b.build.slice(1))} from ${esc(place(b.origin))}.${b.aliases && b.aliases.length ? ` Also known as ${esc(list(b.aliases))}.` : ""} Height in hands and cm, weight, coat colours and history, drawn to scale.</p>
 </header>
 
 <section class="card">
@@ -1779,9 +1780,9 @@ function buildArticles() {
   // /articles/ index
   // Add interactive labs, calculators & encyclopedic hubs to the Guides index cards
   ARTICLES.unshift(
-    { url: "/finder/", title: "Interactive horse breed finder (104 breeds)", description: "Filter all 104 horse and pony breeds by height, riding discipline, smooth 4-beat gaits, coat colour, continent and conservation status." },
+    { url: "/finder/", title: `Interactive horse breed finder (${N} breeds)`, description: `Filter all ${N} horse and pony breeds by height, riding discipline, smooth 4-beat gaits, coat colour, continent and conservation status.` },
     { url: "/calculators/", title: "Practical rider calculators (5 interactive tools)", description: "Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match." },
-    { url: "/lineage/", title: "Horse breed family tree & lineage explorer", description: "Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants." },
+    { url: "/lineage/", title: "Horse breed family tree & lineage explorer", description: `Interactive phylogenetic and historical map connecting all ${N} horse breeds across 8 foundation lineages, with clickable parents and descendants.` },
     { url: "/anatomy/", title: "Parts of a horse: interactive anatomy & hoof quiz", description: "32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz." },
     { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
@@ -2721,7 +2722,7 @@ ${faq.html}
     });
     const faq = faqBlock([
       ["Do all modern domestic horse breeds share a single origin?", "Ancient DNA research published in Nature (Librado et al., 2021) shows that all modern domestic horse breeds descend from the DOM2 lineage that expanded rapidly from the Pontic-Caspian steppe (near the lower Volga and Don rivers) starting around 2200 BC. Przewalski's horse belongs to a separate sister branch linked to the earlier Botai horses."],
-      ["Which horse breeds influenced the most other breeds?", "Among the 104 breeds in Horse Breed Atlas, the Thoroughbred, Arabian, Andalusian (PRE) and Trakehner appear most frequently as documented foundation parents—shaping modern sport warmbloods, American stock and gaited breeds, and European baroque horses."],
+      ["Which horse breeds influenced the most other breeds?", `Among the ${N} breeds in Horse Breed Atlas, the Thoroughbred, Arabian, Andalusian (PRE) and Trakehner appear most frequently as documented foundation parents—shaping modern sport warmbloods, American stock and gaited breeds, and European baroque horses.`],
       ["Is a breed family tree strictly biological or historical?", "Modern horse breeds are closed or semi-closed populations created by human selection and crossbreeding—so their relationships form an interconnected network rather than a strict branching evolutionary tree. Our explorer separates archaeogenetic foundation clusters (Petersen et al., 2013) from documented studbook crosses."],
     ], "Horse breed lineages: common questions");
 
@@ -2731,10 +2732,10 @@ ${faq.html}
       page({
         url,
         current: "/breeds/",
-        title: "Horse Breed Family Tree: How All 104 Breeds Are Related | Horse Breed Atlas",
-        description: "Interactive family tree connecting all 104 horse breeds across 8 lineages—from Arabian, Iberian and Thoroughbred foundations to warmbloods and ponies.",
+        title: `Horse Breed Family Tree: How All ${N} Breeds Are Related | Horse Breed Atlas`,
+        description: `Interactive family tree connecting all ${N} horse breeds across 8 lineages—from Arabian, Iberian and Thoroughbred foundations to warmbloods and ponies.`,
         ogImage: `/${ogRel}`,
-        ogAlt: "Horse breed family tree connecting all 104 breeds across 8 foundation lineages",
+        ogAlt: `Horse breed family tree connecting all ${N} breeds across 8 foundation lineages`,
         scripts: ["/js/lineage-tree.js"],
         body: `${cr.html}
 <header class="page-head">
@@ -3019,7 +3020,7 @@ ${faq.html}`,
       { title: "Horse hands (hh) to cm conversion chart", url: "/articles/horse-hands-to-cm-chart/", desc: "Complete quick-reference wall chart from 8.0 hh (81 cm) to 20.0 hh (203 cm) with the 14.2 hh pony cutoff." },
       { title: "Horse face & leg markings chart (14 diagrams)", url: "/colours/markings/", desc: "Star, stripe, blaze, snip, bald face, coronet, pastern, sock and stocking identification sheet." },
       { title: "18 illustrated horse coat colours & genotypes", url: "/colours/", desc: "Visual coat reference grouped by genetic family with DNA locus badges (MC1R, ASIP, Cream, Dun, Silver, Grey)." },
-      { title: "Horse breed family tree (104 breeds)", url: "/lineage/", desc: "Visual overview of all 8 equine foundation lineages descending from DOM2 domestication." },
+      { title: `Horse breed family tree (${N} breeds)`, url: "/lineage/", desc: "Visual overview of all 8 equine foundation lineages descending from DOM2 domestication." },
     ];
 
     registerPage(
@@ -3160,7 +3161,7 @@ function buildWave5Pages() {
       horses: ["welsh-pony", "icelandic", "quarter-horse", "hanoverian"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
     });
     const faq = faqBlock([
-      ["How does the horse breed finder match breeds?", "Every filter pulls directly from our verified 104-breed dataset: recorded withers heights, documented uses, DMRT3 gaited-breed classifications, coat-colour genetics, country of origin and RBST/TLC/GEH conservation listings."],
+      ["How does the horse breed finder match breeds?", `Every filter pulls directly from our verified ${N}-breed dataset: recorded withers heights, documented uses, DMRT3 gaited-breed classifications, coat-colour genetics, country of origin and RBST/TLC/GEH conservation listings.`],
       ["Can I compare my matching breeds side by side?", "Yes—whenever two or more breeds match your filters, click 'Compare top matches to scale' to open them immediately inside our interactive height comparison tool next to a human silhouette."],
     ], "Horse breed finder: common questions");
 
@@ -3170,10 +3171,10 @@ function buildWave5Pages() {
       page({
         url,
         current: "/breeds/",
-        title: "Interactive Horse Breed Finder: Filter All 104 Breeds by Size, Gait & Style | Horse Breed Atlas",
-        description: "Filter all 104 horse and pony breeds by height, discipline, smooth 4-beat gaits, coat colour, continent and rarity—then compare top matches to scale.",
+        title: `Interactive Horse Breed Finder: Filter All ${N} Breeds by Size, Gait & Style | Horse Breed Atlas`,
+        description: `Filter all ${N} horse and pony breeds by height, discipline, smooth 4-beat gaits, coat colour, continent and rarity—then compare top matches to scale.`,
         ogImage: `/${ogRel}`,
-        ogAlt: "Interactive horse breed finder across 104 breeds",
+        ogAlt: `Interactive horse breed finder across ${N} breeds`,
         scripts: ["/js/breed-finder.js"],
         body: `${cr.html}
 <header class="page-head">

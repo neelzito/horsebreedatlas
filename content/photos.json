@@ -359,6 +359,16 @@
     "height": 548,
     "article": "Dølehest"
   },
+  "don-horse": {
+    "file": "File:Бруч.jpg",
+    "artist": "Fefa Koroleva",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D1%83%D1%87.jpg",
+    "width": 500,
+    "height": 337,
+    "article": "Russian Don"
+  },
   "dulmen-pony": {
     "file": "File:Merfeld, Merfelder Bruch, Dülmener Wildpferde -- 2021 -- 9344.jpg",
     "artist": "Dietmar Rabich",
@@ -378,6 +388,16 @@
     "width": 500,
     "height": 411,
     "article": "Dutch Warmblood"
+  },
+  "eriskay-pony": {
+    "file": "File:Eriskay pony beinn sciathan.jpg",
+    "artist": "Mipmapped",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eriskay_pony_beinn_sciathan.jpg",
+    "width": 800,
+    "height": 536,
+    "article": "Eriskay Pony"
   },
   "exmoor-pony": {
     "file": "File:Exmoor PonyWindswept.jpg",
@@ -418,6 +438,16 @@
     "width": 500,
     "height": 428,
     "article": "Fjord horse"
+  },
+  "florida-cracker": {
+    "file": "File:Cracker horse 1.jpg",
+    "artist": "Geoff Gallice",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cracker_horse_1.jpg",
+    "width": 800,
+    "height": 533,
+    "article": "Florida Cracker Horse"
   },
   "frederiksborger": {
     "file": "File:Frederiksborghest.jpg",
@@ -609,6 +639,26 @@
     "height": 481,
     "article": "Jutland horse"
   },
+  "kathiawari": {
+    "file": "File:Kathiawari 2.jpg",
+    "artist": "Raghvendra99674010",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathiawari_2.jpg",
+    "width": 330,
+    "height": 504,
+    "article": "Kathiawari horse"
+  },
+  "kiger-mustang": {
+    "file": "File:Mesteno.jpg",
+    "artist": "U.S. Bureau of Land Management, uploaded by Suvian",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Mesteno.jpg",
+    "width": 260,
+    "height": 227,
+    "article": "Kiger mustang"
+  },
   "kladruber": {
     "file": "File:Kladruber.jpg",
     "artist": "Hü",
@@ -738,6 +788,16 @@
     "width": 800,
     "height": 472,
     "article": "New Forest pony"
+  },
+  "newfoundland-pony": {
+    "file": "File:Newfoundland Ponies.jpg",
+    "artist": "kaplanmyrth",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Newfoundland_Ponies.jpg",
+    "width": 800,
+    "height": 600,
+    "article": "Newfoundland pony"
   },
   "noriker": {
     "file": "File:Noriker horse in Salzburg (state) 3336.jpg",
@@ -889,6 +949,16 @@
     "height": 333,
     "article": "Shire horse"
   },
+  "sorraia": {
+    "file": "File:Altamiro, Purebred Sorraia Stallion.jpg",
+    "artist": "Selona",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Altamiro,_Purebred_Sorraia_Stallion.jpg",
+    "width": 500,
+    "height": 362,
+    "article": "Sorraia"
+  },
   "south-german-coldblood": {
     "file": "File:Süddeutsches Kaltblut 3 (cropped).jpg",
     "artist": "Sciencia58",
@@ -968,6 +1038,16 @@
     "width": 800,
     "height": 705,
     "article": "Trakehner"
+  },
+  "waler": {
+    "file": "File:Light horse walers.jpg",
+    "artist": "Sydney Mail",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Light_horse_walers.jpg",
+    "width": 800,
+    "height": 1066,
+    "article": "Waler"
   },
   "welsh-cob": {
     "file": "File:389-o-Cathael-Idris-13-WD-1.jpg",

@@ -29,7 +29,7 @@ const LINEAGE_GROUPS = [
       short: "Orientalisch",
       summary: "Trockene, ausdauernde Wüsten- und Steppenpferde (Araber, Berber, Achal-Tekkiner, Kaspisches Pferd), die über das Englische Vollblut und europäische Gestüte die weltweite Zucht prägten.",
     },
-    breeds: ["arabian", "barb", "akhal-teke", "caspian", "shagya-arabian", "marwari", "anglo-arabian", "orlov-trotter"],
+    breeds: ["arabian", "barb", "akhal-teke", "caspian", "shagya-arabian", "marwari", "kathiawari", "anglo-arabian", "orlov-trotter"],
   },
   {
     id: "iberian",
@@ -44,7 +44,7 @@ const LINEAGE_GROUPS = [
       short: "Iberisch & Barock",
       summary: "Iberische Reit- und Hofpferde (Andalusier/PRE, Lusitano) prägten europäische Barockrassen (Lipizzaner, Kladruber, Friese) und begründeten in Amerika Criollo, Paso Fino und Paso Peruano.",
     },
-    breeds: ["andalusian", "lusitano", "lipizzan", "kladruber", "friesian", "frederiksborger", "knabstrupper", "paso-fino", "peruvian-paso", "criollo", "mangalarga-marchador", "azteca"],
+    breeds: ["andalusian", "lusitano", "sorraia", "lipizzan", "kladruber", "friesian", "frederiksborger", "knabstrupper", "paso-fino", "peruvian-paso", "criollo", "mangalarga-marchador", "azteca", "kiger-mustang", "florida-cracker"],
   },
   {
     id: "thoroughbred",
@@ -59,7 +59,7 @@ const LINEAGE_GROUPS = [
       short: "Vollblut & Stock",
       summary: "Aus drei orientalischen Gründerhengsten und englischen Rennstuten entstand das Englische Vollblut (General Stud Book 1791) – Basis für Quarter Horse, Standardbred, Morgan und Australian Stock Horse.",
     },
-    breeds: ["thoroughbred", "standardbred", "french-trotter", "hackney", "cleveland-bay", "australian-stock-horse", "canadian-horse", "quarter-horse", "american-paint", "appaloosa", "morgan", "mustang", "curly-horse"],
+    breeds: ["thoroughbred", "standardbred", "french-trotter", "hackney", "cleveland-bay", "waler", "australian-stock-horse", "don-horse", "canadian-horse", "quarter-horse", "american-paint", "appaloosa", "morgan", "mustang", "curly-horse"],
   },
   {
     id: "gaited",
@@ -134,7 +134,7 @@ const LINEAGE_GROUPS = [
       short: "Insel- & Moderne Ponys",
       summary: "Ursprüngliche britische und irische Moor- und Inselponys (Exmoor, Shetland, Welsh, Connemara, Highland) sowie moderne Reitponys und gezielt klein gezüchtete Miniaturpferde.",
     },
-    breeds: ["shetland-pony", "exmoor-pony", "dartmoor-pony", "welsh-pony", "welsh-pony-b", "welsh-cob", "connemara", "new-forest-pony", "fell-pony", "dales-pony", "highland-pony", "gypsy-vanner", "hackney-pony", "german-riding-pony", "australian-pony", "american-shetland", "pony-of-the-americas", "chincoteague-pony", "falabella", "american-miniature"],
+    breeds: ["shetland-pony", "exmoor-pony", "dartmoor-pony", "eriskay-pony", "welsh-pony", "welsh-pony-b", "welsh-cob", "connemara", "new-forest-pony", "fell-pony", "dales-pony", "highland-pony", "newfoundland-pony", "gypsy-vanner", "hackney-pony", "german-riding-pony", "australian-pony", "american-shetland", "pony-of-the-americas", "chincoteague-pony", "falabella", "american-miniature"],
   },
 ];
 
@@ -162,7 +162,12 @@ const BREED_PARENTS = {
   "morgan": ["thoroughbred", "arabian", "welsh-cob"],
   "hackney": ["thoroughbred", "friesian"],
   "hackney-pony": ["hackney", "fell-pony", "welsh-pony"],
-  "australian-stock-horse": ["thoroughbred", "arabian", "welsh-cob"],
+  "australian-stock-horse": ["waler", "thoroughbred", "arabian", "welsh-cob"],
+  "waler": ["thoroughbred", "arabian", "cleveland-bay"],
+  "kiger-mustang": ["andalusian", "sorraia", "mustang"],
+  "florida-cracker": ["andalusian", "barb"],
+  "kathiawari": ["arabian", "marwari"],
+  "newfoundland-pony": ["exmoor-pony", "dartmoor-pony", "new-forest-pony", "connemara"],
   "american-saddlebred": ["thoroughbred", "morgan", "standardbred", "canadian-horse"],
   "tennessee-walking-horse": ["standardbred", "morgan", "american-saddlebred", "thoroughbred"],
   "missouri-fox-trotter": ["morgan", "american-saddlebred", "tennessee-walking-horse", "arabian"],
@@ -182,7 +187,7 @@ const BREED_PARENTS = {
   "swiss-warmblood": ["hanoverian", "holsteiner", "selle-francais", "thoroughbred"],
   "gelderland": ["friesian", "oldenburg", "hackney"],
   "wielkopolski": ["trakehner", "arabian", "thoroughbred"],
-  "budyonny": ["thoroughbred", "akhal-teke"],
+  "budyonny": ["don-horse", "thoroughbred", "akhal-teke"],
   "clydesdale": ["shire", "belgian-draught"],
   "rhenish-german-coldblood": ["belgian-draught", "ardennes"],
   "south-german-coldblood": ["noriker"],
