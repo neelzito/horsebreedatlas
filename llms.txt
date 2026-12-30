@@ -10,6 +10,7 @@
 
 ## Core Reference Hubs
 - [All 104 Horse Breeds by Size](https://horsebreedatlas.com/breeds/) | [German directory](https://horsebreedatlas.com/de/rassen/)
+- [Interactive World Horse Breed Atlas](https://horsebreedatlas.com/origins/) | [Weltkarte der Pferderassen (DE)](https://horsebreedatlas.com/de/herkunft/)
 - [Head-to-Head Breed Comparisons](https://horsebreedatlas.com/compare/) | [German comparisons](https://horsebreedatlas.com/de/vergleich/)
 - [Horse Coat Colours (18 Illustrated Coats)](https://horsebreedatlas.com/colours/) | [German coat colours](https://horsebreedatlas.com/de/fellfarben/)
 - [Wild Horses of the World (Interactive Map)](https://horsebreedatlas.com/wild-horses/) | [German wild horses](https://horsebreedatlas.com/de/wildpferde/)
@@ -46,4 +47,4 @@
 - [How to measure a horse's height and weight](https://horsebreedatlas.com/articles/how-to-measure-a-horse/): How to measure a horse's height at the withers in hands and centimetres, plus the heart-girth formula to estimate body weight without a scale.
 
 ## Complete Index
-- [XML Sitemap (372 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)
+- [XML Sitemap (408 indexed EN & DE URLs)](https://horsebreedatlas.com/sitemap.xml)

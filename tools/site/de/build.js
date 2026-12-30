@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -27,6 +27,7 @@ module.exports = function buildDe(ctx) {
   const SITE_NAME_DE = "Pferderassen-Atlas";
   const NAV_DE = [
     ["/de/rassen/", "Rassen"],
+    ["/de/herkunft/", "Weltkarte"],
     ["/de/vergleich/", "Vergleiche"],
     ["/de/fellfarben/", "Fellfarben"],
     ["/de/ratgeber/", "Ratgeber"],
@@ -47,6 +48,7 @@ module.exports = function buildDe(ctx) {
   const urlPairs = {
     "/": "/de/",
     "/breeds/": "/de/rassen/",
+    "/origins/": "/de/herkunft/",
     "/compare/": "/de/vergleich/",
     "/colours/": "/de/fellfarben/",
     "/colours/calculator/": "/de/fellfarben/farbrechner/",
@@ -63,6 +65,7 @@ module.exports = function buildDe(ctx) {
   for (const c of COLOURS) urlPairs[`/colours/${c.id}/`] = deColourUrl(c);
   for (const p of PAIRS) urlPairs[p.url] = deCompareUrl(p);
   for (const w of WILD) urlPairs[`/wild-horses/${w.id}/`] = `/de/wildpferde/${w.slugDe}/`;
+  for (const o of ORIGINS.ORIGIN_PAGES) urlPairs[`/origins/${o.slugEn}/`] = `/de/herkunft/${o.slugDe}/`;
 
   const deArtDir = path.join(ROOT, "content/de/articles");
   if (fs.existsSync(deArtDir)) {
@@ -97,6 +100,8 @@ module.exports = function buildDe(ctx) {
       })),
       { id: "farbrechner", name: "Fohlenfarben-Rechner (Genetik)", url: "/de/fellfarben/farbrechner/", aliases: ["farbrechner", "fohlenfarbe", "genetik", "coat calculator"] },
       { id: "abzeichen", name: "Kopf- & Beinabzeichen", url: "/de/fellfarben/abzeichen/", aliases: ["abzeichen", "blesse", "stern", "schnippe", "socke", "markings"] },
+      { id: "weltkarte", name: "Weltkarte der Pferderassen", url: "/de/herkunft/", aliases: ["weltkarte", "herkunft", "laender", "atlas", "world map"] },
+      ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
   write("js/i18n-de.js", `window.I18N_DE = ${JSON.stringify(i18nPayload)};\n`);
@@ -494,13 +499,18 @@ ${letters.map((l) => `<section id="az-${l}" class="az-sec"><h3 class="sec-h" sty
     const similar = nearest(b, 6);
     const sameGroup = BREEDS.filter((x) => x.group === b.group && x !== b).sort((x, y) => distance(b, x) - distance(b, y));
 
+    const pIso = ORIGINS.primaryCountryOf(b);
+    const origPg = pIso && ORIGINS.ORIGIN_PAGE_BY_ISO[pIso];
+    const originValDe = origPg
+      ? `<a href="/de/herkunft/${origPg.slugDe}/">${esc(meta.origin)}</a>`
+      : `<a href="/de/herkunft/">${esc(meta.origin)}</a>`;
     const facts = [
       ["Stockmaß (cm)", `${esc(fmtDe.heightCmOnly(b))}<span class="fact-sub">Typisch gezeichnet: ${b.draw} cm</span>`],
       ["Maß in Hands", `${esc(fmt.heightHands(b))}<span class="fact-sub">${esc(fmt.heightImperial(b))}</span>`],
       ["Gewicht", `${esc(fmtDe.weight(b))}${b.weight ? `<span class="fact-sub">${fmt.weightLb(b, "de-DE")}</span>` : ""}`],
       ["Kategorie", `<a href="/de/rassen/#group-${gd.slug}">${esc(gd.name)}</a>`],
       ["Einstufung", esc(hp.short)],
-      ["Herkunft", esc(meta.origin)],
+      ["Herkunft", originValDe],
       ["Größen-Rang", `${hRank}. von ${N}<span class="fact-sub">nach Stockmaß</span>`],
     ];
 
@@ -1090,6 +1100,241 @@ ${also.length ? `<section><h2 class="sec-h">${named.length ? "Ebenfalls möglich
 ${faq.html}
 <section><h2 class="sec-h">Alle ${COLOURS.length} Fellfarben</h2>${colourGridDe(c.id)}</section>`,
           ld: [cr.ld, faq.ld],
+        })
+      );
+    }
+  }
+
+  // ======================================================================
+  // 5b. German Interactive World Horse Atlas (/de/herkunft/ & /de/herkunft/<land>/)
+  // ======================================================================
+  {
+    const byIso = ORIGINS.buildOriginIndex(BREEDS, WILD_HORSES);
+    const activeCountries = [...byIso.values()].filter((r) => r.breeds.length > 0);
+    const totalCountries = activeCountries.length;
+
+    const clientCountries = {};
+    for (const r of activeCountries) {
+      const pg = ORIGINS.ORIGIN_PAGE_BY_ISO[r.id];
+      clientCountries[r.id] = {
+        name: r.de,
+        pageUrl: pg ? `/de/herkunft/${pg.slugDe}/` : null,
+        breeds: r.breeds.map((b) => ({
+          id: b.id,
+          name: n(b),
+          url: breedUrlDe(b),
+          draw: b.draw,
+          height: fmtDe.height(b),
+          group: b.group,
+          groupLabel: GROUP_DE[b.group].name,
+          thumb: b.photo ? b.photo.thumb : null,
+        })),
+      };
+    }
+
+    const idxUrl = "/de/herkunft/";
+    const crIdx = crumbs([["/de/", "Start"], [idxUrl, "Weltkarte"]]);
+    const mapSvg = ORIGINS.renderAtlasSvg(byIso, "de");
+    const idxOg = "img/og/de/origins/weltkarte.png";
+    OG_JOBS.push({
+      out: idxOg,
+      kind: "site",
+      kicker: "",
+      title: "Weltkarte der Pferderassen",
+      lines: [[`${N} Rassen aus ${totalCountries} Ländern`, "fact"], ["Interaktiver Herkunfts-Atlas nach Land & Größe", "fact"]],
+      horses: ["arabian", "hanoverian", "quarter-horse", "shire", "mongolian"].map((id, i) => ({
+        ...ogHorse(BY_ID[id], COLORS[i], false),
+        name: n(BY_ID[id]),
+      })),
+    });
+
+    const countryCards = ORIGINS.ORIGIN_PAGES.map((p) => {
+      const listB = (byIso.get(p.iso) || { breeds: [] }).breeds.sort((a, b) => b.draw - a.draw);
+      const sample = listB.slice(0, 4).map(n).join(", ");
+      return `<a class="country-card" href="/de/herkunft/${p.slugDe}/">
+        <div class="country-card-head"><strong>${esc(p.de.name)}</strong><span class="geno-pill">${listB.length} Rassen</span></div>
+        <p class="small muted">${esc(sample)}${listB.length > 4 ? ` + ${listB.length - 4} weitere` : ""}</p>
+      </a>`;
+    }).join("");
+
+    const singleBreeds = activeCountries
+      .filter((r) => !ORIGINS.ORIGIN_PAGE_BY_ISO[r.id])
+      .sort((a, b) => a.de.localeCompare(b.de, "de"));
+
+    const idxFaq = faqBlock([
+      ["Aus welchen Ländern stammen die meisten Pferderassen im Atlas?", "Großbritannien führt mit 18 Rassen (darunter neun alte Mountain-&-Moorland-Ponys, Englisches Vollblut, Shire und Clydesdale), gefolgt von den USA (16), Deutschland (12 inklusive Trakehner) und Frankreich (10 inklusive Ardenner)."],
+      ["Wie verbreiteten sich Hauspferde über alle Kontinente?", "Alle heutigen Hauspferde gehen auf die Steppe an Wolga und Don um 2200 v. Chr. zurück. Von dort breiteten sie sich über Eurasien und Nordafrika aus, kehrten ab 1493 mit spanischen Schiffen nach Amerika zurück und gelangten 1788 nach Australien."],
+      ["Kann man alle Pferderassen eines Landes direkt vergleichen?", "Ja – klicke einfach ein farbiges Land auf der Weltkarte an und öffne die heimischen Rassen mit einem Klick maßstabsgetreu im Vergleichstool."],
+    ], "Häufige Fragen zur Herkunft der Pferderassen");
+
+    emitDe(
+      "de/herkunft/index.html",
+      idxUrl,
+      pageDe({
+        url: idxUrl,
+        current: idxUrl,
+        title: `Weltkarte der Pferderassen: Interaktiver Atlas für ${N} Rassen | Pferderassen-Atlas`,
+        description: `Entdecke ${N} Pferde- und Ponyrassen auf der interaktiven Weltkarte nach Herkunftsland, Kontinent und Kategorie – inkl. historischer Verbreitungsrouten.`,
+        ogImage: `/${idxOg}`,
+        ogAlt: "Weltkarte der Pferderassen nach Herkunftsland",
+        scripts: ["/js/atlas-map.js"],
+        body: `${crIdx.html}
+<header class="page-head">
+  <h1>Weltkarte der Pferderassen</h1>
+  <p class="lede">Entdecke die Herkunft von ${N} Pferde- und Ponyrassen aus ${totalCountries} Ländern. Klicke ein farbiges Land an, filtere nach Typ oder blende historische Verbreitungsrouten ein.</p>
+</header>
+
+<section class="card atlas-card">
+  <div class="atlas-toolbar">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Region zoomen</span>
+      <div class="presets">
+        ${ORIGINS.CONTINENT_VIEWS.map((v, i) => `<button type="button" data-zoom-vb="${v.vb}" aria-pressed="${i === 0}">${esc(v.de)}</button>`).join("")}
+      </div>
+    </div>
+    <div class="atlas-ctl-group">
+      <span class="control-label">Nach Kategorie filtern</span>
+      <div class="presets">
+        <button type="button" data-atlas-group="" aria-pressed="true">Alle (${N})</button>
+        ${GROUP_ORDER.map((g) => `<button type="button" data-atlas-group="${esc(g)}" aria-pressed="false">${esc(GROUP_DE[g].name)}</button>`).join("")}
+      </div>
+    </div>
+    <label class="atlas-routes-lbl"><input type="checkbox" id="atlas-routes-toggle" /> <span>Historische Verbreitungsrouten anzeigen</span></label>
+  </div>
+
+  <div class="atlas-wrap">
+    ${mapSvg}
+    <div id="atlas-tip" class="atlas-tip" hidden></div>
+  </div>
+
+  <div class="atlas-legend">
+    <span class="small muted">Rassen pro Land:</span>
+    <span class="leg-chip"><i class="sw c-h1"></i>1</span>
+    <span class="leg-chip"><i class="sw c-h2"></i>2–3</span>
+    <span class="leg-chip"><i class="sw c-h3"></i>4–9</span>
+    <span class="leg-chip"><i class="sw c-h4"></i>10+</span>
+  </div>
+
+  <div id="atlas-route-legend" class="route-legend" hidden>
+    ${ORIGINS.DISPERSAL_ROUTES.map((r) => `<div class="route-item"><span class="route-line" style="border-color:${r.color}"></span><span>${esc(r.de)}</span></div>`).join("")}
+  </div>
+</section>
+
+<section id="atlas-dossier" class="card dossier-card" aria-live="polite">
+  <p class="muted">Klicke ein farbig markiertes Land auf der Karte an, um seine Pferderassen zu sehen.</p>
+</section>
+
+<section class="az-sec">
+  <h2 class="sec-h">Bedeutende Pferdezuchtnationen (${ORIGINS.ORIGIN_PAGES.length})</h2>
+  <p class="muted" style="margin:-6px 0 12px;max-width:76ch;">Öffne ein Länderporträt, um die heimischen Pferde- und Ponyrassen maßstabsgetreu nebeneinander zu sehen.</p>
+  <div class="country-grid">${countryCards}</div>
+</section>
+
+<section class="card">
+  <h2>Weitere Länder &amp; historische Regionen</h2>
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Land</th><th>Rasse(n)</th><th>Typisches Stockmaß</th></tr></thead><tbody>
+    ${singleBreeds.map((r) => `<tr><td class="breed">${esc(r.de)}</td><td>${r.breeds.map((b) => `<a href="${breedUrlDe(b)}">${esc(n(b))}</a>`).join(", ")}</td><td>${r.breeds.map((b) => `${b.draw} cm (${fmt.hands(b.draw)} hh)`).join(" · ")}</td></tr>`).join("")}
+  </tbody></table></div>
+</section>
+
+<p class="inline-links">Weiterlesen: <a href="/de/ratgeber/geschichte-des-pferdes/">Geschichte &amp; Domestizierung des Pferdes</a> · <a href="/de/wildpferde/">Wildpferde der Welt (Karte)</a></p>
+${idxFaq.html}
+<script>window.ATLAS_DATA=${JSON.stringify({ defaultIso: "DE", countries: clientCountries }).replace(/</g, "\\u003c")};</script>`,
+        ld: [crIdx.ld, idxFaq.ld],
+      })
+    );
+
+    // Dedicated German Country Pages (/de/herkunft/<slugDe>/)
+    for (const p of ORIGINS.ORIGIN_PAGES) {
+      const entry = byIso.get(p.iso);
+      const listB = [...(entry ? entry.breeds : [])].sort((a, b) => b.draw - a.draw || b.wEst - a.wEst);
+      if (!listB.length) continue;
+      const url = `/de/herkunft/${p.slugDe}/`;
+      const cr = crumbs([["/de/", "Start"], ["/de/herkunft/", "Weltkarte"], [url, p.de.name]]);
+
+      const picks = listB.length <= 6
+        ? listB
+        : [listB[0], listB[Math.floor(listB.length * 0.2)], listB[Math.floor(listB.length * 0.4)], listB[Math.floor(listB.length * 0.6)], listB[Math.floor(listB.length * 0.8)], listB[listB.length - 1]];
+      const uniquePicks = [...new Set(picks)];
+
+      const sc = renderSceneSvg(
+        uniquePicks.map((b, i) => ({
+          b,
+          hCm: b.draw,
+          label: n(b),
+          sub: `${b.draw} cm · ${fmt.hands(b.draw)} hh`,
+          color: COLORS[i % COLORS.length],
+        })),
+        { human: 175, lang: "de", title: `${p.de.adj} Pferderassen maßstabsgetreu neben einem 175 cm großen Menschen` }
+      );
+
+      const ogRel = `img/og/de/origins/${p.slugDe}.png`;
+      OG_JOBS.push({
+        out: ogRel,
+        kind: "site",
+        kicker: "",
+        title: `${p.de.adj} Pferderassen`,
+        lines: [[`${listB.length} Rassen maßstabsgetreu`, "fact"], [`Von ${listB[listB.length - 1].draw} cm bis ${listB[0].draw} cm`, "fact"]],
+        horses: uniquePicks.slice(0, 5).map((b, i) => ({
+          ...ogHorse(b, COLORS[i % COLORS.length], false),
+          name: n(b),
+        })),
+      });
+
+      const compareIds = listB.slice(0, 8).map((b) => b.id).join(",");
+      const faq = faqBlock([
+        [`Welche Pferderassen stammen aus ${p.de.name}?`, `Im Pferderassen-Atlas findest du ${listB.length} Rassen mit Herkunft ${p.de.name}: ${listDe(listB.map(n))}.`],
+        [`Welches ist die größte und kleinste Rasse aus ${p.de.name}?`, `Am größten ist ${name.der(listB[0])} (typisch ${listB[0].draw} cm / ${fmt.hands(listB[0].draw)} hh), am kleinsten ${name.der(listB[listB.length - 1])} (typisch ${listB[listB.length - 1].draw} cm / ${fmt.hands(listB[listB.length - 1].draw)} hh).`],
+      ], `${p.de.adj} Pferderassen: häufige Fragen`);
+
+      emitDe(
+        `de/herkunft/${p.slugDe}/index.html`,
+        url,
+        pageDe({
+          url,
+          current: "/de/herkunft/",
+          title: `${p.de.title} | Pferderassen-Atlas`,
+          description: fitDesc([
+            `${p.de.adj} Pferderassen (${listB.length}): ${listB.slice(0, 4).map(n).join(", ")} und mehr – maßstabsgetreu neben einem Menschen.`,
+            `${p.de.adj} Pferderassen maßstabsgetreu: Stockmaß in cm & Hands, Gewicht, Fotos und ausführliche Rasseporträts.`,
+          ]),
+          ogImage: `/${ogRel}`,
+          ogAlt: `${p.de.adj} Pferderassen maßstabsgetreu gezeichnet`,
+          body: `${cr.html}
+<header class="page-head">
+  <h1>${esc(p.de.h1)}</h1>
+  <p class="lede">${esc(p.de.lede)}</p>
+</header>
+
+<section class="card">
+  ${sc}
+  <p class="scene-note">Ausgewählte ${esc(p.de.adj.toLowerCase())} Rassen maßstabsgetreu bei typischem Stockmaß neben einem 175 cm großen Erwachsenen.</p>
+  <div class="cta-row">
+    <a class="btn" href="/de/#b=${compareIds}">${esc(p.de.adj)} Rassen im Vergleichstool öffnen →</a>
+    <a class="btn-ghost" href="/de/herkunft/">Zurück zur Weltkarte</a>
+  </div>
+</section>
+
+<article class="prose prose-wide">
+  <h2>Pferdezucht-Tradition: ${esc(p.de.name)}</h2>
+  <p>${esc(p.de.intro)}</p>
+</article>
+
+<section class="az-sec">
+  <h2 class="sec-h">Alle ${listB.length} Rassen aus ${esc(p.de.name)} (nach Stockmaß)</h2>
+  ${breedGridDe(listB)}
+</section>
+
+${faq.html}
+<section class="az-sec">
+  <h2 class="sec-h">Weitere Herkunftsländer entdecken</h2>
+  <div class="pill-row">${ORIGINS.ORIGIN_PAGES.filter((o) => o.iso !== p.iso).map((o) => `<a class="pill-link" href="/de/herkunft/${o.slugDe}/">${esc(o.de.name)}</a>`).join("")}<a class="pill-link" href="/de/herkunft/">Interaktive Weltkarte →</a></div>
+</section>`,
+          ld: [
+            cr.ld,
+            { "@type": "ItemList", itemListElement: listB.map((b, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + breedUrlDe(b), name: n(b) })) },
+            faq.ld,
+          ],
         })
       );
     }

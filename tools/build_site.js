@@ -25,6 +25,7 @@ require("../js/horse-images.js");
 const IMAGES = global.window.HORSE_IMAGES || {};
 const { COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso } = require("../js/colours.js");
 const { FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg } = require("./site/markings.js");
+const ORIGINS = require("./site/origins.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -69,7 +70,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -519,6 +520,7 @@ const HREFLANG = "<!--hreflang-->";
 const LANG_ALT = "__LANG_ALT__";
 const NAV_EN = [
   ["/breeds/", "Breeds"],
+  ["/origins/", "World Atlas"],
   ["/compare/", "Comparisons"],
   ["/colours/", "Coat colours"],
   ["/articles/", "Guides"],
@@ -577,7 +579,7 @@ function siteFooter(de = false) {
       </div>
       <nav aria-label="Unsere Welt entdecken">${familyLinks(true)}</nav>
     </div><div class="wrap foot-grid">
-      ${col("Nach Kategorie", GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]))}
+      ${col("Nach Kategorie", [...GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]), ["/de/herkunft/", "Weltkarte nach Herkunft →"]])}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
       ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
@@ -601,7 +603,7 @@ function siteFooter(de = false) {
     </div>
     <nav aria-label="Explore our world">${familyLinks(false)}</nav>
   </div><div class="wrap foot-grid">
-    ${col("By category", GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]))}
+    ${col("By category", [...GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]), ["/origins/", "World Atlas by country →"]])}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
     ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
@@ -1240,13 +1242,18 @@ function buildBreedPage(b) {
   const matchedColours = COLOURS.filter((c) => breedsIn(c, [b]).length || mayAlso(c, [b]).length);
   const directColours = COLOURS.filter((c) => breedsIn(c, [b]).length);
 
+  const pIso = ORIGINS.primaryCountryOf(b);
+  const origPage = pIso && ORIGINS.ORIGIN_PAGE_BY_ISO[pIso];
+  const originFactVal = origPage
+    ? `<a href="/origins/${origPage.slugEn}/">${esc(b.origin)}</a>`
+    : `<a href="/origins/">${esc(b.origin)}</a>`;
   const facts = [
     ["Height (hands)", `${esc(fmt.heightHands(b))}<span class="fact-sub">${esc(fmt.heightImperial(b))}</span>`],
     ["Height (metric)", `${b.height[0] === null ? `up to ${b.height[1]} cm` : b.height[0] === b.height[1] ? `~${b.height[1]} cm` : `${b.height[0]}–${b.height[1]} cm`}<span class="fact-sub">Drawn at ${b.draw} cm (${fmt.hands(b.draw)} hh)</span>`],
     ["Adult weight", b.weight ? `${fmt.weightShort(b)}<span class="fact-sub">${fmt.weightLb(b)}</span>` : `Not given<span class="fact-sub">no reliable figure found</span>`],
     ["Category", `<a href="/breeds/#group-${b.groupSlug}">${esc(b.group)}</a>`],
     ["Classification", esc(hp.short)],
-    ["Origin", esc(b.origin)],
+    ["Origin", originFactVal],
     ["Height rank", `${ordinal(hRank)} of ${N}<span class="fact-sub">among breeds on this site</span>`],
   ];
 
@@ -2144,18 +2151,250 @@ function buildLegalNoticePage() {
 // ======================================================================
 // Execute full EN + DE build
 // ======================================================================
+// ======================================================================
+// 6b. Interactive World Horse Atlas (/origins/ & /origins/<country>/)
+// ======================================================================
+function buildOriginsPages() {
+  const byIso = ORIGINS.buildOriginIndex(BREEDS, WILD_HORSES);
+  const activeCountries = [...byIso.values()].filter((r) => r.breeds.length > 0);
+  const totalCountries = activeCountries.length;
+
+  // Compact client payload for interactive map dossier & filters
+  const clientCountries = {};
+  for (const r of activeCountries) {
+    const pg = ORIGINS.ORIGIN_PAGE_BY_ISO[r.id];
+    clientCountries[r.id] = {
+      name: r.en,
+      pageUrl: pg ? `/origins/${pg.slugEn}/` : null,
+      breeds: r.breeds.map((b) => ({
+        id: b.id,
+        name: b.name,
+        url: b.url,
+        draw: b.draw,
+        height: fmt.height(b),
+        group: b.group,
+        groupLabel: b.group,
+        thumb: b.photo ? b.photo.thumb : null,
+      })),
+    };
+  }
+
+  const idxUrl = "/origins/";
+  const crIdx = crumbs([["/", "Home"], [idxUrl, "World Atlas"]]);
+  const mapSvg = ORIGINS.renderAtlasSvg(byIso, "en");
+  const idxOg = "img/og/origins/world-atlas.png";
+  OG_JOBS.push({
+    out: idxOg,
+    kind: "site",
+    kicker: "",
+    title: "World Horse Breed Atlas",
+    lines: [[`${N} breeds across ${totalCountries} countries`, "fact"], ["Interactive world map by origin & size", "fact"]],
+    horses: ["arabian", "hanoverian", "quarter-horse", "shire", "mongolian"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+  });
+
+  const countryCards = ORIGINS.ORIGIN_PAGES.map((p) => {
+    const listB = (byIso.get(p.iso) || { breeds: [] }).breeds.sort((a, b) => b.draw - a.draw);
+    const sample = listB.slice(0, 4).map((b) => b.name).join(", ");
+    return `<a class="country-card" href="/origins/${p.slugEn}/">
+      <div class="country-card-head"><strong>${esc(p.en.name)}</strong><span class="geno-pill">${listB.length} breeds</span></div>
+      <p class="small muted">${esc(sample)}${listB.length > 4 ? ` + ${listB.length - 4} more` : ""}</p>
+    </a>`;
+  }).join("");
+
+  const singleBreeds = activeCountries
+    .filter((r) => !ORIGINS.ORIGIN_PAGE_BY_ISO[r.id])
+    .sort((a, b) => a.en.localeCompare(b.en, "en"));
+
+  const idxFaq = faqBlock([
+    ["Which countries have the most horse breeds on Horse Breed Atlas?", "The United Kingdom leads with 18 profiled breeds (including nine native mountain and moorland ponies plus the Thoroughbred, Shire and Clydesdale), followed by the United States (16), Germany (12 including the Trakehner), and France (10 including the shared Ardennes)."],
+    ["How did horses spread to every continent?", "Domestic horses trace back to the Volga–Don steppe around 2200 BC. From there they spread across Eurasia and North Africa, returned to the Americas with Spanish ships starting in 1493, and reached Australia with British settlers in 1788."],
+    ["Can I compare all horse breeds from one country side by side?", "Yes. Click any shaded country on the World Atlas map to see its breeds and open them directly in the interactive to-scale comparison tool."],
+  ], "World horse origins: common questions");
+
+  registerPage(
+    "origins/index.html",
+    idxUrl,
+    page({
+      url: idxUrl,
+      current: idxUrl,
+      title: `World Horse Breed Atlas: Interactive Map of ${N} Breeds by Country | Horse Breed Atlas`,
+      description: `Explore ${N} horse and pony breeds on an interactive world map by country of origin, continent and breed type, plus historical horse dispersal routes.`,
+      ogImage: `/${idxOg}`,
+      ogAlt: "World Horse Breed Atlas — interactive map of horse breeds by country",
+      scripts: ["/js/atlas-map.js"],
+      body: `${crIdx.html}
+<header class="page-head">
+  <h1>World horse breed atlas</h1>
+  <p class="lede">Explore where ${N} horse and pony breeds originated across ${totalCountries} countries. Click any shaded country to inspect its native breeds, filter by horse type, or overlay historical migration routes.</p>
+</header>
+
+<section class="card atlas-card">
+  <div class="atlas-toolbar">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Region zoom</span>
+      <div class="presets">
+        ${ORIGINS.CONTINENT_VIEWS.map((v, i) => `<button type="button" data-zoom-vb="${v.vb}" aria-pressed="${i === 0}">${esc(v.en)}</button>`).join("")}
+      </div>
+    </div>
+    <div class="atlas-ctl-group">
+      <span class="control-label">Filter by type</span>
+      <div class="presets">
+        <button type="button" data-atlas-group="" aria-pressed="true">All (${N})</button>
+        ${GROUP_ORDER.map((g) => `<button type="button" data-atlas-group="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("")}
+      </div>
+    </div>
+    <label class="atlas-routes-lbl"><input type="checkbox" id="atlas-routes-toggle" /> <span>Show historical horse dispersal routes</span></label>
+  </div>
+
+  <div class="atlas-wrap">
+    ${mapSvg}
+    <div id="atlas-tip" class="atlas-tip" hidden></div>
+  </div>
+
+  <div class="atlas-legend">
+    <span class="small muted">Breeds per country:</span>
+    <span class="leg-chip"><i class="sw c-h1"></i>1</span>
+    <span class="leg-chip"><i class="sw c-h2"></i>2–3</span>
+    <span class="leg-chip"><i class="sw c-h3"></i>4–9</span>
+    <span class="leg-chip"><i class="sw c-h4"></i>10+</span>
+  </div>
+
+  <div id="atlas-route-legend" class="route-legend" hidden>
+    ${ORIGINS.DISPERSAL_ROUTES.map((r) => `<div class="route-item"><span class="route-line" style="border-color:${r.color}"></span><span>${esc(r.en)}</span></div>`).join("")}
+  </div>
+</section>
+
+<section id="atlas-dossier" class="card dossier-card" aria-live="polite">
+  <p class="muted">Click any shaded country on the map above to inspect its horse breeds.</p>
+</section>
+
+<section class="az-sec">
+  <h2 class="sec-h">Major horse-breeding nations (${ORIGINS.ORIGIN_PAGES.length})</h2>
+  <p class="muted" style="margin:-6px 0 12px;max-width:76ch;">Open any country guide to see its native horse and pony breeds lined up to scale next to a human.</p>
+  <div class="country-grid">${countryCards}</div>
+</section>
+
+<section class="card">
+  <h2>More countries &amp; historic regions</h2>
+  <div class="table-scroll"><table class="data-table"><thead><tr><th>Country</th><th>Breed(s)</th><th>Typical height</th></tr></thead><tbody>
+    ${singleBreeds.map((r) => `<tr><td class="breed">${esc(r.en)}</td><td>${r.breeds.map((b) => `<a href="${b.url}">${esc(b.name)}</a>`).join(", ")}</td><td>${r.breeds.map((b) => `${b.draw} cm (${fmt.hands(b.draw)} hh)`).join(" · ")}</td></tr>`).join("")}
+  </tbody></table></div>
+</section>
+
+<p class="inline-links">Related: <a href="/articles/history-of-the-horse/">Where horses come from (domestication history)</a> · <a href="/wild-horses/">Wild horses of the world map</a></p>
+${idxFaq.html}
+<script>window.ATLAS_DATA=${JSON.stringify({ defaultIso: "GB", countries: clientCountries }).replace(/</g, "\\u003c")};</script>`,
+      ld: [crIdx.ld, idxFaq.ld],
+    })
+  );
+
+  // Dedicated Country Pages (/origins/<slug>/)
+  for (const p of ORIGINS.ORIGIN_PAGES) {
+    const entry = byIso.get(p.iso);
+    const listB = [...(entry ? entry.breeds : [])].sort((a, b) => b.draw - a.draw || b.wEst - a.wEst);
+    if (!listB.length) continue;
+    const url = `/origins/${p.slugEn}/`;
+    const cr = crumbs([["/", "Home"], ["/origins/", "World Atlas"], [url, p.en.name]]);
+
+    // Pick up to 6 representative breeds across the size spectrum for the to-scale lineup
+    const picks = listB.length <= 6
+      ? listB
+      : [listB[0], listB[Math.floor(listB.length * 0.2)], listB[Math.floor(listB.length * 0.4)], listB[Math.floor(listB.length * 0.6)], listB[Math.floor(listB.length * 0.8)], listB[listB.length - 1]];
+    const uniquePicks = [...new Set(picks)];
+
+    const sc = renderSceneSvg(
+      uniquePicks.map((b, i) => ({
+        b,
+        hCm: b.draw,
+        label: b.name,
+        sub: `${b.draw} cm · ${fmt.hands(b.draw)} hh`,
+        color: COLORS[i % COLORS.length],
+      })),
+      { human: 175, title: `${p.en.adj} horse breeds drawn to scale next to a 175 cm person` }
+    );
+
+    const ogRel = `img/og/origins/${p.slugEn}.png`;
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: `${p.en.adj} Horse Breeds`,
+      lines: [[`${listB.length} breeds drawn to scale`, "fact"], [`From ${listB[listB.length - 1].draw} cm to ${listB[0].draw} cm`, "fact"]],
+      horses: uniquePicks.slice(0, 5).map((b, i) => ogHorse(b, COLORS[i % COLORS.length], false)),
+    });
+
+    const compareIds = listB.slice(0, 8).map((b) => b.id).join(",");
+    const faq = faqBlock([
+      [`Which horse breeds come from ${p.en.name}?`, `Horse Breed Atlas profiles ${listB.length} breeds associated with ${p.en.name}: ${list(listB.map((b) => b.name))}.`],
+      [`What is the tallest and smallest ${p.en.adj} horse breed here?`, `The tallest is the ${listB[0].name} (typical ${listB[0].draw} cm / ${fmt.hands(listB[0].draw)} hands) and the smallest is the ${listB[listB.length - 1].name} (typical ${listB[listB.length - 1].draw} cm / ${fmt.hands(listB[listB.length - 1].draw)} hands).`],
+    ], `${p.en.adj} horse breeds: quick answers`);
+
+    registerPage(
+      `origins/${p.slugEn}/index.html`,
+      url,
+      page({
+        url,
+        current: "/origins/",
+        title: `${p.en.title} | Horse Breed Atlas`,
+        description: fitDesc([
+          `${p.en.adj} horse breeds (${listB.length}): ${listB.slice(0, 4).map((b) => b.name).join(", ")} and more, drawn to scale beside a human with heights and weights.`,
+          `${p.en.adj} horse breeds drawn to scale: heights in hands and cm, weights, photos and full breed guides.`,
+        ]),
+        ogImage: `/${ogRel}`,
+        ogAlt: `${p.en.adj} horse breeds drawn to scale`,
+        body: `${cr.html}
+<header class="page-head">
+  <h1>${esc(p.en.h1)}</h1>
+  <p class="lede">${esc(p.en.lede)}</p>
+</header>
+
+<section class="card">
+  ${sc}
+  <p class="scene-note">Representative ${esc(p.en.adj)} breeds drawn to scale at typical withers height beside a 175 cm (5′9″) adult.</p>
+  <div class="cta-row">
+    <a class="btn" href="/#b=${compareIds}">Compare ${esc(p.en.adj)} breeds in the tool →</a>
+    <a class="btn-ghost" href="/origins/">Back to World Atlas</a>
+  </div>
+</section>
+
+<article class="prose prose-wide">
+  <h2>Equine heritage of ${esc(p.en.name)}</h2>
+  <p>${esc(p.en.intro)}</p>
+</article>
+
+<section class="az-sec">
+  <h2 class="sec-h">All ${listB.length} ${esc(p.en.adj)} breeds (tallest to smallest)</h2>
+  ${breedGrid(listB)}
+</section>
+
+${faq.html}
+<section class="az-sec">
+  <h2 class="sec-h">Explore other countries</h2>
+  <div class="pill-row">${ORIGINS.ORIGIN_PAGES.filter((o) => o.iso !== p.iso).map((o) => `<a class="pill-link" href="/origins/${o.slugEn}/">${esc(o.en.name)}</a>`).join("")}<a class="pill-link" href="/origins/">Interactive World Map →</a></div>
+</section>`,
+        ld: [
+          cr.ld,
+          { "@type": "ItemList", itemListElement: listB.map((b, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + b.url, name: b.name })) },
+          faq.ld,
+        ],
+      })
+    );
+  }
+}
+
 buildHomePage();
 buildBreedsIndex();
 for (const b of BREEDS) buildBreedPage(b);
 buildComparisons();
 buildArticles();
 buildColoursPages();
+buildOriginsPages();
 buildPhotoCreditsPage();
 buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -2234,6 +2473,7 @@ const llmsLines = [
   "",
   "## Core Reference Hubs",
   `- [All ${N} Horse Breeds by Size](${SITE}/breeds/) | [German directory](${SITE}/de/rassen/)`,
+  `- [Interactive World Horse Breed Atlas](${SITE}/origins/) | [Weltkarte der Pferderassen (DE)](${SITE}/de/herkunft/)`,
   `- [Head-to-Head Breed Comparisons](${SITE}/compare/) | [German comparisons](${SITE}/de/vergleich/)`,
   `- [Horse Coat Colours (${COLOURS.length} Illustrated Coats)](${SITE}/colours/) | [German coat colours](${SITE}/de/fellfarben/)`,
   `- [Wild Horses of the World (Interactive Map)](${SITE}/wild-horses/) | [German wild horses](${SITE}/de/wildpferde/)`,

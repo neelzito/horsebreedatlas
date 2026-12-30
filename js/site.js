@@ -151,6 +151,11 @@
   })).concat([
     { id: "coat-calculator", dname: "Foal coat colour calculator", aliases: ["genetics", "foal color", "punnett"], keys: ["foal-coat-colour-calculator", "coat-calculator", "genetics", "foal-color", "color-calculator"], url: "/colours/calculator/", kind: "Tool" },
     { id: "face-leg-markings", dname: "Face & leg markings", aliases: ["star", "blaze", "stripe", "snip", "sock", "stocking", "markings"], keys: ["face-leg-markings", "markings", "star", "blaze", "stripe", "snip", "sock", "stocking"], url: "/colours/markings/", kind: "Guide" },
+    { id: "world-atlas", dname: "World horse breed atlas", aliases: ["map", "origins", "countries", "world map"], keys: ["world-horse-breed-atlas", "world-atlas", "origins", "map", "countries"], url: "/origins/", kind: "Atlas" },
+    { id: "origin-gb", dname: "British horse & pony breeds", aliases: ["united kingdom", "uk", "england", "scotland"], keys: ["british-horse-pony-breeds", "united-kingdom", "uk", "england", "scotland"], url: "/origins/united-kingdom/", kind: "Origin" },
+    { id: "origin-us", dname: "American horse breeds", aliases: ["united states", "usa"], keys: ["american-horse-breeds", "united-states", "usa"], url: "/origins/united-states/", kind: "Origin" },
+    { id: "origin-de", dname: "German horse breeds", aliases: ["germany", "deutschland"], keys: ["german-horse-breeds", "germany"], url: "/origins/germany/", kind: "Origin" },
+    { id: "origin-fr", dname: "French horse breeds", aliases: ["france"], keys: ["french-horse-breeds", "france"], url: "/origins/france/", kind: "Origin" },
   ]);
 
   let itemsCache = null;

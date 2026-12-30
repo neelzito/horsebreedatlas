@@ -570,3 +570,60 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .quiz-opt.is-wrong { border-color: #dc2626; background: rgba(220, 38, 38, .12); color: var(--ink); }
 .quiz-next { margin-top: 12px; }
 @media (max-width: 640px) { .quiz-box { grid-template-columns: 1fr; } }
+
+/* Interactive World Horse Atlas (/origins/ & /de/herkunft/) */
+.atlas-card { padding: 18px; }
+.atlas-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin-bottom: 14px; }
+.atlas-ctl-group { display: flex; flex-direction: column; gap: 5px; }
+.atlas-ctl-group .presets button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+#atlas-routes[hidden] { display: none; }
+.atlas-routes-lbl { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.atlas-wrap { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--stage-bg); }
+.atlas-svg { display: block; width: 100%; height: auto; color: var(--ink-3); }
+.atlas-ocean { fill: #e9eff4; }
+[data-theme="dark"] .atlas-ocean { fill: #122030; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .atlas-ocean { fill: #122030; } }
+
+.atlas-country { stroke: #ffffff; stroke-width: 0.65; vector-effect: non-scaling-stroke; transition: fill .14s, opacity .14s; }
+[data-theme="dark"] .atlas-country { stroke: #1a2a3d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .atlas-country { stroke: #1a2a3d; } }
+.atlas-country.c-h0 { fill: #dcd5c9; }
+[data-theme="dark"] .atlas-country.c-h0 { fill: #283340; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .atlas-country.c-h0 { fill: #283340; } }
+.atlas-country.c-h1 { fill: #e3b289; }
+.atlas-country.c-h2 { fill: #d08152; }
+.atlas-country.c-h3 { fill: #b85b2c; }
+.atlas-country.c-h4 { fill: #8c3412; }
+.atlas-country.has-breeds { cursor: pointer; }
+.atlas-country.has-breeds:hover { filter: brightness(1.09); stroke: #1f1d1a; stroke-width: 1.2; }
+.atlas-country.is-active { stroke: #0b1c32; stroke-width: 1.8; filter: brightness(1.12); }
+[data-theme="dark"] .atlas-country.is-active { stroke: #ffcf77; }
+
+.atlas-tip { position: absolute; pointer-events: none; padding: 5px 10px; border-radius: 8px; background: #0b1c32ee; color: #fffbf3; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.22); z-index: 6; }
+.atlas-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+.leg-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.leg-chip .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,.15); }
+.leg-chip .sw.c-h1 { background: #e3b289; }
+.leg-chip .sw.c-h2 { background: #d08152; }
+.leg-chip .sw.c-h3 { background: #b85b2c; }
+.leg-chip .sw.c-h4 { background: #8c3412; }
+
+.route-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+.route-legend[hidden] { display: none; }
+.route-item { display: flex; align-items: center; gap: 8px; }
+.route-line { width: 24px; border-top: 3px dashed; flex: none; }
+
+.dossier-card { margin-top: 16px; }
+.dossier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dossier-head h3 { margin: 2px 0 0; font-family: var(--font-display); font-size: 24px; }
+.dossier-head .kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.dossier-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dossier-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 10px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 14px; font-size: 13.5px; }
+.dossier-stats span { display: block; font-size: 11.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+
+.country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; }
+.country-card { display: flex; flex-direction: column; gap: 6px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink) !important; box-shadow: var(--shadow); transition: border-color .12s; }
+.country-card:hover { border-color: var(--accent); text-decoration: none; }
+.country-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.country-card strong { font-family: var(--font-display); font-size: 17.5px; }
+.country-card p { margin: 0; line-height: 1.45; }
