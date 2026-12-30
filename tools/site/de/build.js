@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, IMAGES,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -59,6 +59,9 @@ module.exports = function buildDe(ctx) {
     "/calculators/": "/de/rechner/",
     "/lineage/": "/de/stammbaum/",
     "/about/": "/de/ueber-uns/",
+    "/conservation/": "/de/bedrohte-rassen/",
+    "/equids/": "/de/pferdeverwandte/",
+    "/embed/": "/de/einbetten/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -111,6 +114,9 @@ module.exports = function buildDe(ctx) {
       { id: "rechner", name: "Pferde-Rechner (Hands, Gewicht, Decken, Alter)", url: "/de/rechner/", aliases: ["rechner", "gewichtsrechner", "deckengroesse", "pferdealter", "hands", "reitergewicht", "calculator"] },
       { id: "stammbaum", name: "Stammbaum aller 104 Pferderassen", url: "/de/stammbaum/", aliases: ["stammbaum", "abstammung", "linien", "family tree", "lineage"] },
       { id: "ueber-uns", name: "Methodik & Quellen (Über uns)", url: "/de/ueber-uns/", aliases: ["methodik", "quellen", "ueber uns", "about"] },
+      { id: "bedrohte-rassen", name: "Bedrohte Pferderassen (Rote Liste)", url: "/de/bedrohte-rassen/", aliases: ["bedrohte rassen", "rote liste", "geh", "rbst", "selten", "endangered"] },
+      { id: "pferdeverwandte", name: "Esel, Maultiere, Zebras & Equiden", url: "/de/pferdeverwandte/", aliases: ["esel", "maultier", "maulesel", "zebra", "tarpan", "quagga", "wildesel", "equiden", "donkey", "mule"] },
+      { id: "einbetten", name: "Größen-Widget & Druck-Poster", url: "/de/einbetten/", aliases: ["widget", "einbetten", "poster", "drucken", "embed"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -564,6 +570,16 @@ ${letters.map((l) => `<section id="az-${l}" class="az-sec"><h3 class="sec-h" sty
 </section>
 
 <section class="facts">${facts.map(([k, v]) => `<div class="fact"><span class="fact-k">${esc(k)}</span><span class="fact-v">${v}</span></div>`).join("")}</section>
+
+${(() => {
+  const c = CONSERVATION.CONSERVATION_BY_ID[b.id];
+  if (!c) return "";
+  const t = CONSERVATION.CONSERVATION_TIERS.find((x) => x.id === c.tier);
+  return `<aside class="cons-banner" style="border-left-color:${t.color};">
+  <div><span class="anat-badge" style="background:${t.color};">${esc(t.de)}</span> <strong>${esc(c.authority)}</strong></div>
+  <p>${esc(c.de)} <a href="/de/bedrohte-rassen/">Alle ${CONSERVATION.CONSERVATION_LIST.length} bedrohten Rassen auf der Watchlist →</a></p>
+</aside>`;
+})()}
 
 <nav class="page-toc" aria-label="Auf dieser Seite">
   <a href="#groesse">Stockmaß &amp; Daten</a>
@@ -1760,6 +1776,222 @@ ${faq.html}
   }
 
   // ======================================================================
+  // 5c. Wave 4 German: /de/bedrohte-rassen/, /de/pferdeverwandte/ & /de/einbetten/
+  // ======================================================================
+  {
+    const url = "/de/bedrohte-rassen/";
+    const cr = crumbs([["/de/", "Start"], ["/de/rassen/", "Rassen"], [url, "Bedrohte Pferderassen"]]);
+    const list = CONSERVATION.CONSERVATION_LIST;
+    const tiers = CONSERVATION.CONSERVATION_TIERS;
+    const tierById = Object.fromEntries(tiers.map((t) => [t.id, t]));
+    const ogRel = "img/og/de/bedrohte-rassen/bedrohte-pferderassen.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Bedrohte Pferderassen",
+      lines: [[`${list.length} seltene Kulturrassen unter Schutzbeobachtung`, "fact"], ["RBST Watchlist · Livestock Conservancy · GEH Rote Liste", "small"]],
+      horses: ["suffolk-punch", "cleveland-bay", "exmoor-pony", "caspian"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Warum sind berühmte Kaltblüter wie Shire Horse und Suffolk Punch bedroht?", "Bis Mitte des 20. Jahrhunderts arbeiteten Hunderttausende Kaltblüter in Landwirtschaft, Brauereien und Forstwirtschaft. Mit der schnellen Motorisierung brachen die Zuchtbestände innerhalb einer einzigen Generation drastisch ein."],
+      ["Wie erstellen GEH, RBST und The Livestock Conservancy ihre Roten Listen?", "Die Erhaltungsorganisationen erfassen jährliche Fohleneintragungen, aktive Zuchtstuten und Hengste sowie die effektive Populationsgröße (genetische Vielfalt). Selbst weltberühmte Rassen wie Clydesdale oder Shire haben heute überraschend wenige aktive Zuchtstuten."],
+      ["Können sich gefährdete Pferderassen wieder erholen?", "Ja: Zuchtprogramme, Naturschutz-Beweidung (z. B. Exmoor-Pony, Konik, Dülmener) und engagierte Züchter haben bereits mehreren Rassen wie dem Dartmoor- und Fell-Pony zu deutlich stabileren Zahlen verholfen."],
+    ], "Bedrohte Pferderassen: häufige Fragen");
+
+    const cardsHtml = list.map((c) => {
+      const b = BY_ID[c.id];
+      const t = tierById[c.tier];
+      return `<article class="cons-card card" data-tier="${c.tier}">
+        <div class="cons-head">
+          <img src="/img/horses/thumb/${b.id}.webp" alt="${esc(n(b))}" width="76" height="54" loading="lazy">
+          <div>
+            <span class="anat-badge" style="background:${t.color};">${esc(t.de)}</span>
+            <h3><a href="${breedUrlDe(b)}">${esc(n(b))}</a></h3>
+            <p class="muted small" style="margin:0;">${esc(fmtDe.height(b))} · ${esc(BREED_META_DE[b.id].origin)}</p>
+          </div>
+        </div>
+        <p class="small" style="margin:8px 0 6px;font-weight:650;color:var(--ink-2);">${esc(c.authority)}</p>
+        <p class="small muted" style="margin:0;">${esc(c.de)}</p>
+      </article>`;
+    }).join("");
+
+    emitDe(
+      "de/bedrohte-rassen/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/rassen/",
+        title: "Bedrohte Pferderassen: Rote Liste & Watchlist (GEH, RBST, TLC) | Pferderassen-Atlas",
+        description: "Bedrohte Pferderassen nach RBST, Livestock Conservancy und GEH Roter Liste: Suffolk Punch, Shire, Dülmener, Schleswiger, Schwarzwälder und Exmoor-Pony.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Bedrohte und seltene Pferderassen auf der Watchlist",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Bedrohte &amp; seltene Pferderassen</h1>
+  <p class="lede">Mechanisierung und Spezialisierung im Sport brachten viele alte Arbeits-, Kutsch- und Robustrassen an den Rand des Verschwindens. Hier findest du ${list.length} Rassen unseres Atlas, die auf den offiziellen Listen von GEH (Deutschland), RBST (Großbritannien) und The Livestock Conservancy (USA) stehen.</p>
+</header>
+
+<section class="card">
+  <div class="atlas-toolbar" style="margin-bottom:0;">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Nach Gefährdungsstufe filtern</span>
+      <div class="presets" id="cons-filters">
+        <button type="button" data-tf="all" aria-pressed="true">Alle (${list.length})</button>
+        ${tiers.map((t) => `<button type="button" data-tf="${t.id}" aria-pressed="false">${esc(t.de)} (${list.filter((x) => x.tier === t.id).length})</button>`).join("")}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cons-grid" id="cons-grid">${cardsHtml}</div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Offizielle Rote Listen &amp; Quellen</h2>
+  <ul class="link-list">
+    ${CONSERVATION.CONSERVATION_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Weiter entdecken: <a href="/de/wildpferde/przewalski-pferd/">Przewalski-Pferd (aus Zoos gerettet) →</a> · <a href="/de/stammbaum/">Stammbaum der Pferderassen</a> · <a href="/de/herkunft/">Weltkarte der Pferderassen</a></p>
+${faq.html}
+<script>(function(){var b=document.querySelectorAll('#cons-filters button'),c=document.querySelectorAll('#cons-grid .cons-card');b.forEach(function(btn){btn.addEventListener('click',function(){var f=btn.dataset.tf;b.forEach(function(x){x.setAttribute('aria-pressed',String(x===btn));});c.forEach(function(card){card.hidden=f!=='all'&&card.dataset.tier!==f;});});});})();</script>`,
+        ld: [cr.ld, faq.ld],
+      })
+    );
+  }
+
+  {
+    const url = "/de/pferdeverwandte/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Esel, Maultiere & Zebras"]]);
+    const ogRel = "img/og/de/pferdeverwandte/pferdeverwandte-equiden.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Pferde, Esel, Maultiere & Zebras",
+      lines: [["Die Familie Equidae: Schulterhöhe & Chromosomen (32–66)", "fact"], ["Plus ausgestorbene Equiden: Tarpan, Quagga & Eiszeitpferde", "small"]],
+      horses: [
+        ogHorse({ id: WILD[0].id, name: WILD[0].nameDe, draw: WILD[0].draw }, COLORS[0], false),
+        ...["mongolian", "arabian", "shire"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i + 1], false), name: n(BY_ID[id]) })),
+      ],
+    });
+    const faq = faqBlock([
+      ["Was ist der Unterschied zwischen Maultier und Maulesel?", "Ein Maultier entsteht aus Eselhengst × Pferdestute; ein Maulesel aus Pferdehengst × Eselstute. Maultiere sind deutlich häufiger und in der Regel größer, da die Pferdestute größere Fohlen austrägt."],
+      ["Warum sind Maultiere fast immer unfruchtbar?", "Hauspferde haben 64 Chromosomen (32 Paare), Hausesel 62 (31 Paare). Ihre Nachkommen besitzen 63 Chromosomen. Durch die ungerade, strukturell abweichende Zahl können sich die Chromosomen bei der Keimzellbildung kaum regulär paaren."],
+      ["Wie viele Chromosomen haben Zebras im Vergleich zum Pferd?", "Innerhalb derselben Gattung Equus schwankt die Chromosomenzahl enorm: Bergzebra 32, Steppenzebra 44, Grevyzebra 46, Asiatischer Wildesel 52–56, Esel 62, Hauspferd 64 und Przewalski-Pferd 66."],
+    ], "Pferdeverwandte, Maultiere & Zebras: häufige Fragen");
+
+    emitDe(
+      "de/pferdeverwandte/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Esel, Maultiere, Zebras & ausgestorbene Equiden: Die Pferdefamilie | Pferderassen-Atlas",
+        description: "Pferde im Vergleich zu Eseln, Maultieren, Zebras, Wildeseln und ausgestorbenen Equiden (Tarpan, Quagga): Schulterhöhe, Chromosomen (32–66) & IUCN-Status.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Pferdeverwandte – Pferde, Esel, Maultiere, Zebras und ausgestorbene Equiden im Vergleich",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Esel, Maultiere, Zebras &amp; ausgestorbene Equiden</h1>
+  <p class="lede">Jedes Hauspferd gehört zu einer kompakten biologischen Familie – den <strong>Pferden (Equidae, Gattung <em>Equus</em>)</strong> – gemeinsam mit Eseln, Wildeseln, drei Zebraarten und dem Przewalski-Pferd. Vergleiche Schulterhöhen, Chromosomenzahlen (32 bis 66) und ausgestorbene Verwandte.</p>
+</header>
+
+${EQUIDS.renderEquidScaleChart("de")}
+
+<section class="card">
+  <h2>Alle lebenden Equiden &amp; Hybriden im Überblick</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Art / Hybrid</th><th>Wissenschaftlicher Name</th><th>Chromosomen (2n)</th><th>Schulterhöhe</th><th>IUCN-Status</th></tr></thead>
+    <tbody>
+      ${EQUIDS.EQUID_SPECIES.map((e) => `<tr><td class="breed">${e.linkDe ? `<a href="${e.linkDe}">${esc(e.de.name)}</a>` : esc(e.de.name)}</td><td><em>${esc(e.latin)}</em></td><td><strong>${esc(e.chrom)}</strong></td><td>${esc(e.hRange)}</td><td>${esc(e.iucnDe)}</td></tr>`).join("")}
+    </tbody>
+  </table></div>
+</section>
+
+<h2 class="sec-h">Lebende Arten &amp; Hybriden</h2>
+<div class="equid-grid">
+  ${EQUIDS.EQUID_SPECIES.map((e) => `<article class="equid-card card">
+    <div class="colour-card-top">
+      <h3 style="margin:0;font-family:var(--font-display);font-size:19px;">${e.linkDe ? `<a href="${e.linkDe}">${esc(e.de.name)}</a>` : esc(e.de.name)}</h3>
+      <span class="geno-pill">2n = ${esc(e.chrom)}</span>
+    </div>
+    <p class="small muted" style="margin:2px 0 8px;"><em>${esc(e.latin)}</em> · ${esc(e.hRange)} · ${esc(e.iucnDe)}</p>
+    <p class="small" style="margin:0 0 6px;font-weight:650;">${esc(e.de.role)}</p>
+    <p class="small muted" style="margin:0;">${esc(e.de.note)}</p>
+  </article>`).join("")}
+</div>
+
+<h2 class="sec-h">Berühmte ausgestorbene Equiden</h2>
+<div class="equid-grid">
+  ${EQUIDS.EXTINCT_EQUIDS.map((x) => `<article class="equid-card card">
+    <h3 style="margin:0 0 3px;font-family:var(--font-display);font-size:19px;">${esc(x.de.name)}</h3>
+    <p class="small muted" style="margin:0 0 8px;"><em>${esc(x.latin)}</em> · ${esc(x.whenDe)}</p>
+    <p class="small muted" style="margin:0;">${esc(x.de.text)}</p>
+  </article>`).join("")}
+</div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Wissenschaftliche Primärquellen</h2>
+  <ul class="link-list">
+    ${EQUIDS.EQUID_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelDe)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Weiter entdecken: <a href="/de/wildpferde/przewalski-pferd/">Przewalski-Pferd →</a> · <a href="/de/ratgeber/geschichte-des-pferdes/">Geschichte &amp; Evolution des Pferdes</a> · <a href="/de/stammbaum/">Stammbaum der Pferderassen</a></p>
+${faq.html}`,
+        ld: [cr.ld, faq.ld],
+      })
+    );
+  }
+
+  {
+    const url = "/de/einbetten/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Widget & Druck-Poster"]]);
+    const embedPayload = {
+      breeds: [...byNameDe].map((b) => ({ id: b.id, name: n(b), draw: b.draw })),
+    };
+    const posters = [
+      { title: "Körperteile des Pferdes (32 Punkte + Huf-Querschnitt)", url: "/de/anatomie/", desc: "Übersichtliches Lernblatt für Reitabzeichen, Reitschule und Stallgasse mit nummerierten Anatomiepunkten." },
+      { title: "Hands (hh) in cm Umrechnungstabelle", url: "/de/ratgeber/stockmass-hand-in-cm-tabelle/", desc: "Kompakte Wandtabelle von 8.0 hh (81 cm) bis 20.0 hh (203 cm) inklusive 148-cm-Ponygrenze." },
+      { title: "Kopf- & Beinabzeichen beim Pferd (14 Grafiken)", url: "/de/fellfarben/abzeichen/", desc: "Stern, Strich, Blesse, Schnippe, Laterne, Krone, Fessel, Socke und Stiefel auf einen Blick." },
+      { title: "18 illustrierte Pferde-Fellfarben & Genetik", url: "/de/fellfarben/", desc: "Visuelle Übersicht nach Farbfamilien samt Genotyp-Kürzeln (MC1R, ASIP, Cream, Dun, Silver, Grey)." },
+      { title: "Stammbaum aller 104 Pferderassen", url: "/de/stammbaum/", desc: "Grafische Übersicht aller 8 historischen Hauptlinien seit der DOM2-Domestikation." },
+    ];
+
+    emitDe(
+      "de/einbetten/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Pferde-Größenvergleich einbetten (Widget) & Druck-Poster | Pferderassen-Atlas",
+        description: "Kostenloses Pferde-Größenvergleich-Widget für Websites & Blogs einbetten sowie druckfreundliche Stall- und Lernposter zu Pferde-Anatomie und Abzeichen.",
+        scripts: ["/js/embed-builder.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Größenvergleich-Widget &amp; druckfreundliche Lernposter</h1>
+  <p class="lede">Bette kostenlos einen maßstabsgetreuen Pferderassen-Vergleich auf deinem Reitblog, Zuchtverein oder Hof ein – oder drucke werbefreie Lernblätter für Stall, Reitabzeichen und Unterricht.</p>
+</header>
+
+<div id="embed-builder"><noscript><p class="card">Bitte aktiviere JavaScript, um das Einbettungs-Widget zu konfigurieren.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Druckfreundliche Stall- &amp; Lernblätter (DIN A4)</h2>
+  <p class="muted small" style="margin-top:-4px;">Jede dieser Seiten enthält ein eigenes Druck-Stylesheet ohne Kopfzeile und Fußzeile – einfach öffnen und <strong>Strg+P / ⌘P</strong> drücken (oder als PDF sichern).</p>
+  <div class="poster-grid">
+    ${posters.map((p) => `<a class="poster-card" href="${p.url}"><strong>${esc(p.title)}</strong><span>${esc(p.desc)}</span><span class="poster-cta">Druckansicht öffnen →</span></a>`).join("")}
+  </div>
+</section>
+
+<script>window.EMBED_DATA=${JSON.stringify(embedPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [cr.ld],
+      })
+    );
+  }
+
+  // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
@@ -1767,6 +1999,9 @@ ${faq.html}
     { url: "/de/stammbaum/", title: "Stammbaum & Abstammungslinien (104 Rassen)", description: "Interaktiver Stammbaum aller 104 Pferderassen in 8 Hauptlinien mit klickbaren Gründerrassen und Nachfahren." },
     { url: "/de/anatomie/", title: "Körperteile des Pferdes: Interaktive Anatomie & Huf-Quiz", description: "32 klickbare Körperteile des Pferdes, Huf-Querschnitt und interaktives Quiz fürs Reitabzeichen." },
     { url: "/de/gangarten/", title: "Gangarten der Pferde: Animiertes Fußungs-Labor", description: "Schritt, Trab, Galopp, Renngalopp sowie Tölt, Rennpass, Running Walk, Foxtrot, Paso Fino und Rack animiert mit Hufschlag-Ton." },
+    { url: "/de/bedrohte-rassen/", title: "Bedrohte & seltene Pferderassen (Rote Liste)", description: "22 gefährdete Kulturrassen nach GEH, RBST und Livestock Conservancy – vom Suffolk Punch und Shire bis zu Dülmener und Schwarzwälder." },
+    { url: "/de/pferdeverwandte/", title: "Esel, Maultiere, Zebras & ausgestorbene Equiden", description: "Die Pferdefamilie Equidae im Größen- und Chromosomenvergleich (32–66) samt Tarpan, Quagga und Eiszeitpferden." },
+    { url: "/de/einbetten/", title: "Größenvergleich-Widget & druckfreundliche Lernposter", description: "Kostenloses Embed-Widget für Blogs & Vereine sowie druckfertige Stall- und Lernblätter zu Anatomie, Abzeichen und Hands-Tabelle." },
   ];
 
   function rankedArticleDe({ slug: s, title, h1, description, lede, intro, ranked, count = 10, itemText, outro = "" }) {

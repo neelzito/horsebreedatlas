@@ -30,6 +30,8 @@ const ANATOMY = require("./site/anatomy.js");
 const { GAITS } = require("./site/gaits.js");
 const CALCULATORS = require("./site/calculators.js");
 const LINEAGE = require("./site/lineage.js");
+const CONSERVATION = require("./site/conservation.js");
+const EQUIDS = require("./site/equids.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -74,7 +76,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "origins", "anatomy", "gaits", "calculators", "lineage", "about", "conservation", "equids", "embed", "widget", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -586,7 +588,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", [...GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]), ["/de/herkunft/", "Weltkarte nach Herkunft →"]])}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", [["/de/fellfarben/farbrechner/", "Fohlenfarben-Rechner"], ["/de/fellfarben/abzeichen/", "Kopf- & Beinabzeichen"], ...COLOURS.slice(0, 6).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]), ["/de/fellfarben/", `Alle ${COLOURS.length} Fellfarben →`]])}
-      ${col("Ratgeber & Infos", [["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/rechner/", "Pferde-Rechner (5 Tools)"], ["/de/stammbaum/", "Rassen-Stammbaum (104 Rassen)"], ["/de/anatomie/", "Pferde-Anatomie & Huf (Quiz)"], ["/de/gangarten/", "Gangarten-Labor (animiert)"], ["/de/bedrohte-rassen/", "Bedrohte Pferderassen"], ["/de/pferdeverwandte/", "Esel, Maultiere & Zebras"], ["/de/einbetten/", "Widget & Druck-Poster"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/ueber-uns/", "Methodik & Quellen"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -610,7 +612,7 @@ function siteFooter(de = false) {
     ${col("By category", [...GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]), ["/origins/", "World Atlas by country →"]])}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", [["/colours/calculator/", "Foal colour calculator"], ["/colours/markings/", "Face & leg markings"], ...COLOURS.slice(0, 6).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]), ["/colours/", `All ${COLOURS.length} coat colours →`]])}
-    ${col("Guides & data", [["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/about/", "Editorial methodology & sources"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/calculators/", "Rider calculators (5 tools)"], ["/lineage/", "Breed family tree (104 breeds)"], ["/anatomy/", "Horse anatomy & hoof quiz"], ["/gaits/", "Horse gaits lab (animated)"], ["/conservation/", "Endangered heritage breeds"], ["/equids/", "Donkeys, mules & zebras"], ["/embed/", "Embed widget & print posters"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/about/", "Editorial methodology & sources"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -1327,6 +1329,15 @@ function buildBreedPage(b) {
 
 <section class="facts">${facts.map(([k, v]) => `<div class="fact"><span class="fact-k">${esc(k)}</span><span class="fact-v">${v}</span></div>`).join("")}</section>
 
+${(() => {
+  const c = CONSERVATION.CONSERVATION_BY_ID[b.id];
+  if (!c) return "";
+  const t = CONSERVATION.CONSERVATION_TIERS.find((x) => x.id === c.tier);
+  return `<aside class="cons-banner" style="border-left-color:${t.color};">
+  <div><span class="anat-badge" style="background:${t.color};">${esc(t.en)}</span> <strong>${esc(c.authority)}</strong></div>
+  <p>${esc(c.en)} <a href="/conservation/">See all ${CONSERVATION.CONSERVATION_LIST.length} heritage breeds on our Conservation Watchlist →</a></p>
+</aside>`;
+})()}
 <nav class="page-toc" aria-label="On this page">
   <a href="#size">Size &amp; specs</a>
   <a href="#vs-human">vs Human</a>
@@ -1764,12 +1775,15 @@ function buildArticles() {
   }
 
   // /articles/ index
-  // Add interactive labs & calculators to the Guides index cards
+  // Add interactive labs, calculators & encyclopedic hubs to the Guides index cards
   ARTICLES.unshift(
     { url: "/calculators/", title: "Practical rider calculators (5 interactive tools)", description: "Hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & teeth guide, and rider size match." },
     { url: "/lineage/", title: "Horse breed family tree & lineage explorer", description: "Interactive phylogenetic and historical map connecting all 104 horse breeds across 8 foundation lineages, with clickable parents and descendants." },
     { url: "/anatomy/", title: "Parts of a horse: interactive anatomy & hoof quiz", description: "32 clickable external anatomical points of the horse, internal hoof cross-section diagram, and Pony Club / BHS interactive exam quiz." },
-    { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." }
+    { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
+    { url: "/conservation/", title: "Endangered & rare heritage horse breeds watchlist", description: "22 rare horse and pony breeds monitored by RBST, The Livestock Conservancy and Germany's GEH Red List, grouped by conservation urgency." },
+    { url: "/equids/", title: "Donkeys, mules, zebras & extinct equids", description: "How domestic horses relate to donkeys, mules, hinnies, zebras, wild asses, the Tarpan and the Quagga—with shoulder height and chromosome charts." },
+    { url: "/embed/", title: "Embeddable size widget & printable barn posters", description: "Free to-scale horse size comparison widget for blogs and clubs, plus one-click printable study sheets for equine anatomy, markings and hands charts." }
   );
 
   const url = "/articles/";
@@ -2814,6 +2828,256 @@ ${faq.html}
   }
 }
 
+// ======================================================================
+// 10. Wave 4: Conservation Watchlist (/conservation/), Equids (/equids/), Embed & Posters (/embed/, /widget/)
+// ======================================================================
+function buildWave4Pages() {
+  // --- 1. /conservation/ ---
+  {
+    const url = "/conservation/";
+    const cr = crumbs([["/", "Home"], ["/breeds/", "Breeds"], [url, "Endangered breeds"]]);
+    const list = CONSERVATION.CONSERVATION_LIST;
+    const tiers = CONSERVATION.CONSERVATION_TIERS;
+    const tierById = Object.fromEntries(tiers.map((t) => [t.id, t]));
+    const ogRel = "img/og/conservation/endangered-horse-breeds.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Endangered Horse Breeds",
+      lines: [[`${list.length} rare heritage breeds monitored`, "fact"], ["RBST Watchlist · Livestock Conservancy · GEH Red List", "small"]],
+      horses: ["suffolk-punch", "cleveland-bay", "exmoor-pony", "caspian"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["Why are heavy draught horses like the Suffolk Punch and Shire endangered?", "Before tractors replaced horses on farms in the mid-20th century, hundreds of thousands of heavy draught horses worked across Britain, Europe and North America. Rapid post-WWII agricultural mechanisation collapsed demand within a single generation, shrinking breeding pools to a few hundred mares in breeds like the Suffolk Punch and American Cream Draft."],
+      ["How do RBST, The Livestock Conservancy and GEH decide which breeds are endangered?", "Conservation charities track annual foal registrations, the number of active breeding females (dams) and stallions, and the effective population size (genetic diversity / inbreeding rate). A breed can look famous in parades or advertisements—like the Clydesdale or Shire—yet still have dangerously few active breeding mares."],
+      ["Can rare horse breeds recover?", "Yes. Targeted breed society grants, conservation grazing projects (such as Exmoor and Konik herds managing wetlands and heathland) and dedicated amateur breeders have helped breeds like the Dartmoor, Fell Pony and Belgian Draught stabilize or graduate off priority lists."],
+    ], "Endangered horse breeds: common questions");
+
+    const cardsHtml = list.map((c) => {
+      const b = BY_ID[c.id];
+      const t = tierById[c.tier];
+      return `<article class="cons-card card" data-tier="${c.tier}">
+        <div class="cons-head">
+          <img src="/img/horses/thumb/${b.id}.webp" alt="${esc(b.name)}" width="76" height="54" loading="lazy">
+          <div>
+            <span class="anat-badge" style="background:${t.color};">${esc(t.en)}</span>
+            <h3><a href="${b.url}">${esc(b.name)}</a></h3>
+            <p class="muted small" style="margin:0;">${esc(fmt.height(b))} · ${esc(b.origin)}</p>
+          </div>
+        </div>
+        <p class="small" style="margin:8px 0 6px;font-weight:650;color:var(--ink-2);">${esc(c.authority)}</p>
+        <p class="small muted" style="margin:0;">${esc(c.en)}</p>
+      </article>`;
+    }).join("");
+
+    registerPage(
+      "conservation/index.html",
+      url,
+      page({
+        url,
+        current: "/breeds/",
+        title: "Endangered & Rare Heritage Horse Breeds Watchlist (RBST, TLC, GEH) | Horse Breed Atlas",
+        description: "Rare and endangered heritage horse breeds tracked by RBST, The Livestock Conservancy and GEH—including Suffolk Punch, Shire, Caspian, Exmoor and Dülmen.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Rare and endangered heritage horse breeds watchlist",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Endangered &amp; rare heritage horse breeds</h1>
+  <p class="lede">Mechanised farming and modern sport-horse specialisation pushed dozens of historic farm, carriage and moorland breeds to the brink. Here are ${list.length} heritage breeds in our atlas actively monitored by RBST (UK), The Livestock Conservancy (US) and GEH (Germany).</p>
+</header>
+
+<section class="card">
+  <div class="atlas-toolbar" style="margin-bottom:0;">
+    <div class="atlas-ctl-group">
+      <span class="control-label">Filter by conservation urgency</span>
+      <div class="presets" id="cons-filters">
+        <button type="button" data-tf="all" aria-pressed="true">All (${list.length})</button>
+        ${tiers.map((t) => `<button type="button" data-tf="${t.id}" aria-pressed="false">${esc(t.en)} (${list.filter((x) => x.tier === t.id).length})</button>`).join("")}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cons-grid" id="cons-grid">${cardsHtml}</div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Official conservation watchlists &amp; sources</h2>
+  <ul class="link-list">
+    ${CONSERVATION.CONSERVATION_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Explore more: <a href="/wild-horses/przewalskis-horse/">Przewalski's horse (saved from zoo extinction) →</a> · <a href="/lineage/">Horse breed family tree</a> · <a href="/origins/">World Horse Breed Atlas</a></p>
+${faq.html}
+<script>(function(){var b=document.querySelectorAll('#cons-filters button'),c=document.querySelectorAll('#cons-grid .cons-card');b.forEach(function(btn){btn.addEventListener('click',function(){var f=btn.dataset.tf;b.forEach(function(x){x.setAttribute('aria-pressed',String(x===btn));});c.forEach(function(card){card.hidden=f!=='all'&&card.dataset.tier!==f;});});});})();</script>`,
+        ld: [cr.ld, faq.ld],
+      })
+    );
+  }
+
+  // --- 2. /equids/ ---
+  {
+    const url = "/equids/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Equid relatives & extinct horses"]]);
+    const ogRel = "img/og/equids/horse-relatives-equids.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Horses, Donkeys, Mules & Zebras",
+      lines: [["The Equidae family: heights & chromosomes (2n=32–66)", "fact"], ["Plus extinct equids: Tarpan, Quagga & Ice Age horses", "small"]],
+      horses: [
+        ogHorse({ id: WILD[0].id, name: WILD[0].name, draw: WILD[0].draw }, COLORS[0], false),
+        ...["mongolian", "arabian", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i + 1], false)),
+      ],
+    });
+    const faq = faqBlock([
+      ["What is the difference between a mule and a hinny?", "A mule is the offspring of a male donkey (jack) and a female horse (mare); a hinny is the reverse cross between a male horse (stallion) and a female donkey (jenny). Mules are more common and typically larger because a horse mare carries a larger foal."],
+      ["Why are mules almost always sterile?", "Domestic horses have 64 chromosomes (32 pairs) and domestic donkeys have 62 chromosomes (31 pairs). Their hybrid offspring—mules and hinnies—inherit 63 chromosomes. Because an odd number of structurally mismatched chromosomes cannot pair evenly during meiosis, viable sperm or eggs almost never form."],
+      ["How many chromosomes do zebras have compared to horses?", "Equids show extraordinary chromosomal variation across the same genus (Equus): Mountain Zebras have 32 chromosomes, Plains Zebras have 44, Grévy's Zebras have 46, Asiatic Wild Asses have 52–56, Donkeys have 62, Domestic Horses have 64, and Przewalski's Horses have 66."],
+    ], "Equids, mules and zebras: common questions");
+
+    registerPage(
+      "equids/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Donkeys, Mules, Zebras & Extinct Equids: The Horse Family Explained | Horse Breed Atlas",
+        description: "Compare horses with donkeys, mules, hinnies, zebras, wild asses and extinct equids (Tarpan, Quagga) by shoulder height, chromosomes (2n=32–66) and IUCN.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Equid relatives — horses, donkeys, mules, zebras and extinct equids compared",
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Donkeys, mules, zebras &amp; extinct equids</h1>
+  <p class="lede">Every domestic horse belongs to a compact biological family—<strong>Equidae</strong> (genus <em>Equus</em>)—shared with donkeys, wild asses, three zebra species and Przewalski's horse. Compare their shoulder heights, chromosome counts (from 32 to 66) and extinct cousins.</p>
+</header>
+
+${EQUIDS.renderEquidScaleChart("en")}
+
+<section class="card">
+  <h2>All living equids &amp; hybrids at a glance</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Species / Hybrid</th><th>Scientific name</th><th>Chromosomes (2n)</th><th>Height range</th><th>IUCN status</th></tr></thead>
+    <tbody>
+      ${EQUIDS.EQUID_SPECIES.map((e) => `<tr><td class="breed">${e.linkEn ? `<a href="${e.linkEn}">${esc(e.en.name)}</a>` : esc(e.en.name)}</td><td><em>${esc(e.latin)}</em></td><td><strong>${esc(e.chrom)}</strong></td><td>${esc(e.hRange)}</td><td>${esc(e.iucnEn)}</td></tr>`).join("")}
+    </tbody>
+  </table></div>
+</section>
+
+<h2 class="sec-h">Living species &amp; hybrids</h2>
+<div class="equid-grid">
+  ${EQUIDS.EQUID_SPECIES.map((e) => `<article class="equid-card card">
+    <div class="colour-card-top">
+      <h3 style="margin:0;font-family:var(--font-display);font-size:19px;">${e.linkEn ? `<a href="${e.linkEn}">${esc(e.en.name)}</a>` : esc(e.en.name)}</h3>
+      <span class="geno-pill">2n = ${esc(e.chrom)}</span>
+    </div>
+    <p class="small muted" style="margin:2px 0 8px;"><em>${esc(e.latin)}</em> · ${esc(e.hRange)} · ${esc(e.iucnEn)}</p>
+    <p class="small" style="margin:0 0 6px;font-weight:650;">${esc(e.en.role)}</p>
+    <p class="small muted" style="margin:0;">${esc(e.en.note)}</p>
+  </article>`).join("")}
+</div>
+
+<h2 class="sec-h">Famous extinct equids</h2>
+<div class="equid-grid">
+  ${EQUIDS.EXTINCT_EQUIDS.map((x) => `<article class="equid-card card">
+    <h3 style="margin:0 0 3px;font-family:var(--font-display);font-size:19px;">${esc(x.en.name)}</h3>
+    <p class="small muted" style="margin:0 0 8px;"><em>${esc(x.latin)}</em> · ${esc(x.whenEn)}</p>
+    <p class="small muted" style="margin:0;">${esc(x.en.text)}</p>
+  </article>`).join("")}
+</div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Primary scientific sources</h2>
+  <ul class="link-list">
+    ${EQUIDS.EQUID_SOURCES.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.labelEn)}</a></li>`).join("")}
+  </ul>
+</section>
+
+<p class="inline-links">Explore more: <a href="/wild-horses/przewalskis-horse/">Przewalski's horse →</a> · <a href="/articles/history-of-the-horse/">History &amp; evolution of the horse</a> · <a href="/lineage/">Horse breed family tree</a></p>
+${faq.html}`,
+        ld: [cr.ld, faq.ld],
+      })
+    );
+  }
+
+  // --- 3. /embed/ (Widget Builder + Printable Posters Hub) ---
+  {
+    const url = "/embed/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Embed & print posters"]]);
+    const embedPayload = {
+      breeds: [...BREEDS].sort((a, b) => a.name.localeCompare(b.name)).map((b) => ({ id: b.id, name: b.name, draw: b.draw })),
+    };
+    const posters = [
+      { title: "Parts of a horse (32-point anatomy + hoof)", url: "/anatomy/", desc: "Clean barn-aisle & Pony Club study sheet with numbered exterior landmarks and internal hoof cross-section." },
+      { title: "Horse hands (hh) to cm conversion chart", url: "/articles/horse-hands-to-cm-chart/", desc: "Complete quick-reference wall chart from 8.0 hh (81 cm) to 20.0 hh (203 cm) with the 14.2 hh pony cutoff." },
+      { title: "Horse face & leg markings chart (14 diagrams)", url: "/colours/markings/", desc: "Star, stripe, blaze, snip, bald face, coronet, pastern, sock and stocking identification sheet." },
+      { title: "18 illustrated horse coat colours & genotypes", url: "/colours/", desc: "Visual coat reference grouped by genetic family with DNA locus badges (MC1R, ASIP, Cream, Dun, Silver, Grey)." },
+      { title: "Horse breed family tree (104 breeds)", url: "/lineage/", desc: "Visual overview of all 8 equine foundation lineages descending from DOM2 domestication." },
+    ];
+
+    registerPage(
+      "embed/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Embed Horse Size Comparison Widget & Printable Barn Posters | Horse Breed Atlas",
+        description: "Embed a free to-scale horse breed size comparison widget on your website or print free barn and classroom study posters for horse anatomy and markings.",
+        scripts: ["/js/embed-builder.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Embeddable size widget &amp; printable study posters</h1>
+  <p class="lede">Add a live to-scale horse breed size chart to your equestrian blog, breed club site or lesson page—or print clean, ad-free study handouts for your tack room, Pony Club or classroom.</p>
+</header>
+
+<div id="embed-builder"><noscript><p class="card">Enable JavaScript to configure and copy the interactive embed widget.</p></noscript></div>
+
+<section class="card" style="margin-top:18px;">
+  <h2>Printable barn &amp; classroom study sheets (A4 / US Letter)</h2>
+  <p class="muted small" style="margin-top:-4px;">Every guide below includes a dedicated print stylesheet that removes navigation bars, footers and controls—just open any sheet and press <strong>Ctrl+P / ⌘P</strong> (or save as PDF).</p>
+  <div class="poster-grid">
+    ${posters.map((p) => `<a class="poster-card" href="${p.url}"><strong>${esc(p.title)}</strong><span>${esc(p.desc)}</span><span class="poster-cta">Open printable sheet →</span></a>`).join("")}
+  </div>
+</section>
+
+<script>window.EMBED_DATA=${JSON.stringify(embedPayload).replace(/</g, "\\u003c")};</script>`,
+        ld: [cr.ld],
+      })
+    );
+  }
+
+  // --- 4. /widget/ (Standalone chrome-free embeddable iframe target, noindex) ---
+  {
+    const widgetHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Horse Breed Size Comparison Widget · Horse Breed Atlas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #fffdf9; color: #1f1a15; }
+    .hba-w-box { padding: 8px 10px 6px; }
+    .hba-w-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #e4dbc9; font-size: 11.5px; color: #5c5349; }
+    .hba-w-foot a { color: #a7421d; font-weight: 700; text-decoration: none; }
+    .hba-w-foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="hba-widget"></div>
+  <script src="/js/breeds.js"></script>
+  <script src="/js/horse-images.js"></script>
+  <script src="/js/i18n-de.js"></script>
+  <script src="/js/embed-builder.js"></script>
+</body>
+</html>`;
+    registerPage("widget/index.html", "/widget/", widgetHtml, { noindex: true });
+  }
+}
+
 buildHomePage();
 buildBreedsIndex();
 for (const b of BREEDS) buildBreedPage(b);
@@ -2823,12 +3087,13 @@ buildColoursPages();
 buildOriginsPages();
 buildAnatomyAndGaitsPages();
 buildWave3Pages();
+buildWave4Pages();
 buildPhotoCreditsPage();
 buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, IMAGES,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
@@ -2908,10 +3173,13 @@ const llmsLines = [
   `- [Animated Horse Gaits & Footfall Lab (EN)](${SITE}/gaits/) | [Gangarten-Labor (DE)](${SITE}/de/gangarten/): Live animated kinematics, Hildebrand footfall timelines and optional hoofbeat audio for 10 natural and gaited-breed gaits.`,
   `- [Practical Horse & Rider Calculators (EN)](${SITE}/calculators/) | [Pferde-Rechner (DE)](${SITE}/de/rechner/): 5 interactive tools — hands-to-cm converter, Carroll & Huntington weight estimator, US/UK/EU blanket size converter, horse age & dental aging guide, and rider size match.`,
   `- [Horse Breed Family Tree & Lineage Explorer (EN)](${SITE}/lineage/) | [Rassen-Stammbaum (DE)](${SITE}/de/stammbaum/): Interactive family tree connecting all ${N} horse breeds across 8 foundation lineages from DOM2 domestication.`,
+  `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",
   `- [All ${N} Horse Breeds by Size](${SITE}/breeds/) | [German directory](${SITE}/de/rassen/)`,
   `- [Interactive World Horse Breed Atlas](${SITE}/origins/) | [Weltkarte der Pferderassen (DE)](${SITE}/de/herkunft/)`,
+  `- [Endangered & Rare Heritage Horse Breeds Watchlist](${SITE}/conservation/) | [Bedrohte Pferderassen (DE)](${SITE}/de/bedrohte-rassen/)`,
+  `- [Donkeys, Mules, Zebras & Extinct Equids](${SITE}/equids/) | [Pferdeverwandte (DE)](${SITE}/de/pferdeverwandte/)`,
   `- [Head-to-Head Breed Comparisons](${SITE}/compare/) | [German comparisons](${SITE}/de/vergleich/)`,
   `- [Horse Coat Colours (${COLOURS.length} Illustrated Coats)](${SITE}/colours/) | [German coat colours](${SITE}/de/fellfarben/)`,
   `- [Wild Horses of the World (Interactive Map)](${SITE}/wild-horses/) | [German wild horses](${SITE}/de/wildpferde/)`,

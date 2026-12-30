@@ -759,3 +759,34 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .tier-card { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
 .tier-card h3 { margin: 8px 0 6px; font-size: 16.5px; }
 .tier-card p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+
+/* Wave 4: Conservation Watchlist, Equids, Embed Widget & Printable Barn Posters */
+.cons-banner { margin: 0 0 18px; padding: 13px 16px; border: 1px solid var(--line); border-left: 4px solid #b91c1c; border-radius: 0 12px 12px 0; background: var(--surface); box-shadow: var(--shadow); }
+.cons-banner p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.cons-grid, .equid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.cons-card, .equid-card { margin-bottom: 0; }
+.cons-card[hidden] { display: none; }
+.cons-head { display: flex; align-items: center; gap: 12px; }
+.cons-head img { width: 76px; height: 54px; object-fit: contain; object-position: center bottom; background: var(--stage-bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px; flex: none; }
+.cons-head h3 { margin: 4px 0 2px; font-family: var(--font-display); font-size: 18.5px; }
+.cons-head h3 a { color: var(--ink); text-decoration: none; }
+.cons-head h3 a:hover { color: var(--accent); text-decoration: underline; }
+
+.embed-preview-frame { display: block; width: 100%; max-width: 780px; height: 356px; border: 1px solid var(--line); border-radius: 14px; background: var(--stage-bg); margin-top: 6px; }
+.embed-code { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.45; resize: vertical; }
+.poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.poster-card { display: flex; flex-direction: column; gap: 6px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink) !important; text-decoration: none; transition: border-color .12s; }
+.poster-card:hover { border-color: var(--accent); text-decoration: none; }
+.poster-card strong { font-family: var(--font-display); font-size: 17px; }
+.poster-card span { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.poster-card .poster-cta { margin-top: auto; padding-top: 4px; color: var(--accent); font-weight: 700; font-size: 13px; }
+
+/* Print stylesheet: clean barn-aisle & classroom handouts (A4 / US Letter) */
+@media print {
+  .topbar, .site-foot, .crumbs, .page-toc, .cta-row, .stage-actions, .atlas-toolbar, .studio-tabs, .gait-picker, .gait-controls, .skip, .nav-search { display: none !important; }
+  body { background: #ffffff !important; color: #111111 !important; font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; }
+  .card, .panel, .stage-card { box-shadow: none !important; border: 1px solid #d4cfc5 !important; break-inside: avoid; }
+  a { color: #111111 !important; text-decoration: none !important; }
+  .page-head { padding: 0 0 10pt; }
+}
