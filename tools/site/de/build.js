@@ -15,7 +15,7 @@ module.exports = function buildDe(ctx) {
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
     ogHorse, OG_JOBS, page, registerPage, write, today,
-    handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
+    handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, WILD_HORSES, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
   } = ctx;
 
   const {
@@ -80,11 +80,11 @@ module.exports = function buildDe(ctx) {
 
   // Write js/i18n-de.js for topbar search & interactive comparison tool
   const i18nPayload = {
-    names: Object.fromEntries(BREEDS.map((b) => [b.id, n(b)])),
-    urls: Object.fromEntries(BREEDS.map((b) => [b.id, breedUrlDe(b)])),
-    aliases: Object.fromEntries(BREEDS.map((b) => [b.id, aliasesDe(b)])),
-    groups: Object.fromEntries(GROUP_ORDER.map((g) => [g, GROUP_DE[g].name])),
-    origins: Object.fromEntries(BREEDS.map((b) => [b.id, BREED_META_DE[b.id].origin])),
+    names: Object.fromEntries([...BREEDS.map((b) => [b.id, n(b)]), ...WILD.map((w) => [w.id, w.nameDe])]),
+    urls: Object.fromEntries([...BREEDS.map((b) => [b.id, breedUrlDe(b)]), ...WILD.map((w) => [w.id, `/de/wildpferde/${w.slugDe}/`])]),
+    aliases: Object.fromEntries([...BREEDS.map((b) => [b.id, aliasesDe(b)]), ...WILD.map((w) => [w.id, w.aliasesDe])]),
+    groups: { ...Object.fromEntries(GROUP_ORDER.map((g) => [g, GROUP_DE[g].name])), "Wild horse": "Wildpferd" },
+    origins: Object.fromEntries([...BREEDS.map((b) => [b.id, BREED_META_DE[b.id].origin]), ...WILD.map((w) => [w.id, w.originDe])]),
     colours: COLOURS.map((c) => ({
       id: c.id,
       name: COLOURS_DE[c.id].name,
@@ -311,12 +311,13 @@ module.exports = function buildDe(ctx) {
 </section>
 
 <section class="card">
-  <div class="card-head"><h2>Rassebibliothek (${N} Rassen)</h2><span class="muted small">Klick zum Hinzufügen/Entfernen, oder <em>i</em> für das vollständige Rasseporträt</span></div>
+  <div class="card-head"><h2>Rassebibliothek (${N} Rassen + 1 Wildpferd)</h2><span class="muted small">Klick zum Hinzufügen/Entfernen, oder <em>i</em> für das vollständige Rasseporträt</span></div>
   <div class="lib-filters">
     <input type="search" id="lib-search" placeholder="Nach Rasse, Zweitname oder Herkunft filtern…" aria-label="Rassen filtern" autocomplete="off" />
     <select id="lib-group" aria-label="Nach Kategorie filtern">
-      <option value="">Alle Kategorien (${N})</option>
+      <option value="">Alle Kategorien</option>
       ${GROUP_ORDER.map((g) => `<option value="${esc(g)}">${esc(GROUP_DE[g].name)} (${BREEDS.filter((b) => b.group === g).length})</option>`).join("")}
+      <option value="Wild horse">Wildpferd (${WILD_HORSES.length})</option>
     </select>
   </div>
   <div id="lib-list" class="lib-list"></div>

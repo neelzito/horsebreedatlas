@@ -2355,6 +2355,27 @@
     feetIn,
   };
 
-  root.HORSES = { BREEDS, fmt };
+  // Not breeds: shown in the size tool only, never counted or listed as one.
+  // Names in German, photos and texts live in tools/site/wild.js.
+  const WILD_HORSES = [
+    {
+      id: "przewalskis-horse",
+      name: "Przewalski's horse",
+      aliases: ["Takhi", "Wild horse", "Mongolian wild horse", "Equus przewalskii"],
+      group: "Wild horse",
+      url: "/wild-horses/przewalskis-horse/",
+      origin: "Central Asia",
+      country: null,
+      height: [130, 150],
+      draw: 140,
+      weight: [200, 300],
+      sources: [
+        ["Smithsonian's National Zoo (height range)", "https://nationalzoo.si.edu/animals/przewalskis-horse"],
+        ["San Diego Zoo (average heights, weight)", "https://ielc.libguides.com/sdzg/factsheets/przewalskishorse/characteristics"],
+      ],
+    },
+  ];
+
+  root.HORSES = { BREEDS, WILD_HORSES, fmt };
   if (typeof module !== "undefined") module.exports = root.HORSES;
 })(typeof window !== "undefined" ? window : globalThis);

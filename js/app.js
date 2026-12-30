@@ -13,9 +13,10 @@
   const stage = document.getElementById("stage");
   if (!toolRoot || !stage || !window.HORSES || !window.HORSE_IMAGES) return;
 
-  const { BREEDS, fmt } = window.HORSES;
+  const { BREEDS, WILD_HORSES, fmt } = window.HORSES;
+  const ALL = [...BREEDS, ...WILD_HORSES]; // wild horses can be compared but are not breeds
   const IMG = window.HORSE_IMAGES; // id: [aspect, withersY, withersX]
-  const BY_ID = Object.fromEntries(BREEDS.map((b) => [b.id, b]));
+  const BY_ID = Object.fromEntries(ALL.map((b) => [b.id, b]));
   const MAX = 8;
   const COLORS = ["#a7421d", "#2f6db5", "#3d8b5a", "#8a4fbf", "#c9962a", "#1f8a8a", "#c2457a", "#5b5bd6"];
 
@@ -33,7 +34,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const nameOf = (b) => (I && I.names[b.id]) || b.name;
-  const urlOf = (b) => (I && I.urls[b.id]) || `/breeds/${b.id}/`;
+  const urlOf = (b) => (I && I.urls[b.id]) || b.url || `/breeds/${b.id}/`;
   const groupOf = (b) => (I && I.groups && I.groups[b.group]) || b.group || "";
   const originOf = (b) => (I && I.origins && I.origins[b.id]) || b.origin;
   const allAliasesOf = (b) => {
@@ -49,6 +50,7 @@
         ["Schwere Kaltblüter", ["belgian-draught", "percheron", "shire", "clydesdale"]],
         ["Ponys & Kleinpferde", ["shetland-pony", "welsh-pony", "icelandic", "connemara", "fjord", "gypsy-vanner"]],
         ["Warmblüter", ["trakehner", "hanoverian", "holsteiner", "thoroughbred"]],
+        ["Wildpferd & Hauspferde", ["przewalskis-horse", "mongolian", "fjord", "mustang", "thoroughbred"]],
       ]
     : [
         ["Smallest to tallest", ["falabella", "shetland-pony", "icelandic", "arabian", "friesian", "shire"]],
@@ -56,6 +58,7 @@
         ["Heavy draught", ["belgian-draught", "percheron", "shire", "clydesdale"]],
         ["Ponies & cobs", ["shetland-pony", "welsh-pony", "icelandic", "connemara", "fjord", "gypsy-vanner"]],
         ["Warmbloods", ["trakehner", "hanoverian", "holsteiner", "thoroughbred"]],
+        ["Wild vs domestic", ["przewalskis-horse", "mongolian", "fjord", "mustang", "thoroughbred"]],
       ];
   const DEFAULT_IDS = ["shetland-pony", "arabian", "friesian", "shire"];
 
@@ -181,7 +184,7 @@
     const q = slug(qInput.value.trim());
     if (!q) { closeSearch(); return; }
     const starts = (b) => ([nameOf(b), ...allAliasesOf(b)].some((n) => slug(n).startsWith(q)) ? 0 : 1);
-    qResults = BREEDS.filter((b) => [nameOf(b), b.id, ...allAliasesOf(b)].some((n) => slug(n).includes(q)))
+    qResults = ALL.filter((b) => [nameOf(b), b.id, ...allAliasesOf(b)].some((n) => slug(n).includes(q)))
       .sort((a, b) => starts(a) - starts(b) || nameOf(a).localeCompare(nameOf(b), DE ? "de" : "en"))
       .slice(0, 10);
     qActive = 0;
@@ -195,7 +198,7 @@
       const nm = nameOf(b);
       const alias = slug(nm).includes(q) ? "" : (allAliasesOf(b).find((a) => slug(a).includes(q)) || "");
       const addedLbl = DE ? "Ausgewählt ✓" : "Added ✓";
-      return `<li role="option" data-id="${b.id}" aria-selected="${i === qActive}"><span>${esc(nm)}${alias ? ` <em class="aka">(${esc(alias)})</em>` : ""}</span><small>${on ? addedLbl : `${b.draw} cm · ${fmt.hands(b.draw)} hh`}</small></li>`;
+      return `<li role="option" data-id="${b.id}" aria-selected="${i === qActive}"><span>${esc(nm)}${alias ? ` <em class="aka">(${esc(alias)})</em>` : ""}</span><small>${on ? addedLbl : `${WILD_HORSES.includes(b) ? `${esc(groupOf(b))} · ` : ""}${b.draw} cm · ${fmt.hands(b.draw)} hh`}</small></li>`;
     }).join("");
     qList.hidden = false;
     qInput.setAttribute("aria-expanded", "true");
@@ -482,7 +485,7 @@
     const box = document.getElementById("lib-list");
     if (!box) return;
     const q = slug(libQuery);
-    const filtered = [...BREEDS]
+    const filtered = [...ALL]
       .filter((b) => (!libGroup || b.group === libGroup) && (!q || [nameOf(b), b.id, ...allAliasesOf(b), originOf(b)].some((s) => slug(s).includes(q))))
       .sort((a, b) => nameOf(a).localeCompare(nameOf(b), DE ? "de" : "en"));
     box.innerHTML = filtered.map((b) => {
@@ -493,7 +496,7 @@
           <img class="lib-thumb" src="/img/horses/thumb/${b.id}.webp" alt="" loading="lazy" width="68" height="48">
           <span class="meta">
             <span class="nm">${esc(nm)}</span>
-            <span class="st">${b.draw} cm · ${esc(fmt.heightHands(b))} · ${esc(fmtWRange(b))}</span>
+            <span class="st">${WILD_HORSES.includes(b) ? `${esc(groupOf(b))} · ` : ""}${b.draw} cm · ${esc(fmt.heightHands(b))} · ${esc(fmtWRange(b))}</span>
           </span>
           <span class="add" aria-hidden="true">${on ? "✓" : "+"}</span>
         </button>

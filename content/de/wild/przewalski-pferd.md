@@ -17,16 +17,18 @@ Ein Hengst hat im Schnitt ein Stockmaß von **142 cm**, eine Stute **137 cm**. D
 
 {{scene}}
 
+[Im Vergleichstool neben andere Pferde stellen](/#b=przewalskis-horse,mongolian,fjord,mustang,thoroughbred)
+
 | Maß | Przewalski-Pferd | Quelle |
 |---|---|---|
 | Stockmaß Hengste, Durchschnitt | 142 cm | [Zoo San Diego](https://ielc.libguides.com/sdzg/factsheets/przewalskishorse/characteristics) |
 | Stockmaß Stuten, Durchschnitt | 137 cm | [Zoo San Diego](https://ielc.libguides.com/sdzg/factsheets/przewalskishorse/characteristics) |
-| Spanne | etwa 134–146 cm | [Wikipedia](https://de.wikipedia.org/wiki/Przewalski-Pferd) |
+| Spanne | etwa 130–150 cm | [Smithsonian-Zoo](https://nationalzoo.si.edu/animals/przewalskis-horse) |
 | Gewicht | 200–300 kg | [Zoo San Diego](https://ielc.libguides.com/sdzg/factsheets/przewalskishorse/characteristics) |
 | Körperlänge | etwa 2,1 m | [Zoo San Diego](https://ielc.libguides.com/sdzg/factsheets/przewalskishorse/characteristics) |
 | Chromosomen | 66 (Hauspferd: 64) | [Wikipedia](https://en.wikipedia.org/wiki/Przewalski%27s_horse) |
 
-Die Quellen sind sich nicht ganz einig. Der [Smithsonian-Zoo in Washington](https://nationalzoo.si.edu/animals/przewalskis-horse) nennt 130 bis 150 cm und ein höheres Gewicht von 250 bis 360 kg.
+Die Quellen sind sich nicht ganz einig. Die [deutsche Wikipedia](https://de.wikipedia.org/wiki/Przewalski-Pferd) nennt eine engere Spanne von 134 bis 146 cm, der Smithsonian-Zoo in Washington ein höheres Gewicht von 250 bis 360 kg.
 
 ## Unterschiede zum Hauspferd
 

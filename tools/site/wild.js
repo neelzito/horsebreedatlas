@@ -13,6 +13,8 @@ module.exports = [
     slugDe: "przewalski-pferd",
     name: "Przewalski's horse",
     nameDe: "Przewalski-Pferd",
+    aliasesDe: ["Tachi", "Wildpferd", "Urwildpferd", "Mongolisches Wildpferd"],
+    originDe: "Zentralasien",
     draw: 140, // between the San Diego Zoo averages: 142 cm stallions, 137 cm mares
     compare: ["mongolian", "thoroughbred"],
     photos: [

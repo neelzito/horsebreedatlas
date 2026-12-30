@@ -148,7 +148,7 @@
     if (itemsCache) return itemsCache;
     if (!window.HORSES) return [];
     const I = DE ? window.I18N_DE : null;
-    const breeds = window.HORSES.BREEDS.map((b) => {
+    const breeds = [...window.HORSES.BREEDS, ...(window.HORSES.WILD_HORSES || [])].map((b) => {
       const dname = I ? (I.names[b.id] || b.name) : b.name;
       const deAliases = I && I.aliases ? (I.aliases[b.id] || []) : [];
       const enAliases = b.aliases || [];
@@ -160,8 +160,8 @@
         dname,
         aliases: allAliases,
         keys: [slug(dname), b.id, ...allAliases.map(slug)],
-        url: I ? I.urls[b.id] : `/breeds/${b.id}/`,
-        kind: DE ? "Rasse" : "Breed",
+        url: I ? I.urls[b.id] : b.url || `/breeds/${b.id}/`,
+        kind: b.url ? (DE ? "Wildpferd" : "Wild horse") : DE ? "Rasse" : "Breed",
       };
     }).sort((a, b) => a.dname.localeCompare(b.dname, DE ? "de" : "en"));
 

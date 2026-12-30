@@ -16,6 +16,8 @@ An average stallion stands **142 cm (14 hands)** at the withers and an average m
 
 {{scene}}
 
+[Compare it with other horses in the size tool](/#b=przewalskis-horse,mongolian,fjord,mustang,thoroughbred)
+
 | Measurement | Przewalski's horse | Source |
 |---|---|---|
 | Average height, stallions | 142 cm (14 hh) | [San Diego Zoo](https://ielc.libguides.com/sdzg/factsheets/przewalskishorse/characteristics) |

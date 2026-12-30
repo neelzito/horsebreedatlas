@@ -20,7 +20,7 @@ const SITE_NAME = "Horse Breed Atlas";
 const today = new Date().toISOString().slice(0, 10);
 
 global.window = global.window || {};
-const { BREEDS, fmt } = require("../js/breeds.js");
+const { BREEDS, WILD_HORSES, fmt } = require("../js/breeds.js");
 require("../js/horse-images.js");
 const IMAGES = global.window.HORSE_IMAGES || {};
 const { COLOURS, breedsIn, mayAlso } = require("../js/colours.js");
@@ -31,6 +31,10 @@ const buildDe = require("./site/de/build.js");
 const WILD = require("./site/wild");
 const HERDS = require("./site/wild-herds");
 const HISTORY = require("./site/history");
+for (const x of WILD_HORSES) {
+  const w = WILD.find((v) => v.id === x.id);
+  if (!w || w.draw !== x.draw) throw new Error(`${x.id}: js/breeds.js and tools/site/wild.js disagree`);
+}
 const LAND = require("./site/world-land.json");
 const PHOTOS_PATH = path.join(ROOT, "content/photos.json");
 const PHOTOS = fs.existsSync(PHOTOS_PATH) ? JSON.parse(fs.readFileSync(PHOTOS_PATH, "utf8")) : {};
@@ -1017,12 +1021,13 @@ function buildHomePage() {
 </section>
 
 <section class="card">
-  <div class="card-head"><h2>Breed library (${N} breeds)</h2><span class="muted small">Click a card to add/remove from the stage, or <em>i</em> for its full breed guide</span></div>
+  <div class="card-head"><h2>Breed library (${N} breeds + 1 wild horse)</h2><span class="muted small">Click a card to add/remove from the stage, or <em>i</em> for its full breed guide</span></div>
   <div class="lib-filters">
     <input type="search" id="lib-search" placeholder="Filter by breed name, alias or country…" aria-label="Filter breed library" autocomplete="off" />
     <select id="lib-group" aria-label="Filter by category">
-      <option value="">All categories (${N})</option>
+      <option value="">All categories</option>
       ${GROUP_ORDER.map((g) => `<option value="${esc(g)}">${esc(g)} (${BREEDS.filter((b) => b.group === g).length})</option>`).join("")}
+      <option value="Wild horse">Wild horse (${WILD_HORSES.length})</option>
     </select>
   </div>
   <div id="lib-list" class="lib-list"></div>
@@ -1939,7 +1944,7 @@ const urlPairs = buildDe({
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
   ogHorse, OG_JOBS, page, registerPage, write, today,
-  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
+  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, WILD_HORSES, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
 });
 
 // Render all OG charts (EN + DE breed, compare & site charts)
