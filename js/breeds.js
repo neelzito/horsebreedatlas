@@ -969,6 +969,7 @@
       about: "A mouse-dun Polish horse that grazes nature reserves across Europe.",
       sources: [
         ["Wikipedia: Konik (height, colours, history)", "https://en.wikipedia.org/wiki/Konik"],
+        ["Wikipedia (German): Konik (character, nature reserves)", "https://de.wikipedia.org/wiki/Konik"],
         ["Wikipedia (French): Konik (weight)", "https://fr.wikipedia.org/wiki/Konik"],
       ],
     },
@@ -1423,6 +1424,7 @@
       about: "A Danish riding horse famous for its leopard-spotted coat.",
       sources: [
         ["Wikipedia: Knabstrupper (height, colours, history)", "https://en.wikipedia.org/wiki/Knabstrupper"],
+        ["Wikipedia (German): Knabstrupper (types, history, night blindness, numbers)", "https://de.wikipedia.org/wiki/Knabstrupper"],
       ],
     },
     {
@@ -1881,6 +1883,7 @@
       about: "The high-stepping English carriage horse, now critically rare.",
       sources: [
         ["Wikipedia: Hackney horse (height, colours, history)", "https://en.wikipedia.org/wiki/Hackney_horse"],
+        ["Wikipedia (German): Hackney (Pferd) (trotting history, character)", "https://de.wikipedia.org/wiki/Hackney_(Pferd)"],
         ["Livestock Conservancy: Hackney Horse (weight)", "https://livestockconservancy.org/hackney-horse/"],
       ],
     },

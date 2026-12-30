@@ -32,6 +32,30 @@ const PHOTOS_PATH = path.join(ROOT, "content/photos.json");
 const PHOTOS = fs.existsSync(PHOTOS_PATH) ? JSON.parse(fs.readFileSync(PHOTOS_PATH, "utf8")) : {};
 const PD_MARK = "https://creativecommons.org/publicdomain/mark/1.0/";
 
+// Articles show an "Updated" date. Keep the published date unless the article itself changed,
+// so read the current pages before they are removed below.
+const OLD_ARTICLES = {};
+for (const dir of ["articles", "de/ratgeber"]) {
+  const abs = path.join(ROOT, dir);
+  if (!fs.existsSync(abs)) continue;
+  for (const s of fs.readdirSync(abs)) {
+    const file = `${dir}/${s}/index.html`;
+    if (fs.existsSync(path.join(ROOT, file))) OLD_ARTICLES[file] = fs.readFileSync(path.join(ROOT, file), "utf8");
+  }
+}
+const MODIFIED_RE = /"dateModified":"(\d{4}-\d{2}-\d{2})"/;
+const BYLINE_DATE_RE = /(<p class="byline">\D*)\d{4}-\d{2}-\d{2}/;
+// The article's own content: heading to end of <main>, without its date or asset version hashes
+const articleContent = (html) =>
+  html.slice(html.indexOf("<h1"), html.indexOf("</main>")).replace(BYLINE_DATE_RE, "$1").replace(/\?v=[0-9a-f]+/g, "");
+
+function keepArticleDate(file, html) {
+  const old = OLD_ARTICLES[file];
+  const date = old && (old.match(MODIFIED_RE) || [])[1];
+  if (!date || articleContent(old) !== articleContent(html)) return html;
+  return html.replace(MODIFIED_RE, `"dateModified":"${date}"`).replace(BYLINE_DATE_RE, `$1${date}`);
+}
+
 // Clean generated content directories before rebuilding so removed slugs don't linger
 for (const dir of ["breeds", "compare", "articles", "colours", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
@@ -625,7 +649,7 @@ const write = (file, content) => {
 
 const PAGES = []; // { file, url, html, noindex }
 function registerPage(file, url, html, { noindex = false } = {}) {
-  PAGES.push({ file, url, html, noindex });
+  PAGES.push({ file, url, html: keepArticleDate(file, html), noindex });
 }
 
 // ---------- English helpers ----------
