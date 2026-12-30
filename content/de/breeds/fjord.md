@@ -6,7 +6,7 @@ Das empfohlene Zuchtmaß liegt bei **135–150 cm am Widerrist** bei einem Gewic
 
 ### Fünf Falbschattierungen und die gestutzte Stehmähne
 
-Jedes reinrassige Fjordpferd ist ein [Falbe](/colours/dun/) mit ausgeprägten Wildpferdemerkmalen, die stark an das Przewalski-Wildpferd erinnern. Rund 90 Prozent sind **Hellbraunfalben** (*Brunblakk*), daneben erkennt das Zuchtbuch vier seltenere Nuancen an: **Rotfalbe** (*Rødblakk*), **Graufalbe** (*Grå*), **Weißfalbe** (*Ulsblakk*) und **Gelbfalbe** (*Gulblakk*). Alle tragen den dunklen **Aalstrich** vom Schopf durch die zweifarbige Mähne über den gesamten Rücken bis in den Schweif sowie häufig feine Zebrastreifen an den Beinen. Nach norwegischer Tradition wird die dicke Mähne – innen dunkel, außen silberweiß – zu einem aufrechten Sichelbogen geschnitten, der die Halslinie betont.
+Jedes reinrassige Fjordpferd ist ein [Falbe](/colours/dun/) mit ausgeprägten Wildpferdemerkmalen, die stark an das [Przewalski-Pferd](/wild-horses/przewalskis-horse/) erinnern. Rund 90 Prozent sind **Hellbraunfalben** (*Brunblakk*), daneben erkennt das Zuchtbuch vier seltenere Nuancen an: **Rotfalbe** (*Rødblakk*), **Graufalbe** (*Grå*), **Weißfalbe** (*Ulsblakk*) und **Gelbfalbe** (*Gulblakk*). Alle tragen den dunklen **Aalstrich** vom Schopf durch die zweifarbige Mähne über den gesamten Rücken bis in den Schweif sowie häufig feine Zebrastreifen an den Beinen. Nach norwegischer Tradition wird die dicke Mähne – innen dunkel, außen silberweiß – zu einem aufrechten Sichelbogen geschnitten, der die Halslinie betont.
 
 ### Nervenstarker Partner vor Wagen und unter dem Sattel
 

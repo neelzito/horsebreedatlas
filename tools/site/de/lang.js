@@ -463,7 +463,7 @@ const BREED_META_DE = {
     uses: "Fahrwettbewerbe, Zuchtschauen, Kinderreiten",
     feathering: "Trockene Beine, volle Mähne",
     colours: "Alle Farben außer Tigerschecken",
-    heightNote: "Bis 117 cm, rund 10 cm über der schottischen Grenze.",
+    heightNote: "In den USA bis 117 cm, rund 10 cm über der schottischen Grenze.",
     weightNote: "",
   },
   "welsh-pony-b": {

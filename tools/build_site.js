@@ -28,6 +28,7 @@ const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
 
+const WILD = require("./site/wild");
 const PHOTOS_PATH = path.join(ROOT, "content/photos.json");
 const PHOTOS = fs.existsSync(PHOTOS_PATH) ? JSON.parse(fs.readFileSync(PHOTOS_PATH, "utf8")) : {};
 const PD_MARK = "https://creativecommons.org/publicdomain/mark/1.0/";
@@ -35,7 +36,7 @@ const PD_MARK = "https://creativecommons.org/publicdomain/mark/1.0/";
 // Articles show an "Updated" date. Keep the published date unless the article itself changed,
 // so read the current pages before they are removed below.
 const OLD_ARTICLES = {};
-for (const dir of ["articles", "de/ratgeber"]) {
+for (const dir of ["articles", "de/ratgeber", "wild-horses", "de/wildpferde"]) {
   const abs = path.join(ROOT, dir);
   if (!fs.existsSync(abs)) continue;
   for (const s of fs.readdirSync(abs)) {
@@ -57,7 +58,7 @@ function keepArticleDate(file, html) {
 }
 
 // Clean generated content directories before rebuilding so removed slugs don't linger
-for (const dir of ["breeds", "compare", "articles", "colours", "photo-credits", "legal-notice", "de"]) {
+for (const dir of ["breeds", "compare", "articles", "wild-horses", "colours", "photo-credits", "legal-notice", "de"]) {
   fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 }
 
@@ -268,11 +269,13 @@ function renderSceneSvg(horses, { human = 175, width = 780, height = 390, title 
   const visCm = (groundY - padT + 10) / k;
   for (let v = 0; v <= visCm; v += 50) {
     const y = groundY - v * k;
+    if (y < padT) break; // keep clear of the unit headers
     if (v > 0) grid += `<line class="sc-grid" x1="${padL - 4}" x2="${width - padR + 4}" y1="${round(y, 2)}" y2="${round(y, 2)}"/>`;
     grid += `<text class="sc-axis" x="${padL - 8}" y="${round(y + 4, 2)}" text-anchor="end">${v}</text>`;
   }
   for (let hh = 4; hh * 10.16 <= visCm; hh += 4) {
     const y = groundY - hh * 10.16 * k;
+    if (y < padT) break;
     grid += `<text class="sc-axis" x="${width - padR + 8}" y="${round(y + 4, 2)}">${hh} hh</text>`;
   }
   grid += `<text class="sc-axis" x="${padL - 8}" y="${padT - 10}" text-anchor="end">cm</text>`;
@@ -744,6 +747,40 @@ function photoLd(b) {
       copyrightNotice: `${b.photo.artist}, ${b.photo.license}`,
     }
   );
+}
+
+// Blocks for the wild horse pages: photos, to-scale scene, FAQ and share image
+function wildBlocks(w, lang, credit) {
+  const de = lang === "de";
+  const name = de ? w.nameDe : w.name;
+  const hLabel = (cm) => (de ? `${cm} cm` : `${cm} cm · ${fmt.hands(cm)} hh`);
+  const fig = (p, eager) => `<figure class="breed-photo"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(de ? p.altDe : p.alt)}" loading="${eager ? "eager" : "lazy"}" decoding="async"><figcaption>${credit(p)}</figcaption></figure>`;
+  const scene = renderSceneSvg(
+    [
+      { b: { id: w.id, name }, hCm: w.draw, label: name, sub: hLabel(w.draw), color: COLORS[0] },
+      ...w.compare.map((id, i) => ({ b: BY_ID[id], hCm: BY_ID[id].draw, sub: hLabel(BY_ID[id].draw), color: COLORS[i + 1] })),
+    ],
+    { human: 175, lang, title: de ? `${name} maßstabsgetreu neben Hauspferden und einem Menschen` : `${name} drawn to scale beside domestic horses and a person` }
+  );
+  const note = de
+    ? `Maßstabsgetreu neben einem 175 cm großen Erwachsenen. Das ${name} ist mit ${w.draw} cm gezeichnet, zwischen den Durchschnittswerten für Hengste und Stuten.`
+    : `Drawn to scale beside a 175 cm (5′9″) adult. ${name} is drawn at ${w.draw} cm, between the averages for stallions and mares.`;
+  const faq = faqBlock(de ? w.faqDe : w.faq, de ? `Häufige Fragen zum ${name}` : `${name}: common questions`);
+  const out = `img/og/wild/${w.id}${de ? "-de" : ""}.png`;
+  const lines = de ? w.ogDe : w.og;
+  OG_JOBS.push({
+    out,
+    kind: "breed",
+    kicker: de ? "Wildpferd im Größenvergleich" : "Wild horse size",
+    title: name,
+    lines: lines.map((t, i) => [t, i === lines.length - 1 ? "small" : "fact"]),
+    horses: [ogHorse({ id: w.id, name, draw: w.draw }, COLORS[0]), { ...ogHorse(BY_ID["thoroughbred"], "#8c857a", true), ...(de ? { name: D.n(BY_ID["thoroughbred"]) } : {}) }],
+  });
+  return {
+    faq,
+    ogImage: "/" + out,
+    blocks: { photo: fig(w.photos[0], true), photo2: fig(w.photos[1], false), scene: `${scene}<p class="scene-note">${note}</p>`, faq: faq.html },
+  };
 }
 
 function breedCard(b) {
@@ -1525,6 +1562,36 @@ function buildArticles() {
     }
   }
 
+  // Wild horses: their own section, listed with the guides
+  for (const w of WILD) {
+    const { meta, body: md } = frontMatter(fs.readFileSync(path.join(ROOT, `content/wild/${w.id}.md`), "utf8"));
+    const url = `/wild-horses/${w.id}/`;
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, meta.h1]]);
+    const { blocks, faq, ogImage } = wildBlocks(w, "en", photoCredit);
+    const body = `${cr.html}
+<header class="page-head"><h1>${esc(meta.h1)}</h1><p class="lede">${esc(meta.lede)}</p><p class="byline">Updated ${today}</p></header>
+<article class="prose prose-wide">${markdown(md, blocks)}</article>`;
+    ARTICLES.push({ url, title: meta.h1, description: meta.description });
+    registerPage(
+      `wild-horses/${w.id}/index.html`,
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: `${meta.title} | Horse Breed Atlas`,
+        description: meta.description,
+        body,
+        ogImage,
+        ogAlt: `${meta.h1} drawn to scale beside a person`,
+        ld: [
+          cr.ld,
+          { "@type": "Article", headline: meta.h1, image: SITE + w.photos[0].src, dateModified: today, author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: "MILIVON" } },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
   // /articles/ index
   const url = "/articles/";
   const cr = crumbs([["/", "Home"], [url, "Guides"]]);
@@ -1645,7 +1712,7 @@ function buildPhotoCreditsPage() {
       const p = b.photo;
       const lic = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="license noopener" target="_blank">${esc(p.license)}</a>` : esc(p.license);
       return `<tr id="${b.id}"><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="${b.url}">${esc(b.name)}</a></td><td>${esc(p.artist)}</td><td>${lic}</td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`;
-    }).join("\n")}</tbody>
+    }).join("\n")}${WILD.flatMap((w) => w.photos.map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/${w.id}/">${esc(w.name)}</a> (wild horse)</td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`)).join("")}</tbody>
   </table></div>`;
 
   registerPage(
@@ -1730,7 +1797,7 @@ const urlPairs = buildDe({
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
   ogHorse, OG_JOBS, page, registerPage, write, today,
-  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml,
+  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, wildBlocks,
 });
 
 // Render all OG charts (EN + DE breed, compare & site charts)

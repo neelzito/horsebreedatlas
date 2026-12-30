@@ -567,7 +567,7 @@
       height: [null, 117],
       draw: 110,
       weight: null,
-      heightNote: "Up to 117 cm (11.2 hands), about 10 cm more than the Scottish limit.",
+      heightNote: "Up to 117 cm (11.2 hands) in the US, about 10 cm more than the Scottish limit.",
       weightNote: "",
       colours: ["Any colour except spotted"],
       build: "Refined, long-legged show pony",
@@ -576,6 +576,7 @@
       about: "A finer, leggier American version of the Shetland, bred partly from the Hackney.",
       sources: [
         ["Wikipedia: American Shetland Pony (height, colours, history)", "https://en.wikipedia.org/wiki/American_Shetland_Pony"],
+        ["US Equestrian: Shetland (US height limit, 11.2 hands)", "https://www.usef.org/learning-center/breed/shetland"],
         ["Wikipedia (German): American Shetland Pony (history)", "https://de.wikipedia.org/wiki/American_Shetland_Pony"],
       ],
     },

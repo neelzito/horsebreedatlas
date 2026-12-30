@@ -414,5 +414,9 @@
  "italian-heavy-draft": {
   "name": "Italian Heavy Draft horse",
   "hint": "a compact powerful draught horse, fine small head for a draught, short thick neck, deep chest, light fetlock tufts; liver chestnut with flaxen mane and blaze; a full long natural tail reaching the hocks, never docked"
+ },
+ "przewalskis-horse": {
+  "name": "Przewalski's horse (takhi, the wild horse of Mongolia)",
+  "hint": "a small, stocky wild horse with a large heavy head, thick short neck, deep barrel and short strong legs; short stiff upright brush-like dark brown mane standing erect, ending between the ears with no forelock at all; pale sandy yellow-dun body, darker head and neck, whitish muzzle and whitish belly, thin dark stripe along the back, dark brown lower legs with a few faint horizontal stripes; tail with short pale hair on the upper half of the dock and long black hair only on the lower half"
  }
 }

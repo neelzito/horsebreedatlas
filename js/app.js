@@ -280,11 +280,13 @@
     const visCm = (groundY - padT + 10) / k;
     for (let v = 0; v <= visCm; v += 50) {
       const y = groundY - v * k;
+      if (y < padT) break; // keep clear of the unit headers
       if (v > 0) grid += `<line class="grid-line" x1="${padL - 4}" x2="${W - padR + 4}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
       grid += `<text class="grid-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${v}</text>`;
     }
     for (let hh = 4; hh * 10.16 <= visCm; hh += 4) {
       const y = groundY - hh * 10.16 * k;
+      if (y < padT) break;
       grid += `<text class="grid-label" x="${W - padR + 8}" y="${(y + 4).toFixed(1)}">${hh} hh</text>`;
     }
     grid += `<text class="grid-label" x="${padL - 8}" y="${padT - 10}" text-anchor="end">cm</text>`;

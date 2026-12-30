@@ -22,4 +22,4 @@ Aus Stutenmilch wird *Airag* vergoren, das Nationalgetränk, und aus dem langen 
 
 ### Große genetische Vielfalt
 
-Unter den untersuchten Rassen zeigen mongolische Pferde die größte genetische Vielfalt. Viele asiatische Rassen könnten von ihnen abstammen, und genetische Verbindungen reichen bis zum [Isländer](/breeds/icelandic/). Früher hielt man das Przewalski-Pferd für ihren Vorfahren, doch Gentests widerlegten das 2011.
+Unter den untersuchten Rassen zeigen mongolische Pferde die größte genetische Vielfalt. Viele asiatische Rassen könnten von ihnen abstammen, und genetische Verbindungen reichen bis zum [Isländer](/breeds/icelandic/). Früher hielt man das [Przewalski-Pferd](/wild-horses/przewalskis-horse/) für ihren Vorfahren, doch Gentests widerlegten das 2011.

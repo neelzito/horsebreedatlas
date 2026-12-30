@@ -22,4 +22,4 @@ Mare's milk is fermented into *airag*, the national drink, and the long tail hai
 
 ### A deep gene pool
 
-Among the breeds tested, Mongolian horses show the greatest genetic variety. Many Asian breeds may descend from them, and genetic links reach as far as the [Icelandic](/breeds/icelandic/). It was once thought that they came from Przewalski's horse, but genetic tests in 2011 disproved that.
+Among the breeds tested, Mongolian horses show the greatest genetic variety. Many Asian breeds may descend from them, and genetic links reach as far as the [Icelandic](/breeds/icelandic/). It was once thought that they came from [Przewalski's horse](/wild-horses/przewalskis-horse/), but genetic tests in 2011 disproved that.
