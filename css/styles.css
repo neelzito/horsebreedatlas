@@ -886,6 +886,35 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .quiz-opt.is-right { border-color: #15803d; background: rgba(21, 128, 61, .14); }
 .quiz-opt.is-wrong { border-color: #b91c1c; background: rgba(185, 28, 28, .14); }
 
+/* Wave 13: Start Here Beginner Roadmap & Homepage Encyclopedia Showcase */
+.rm-tracker { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 16px; }
+.rm-progress-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.rm-bar { height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 10px; }
+.rm-bar-fill { height: 100%; background: #15803d; border-radius: 999px; transition: width .2s ease; }
+.rm-list { display: grid; gap: 12px; }
+.rm-card { padding: 16px 18px; border: 1px solid var(--line); border-left: 5px solid var(--rc); border-radius: 0 12px 12px 0; background: var(--surface); transition: opacity .15s, border-color .15s; }
+.rm-card.is-done { opacity: .82; border-left-color: #15803d; }
+.rm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.rm-title-wrap { display: flex; align-items: center; gap: 10px; }
+.rm-num { width: 30px; height: 30px; border-radius: 999px; background: var(--rc); color: #fff; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.rm-card.is-done .rm-num { background: #15803d; }
+.rm-head h2 { margin: 0; font-family: var(--font-display); font-size: 19px; }
+.rm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; user-select: none; }
+.rm-check input { width: 17px; height: 17px; accent-color: #15803d; cursor: pointer; }
+.rm-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rm-links a { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+.rm-links a:first-child { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rm-links a:hover { opacity: .88; }
+
+.start-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border: 1.5px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); margin-bottom: 16px; }
+.start-banner h2 { margin: 0 0 3px; font-family: var(--font-display); font-size: 20px; }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 11px; margin-top: 12px; }
+.hub-card { display: flex; flex-direction: column; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-decoration: none; color: inherit; transition: border-color .14s, transform .14s; }
+.hub-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.hub-tag { align-self: flex-start; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 6px; }
+.hub-card strong { font-family: var(--font-display); font-size: 16.5px; color: var(--ink); margin-bottom: 4px; }
+.hub-card span.muted { font-size: 13px; line-height: 1.45; }
+
 /* Print stylesheet: clean barn-aisle & classroom handouts (A4 / US Letter) */
 @media print {
   .topbar, .site-foot, .crumbs, .page-toc, .cta-row, .stage-actions, .atlas-toolbar, .studio-tabs, .gait-picker, .gait-controls, .skip, .nav-search { display: none !important; }

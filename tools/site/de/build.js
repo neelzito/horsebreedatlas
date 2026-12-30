@@ -11,7 +11,7 @@ const { PAIR_NOTES } = require("../content-data");
 module.exports = function buildDe(ctx) {
   const {
     ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, BEHAVIOUR, IMAGES,
+    FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, BEHAVIOUR, START_HERE, IMAGES,
     GAITED_IDS, breedDisciplineTags, breedContinent,
     PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -71,6 +71,7 @@ module.exports = function buildDe(ctx) {
     "/disciplines/": "/de/reitsport/",
     "/care/": "/de/pferdehaltung/",
     "/behaviour/": "/de/pferdeverhalten/",
+    "/start-here/": "/de/einstieg/",
     "/wild-horses/": "/de/wildpferde/",
     "/photo-credits/": "/de/bildnachweise/",
     "/legal-notice/": "/de/impressum/",
@@ -134,6 +135,7 @@ module.exports = function buildDe(ctx) {
       { id: "reitsport", name: "Reitsport-Disziplinen & passende Rassen (10 Sportarten)", url: "/de/reitsport/", aliases: ["reitsport", "disziplinen", "dressur", "springen", "vielseitigkeit", "distanzreiten", "western", "fahrsport", "working equitation", "disciplines"] },
       { id: "pferdehaltung", name: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", url: "/de/pferdehaltung/", aliases: ["pferdehaltung", "giftpflanzen", "eibe", "jakobskreuzkraut", "bergahorn", "herbstzeitlose", "hufschmied", "impfung", "erstes pferd", "care", "toxic plants"] },
       { id: "pferdeverhalten", name: "Pferdeverhalten, Körpersprache & Schmerzgesicht (HGS)", url: "/de/pferdeverhalten/", aliases: ["verhalten", "koerpersprache", "ohren", "ohrenspiel", "flehmen", "schmerzgesicht", "grimace scale", "hgs", "schweif", "quiz", "behaviour"] },
+      { id: "einstieg", name: "Einstieg: Pferdewissen für Anfänger in 8 Schritten", url: "/de/einstieg/", aliases: ["einstieg", "anfaenger", "start", "lernen", "roadmap", "neu bei pferden", "start here"] },
       ...ORIGINS.ORIGIN_PAGES.slice(0, 6).map((o) => ({ id: `origin-${o.iso}`, name: `${o.de.adj} Pferderassen`, url: `/de/herkunft/${o.slugDe}/`, aliases: [o.de.name, o.en.name] })),
     ],
   };
@@ -353,6 +355,20 @@ module.exports = function buildDe(ctx) {
 <section class="card">
   <div class="card-head"><h2>Ausgewählte Rassen im Direktvergleich</h2><a class="btn-ghost" href="/de/rassen/">Alle ${N} Rasseporträts →</a></div>
   <div class="table-scroll"><table class="data-table"><thead><tr><th>Rasse</th><th>Kategorie</th><th>Stockmaß</th><th>Gewicht</th><th>Herkunft</th></tr></thead><tbody id="selected-tbody"></tbody></table></div>
+</section>
+
+<section class="card">
+  <div class="start-banner">
+    <div>
+      <h2>Neu in der Pferdewelt? Starte mit dem 8-Schritte-Leitfaden</h2>
+      <p class="small muted" style="margin:0;">Stockmaß &amp; Hands, 32 Körperteile, Körpersprache, Gangarten, Fellfarben, Sattelzeug, PAT-Werte und Giftpflanzen Schritt für Schritt – mit abhakbarer Checkliste.</p>
+    </div>
+    <a class="btn-primary" href="/de/einstieg/">Hier starten (8 Schritte) →</a>
+  </div>
+  <div class="card-head"><h2>Die interaktive Pferde-Enzyklopädie entdecken</h2><a class="btn-ghost" href="/de/ratgeber/">Alle Ratgeber &amp; Rankings →</a></div>
+  <div class="hub-grid">
+    ${START_HERE.HOME_SHOWCASE.map((h) => `<a class="hub-card" href="${h.urlDe}"><span class="hub-tag">${esc(h.tagDe)}</span><strong>${esc(h.de.title)}</strong><span class="muted">${esc(h.de.desc)}</span></a>`).join("")}
+  </div>
 </section>
 
 <section class="card">
@@ -2651,10 +2667,78 @@ ${faq.html}
     );
   }
 
+  // --- Wave 13 German: /de/einstieg/ ---
+  {
+    const url = "/de/einstieg/";
+    const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, "Einstieg für Anfänger"]]);
+    const ogRel = "img/og/de/einstieg/pferdewissen-einstieg.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Einstieg: Pferdewissen in 8 Schritten",
+      lines: [["Von Grund auf sicher verstehen – für Einsteiger", "fact"], ["Größe · Anatomie · Körpersprache · Gangarten · Haltung", "small"]],
+      horses: ["shetland-pony", "arabian", "quarter-horse", "shire"].map((id, i) => ({ ...ogHorse(BY_ID[id], COLORS[i], false), name: n(BY_ID[id]) })),
+    });
+    const faq = faqBlock([
+      ["Ich weiß noch gar nichts über Pferde – womit fange ich an?", "Starte mit Schritt 1 (Stockmaß & Ponygrenze) und Schritt 3 (Ohrensprache & sicherer Umgang), und klicke dich dann in Ruhe durch Anatomie, Gangarten, Sattelzeug und Pferdehaltung. Alle 8 Schritte dauern zusammen rund eine Stunde."],
+      ["Sind alle interaktiven Tools und Quizze auf dieser Seite kostenlos?", "Ja – alle 119 maßstabsgetreuen Rasseporträts, interaktiven Lernlabore (Anatomie, Gangarten, Verhalten, Sattel & Trense, Farbgenetik, Vitalwerte, Giftpflanzen, Rechner, Weltkarte, Stammbaum) und Druckblätter sind dauerhaft kostenlos."],
+    ], "Einstieg in die Pferdewelt: häufige Fragen");
+
+    emitDe(
+      "de/einstieg/index.html",
+      url,
+      pageDe({
+        url,
+        current: "/de/ratgeber/",
+        title: "Einstieg für Anfänger: Pferdewissen in 8 interaktiven Schritten | Pferderassen-Atlas",
+        description: "Neu in der Pferdewelt? Unser interaktiver 8-Schritte-Leitfaden erklärt Größe, Anatomie, Körpersprache, Gangarten, Fellfarben, Ausrüstung, Haltung & 119 Rassen.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Einstieg für Anfänger: Pferdewissen in 8 interaktiven Schritten",
+        scripts: ["/js/start-here.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Einstieg: Pferdewissen für Anfänger in 8 Schritten</h1>
+  <p class="lede">Du kennst dich noch gar nicht mit Pferden aus? Folge diesen 8 kompakten, interaktiven Schritten – vom Stockmaß und der Ohrensprache bis zu Farbgenetik, Vitalwerten, Giftpflanzen und allen ${N} Pferde- und Ponyrassen.</p>
+</header>
+
+<div id="roadmap-tracker" class="rm-tracker"><noscript><strong>Pferdewissen in 8 Schritten</strong> – arbeite die Schritte unten der Reihe nach durch.</noscript></div>
+
+<div class="rm-list">
+  ${START_HERE.ROADMAP_STEPS.map((s) => `<article class="rm-card" data-step-id="${s.id}" style="--rc:${s.color};">
+    <div class="rm-head">
+      <div class="rm-title-wrap">
+        <span class="rm-num">${s.num}</span>
+        <div>
+          <h2>${esc(s.de.title)}</h2>
+          <span class="small muted">Zeitbedarf: ca. ${esc(s.timeDe)}</span>
+        </div>
+      </div>
+      <label class="rm-check"><input type="checkbox" aria-label="Schritt ${s.num} abhaken"> Erledigt</label>
+    </div>
+    <p class="small" style="margin:10px 0 0;line-height:1.55;">${esc(s.de.summary)}</p>
+    <div class="rm-links">
+      ${s.de.links.map(([lbl, href]) => `<a href="${href}">${esc(lbl)}</a>`).join("")}
+    </div>
+  </article>`).join("")}
+</div>
+
+<p class="inline-links" style="margin-top:16px;">Schnell nachschlagen? <a href="/de/pferde-lexikon/">Pferde-Lexikon A–Z (84 Begriffe) →</a> · <a href="/de/einbetten/">Druckfreundliche Stall-Poster</a> · <a href="/de/ueber-uns/">Wie wir unsere Quellen prüfen</a></p>
+${faq.html}`,
+        ld: [
+          cr.ld,
+          { "@type": "HowTo", name: "Pferdewissen für Anfänger in 8 Schritten", step: START_HERE.ROADMAP_STEPS.map((s) => ({ "@type": "HowToStep", position: s.num, name: s.de.title, text: s.de.summary })) },
+          faq.ld,
+        ],
+      })
+    );
+  }
+
   // ======================================================================
   // 6. German Ranked & Practical Articles (/de/ratgeber/ & /de/ratgeber/<slug>/)
   // ======================================================================
   const DE_ARTICLES = [
+    { url: "/de/einstieg/", title: "Einstieg: Pferdewissen für Anfänger in 8 Schritten", description: "Neu bei Pferden? Strukturierter 8-Schritte-Lernpfad durch Stockmaß, Anatomie, Körpersprache, Gangarten, Fellfarben, Sattelzeug, Haltung & 119 Rassen." },
     { url: "/de/rassenfinder/", title: `Interaktiver Pferderassen-Finder (${N} Rassen)`, description: `Filtere alle ${N} Pferde- und Ponyrassen nach Stockmaß, Reitweise, Gangpferd, Fellfarbe, Kontinent und Schutzstatus.` },
     { url: "/de/pferdeverhalten/", title: "Pferdeverhalten, Körpersprache & Schmerzgesicht (HGS)", description: "5 illustrierte Ohrenstellungen, 12 Körper-, Schweif- & Lautsignale, interaktive Horse Grimace Scale (HGS) und Stall-Sicherheitsquiz." },
     { url: "/de/pferdehaltung/", title: "Pferdehaltung, Giftpflanzen (18) & Erstbesitzer-Guide", description: "Interaktive Giftpflanzen-Suche für Pferde (Eibe, Bergahorn, Jakobskreuzkraut, Herbstzeitlose), Jahres-Pflegekalender und Checkliste fürs erste Pferd." },

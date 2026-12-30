@@ -39,6 +39,7 @@ const GLOSSARY = require("./site/glossary.js");
 const DISCIPLINES = require("./site/disciplines.js");
 const CARE = require("./site/care.js");
 const BEHAVIOUR = require("./site/behaviour.js");
+const START_HERE = require("./site/start-here.js");
 const { PAIRS_CURATED, PAIR_NOTES, SMALL_HORSES } = require("./site/content-data.js");
 const D = require("./site/de/lang.js");
 const buildDe = require("./site/de/build.js");
@@ -1045,6 +1046,20 @@ function buildHomePage() {
 </section>
 
 <section class="card">
+  <div class="start-banner">
+    <div>
+      <h2>New to horses? Follow our 8-step Beginner's Roadmap</h2>
+      <p class="small muted" style="margin:0;">Learn hands &amp; size, 32 body parts, safe body language, gaits, coat colours, tack, vital signs and toxic plants in order—with a saveable checklist.</p>
+    </div>
+    <a class="btn-primary" href="/start-here/">Start Here (8-step guide) →</a>
+  </div>
+  <div class="card-head"><h2>Explore the interactive horse encyclopedia</h2><a class="btn-ghost" href="/articles/">All guides &amp; rankings →</a></div>
+  <div class="hub-grid">
+    ${START_HERE.HOME_SHOWCASE.map((h) => `<a class="hub-card" href="${h.urlEn}"><span class="hub-tag">${esc(h.tagEn)}</span><strong>${esc(h.en.title)}</strong><span class="muted">${esc(h.en.desc)}</span></a>`).join("")}
+  </div>
+</section>
+
+<section class="card">
   <div class="card-head"><h2>Breed library (${N} breeds + 1 wild horse)</h2><span class="muted small">Click a card to add/remove from the stage, or <em>i</em> for its full breed guide</span></div>
   <div class="lib-filters">
     <input type="search" id="lib-search" placeholder="Filter by breed name, alias or country…" aria-label="Filter breed library" autocomplete="off" />
@@ -1792,6 +1807,7 @@ function buildArticles() {
     { url: "/tack/", title: "Parts of a saddle & bridle: interactive tack lab & quiz", description: "Clickable diagrams of an English saddle (12 parts), Western saddle (10 parts) and snaffle bridle (9 parts) plus bit types and Pony Club / BHS quiz." },
     { url: "/gaits/", title: "Horse gaits lab: animated footfall & beat visualizer", description: "Interactive animated guide to all 4 natural gaits (walk, trot, canter, gallop) and 6 gaited-breed specialties (tölt, pace, running walk, fox trot, paso fino, rack) with hoofbeat audio." },
     { url: "/genetics-health/", title: "Equine genetic health & DNA panels guide", description: "UC Davis VGL-sourced reference to the Stock Horse 6-panel (HYPP, PSSM1, GBED, HERDA, MH, MYHM), Warmblood WFFS, Arabian CA/SCID, Friesian dwarfism and coat-linked genes." },
+    { url: "/start-here/", title: "Start Here: Complete beginner's 8-step horse roadmap", description: "Brand new to horses? Follow our structured 8-step path across size, anatomy, body language, gaits, coat colours, tack, vital signs, toxic plants and breeds." },
     { url: "/behaviour/", title: "Horse body language, behaviour & Horse Grimace Scale lab", description: "Illustrated 5-position ear decoder, 12 posture/tail/vocal signals, interactive Horse Grimace Scale (HGS) pain cues and barn safety quiz." },
     { url: "/care/", title: "Horse care, toxic plants (18 hazards) & first-time owner guide", description: "Interactive toxic-plant lookup for horses (yew, sycamore maple, ragwort, red maple, black walnut), annual farrier/vet calendar and beginner checklist." },
     { url: "/disciplines/", title: "Equestrian disciplines & best horse breeds (10 sports)", description: "Explore Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited & Baroque riding—and compare top breeds to scale." },
@@ -3770,6 +3786,73 @@ ${faq.html}
       })
     );
   }
+
+  // --- 9. /start-here/ (Wave 13: Beginner's 8-Step Horse Mastery Roadmap) ---
+  {
+    const url = "/start-here/";
+    const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, "Start here"]]);
+    const ogRel = "img/og/start-here/beginner-horse-roadmap.png";
+    OG_JOBS.push({
+      out: ogRel,
+      kind: "site",
+      kicker: "",
+      title: "Start Here: Horse Beginner Roadmap",
+      lines: [["8 interactive steps from zero to confident horse knowledge", "fact"], ["Size · Anatomy · Body language · Gaits · Care · 119 breeds", "small"]],
+      horses: ["shetland-pony", "arabian", "quarter-horse", "shire"].map((id, i) => ogHorse(BY_ID[id], COLORS[i], false)),
+    });
+    const faq = faqBlock([
+      ["I know nothing about horses—where should I begin?", "Start with Step 1 (how horse size and hands work) and Step 3 (reading horse ear and body language safely), then explore anatomy, gaits, tack and horse care at your own pace. The full 8-step roadmap takes about an hour."],
+      ["Are all tools and quizzes on Horse Breed Atlas free?", "Yes—all 119 to-scale breed profiles, interactive labs (Anatomy, Gaits, Behaviour, Tack, Coat Genetics, Vitals, Toxic Plants, Calculators, World Atlas and Family Tree) and printable sheets are completely free to use."],
+    ], "Getting started with horses: common questions");
+
+    registerPage(
+      "start-here/index.html",
+      url,
+      page({
+        url,
+        current: "/articles/",
+        title: "Start Here: Complete Beginner's 8-Step Horse Guide & Roadmap | Horse Breed Atlas",
+        description: "New to horses? Follow our interactive 8-step beginner roadmap covering size & hands, anatomy, body language, gaits, coat colours, tack, care and 119 breeds.",
+        ogImage: `/${ogRel}`,
+        ogAlt: "Start Here: Complete Beginner's 8-Step Horse Roadmap",
+        scripts: ["/js/start-here.js"],
+        body: `${cr.html}
+<header class="page-head">
+  <h1>Start here: complete beginner's guide to horses</h1>
+  <p class="lede">Know nothing about horses yet? Follow these 8 bite-sized interactive steps—from measuring height in hands and reading ear signals safely to coat genetics, vital signs, toxic plants and finding your favourite breed among ${N} horses and ponies.</p>
+</header>
+
+<div id="roadmap-tracker" class="rm-tracker"><noscript><strong>8-step horse mastery roadmap</strong> — work through each step below in order.</noscript></div>
+
+<div class="rm-list">
+  ${START_HERE.ROADMAP_STEPS.map((s) => `<article class="rm-card" data-step-id="${s.id}" style="--rc:${s.color};">
+    <div class="rm-head">
+      <div class="rm-title-wrap">
+        <span class="rm-num">${s.num}</span>
+        <div>
+          <h2>${esc(s.en.title)}</h2>
+          <span class="small muted">Estimated time: ${esc(s.timeEn)}</span>
+        </div>
+      </div>
+      <label class="rm-check"><input type="checkbox" aria-label="Mark step ${s.num} completed"> Completed</label>
+    </div>
+    <p class="small" style="margin:10px 0 0;line-height:1.55;">${esc(s.en.summary)}</p>
+    <div class="rm-links">
+      ${s.en.links.map(([lbl, href]) => `<a href="${href}">${esc(lbl)}</a>`).join("")}
+    </div>
+  </article>`).join("")}
+</div>
+
+<p class="inline-links" style="margin-top:16px;">Want a quick reference sheet? <a href="/glossary/">Open the A–Z horse glossary (84 terms) →</a> · <a href="/embed/">Printable barn &amp; classroom posters</a> · <a href="/about/">How we verify our sources</a></p>
+${faq.html}`,
+        ld: [
+          cr.ld,
+          { "@type": "HowTo", name: "Complete Beginner's 8-Step Guide to Horses", step: START_HERE.ROADMAP_STEPS.map((s) => ({ "@type": "HowToStep", position: s.num, name: s.en.title, text: s.en.summary })) },
+          faq.ld,
+        ],
+      })
+    );
+  }
 }
 
 buildHomePage();
@@ -3788,7 +3871,7 @@ buildLegalNoticePage();
 
 const urlPairs = buildDe({
   ROOT, SITE, BREEDS, BY_ID, N, GROUP_ORDER, COLOUR_FAMILIES, COLOURS, breedsIn, mayAlso,
-  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, BEHAVIOUR, IMAGES,
+  FACE_MARKINGS, LEG_MARKINGS, faceSvg, legSvg, ORIGINS, ANATOMY, GAITS, CALCULATORS, LINEAGE, CONSERVATION, EQUIDS, GENETICS_HEALTH, TACK, VITALS, GLOSSARY, DISCIPLINES, CARE, BEHAVIOUR, START_HERE, IMAGES,
   GAITED_IDS, breedDisciplineTags, breedContinent,
   PAIRS, PAIRS_BY_BREED, fmt, esc, round, pct, COLORS,
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
@@ -3877,6 +3960,7 @@ const llmsLines = [
   `- [Equestrian Disciplines & Best Breeds (EN)](${SITE}/disciplines/) | [Reitsport-Disziplinen (DE)](${SITE}/de/reitsport/): 10 global riding sports (Dressage, Jumping, Eventing, Endurance, Western, Driving, Working Equitation, Racing, Gaited, Baroque) mapped to matching breeds to scale.`,
   `- [Horse Care, Toxic Plants & First-Time Owner Guide (EN)](${SITE}/care/) | [Pferdehaltung & Giftpflanzen (DE)](${SITE}/de/pferdehaltung/): Interactive lookup of 18 poisonous pasture & hay plants (ASPCA / CliniTox Zurich), annual farrier/dental/vet calendar and beginner ownership checklist.`,
   `- [Horse Body Language, Behaviour & Pain Grimace Scale Lab (EN)](${SITE}/behaviour/) | [Pferdeverhalten & Körpersprache (DE)](${SITE}/de/pferdeverhalten/): Illustrated 5-position ear decoder, 12 posture/tail/vocal signals, interactive Horse Grimace Scale (Dalla Costa et al., 2014), Ridden Horse Pain Ethogram (Dyson et al., 2018) and safety quiz.`,
+  `- [Start Here: Beginner's 8-Step Horse Roadmap (EN)](${SITE}/start-here/) | [Einstieg: Pferdewissen in 8 Schritten (DE)](${SITE}/de/einstieg/): Guided learning path for complete newcomers across size, anatomy, body language, gaits, coat colours, tack, care, toxic plants and all ${N} breeds.`,
   `- [Embeddable Size Comparison Widget & Printable Posters (EN)](${SITE}/embed/) | [Widget & Druck-Poster (DE)](${SITE}/de/einbetten/): Free iframe embed builder and print-ready study sheets.`,
   "",
   "## Core Reference Hubs",
