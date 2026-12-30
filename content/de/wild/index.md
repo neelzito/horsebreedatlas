@@ -12,6 +12,8 @@ Ein **Wildtier** hat Vorfahren, die nie von Menschen gehalten wurden. **Verwilde
 
 Nur das [Przewalski-Pferd](/wild-horses/przewalskis-horse/) ist vielleicht wirklich wild, und selbst darüber streitet die Forschung. Auch in Europa gab es früher ein frei lebendes Pferd, den Tarpan. Der letzte in Gefangenschaft starb 1909. Ob Tarpane echte Wildpferde waren, ist ebenfalls unklar.
 
+Wie aus Wildpferden Hauspferde wurden, erzählt unsere [Geschichte des Pferdes](/articles/history-of-the-horse/).
+
 ## Wie Pferde in die Freiheit kamen
 
 - **Sie liefen davon.** Pferde der Siedler entkamen oder wurden zurückgelassen. So begannen die Herden der Mustangs, Brumbys und Kaimanawa-Pferde.

@@ -15,7 +15,7 @@ module.exports = function buildDe(ctx) {
     shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
     markdown, frontMatter, crumbs, faqBlock, shareChartCard,
     ogHorse, OG_JOBS, page, registerPage, write, today,
-    handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, HERDS, wildBlocks, wildIndexBlocks,
+    handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
   } = ctx;
 
   const {
@@ -972,7 +972,8 @@ ${faq.html}
       const url = `/de/ratgeber/${s}/`;
       const h1 = meta.h1 || meta.title;
       const cr = crumbs([["/de/", "Start"], ["/de/ratgeber/", "Ratgeber"], [url, h1]]);
-      const rendered = rewriteLinksDe(markdown(md, blocksDe));
+      const extra = s === HISTORY.slugDe ? historyBlocks("de", photoCreditDe) : null;
+      const rendered = rewriteLinksDe(markdown(md, extra ? extra.blocks : blocksDe));
       const body = `${cr.html}
 <header class="page-head"><h1>${esc(h1)}</h1>${meta.lede ? `<p class="lede">${esc(meta.lede)}</p>` : ""}<p class="byline">Aktualisiert ${today}</p></header>
 <article class="prose prose-wide">${rendered}</article>`;
@@ -986,9 +987,11 @@ ${faq.html}
           title: `${meta.title} | Pferderassen-Atlas`,
           description: meta.description,
           body,
+          ...(extra ? { ogImage: extra.ogImage, ogAlt: "Przewalski-Pferd und Araber maßstabsgetreu" } : {}),
           ld: [
             cr.ld,
-            { "@type": "Article", headline: h1, dateModified: today, author: { "@type": "Organization", name: SITE_NAME_DE }, publisher: { "@type": "Organization", name: "MILIVON" } },
+            { "@type": "Article", headline: h1, ...(extra ? { image: SITE + extra.ogImage } : {}), dateModified: today, author: { "@type": "Organization", name: SITE_NAME_DE }, publisher: { "@type": "Organization", name: "MILIVON" } },
+            ...(extra ? [extra.faq.ld] : []),
           ],
         })
       );
@@ -1093,7 +1096,7 @@ ${faq.html}
         const lic = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="license noopener" target="_blank">${esc(licTxt)}</a>` : esc(licTxt);
         const art = p.artist === "Unknown author" ? "Urheber unbekannt" : p.artist;
         return `<tr id="${b.id}"><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="${breedUrlDe(b)}">${esc(n(b))}</a></td><td>${esc(art)}</td><td>${lic}</td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`;
-      }).join("\n")}${WILD.flatMap((w) => w.photos.map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/de/wildpferde/${w.slugDe}/">${esc(w.nameDe)}</a> (Wildpferd)</td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`)).join("")}${HERDS.filter((h) => h.photo).map((h) => { const p = h.photo; return `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/de/wildpferde/#${h.id}">${esc(h.nameDe)}</a></td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`; }).join("")}</tbody>
+      }).join("\n")}${WILD.flatMap((w) => w.photos.map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/de/wildpferde/${w.slugDe}/">${esc(w.nameDe)}</a> (Wildpferd)</td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`)).join("")}${HERDS.filter((h) => h.photo).map((h) => { const p = h.photo; return `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/de/wildpferde/#${h.id}">${esc(h.nameDe)}</a></td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`; }).join("")}${HISTORY_ROWS("de")}</tbody>
     </table></div>`;
 
     emitDe(

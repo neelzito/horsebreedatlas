@@ -12,6 +12,8 @@ A **wild** animal comes from ancestors that people never kept. A **feral** anima
 
 Only [Przewalski's horse](/wild-horses/przewalskis-horse/) may be truly wild, and scientists still argue about that. Europe once had a free-living horse of its own, the tarpan. The last captive one died in 1909. It isn't clear whether tarpans were truly wild either.
 
+How did wild horses become domestic in the first place? Read [where horses come from](/articles/history-of-the-horse/).
+
 ## How horses ended up in the wild
 
 - **They got away.** Settlers' horses strayed or were left behind. That is how Mustangs, Brumbies and Kaimanawa horses began.

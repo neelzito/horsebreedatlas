@@ -30,6 +30,7 @@ const buildDe = require("./site/de/build.js");
 
 const WILD = require("./site/wild");
 const HERDS = require("./site/wild-herds");
+const HISTORY = require("./site/history");
 const LAND = require("./site/world-land.json");
 const PHOTOS_PATH = path.join(ROOT, "content/photos.json");
 const PHOTOS = fs.existsSync(PHOTOS_PATH) ? JSON.parse(fs.readFileSync(PHOTOS_PATH, "utf8")) : {};
@@ -566,7 +567,7 @@ function siteFooter(de = false) {
       ${col("Nach Kategorie", GROUP_ORDER.map((g) => [`/de/rassen/#group-${D.GROUP_DE[g].slug}`, D.GROUP_DE[g].name]))}
       ${col("Beliebte Vergleiche", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/de/vergleich/${D.BREED_SLUG_DE[a]}-vs-${D.BREED_SLUG_DE[b]}/`, `${D.n(BY_ID[a])} vs. ${D.n(BY_ID[b])}`]).concat([["/de/vergleich/", "Alle Vergleiche →"]]))}
       ${col("Fellfarben", COLOURS.slice(0, 7).map((c) => [`/de/fellfarben/${D.COLOURS_DE[c.id].slug}/`, D.COLOURS_DE[c.id].name]).concat([["/de/fellfarben/", "Alle 11 Fellfarben →"]]))}
-      ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
+      ${col("Ratgeber & Infos", [["/de/ratgeber/groesste-pferderassen/", "Größte Pferderassen"], ["/de/ratgeber/kleinste-pferderassen/", "Kleinste Pferderassen"], ["/de/ratgeber/schwerste-pferderassen/", "Schwerste Pferderassen"], ["/de/ratgeber/stockmass-hand-in-cm-tabelle/", "Hands in cm umrechnen"], ["/de/ratgeber/unterschied-pferd-und-pony/", "Pferd vs. Pony (148 cm)"], ["/de/ratgeber/pferd-messen-stockmass-gewicht/", "Pferd richtig messen"], ["/de/ratgeber/geschichte-des-pferdes/", "Geschichte des Pferdes"], ["/de/wildpferde/", "Wildpferde der Welt"], ["/de/bildnachweise/", "Bildnachweise"], ["/de/impressum/", "Impressum & Datenschutz"]])}
     </div><div class="wrap foot-note">
       <p>Stockmaße werden am Widerrist gemessen (1 Hand = 4 Zoll = 10,16 cm). Jedes Rasseporträt nennt seine Quellen; einzelne Pferde können außerhalb der angegebenen Bereiche liegen.</p>
       <p>Alle Inhalte dienen der allgemeinen Information und ersetzen keine tierärztliche oder fachliche Beratung.</p>
@@ -590,7 +591,7 @@ function siteFooter(de = false) {
     ${col("By category", GROUP_ORDER.map((g) => [`/breeds/#group-${slug(g)}`, g]))}
     ${col("Popular comparisons", [["shire", "clydesdale"], ["hanoverian", "holsteiner"], ["haflinger", "fjord"], ["quarter-horse", "american-paint"], ["arabian", "thoroughbred"], ["shetland-pony", "falabella"]].map(([a, b]) => [`/compare/${a}-vs-${b}/`, `${BY_ID[a].name} vs ${BY_ID[b].name}`]).concat([["/compare/", "All comparisons →"]]))}
     ${col("Coat colours", COLOURS.slice(0, 7).map((c) => [`/colours/${c.id}/`, `${c.name} horses`]).concat([["/colours/", "All 11 coat colours →"]]))}
-    ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
+    ${col("Guides & data", [["/articles/tallest-horse-breeds/", "Tallest horse breeds"], ["/articles/smallest-horse-breeds/", "Smallest horse breeds"], ["/articles/heaviest-horse-breeds/", "Heaviest horse breeds"], ["/articles/horse-hands-to-cm-chart/", "Hands (hh) to cm chart"], ["/articles/horse-vs-pony-size/", "Horse vs pony explained"], ["/articles/how-to-measure-a-horse/", "How to measure a horse"], ["/articles/history-of-the-horse/", "History of the horse"], ["/wild-horses/", "Wild horses of the world"], ["/photo-credits/", "Photo credits"], ["/legal-notice/", "Legal notice & privacy"]])}
   </div><div class="wrap foot-note">
     <p>Heights are measured at the withers (top of the shoulder) in centimetres and hands (1 hand = 4 inches = 10.16 cm). Every breed page lists the sources behind its figures; individual horses can fall outside any typical or studbook range.</p>
     <p>All information on this site is general reference guidance only and not veterinary or equestrian safety advice. Always consult a qualified veterinarian, trainer or breed society before making decisions.</p>
@@ -843,6 +844,54 @@ ${markdown(t(h, "text"))}
     horses: [ogHorse({ id: prz.id, name: de ? prz.nameDe : prz.name, draw: prz.draw }, COLORS[0]), ogHorse(mus, COLORS[1])],
   });
   return { faq, ogImage: "/" + out, blocks: { map, table, herds, faq: faq.html } };
+}
+
+// Photo credit rows for the history guide
+const HISTORY_ROWS = (lang) => Object.values(HISTORY.photos).map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="${lang === "de" ? `/de/ratgeber/${HISTORY.slugDe}/` : `/articles/${HISTORY.slug}/`}">${lang === "de" ? "Geschichte des Pferdes" : "History of the horse"}</a></td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`).join("");
+
+// Blocks for the history guide: map, timeline, size chart, photos, FAQ and share image
+function historyBlocks(lang, credit) {
+  const de = lang === "de";
+  const t = (e, k) => (de && e[k + "De"]) || e[k];
+  const KIND = de ? { feral: "Urpferde", managed: "frühe Spuren von Pferdehaltung", wild: "Hauspferde und ihre Ausbreitung" } : { feral: "early horses", managed: "early signs of horse keeping", wild: "domestic horses and their spread" };
+  const px = (e) => [round((e.lon - LAND.lon0) * LAND.kx, 1), round((LAND.lat0 - e.lat) * LAND.ky, 1)];
+  const marks = HISTORY.events.filter((e) => e.no).map((e) => {
+    const [x, y] = px(e);
+    const mx = round(x + (e.dx || 0), 1), my = round(y + (e.dy || 0), 1);
+    const lead = e.dx || e.dy ? `<path class="wm-lead" d="M${x} ${y}L${mx} ${my}"/><circle class="wm-dot" cx="${x}" cy="${y}" r="3.5"/>` : "";
+    return `${lead}<a href="#${e.id}" class="wm-mark wm-${e.kind}" aria-label="${e.no}: ${esc(t(e, "date"))}, ${esc(t(e, "text"))}"><title>${esc(t(e, "date"))}: ${esc(t(e, "text"))}</title><circle cx="${mx}" cy="${my}" r="15"/><text x="${mx}" y="${my}" dy=".35em">${e.no}</text></a>`;
+  }).join("");
+  const arrow = (kind, d, head = true) => `<path class="wm-route wm-${kind}" d="${d}"${head ? ` marker-end="url(#wm-head-${kind})"` : ""}/>`;
+  const head = (kind) => `<marker id="wm-head-${kind}" class="wm-head wm-${kind}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>`;
+  // Early horses leave the map at the Bering Strait on the left and come back in on the right
+  const routes = [
+    arrow("feral", "M165 114C120 60 60 45 2 46", false),
+    arrow("feral", "M998 46C930 50 850 66 795 84"),
+    arrow("wild", "M628 114C690 140 740 150 795 151"),
+    arrow("wild", "M606 126C602 140 595 150 586 157"),
+    arrow("wild", "M598 122C560 142 530 132 502 112"),
+    arrow("wild", "M468 146C420 150 350 170 305 199"),
+  ].join("");
+  const map = `<figure class="wild-map"><svg viewBox="0 0 ${LAND.width} 300" role="group" aria-label="${de ? "Weltkarte: Herkunft und Ausbreitung des Pferdes" : "World map: where horses came from and how they spread"}"><defs>${head("feral")}${head("wild")}</defs><path class="wm-land" d="${LAND.path}"/>${routes}${marks}</svg>
+<figcaption>${Object.entries(KIND).map(([k, v]) => `<span><i class="wm-key wm-${k}"></i>${v}</span>`).join("")}<span>${de ? "Pfeile zeigen grob die Richtung. Tippe auf eine Nummer, um zur Zeittafel zu springen." : "Arrows show rough directions. Pick a number to jump to the timeline."}</span></figcaption></figure>`;
+  const timeline = `<ol class="timeline">${HISTORY.events.map((e) => `<li id="${e.id}"><span class="tl-date">${esc(t(e, "date"))}</span><span class="tl-text">${e.no ? `<span class="wm-key wm-num wm-${e.kind}">${e.no}</span>` : ""}${esc(t(e, "text"))} <a class="tl-src" href="${esc(e.src[1])}" rel="noopener">${esc(e.src[0])}</a></span></li>`).join("")}</ol>`;
+  const arab = BY_ID["arabian"];
+  const bars = [...HISTORY.sizes, { name: de ? D.n(arab) : arab.name, cm: arab.draw, label: `${arab.draw} cm`, when: "today", whenDe: "heute", toes: "1 toe: the hoof", toesDe: "1 Zehe: der Huf" }];
+  const sizes = `<figure class="hsize"><div class="hsize-row">${bars.map((b, i) => `<div class="hsize-col"><div class="hsize-plot"><span>${b.label}</span><i style="height:${round(b.cm * 1.2)}px"${i === bars.length - 1 ? ' class="now"' : ""}></i></div><strong>${esc(b.name)}</strong><span>${t(b, "when")}</span><span>${t(b, "toes")}</span></div>`).join("")}</div>
+<figcaption>${de ? "Schulterhöhe im selben Maßstab. Eohippus ist mit 35 cm gezeichnet. Die drei frühen Pferde sind Beispiele und keine direkte Ahnenreihe." : "Shoulder height, all to the same scale. Eohippus is drawn at 35 cm. The three early horses are examples, not a direct line of ancestors."}</figcaption></figure>`;
+  const fig = (p) => `<figure class="breed-photo"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(de ? p.altDe : p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(de ? p.altDe : p.alt)}. ${credit(p)}</figcaption></figure>`;
+  const faq = faqBlock(de ? HISTORY.faqDe : HISTORY.faq, de ? "Häufige Fragen zur Geschichte des Pferdes" : "History of the horse: common questions");
+  const out = `img/og/wild/history${de ? "-de" : ""}.png`;
+  const prz = WILD[0];
+  OG_JOBS.push({
+    out,
+    kind: "breed",
+    kicker: de ? "Karte und Zeittafel" : "Map and timeline",
+    title: de ? "Geschichte des Pferdes" : "History of the horse",
+    lines: de ? [["Entstanden in Nordamerika", "fact"], ["Gezüchtet ab etwa 2200 v. Chr.", "fact"]] : [["Began in North America", "fact"], ["Bred by people from about 2200 BC", "fact"]],
+    horses: [ogHorse({ id: prz.id, name: de ? prz.nameDe : prz.name, draw: prz.draw }, COLORS[0]), { ...ogHorse(arab, COLORS[1]), ...(de ? { name: D.n(arab) } : {}) }],
+  });
+  return { faq, ogImage: "/" + out, blocks: { map, timeline, sizes, photo_eohippus: fig(HISTORY.photos.eohippus), photo_lascaux: fig(HISTORY.photos.lascaux), photo_chariot: fig(HISTORY.photos.chariot), faq: faq.html } };
 }
 
 function breedCard(b) {
@@ -1602,9 +1651,10 @@ function buildArticles() {
       const url = `/articles/${s}/`;
       const h1 = meta.h1 || meta.title;
       const cr = crumbs([["/", "Home"], ["/articles/", "Guides"], [url, h1]]);
+      const extra = s === HISTORY.slug ? historyBlocks("en", photoCredit) : null;
       const body = `${cr.html}
 <header class="page-head"><h1>${esc(h1)}</h1>${meta.lede ? `<p class="lede">${esc(meta.lede)}</p>` : ""}<p class="byline">Updated ${today}</p></header>
-<article class="prose prose-wide">${markdown(md, blocksEn)}</article>`;
+<article class="prose prose-wide">${markdown(md, extra ? extra.blocks : blocksEn)}</article>`;
       ARTICLES.push({ url, title: h1, description: meta.description });
       registerPage(
         `articles/${s}/index.html`,
@@ -1615,9 +1665,11 @@ function buildArticles() {
           title: `${meta.title} | Horse Breed Atlas`,
           description: meta.description,
           body,
+          ...(extra ? { ogImage: extra.ogImage, ogAlt: "Przewalski's horse and an Arabian drawn to scale" } : {}),
           ld: [
             cr.ld,
-            { "@type": "Article", headline: h1, dateModified: today, author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: "MILIVON" } },
+            { "@type": "Article", headline: h1, ...(extra ? { image: SITE + extra.ogImage } : {}), dateModified: today, author: { "@type": "Organization", name: SITE_NAME }, publisher: { "@type": "Organization", name: "MILIVON" } },
+            ...(extra ? [extra.faq.ld] : []),
           ],
         })
       );
@@ -1802,7 +1854,7 @@ function buildPhotoCreditsPage() {
       const p = b.photo;
       const lic = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="license noopener" target="_blank">${esc(p.license)}</a>` : esc(p.license);
       return `<tr id="${b.id}"><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="${b.url}">${esc(b.name)}</a></td><td>${esc(p.artist)}</td><td>${lic}</td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`;
-    }).join("\n")}${WILD.flatMap((w) => w.photos.map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/${w.id}/">${esc(w.name)}</a> (wild horse)</td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`)).join("")}${HERDS.filter((h) => h.photo).map((h) => { const p = h.photo; return `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/#${h.id}">${esc(h.name)}</a></td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`; }).join("")}</tbody>
+    }).join("\n")}${WILD.flatMap((w) => w.photos.map((p) => `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/${w.id}/">${esc(w.name)}</a> (wild horse)</td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`)).join("")}${HERDS.filter((h) => h.photo).map((h) => { const p = h.photo; return `\n<tr><td><img src="${p.thumb}" alt="" loading="lazy" decoding="async" width="80" height="60"></td><td class="breed"><a href="/wild-horses/#${h.id}">${esc(h.name)}</a></td><td>${esc(p.artist)}</td><td><a href="${p.licenseUrl}" rel="license noopener" target="_blank">${p.license}</a></td><td><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.file.replace(/^File:/, ""))}</a></td></tr>`; }).join("")}${HISTORY_ROWS("en")}</tbody>
   </table></div>`;
 
   registerPage(
@@ -1887,7 +1939,7 @@ const urlPairs = buildDe({
   shapeOf, renderSceneSvg, sampsonSectionHtml, nearest, distance,
   markdown, frontMatter, crumbs, faqBlock, shareChartCard,
   ogHorse, OG_JOBS, page, registerPage, write, today,
-  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, HERDS, wildBlocks, wildIndexBlocks,
+  handsTableHtml, ponyCutoffSceneHtml, measureDiagramHtml, WILD, HERDS, HISTORY, HISTORY_ROWS, historyBlocks, wildBlocks, wildIndexBlocks,
 });
 
 // Render all OG charts (EN + DE breed, compare & site charts)

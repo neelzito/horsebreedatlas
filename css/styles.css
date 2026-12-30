@@ -478,3 +478,22 @@ a.info:hover, a.info:focus-visible { border-color: var(--accent); background: va
 .herd .herd-facts { margin: 0 0 8px; font-size: 14.5px; }
 @media (max-width: 640px) { .wild-map { padding: 6px; } .wm-mark circle { r: 20px; } .wm-mark text { font-size: 24px; } }
 .prose .data-table td.no { min-width: 0; width: 34px; }
+
+/* history guide: map routes, timeline, size chart */
+.wm-route { fill: none; stroke: var(--wm); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.wm-head path { fill: var(--wm); }
+.prose .timeline { list-style: none; margin: 4px 0 22px; padding: 0; }
+@media (max-width: 640px) { .breed-photo img[src*="history-"] { max-height: none; } }
+.prose .timeline li { display: grid; grid-template-columns: 170px 1fr; gap: 4px 18px; margin: 0; padding: 10px 0; border-top: 1px solid var(--line); }
+.tl-date { font-weight: 750; }
+.tl-src { font-size: 13px; white-space: nowrap; }
+.hsize { clear: both; margin: 18px 0 22px; padding: 16px 12px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.hsize-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+.hsize-col > strong, .hsize-col > span { display: block; line-height: 1.35; }
+.hsize-col > strong { margin-top: 8px; }
+.hsize-col > span { font-size: 12.5px; color: var(--ink-3); }
+.hsize-plot { height: 212px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid var(--stage-ground); font-weight: 750; }
+.hsize-plot i { display: block; width: min(64px, 80%); margin-top: 4px; background: #2a62a3; border-radius: 6px 6px 0 0; }
+.hsize-plot i.now { background: #a7421d; }
+.hsize figcaption { margin-top: 12px; font-size: 12.5px; color: var(--ink-3); }
+@media (max-width: 640px) { .prose .timeline li { grid-template-columns: 1fr; } .hsize-col > strong { font-size: 13px; } .hsize-col > span { font-size: 11.5px; } }

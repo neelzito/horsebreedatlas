@@ -42,11 +42,11 @@ Sources differ on size. The Smithsonian gives a heavier weight of 250–360 kg, 
 
 For a long time the answer was a clear yes. Since 2018 scientists have argued about it.
 
-**The case against.** In 2018 a team [read the genomes of 42 ancient horses](https://doi.org/10.1126/science.aao3297), some of them from Botai, a settlement in northern Kazakhstan about 5,500 years old. Botai was thought to be where people first kept horses. The Botai horses turned out to be ancestors of Przewalski's horse, not of today's domestic horses. If they were tame, Przewalski's horse would descend from animals that went wild again.
+**The case against.** In 2018 a team [read the genomes of 42 ancient horses](https://doi.org/10.1126/science.aao3297), some of them from Botai, a settlement in northern Kazakhstan about 5,500 years old. Botai was thought to be where people first kept horses. The Botai horses turned out to be ancestors of Przewalski's horse, not of today's domestic horses. If they were tame, Przewalski's horse would descend from animals that went wild again. In 2024 [another DNA study](https://doi.org/10.1038/s41586-024-07597-5) found that Botai horses had foals unusually young, a sign that people controlled their breeding.
 
 **The case for.** In 2021 two researchers [looked again at the Botai horse teeth](https://doi.org/10.1038/s41598-021-86832-9). They concluded that the wear on them was natural, not caused by bridles, and that the people of Botai hunted wild Przewalski's horses. The [Smithsonian's National Zoo](https://nationalzoo.si.edu/animals/przewalskis-horse) also sees no strong evidence of domestic ancestors.
 
-Whoever is right, **Przewalski's horse is not the ancestor of the horses we ride.** The two lines split long before people kept horses. Estimates run from about 38,000 to 160,000 years ago, and some go further back. Modern domestic horses [come from the steppe around the lower Volga and Don rivers](https://doi.org/10.1038/s41586-021-04018-9) and spread across Europe and Asia from about 2000 BC.
+Whoever is right, **Przewalski's horse is not the ancestor of the horses we ride.** The two lines split long before people kept horses. Estimates run from about 38,000 to 160,000 years ago, and some go further back. Modern domestic horses [come from the steppe around the lower Volga and Don rivers](https://doi.org/10.1038/s41586-021-04018-9) and spread across Europe and Asia from about 2000 BC. Our [history of the horse](/articles/history-of-the-horse/) tells that story.
 
 ## How it got its name
 

@@ -43,11 +43,11 @@ Die Quellen sind sich nicht ganz einig. Der [Smithsonian-Zoo in Washington](http
 
 Lange lautete die Antwort klar Ja. Seit 2018 streiten Fachleute darüber.
 
-**Was dagegen spricht.** 2018 [untersuchte ein Team das Erbgut von 42 Pferden aus alter Zeit](https://doi.org/10.1126/science.aao3297). Einige stammten aus Botai, einer rund 5.500 Jahre alten Siedlung im Norden Kasachstans. Dort sollen Menschen die ersten Pferde gehalten haben. Die Botai-Pferde erwiesen sich als Vorfahren des Przewalski-Pferds und nicht der heutigen Hauspferde. Waren sie zahm, dann stammt das Przewalski-Pferd von Tieren ab, die wieder verwildert sind.
+**Was dagegen spricht.** 2018 [untersuchte ein Team das Erbgut von 42 Pferden aus alter Zeit](https://doi.org/10.1126/science.aao3297). Einige stammten aus Botai, einer rund 5.500 Jahre alten Siedlung im Norden Kasachstans. Dort sollen Menschen die ersten Pferde gehalten haben. Die Botai-Pferde erwiesen sich als Vorfahren des Przewalski-Pferds und nicht der heutigen Hauspferde. Waren sie zahm, dann stammt das Przewalski-Pferd von Tieren ab, die wieder verwildert sind. 2024 fand [eine weitere Erbgutstudie](https://doi.org/10.1038/s41586-024-07597-5) heraus, dass die Botai-Pferde ungewöhnlich früh Fohlen bekamen. Das spricht für eine vom Menschen gesteuerte Zucht.
 
 **Was dafür spricht.** 2021 [sahen sich zwei Forschende die Zähne der Botai-Pferde noch einmal an](https://doi.org/10.1038/s41598-021-86832-9). Ihr Ergebnis: Die Spuren daran sind natürlich und stammen nicht von Zaumzeug. Die Menschen von Botai hätten wilde Przewalski-Pferde gejagt. Auch der [Smithsonian-Zoo](https://nationalzoo.si.edu/animals/przewalskis-horse) sieht keine starken Belege für zahme Vorfahren.
 
-Wer auch immer recht hat: **Das Przewalski-Pferd ist nicht der Vorfahr unserer Reitpferde.** Die beiden Linien trennten sich, lange bevor Menschen Pferde hielten. Schätzungen reichen von etwa 38.000 bis 160.000 Jahren, einige gehen noch weiter zurück. Die heutigen Hauspferde [stammen aus der Steppe an der unteren Wolga und am Don](https://doi.org/10.1038/s41586-021-04018-9) und breiteten sich ab etwa 2000 v. Chr. über Europa und Asien aus.
+Wer auch immer recht hat: **Das Przewalski-Pferd ist nicht der Vorfahr unserer Reitpferde.** Die beiden Linien trennten sich, lange bevor Menschen Pferde hielten. Schätzungen reichen von etwa 38.000 bis 160.000 Jahren, einige gehen noch weiter zurück. Die heutigen Hauspferde [stammen aus der Steppe an der unteren Wolga und am Don](https://doi.org/10.1038/s41586-021-04018-9) und breiteten sich ab etwa 2000 v. Chr. über Europa und Asien aus. Mehr dazu in der [Geschichte des Pferdes](/articles/history-of-the-horse/).
 
 ## Woher der Name kommt
 
