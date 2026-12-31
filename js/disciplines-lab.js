@@ -76,4 +76,13 @@
   }
 
   render();
+
+  // Links in the summary table (#dressage …) switch the tab and bring it into view
+  window.addEventListener("hashchange", () => {
+    const id = location.hash.slice(1);
+    if (!data.disciplines.some((d) => d.id === id)) return;
+    activeId = id;
+    render();
+    root.scrollIntoView({ block: "start" });
+  });
 })();

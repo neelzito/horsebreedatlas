@@ -692,7 +692,7 @@ function page({
   <meta name="copyright" content="© 2026 MILIVON" />
   <link rel="canonical" href="${SITE}${url}" />
   ${HREFLANG}${noindex ? '\n  <meta name="robots" content="noindex" />' : ""}
-  <meta name="theme-color" content="#0b1c32" />
+  <meta name="theme-color" content="#091529" />
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32" />

@@ -80,7 +80,7 @@
       <a href="${DE ? "/de/wildpferde/przewalski-pferd/" : "/wild-horses/przewalskis-horse/"}">
         <rect x="138" y="304" width="170" height="52" rx="10" fill="var(--bg)" stroke="#8a7c6d" stroke-width="1.6" stroke-dasharray="4 3"/>
         <text x="223" y="326" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">${DE ? "Przewalski-Pferd" : "Przewalski's horse"}</text>
-        <text x="223" y="343" text-anchor="middle" fill="var(--ink-3)" font-size="11">${DE ? "Schwesterlinie (Botai · Wildpferd)" : "Sister branch (Botai · wild horse)"}</text>
+        <text x="223" y="343" text-anchor="middle" fill="var(--ink-3)" font-size="9.6">${DE ? "Schwesterlinie (Botai · Wildpferd)" : "Sister branch (Botai · wild horse)"}</text>
       </a>
 
       <!-- 8 Foundation Lineages -->
