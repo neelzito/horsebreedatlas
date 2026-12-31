@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102542"/>
+      <stop offset="100%" stop-color="#091526"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe7ad"/>
+      <stop offset="52%" stop-color="#ffca70"/>
+      <stop offset="100%" stop-color="#df9c38"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#ffca70" stroke-width="2.6"/>
+  <!-- Refined noble horse head & arched neck crest facing right -->
+  <path fill="url(#gold)" d="
+    M 13.5 55
+    C 13.8 42, 15.8 28.5, 23.2 19.2
+    C 25.6 16.2, 28.6 14.2, 31.8 13.2
+    L 35.0 7.2
+    C 36.2 7.0, 37.5 9.2, 38.0 12.2
+    L 40.6 8.4
+    C 41.8 8.8, 42.1 11.4, 41.6 14.6
+    C 44.6 16.0, 46.8 18.8, 48.8 22.8
+    L 54.4 32.0
+    C 55.2 33.4, 54.8 35.2, 53.3 36.2
+    C 52.0 37.1, 50.0 37.2, 48.4 36.4
+    C 47.4 35.9, 46.7 35.1, 46.2 34.4
+    C 44.6 35.0, 42.4 34.9, 40.6 33.8
+    C 38.8 32.7, 37.4 31.2, 36.6 32.4
+    C 35.0 34.8, 34.8 39.4, 36.6 44.8
+    C 37.8 48.4, 39.4 51.8, 41.0 55
+    Z
+  "/>
+  <!-- Flowing mane notches -->
+  <path fill="#0b1c32" d="
+    M 23.6 24.4 C 20.4 26.2, 18.6 28.6, 17.4 31.2 C 19.6 29.5, 21.6 27.6, 24.0 26.5 Z
+    M 20.8 32.8 C 17.8 34.8, 16.2 37.4, 15.4 40.2 C 17.4 38.4, 19.4 36.6, 21.6 35.2 Z
+    M 19.0 41.8 C 16.6 44.0, 15.4 46.8, 14.9 49.6 C 16.6 47.8, 18.2 45.8, 20.0 44.2 Z
+  "/>
+  <!-- Expressive eye & subtle nostril accent -->
+  <circle cx="42.2" cy="21.0" r="1.75" fill="#0b1c32"/>
+  <circle cx="51.6" cy="32.8" r="1.05" fill="#0b1c32" opacity="0.75"/>
+</svg>
