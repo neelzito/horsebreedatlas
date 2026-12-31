@@ -100,7 +100,7 @@
         </div>
         <h3>${DE ? "Finde am Pferd:" : "Click on the horse:"} <span style="color:var(--accent)">${esc(quizTarget.name)}</span></h3>
         <p class="small muted">${DE ? "Klicke den passenden Punkt direkt auf der Pferdezeichnung an." : "Tap the matching pin directly on the horse diagram."}</p>
-        ${quizAnswered ? `<p class="small" style="font-weight:700;color:${ok ? "#15803d" : "#b91c1c"};margin:8px 0 4px;">${ok ? (DE ? "Richtig!" : "Correct!") : (DE ? `Knapp daneben – das war ${byId[chosenId].name}. Der grüne Punkt zeigt ${quizTarget.name}.` : `Not quite — you clicked ${byId[chosenId].name}. The green pin shows ${quizTarget.name}.`)}</p>
+        ${quizAnswered ? `<p class="small" style="font-weight:700;color:color-mix(in srgb, ${ok ? "#15803d" : "#b91c1c"} 55%, var(--ink));margin:8px 0 4px;">${ok ? (DE ? "Richtig!" : "Correct!") : (DE ? `Knapp daneben – das war ${byId[chosenId].name}. Der grüne Punkt zeigt ${quizTarget.name}.` : `Not quite — you clicked ${byId[chosenId].name}. The green pin shows ${quizTarget.name}.`)}</p>
         <p class="muted small" style="margin:0 0 10px;">${esc(quizTarget.role)}</p>
         <button type="button" class="btn" id="anat-q-next">${DE ? "Nächste Frage →" : "Next point →"}</button>` : ""}`;
       const nb = document.getElementById("anat-q-next");

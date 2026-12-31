@@ -52,7 +52,7 @@
     const hgsBand = hgsTotal === 0
       ? { color: "#15803d", txt: DE ? "0 / 12 — Keine mimischen Schmerzzeichen ausgewählt (entspanntes Gesicht)." : "0 / 12 — No facial pain cues selected (relaxed expression)." }
       : hgsTotal <= 4
-        ? { color: "#c2621a", txt: DE ? `${hgsTotal} / 12 — Leichte bis mäßige mimische Anspannung: Kontext, Sattel/Ausrüstung und Vitalwerte (PAT) prüfen.` : `${hgsTotal} / 12 — Mild to moderate facial tension: check context, tack comfort and resting vital signs (TPR).` }
+        ? { color: "#b25a18", txt: DE ? `${hgsTotal} / 12 — Leichte bis mäßige mimische Anspannung: Kontext, Sattel/Ausrüstung und Vitalwerte (PAT) prüfen.` : `${hgsTotal} / 12 — Mild to moderate facial tension: check context, tack comfort and resting vital signs (TPR).` }
         : { color: "#b91c1c", txt: DE ? `${hgsTotal} / 12 — Deutliche Schmerz-Mimik (HGS): Tierärztliche Untersuchung zeitnah veranlassen!` : `${hgsTotal} / 12 — Clear facial pain cues (HGS): prompt equine veterinary assessment recommended.` };
 
     const q = data.quiz[st.quizIdx];
@@ -129,7 +129,7 @@
           }).join("")}
         </div>
         <div class="bcs-detail" style="border-left-color:${hgsBand.color};margin-top:12px;">
-          <strong style="color:${hgsBand.color};">${esc(hgsBand.txt)}</strong>
+          <strong style="color:color-mix(in srgb, ${hgsBand.color} 55%, var(--ink));">${esc(hgsBand.txt)}</strong>
           <p class="small muted" style="margin:6px 0 0;">${DE ? "Ridden Horse Pain Ethogram (Dyson et al., 2018): Auch beim Reiten deuten 8 oder mehr von 24 spezifischen Verhaltenszeichen (z. B. dauerhaft zurückgelegte Ohren, häufiges Schweifschlagen, aufgesperrtes Maul, Kopfschlagen oder Taktfehler) sehr zuverlässig auf körperlichen Schmerz hin – nicht auf ‚Ungehorsam‘." : "Ridden Horse Pain Ethogram (Dyson et al., 2018): Under saddle, displaying 8 or more of 24 validated behaviours (including ears back ≥5 s, intense tail swishing, open mouth, head tossing or gait irregularity) strongly indicates musculoskeletal pain—not 'naughtiness'."}</p>
         </div>
       </section>

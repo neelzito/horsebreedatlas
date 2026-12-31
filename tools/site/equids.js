@@ -42,7 +42,7 @@ const EQUID_SPECIES = [
     iucnEn: "Endangered (EN)",
     iucnDe: "Stark gefährdet (EN)",
     iucnCode: "EN",
-    color: "#c97a22",
+    color: "#a3631c",
     linkEn: "/wild-horses/przewalskis-horse/",
     linkDe: "/de/wildpferde/przewalski-pferd/",
     en: {
@@ -191,7 +191,7 @@ const EQUID_SPECIES = [
     iucnEn: "Near Threatened (NT) / LC",
     iucnDe: "Potenziell gefährdet (NT) / LC",
     iucnCode: "NT",
-    color: "#b0731a",
+    color: "#9e6717",
     en: {
       name: "Asiatic Wild Ass (Onager) & Kiang",
       role: "Fast desert and plateau equids of Central Asia, Iran, Mongolia (Khulan) and Tibet (Kiang).",
@@ -262,7 +262,7 @@ function renderEquidScaleChart(lang = "en") {
     { lbl: de ? "Zwergesel" : "Mini Donkey", cm: 82, chrom: "2n=62", col: "#5b6a77" },
     { lbl: de ? "Bergzebra" : "Mountain Zebra", cm: 128, chrom: "2n=32", col: "#475569" },
     { lbl: de ? "Steppenzebra" : "Plains Zebra", cm: 132, chrom: "2n=44", col: "#334155" },
-    { lbl: de ? "Przewalski" : "Przewalski's", cm: 140, chrom: "2n=66", col: "#c97a22" },
+    { lbl: de ? "Przewalski" : "Przewalski's", cm: 140, chrom: "2n=66", col: "#a3631c" },
     { lbl: de ? "Maultier" : "Mule", cm: 148, chrom: "2n=63", col: "#7b4fb5" },
     { lbl: de ? "Grevyzebra" : "Grévy's Zebra", cm: 150, chrom: "2n=46", col: "#1f2937" },
     { lbl: de ? "Vollblut" : "Thoroughbred", cm: 163, chrom: "2n=64", col: "#a7421d" },

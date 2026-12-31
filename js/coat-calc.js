@@ -431,7 +431,7 @@
               </div>
             </div>
             <div class="foal-bar"><span style="width:${Math.min(100, r.prob * 100).toFixed(1)}%"></span></div>
-            ${r.note ? `<p class="small" style="margin:6px 0 0;color:#991b1b;">${esc(r.note)}</p>` : ""}
+            ${r.note ? `<p class="small" style="margin:6px 0 0;color:color-mix(in srgb, #991b1b 55%, var(--ink));">${esc(r.note)}</p>` : ""}
             ${r.alerts.length && !r.lethal ? `<p class="small muted" style="margin:6px 0 0;">⚠ ${esc(r.alerts.join(" · "))}</p>` : ""}
             <a class="small" style="display:inline-block;margin-top:6px;font-weight:600;" href="${colourUrl(r.linkId)}">${DE ? "Farbprofil ansehen →" : "Open colour guide →"}</a>
           </div>`).join("")}

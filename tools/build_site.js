@@ -2549,7 +2549,7 @@ function buildAnatomyAndGaitsPages() {
   <h2 class="sec-h">Complete 32-point anatomical glossary</h2>
   <div class="anat-glossary">
     ${ANATOMY.ANATOMY_REGIONS.map((r) => `<div class="card">
-      <h3 style="margin-top:0;color:${r.color};">${esc(r.en)}</h3>
+      <h3 style="margin-top:0;color:color-mix(in srgb, ${r.color} 55%, var(--ink));">${esc(r.en)}</h3>
       <ul class="anat-list">
         ${ANATOMY.ANATOMY_POINTS.filter((p) => p.r === r.id).map((p) => `<li><button type="button" data-anat-jump="${p.id}"><strong>${p.n}. ${esc(p.en.name)}</strong><span>${esc(p.en.role)}</span></button></li>`).join("")}
       </ul>
@@ -2839,7 +2839,7 @@ ${faq.html}
       <p>Published equine extension tables (Equi-Analytical typical body weights, Extension Horses, Oklahoma State Breeds of Livestock), UN FAO DAD-IS livestock records, and standard equine reference encyclopedias.</p>
     </div>
     <div class="tier-card">
-      <span class="anat-badge" style="background:#b0731a;">Tier 3 · Cross-checked secondary</span>
+      <span class="anat-badge" style="background:#9e6717;">Tier 3 · Cross-checked secondary</span>
       <h3>Multi-language Wikipedia (flagged &amp; actively upgraded)</h3>
       <p>Used for rarer regional breeds where official English/German studbook PDFs are not publicly online. Whenever sources disagree on a height or weight range, we note the discrepancy explicitly, and we continuously upgrade breeds to Tier 1 studbooks.</p>
     </div>

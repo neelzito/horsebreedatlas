@@ -12,7 +12,7 @@
 
 const RISK_LEVELS = [
   { id: "fatal",    color: "#b91c1c", en: "Fatal / Emergency",  de: "Lebensgefährlich / Notfall" },
-  { id: "high",     color: "#c2621a", en: "High / Cumulative",  de: "Hochgiftig / Kumulativ" },
+  { id: "high",     color: "#b25a18", en: "High / Cumulative",  de: "Hochgiftig / Kumulativ" },
   { id: "moderate", color: "#2f6db5", en: "Moderate / Irritant",de: "Mäßig giftig / Reizend" },
 ];
 

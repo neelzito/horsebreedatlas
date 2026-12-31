@@ -7,7 +7,7 @@
 const ANATOMY_REGIONS = [
   { id: "head", color: "#2f6db5", en: "Head & neck", de: "Kopf & Hals" },
   { id: "body", color: "#a7421d", en: "Forehand & body", de: "Vorhand & Rumpf" },
-  { id: "hind", color: "#3d8b5a", en: "Hindquarters", de: "Hinterhand" },
+  { id: "hind", color: "#388053", en: "Hindquarters", de: "Hinterhand" },
   { id: "legs", color: "#8a4fbf", en: "Lower legs & hoof", de: "Beine & Huf" },
 ];
 

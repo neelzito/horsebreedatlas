@@ -522,7 +522,7 @@ const DISPERSAL_ROUTES = [
   },
   {
     id: "arabian",
-    color: "#c9962a",
+    color: "#916c1e",
     en: "Arabian & Barb influence (7th–18th c.): Arabia & Maghreb → Spain & Britain",
     de: "Araber- & Berber-Einfluss (7.–18. Jh.): Arabien & Maghreb → Spanien & Großbritannien",
     hops: [
@@ -545,7 +545,7 @@ const DISPERSAL_ROUTES = [
   },
   {
     id: "colonial",
-    color: "#3d8b5a",
+    color: "#388053",
     en: "Colonial & sport spread (17th–19th c.): Europe → North America & Australia",
     de: "Koloniale Verbreitung (17.–19. Jh.): Europa → Nordamerika & Australien",
     hops: [

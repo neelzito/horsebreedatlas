@@ -11,7 +11,7 @@
 
 const CONSERVATION_TIERS = [
   { id: "critical",   color: "#b91c1c", en: "Critical / Priority",   de: "Extrem gefährdet / Priorität" },
-  { id: "threatened", color: "#c2621a", en: "Threatened / At Risk",  de: "Stark gefährdet / Bedroht" },
+  { id: "threatened", color: "#b25a18", en: "Threatened / At Risk",  de: "Stark gefährdet / Bedroht" },
   { id: "watch",      color: "#2f6db5", en: "Watch / Endangered",    de: "Gefährdet / Beobachtung" },
 ];
 

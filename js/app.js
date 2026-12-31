@@ -18,6 +18,8 @@
   const IMG = window.HORSE_IMAGES; // id: [aspect, withersY, withersX]
   const BY_ID = Object.fromEntries(ALL.map((b) => [b.id, b]));
   const MAX = 8;
+  // Number chips carry white text, so the three lighter colours get a darker fill there.
+  const CHIP_FILL = { "#3d8b5a": "#388053", "#c9962a": "#916c1e", "#1f8a8a": "#1b7a7a" };
   const COLORS = ["#a7421d", "#2f6db5", "#3d8b5a", "#8a4fbf", "#c9962a", "#1f8a8a", "#c2457a", "#5b5bd6"];
 
   const slug = (s) =>
@@ -360,7 +362,7 @@
       const nm = nameOf(b);
       const col = COLORS[i % COLORS.length];
       return `<li class="chip">
-        <span class="num" style="background:${col}">${i + 1}</span>
+        <span class="num" style="background:${CHIP_FILL[col] || col}">${i + 1}</span>
         <a class="name" href="${urlOf(b)}" title="${esc(nm)}">${esc(nm)}</a>
         <span class="chip-move">
           <button type="button" data-mv="-1" data-idx="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move left">‹</button>

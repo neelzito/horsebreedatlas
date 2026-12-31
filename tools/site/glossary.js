@@ -9,7 +9,7 @@
 const GLOSSARY_CATS = [
   { id: "anatomy",      color: "#a7421d", en: "Anatomy & Conformation", de: "Anatomie & Exterieur" },
   { id: "gaits",        color: "#2f6db5", en: "Gaits & Movement",       de: "Gangarten & Bewegung" },
-  { id: "colours",      color: "#c97a22", en: "Coat Colours & Genetics",de: "Fellfarben & Genetik" },
+  { id: "colours",      color: "#a3631c", en: "Coat Colours & Genetics",de: "Fellfarben & Genetik" },
   { id: "tack",         color: "#6b4f3a", en: "Tack & Equipment",       de: "Ausrüstung & Sattelzeug" },
   { id: "health",       color: "#15803d", en: "Health, Vitals & Care",  de: "Gesundheit, PAT & Pflege" },
   { id: "horsemanship", color: "#7b4fb5", en: "Breeds, Types & Sport",  de: "Rassen, Zucht & Reitsport" },

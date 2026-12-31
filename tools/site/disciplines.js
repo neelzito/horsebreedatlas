@@ -75,7 +75,7 @@ const DISCIPLINES = [
   {
     id: "endurance",
     badge: "FEI World Championship",
-    color: "#c97a22",
+    color: "#a3631c",
     heightEn: "145–160 cm (lean, heat-efficient frame)",
     heightDe: "145–160 cm (trocken & ausdauernd)",
     bodyUrl: "https://www.fei.org/endurance",

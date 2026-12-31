@@ -17,7 +17,7 @@
 const MOOD_ZONES = [
   { id: "calm",    color: "#15803d", en: "Relaxed & Friendly", de: "Entspannt & Freundlich" },
   { id: "alert",   color: "#2f6db5", en: "Alert & Curious",    de: "Aufmerksam & Neugierig" },
-  { id: "stress",  color: "#c2621a", en: "Anxious / Stress",   de: "Angespannt / Stress" },
+  { id: "stress",  color: "#b25a18", en: "Anxious / Stress",   de: "Angespannt / Stress" },
   { id: "warning", color: "#b91c1c", en: "Warning / Threat / Pain", de: "Warnung / Drohung / Schmerz" },
 ];
 

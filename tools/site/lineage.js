@@ -18,7 +18,7 @@
 const LINEAGE_GROUPS = [
   {
     id: "oriental",
-    color: "#c97a22",
+    color: "#a3631c",
     en: {
       name: "Arabian & Oriental Foundation",
       short: "Oriental",
@@ -108,7 +108,7 @@ const LINEAGE_GROUPS = [
   },
   {
     id: "nordic-steppe",
-    color: "#3d8b5a",
+    color: "#388053",
     en: {
       name: "Nordic, Alpine & Eurasian Steppe Native",
       short: "Nordic & Steppe",

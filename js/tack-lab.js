@@ -152,7 +152,7 @@
           if (correctEl) correctEl.classList.add("is-right");
           const fb = document.getElementById("t-fb");
           if (fb) {
-            fb.innerHTML = `<p class="small" style="font-weight:700;color:${ok ? "#15803d" : "#b91c1c"};margin:0 0 8px;">${ok
+            fb.innerHTML = `<p class="small" style="font-weight:700;color:color-mix(in srgb, ${ok ? "#15803d" : "#b91c1c"} 55%, var(--ink));margin:0 0 8px;">${ok
               ? (DE ? `✓ Richtig! (#${q.n} ${esc(q.name)})` : `✓ Correct! (#${q.n} ${esc(q.name)})`)
               : (DE ? `✗ Das richtige Teil ist grün markiert (#${q.n} ${esc(q.name)}).` : `✗ The right part is highlighted in green (#${q.n} ${esc(q.name)}).`)}</p>
               <button type="button" class="btn" id="t-qnext">${DE ? "Nächste Frage →" : "Next question →"}</button>`;

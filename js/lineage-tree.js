@@ -139,7 +139,7 @@
       if (!list.length) return "";
       return `<div class="lin-cluster-card card">
         <div class="lin-cluster-head">
-          <h3 style="margin:0;color:${g.color};">${esc(g.name)}</h3>
+          <h3 style="margin:0;color:color-mix(in srgb, ${g.color} 55%, var(--ink));">${esc(g.name)}</h3>
           <span class="muted small">${list.length} ${DE ? "Rassen" : "breeds"}</span>
         </div>
         <p class="small muted" style="margin:4px 0 10px;">${esc(g.summary)}</p>

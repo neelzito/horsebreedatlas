@@ -1507,7 +1507,7 @@ ${faq.html}
   <h2 class="sec-h">Alle 32 Körperteile im Überblick</h2>
   <div class="anat-glossary">
     ${ANATOMY.ANATOMY_REGIONS.map((r) => `<div class="card">
-      <h3 style="margin-top:0;color:${r.color};">${esc(r.de)}</h3>
+      <h3 style="margin-top:0;color:color-mix(in srgb, ${r.color} 55%, var(--ink));">${esc(r.de)}</h3>
       <ul class="anat-list">
         ${ANATOMY.ANATOMY_POINTS.filter((p) => p.r === r.id).map((p) => `<li><button type="button" data-anat-jump="${p.id}"><strong>${p.n}. ${esc(p.de.name)}</strong><span>${esc(p.de.role)}</span></button></li>`).join("")}
       </ul>
@@ -1789,7 +1789,7 @@ ${faq.html}
       <p>Veröffentlichte Referenztabellen von Universitäten und Laboren (Equi-Analytical, Extension Horses, Oklahoma State Breeds of Livestock), UN-FAO-DAD-IS-Zuchtdaten sowie Standard-Enzyklopädien.</p>
     </div>
     <div class="tier-card">
-      <span class="anat-badge" style="background:#b0731a;">Stufe 3 · Gegengeprüfte Sekundärquelle</span>
+      <span class="anat-badge" style="background:#9e6717;">Stufe 3 · Gegengeprüfte Sekundärquelle</span>
       <h3>Mehrsprachige Wikipedia (offen gekennzeichnet)</h3>
       <p>Wird bei selteneren Regionalrassen genutzt, deren offizielle Zuchtstandards nicht frei zugänglich online stehen. Widersprechen sich Quellen, weisen wir darauf hin – und rüsten schrittweise auf Stufe-1-Stutbücher um.</p>
     </div>

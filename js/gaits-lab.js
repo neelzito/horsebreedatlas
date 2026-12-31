@@ -19,8 +19,8 @@
   const LEGS = [
     { id: "lh", en: "Left Hind (LH)", de: "Hinten Links (HL)", shortEn: "LH", shortDe: "HL", color: "#2f6db5", isHind: true, isFar: true, pitch: 210 },
     { id: "lf", en: "Left Front (LF)", de: "Vorne Links (VL)", shortEn: "LF", shortDe: "VL", color: "#a7421d", isHind: false, isFar: true, pitch: 265 },
-    { id: "rh", en: "Right Hind (RH)", de: "Hinten Rechts (HR)", shortEn: "RH", shortDe: "HR", color: "#3d8b5a", isHind: true, isFar: false, pitch: 228 },
-    { id: "rf", en: "Right Front (RF)", de: "Vorne Rechts (VR)", shortEn: "RF", shortDe: "VR", color: "#c9962a", isHind: false, isFar: false, pitch: 285 },
+    { id: "rh", en: "Right Hind (RH)", de: "Hinten Rechts (HR)", shortEn: "RH", shortDe: "HR", color: "#388053", isHind: true, isFar: false, pitch: 228 },
+    { id: "rf", en: "Right Front (RF)", de: "Vorne Rechts (VR)", shortEn: "RF", shortDe: "VR", color: "#916c1e", isHind: false, isFar: false, pitch: 285 },
   ];
 
   const hp = new URLSearchParams(location.hash.replace(/^#/, ""));
@@ -161,13 +161,13 @@
                 <path d="M254 44 L262 30 L268 42 L292 58 L284 70 L258 60 Z" fill="#6f4128"/>
               </g>
               <!-- Near legs (RH, RF) -->
-              <g id="leg-rh" stroke="#3d8b5a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
-              <g id="leg-rf" stroke="#c9962a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+              <g id="leg-rh" stroke="#388053" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+              <g id="leg-rf" stroke="#916c1e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
               <!-- Ground contact highlights -->
               <circle id="dot-lh" r="5" fill="#2f6db5" cy="181" opacity="0"/>
               <circle id="dot-lf" r="5" fill="#a7421d" cy="181" opacity="0"/>
-              <circle id="dot-rh" r="5" fill="#3d8b5a" cy="181" opacity="0"/>
-              <circle id="dot-rf" r="5" fill="#c9962a" cy="181" opacity="0"/>
+              <circle id="dot-rh" r="5" fill="#388053" cy="181" opacity="0"/>
+              <circle id="dot-rf" r="5" fill="#916c1e" cy="181" opacity="0"/>
             </svg>
           </div>
 

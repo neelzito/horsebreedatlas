@@ -94,7 +94,7 @@ const ROADMAP_STEPS = [
     id: "step-colours",
     num: 5,
     timeEn: "7 min", timeDe: "7 Min.",
-    color: "#c97a22",
+    color: "#a3631c",
     en: {
       title: "Identify 18 coat colours, markings & foal genetics",
       summary: "Tell a bay from a chestnut, a buckskin from a dun, and a true roan from a grey—practice face & leg markings (star, blaze, sock) and predict foal colours across 11 DNA loci.",
